@@ -1,0 +1,17 @@
+{
+ "layers": [
+  {
+   "overrideColor": {
+    "r": 255,
+    "g": 255,
+    "b": 255
+   },
+   "scale": 0.55,
+   "alpha": 1,
+   "image": {
+    "fileName": "ascended.png"
+   }
+  }
+ ]
+}
+

@@ -1,0 +1,13 @@
+{
+  "layers": [
+    {
+      "alpha": 1,
+      "circle": {
+        "thickness": 2.5,
+        "useOutlineColor": false
+      },
+      "scale": 1
+    }
+  ],
+  "name": "Dot"
+}
