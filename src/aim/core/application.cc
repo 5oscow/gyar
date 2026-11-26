@@ -594,6 +594,18 @@ class ApplicationImpl : public Application {
 
       UpdateWindowSize();
 
+#ifdef __APPLE__
+      // WindowServer can re-evaluate scanout eligibility asynchronously, so
+      // periodically re-assert the compositing related window state.
+      if (force_composited_ && is_metal_) {
+        i64 now_micros = GetNowEpochMicros();
+        if (now_micros - last_compositing_reapply_micros_ > 500000) {
+          last_compositing_reapply_micros_ = now_micros;
+          ApplyCompositingMode();
+        }
+      }
+#endif
+
       if (should_exit_) {
         return true;
       }
@@ -1043,9 +1055,34 @@ class ApplicationImpl : public Application {
   // WindowServer re-evaluates scanout eligibility on window state changes, so
   // this is reapplied on fullscreen/resize/display events too.
   void ApplyCompositingMode() {
-    if (is_metal_ && sdl_window_ != nullptr) {
-      SetMetalLayerOpaque(sdl_window_, !force_composited_);
+    if (!is_metal_ || sdl_window_ == nullptr) {
+      return;
     }
+    SetMetalLayerOpaque(sdl_window_, !force_composited_);
+#ifdef __APPLE__
+    // The layer property alone is not enough to keep macOS from scanning the
+    // window out directly in fullscreen. Direct scanout of a vsync-unsynced
+    // layer is what produces tearing, so when compositing is forced we also
+    // mark the NSWindow itself non-opaque and use a nearly imperceptible
+    // window alpha. Both force WindowServer to composite the display, which
+    // can only ever present complete frames.
+    SDL_PropertiesID props = SDL_GetWindowProperties(sdl_window_);
+    id nswindow = static_cast<id>(
+        SDL_GetPointerProperty(props, SDL_PROP_WINDOW_COCOA_WINDOW_POINTER, nullptr));
+    if (nswindow != nullptr) {
+      auto msg_bool = reinterpret_cast<void (*)(id, SEL, BOOL)>(objc_msgSend);
+      msg_bool(nswindow, sel_registerName("setOpaque:"), force_composited_ ? NO : YES);
+    }
+#endif
+    float opacity = force_composited_ ? 0.999f : 1.0f;
+    static const char* debug_alpha = getenv("AIM_DEBUG_ALPHA");
+    if (debug_alpha != nullptr) {
+      float v = atof(debug_alpha);
+      if (v > 0.0f && v <= 1.0f) {
+        opacity = v;
+      }
+    }
+    SDL_SetWindowOpacity(sdl_window_, opacity);
   }
 
   static bool IsScanoutAffectingEvent(const SDL_Event& event) {
@@ -1109,6 +1146,7 @@ class ApplicationImpl : public Application {
   bool http_initialized_ = false;
   bool is_metal_ = false;
   bool force_composited_ = false;
+  i64 last_compositing_reapply_micros_ = 0;
   std::filesystem::path settings_path_;
 };
 

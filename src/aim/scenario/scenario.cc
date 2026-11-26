@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <chrono>
 #include <format>
 #include <memory>
 
@@ -402,6 +403,20 @@ void Scenario::OnTickStart() {
 }
 
 void Scenario::OnTick() {
+  // Debug/test hook: AIM_AUTOSHAKE=<counts_per_tick> synthesizes a violent
+  // square-wave camera shake through the exact same input path as real mouse
+  // motion. Used for frame-by-frame motion artifact analysis.
+  static const char* autoshake_env = getenv("AIM_AUTOSHAKE");
+  if (autoshake_env != nullptr && (is_running() || is_start_countdown())) {
+    float counts_per_tick = atof(autoshake_env);
+    if (counts_per_tick > 0) {
+      uint64_t ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+                        std::chrono::steady_clock::now().time_since_epoch())
+                        .count();
+      bool positive = (ms / 120) % 2 == 0;
+      camera_.Update(positive ? counts_per_tick : -counts_per_tick, 0, radians_per_dot_);
+    }
+  }
   switch (run_state_) {
     case ScenarioRunState::RUNNING:
       OnRunningTick();
