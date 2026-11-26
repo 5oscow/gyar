@@ -563,6 +563,7 @@ class ThemeEditorScreen : public UiScreen {
     HealthBarSettings health_bar;
     health_bar.set_show(true);
     health_bar.set_size(1.5);
+    projection_ = GetPerspectiveTransformation(app_.screen_info());
     app_.renderer().RenderScenario(projection_,
                                    default_room_,
                                    ShotType::kTrackingProximity,

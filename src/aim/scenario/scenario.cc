@@ -160,12 +160,16 @@ bool Scenario::movement_enabled() {
   return settings_.movement().enable_movement() || force_enable_movement_;
 }
 
+void Scenario::UpdateProjection() {
+  projection_ = GetPerspectiveTransformation(app_.screen_info(), def_.room().horizontal_fov());
+}
+
 void Scenario::RefreshState() {
   settings_ = app_.settings_manager().GetCurrentSettingsForScenario(scenario_name_);
   app_.sound_manager().LoadSounds(settings_);
   float render_fps = FirstGreaterThanZero(settings_.max_render_fps(), kDefaultTargetRenderFps);
   max_render_age_micros_ = (1 / (float)(render_fps + 1)) * 1000 * 1000;
-  projection_ = GetPerspectiveTransformation(app_.screen_info(), def_.room().horizontal_fov());
+  UpdateProjection();
 
   float dpi = app_.settings_manager().GetDpi();
   metronome_ =
@@ -490,6 +494,7 @@ void Scenario::OnWaitingForClickTick() {
   ImGui::PopStyleColor();
   ImGui::End();
 
+  UpdateProjection();
   app_.renderer().RenderScenario(projection_,
                                  def_.room(),
                                  def_.shot_type().type_case(),
@@ -564,6 +569,7 @@ void Scenario::OnStartCountdownClickTick() {
   ImGui::End();
 
   // Draw progress bar.
+  UpdateProjection();
   app_.renderer().RenderScenario(projection_,
                                  def_.room(),
                                  def_.shot_type().type_case(),
@@ -738,6 +744,7 @@ void Scenario::OnRunningTick() {
   RenderContext ctx;
   ctx.stopwatch = &timer_.run_stopwatch();
   ctx.times = &current_times_;
+  UpdateProjection();
   app_.renderer().RenderScenario(projection_,
                                  def_.room(),
                                  def_.shot_type().type_case(),

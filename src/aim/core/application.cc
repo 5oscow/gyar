@@ -8,6 +8,13 @@
 #include "SDL3/SDL_gpu.h"
 #include "SDL3/SDL_video.h"
 #include "SDL3_mixer/SDL_mixer.h"
+
+#ifdef __APPLE__
+#include <objc/NSObjCRuntime.h>
+#include <objc/message.h>
+#include <objc/runtime.h>
+#endif
+
 #include "absl/cleanup/cleanup.h"
 #include "absl/log/log_sink.h"
 #include "absl/log/log_sink_registry.h"
@@ -45,6 +52,39 @@
 
 namespace aim {
 namespace {
+
+#ifdef __APPLE__
+void SetMetalLayerOpaque(SDL_Window* window, bool opaque) {
+  SDL_PropertiesID props = SDL_GetWindowProperties(window);
+  id nswindow = static_cast<id>(
+      SDL_GetPointerProperty(props, SDL_PROP_WINDOW_COCOA_WINDOW_POINTER, nullptr));
+  NSInteger tag = static_cast<NSInteger>(
+      SDL_GetNumberProperty(props, SDL_PROP_WINDOW_COCOA_METAL_VIEW_TAG_NUMBER, 0));
+  if (nswindow == nullptr || tag == 0) {
+    return;
+  }
+
+  auto content_view_msg = reinterpret_cast<id (*)(id, SEL)>(objc_msgSend);
+  id content_view = content_view_msg(nswindow, sel_registerName("contentView"));
+  if (content_view == nullptr) {
+    return;
+  }
+
+  auto view_with_tag_msg = reinterpret_cast<id (*)(id, SEL, NSInteger)>(objc_msgSend);
+  id view = view_with_tag_msg(content_view, sel_registerName("viewWithTag:"), tag);
+  if (view == nullptr) {
+    return;
+  }
+
+  id layer = content_view_msg(view, sel_registerName("layer"));
+  if (layer == nullptr) {
+    return;
+  }
+
+  auto set_opaque_msg = reinterpret_cast<void (*)(id, SEL, BOOL)>(objc_msgSend);
+  set_opaque_msg(layer, sel_registerName("setOpaque:"), opaque ? YES : NO);
+}
+#endif
 
 void InitializeImGui(const std::string& imgui_ini_filename,
                      SDL_Window* sdl_window,
@@ -373,18 +413,27 @@ class ApplicationImpl : public Application {
   }
 
   void EnableVsync() override {
-    SDL_SetGPUSwapchainParameters(
-        gpu_device_, sdl_window_, SDL_GPU_SWAPCHAINCOMPOSITION_SDR, SDL_GPU_PRESENTMODE_VSYNC);
+    ApplyPresentMode(SDL_GPU_PRESENTMODE_VSYNC, false);
   }
 
   void SetPresentMode(PresentMode present_mode) override {
     SDL_GPUPresentMode gpu_present_mode = SDL_GPU_PRESENTMODE_IMMEDIATE;
+    bool force_composited = false;
     switch (present_mode) {
       case PRESENT_MODE_IMMEDIATE:
         gpu_present_mode = SDL_GPU_PRESENTMODE_IMMEDIATE;
         break;
       case PRESENT_MODE_MAILBOX:
+#ifdef __APPLE__
+        if (is_metal_) {
+          gpu_present_mode = SDL_GPU_PRESENTMODE_IMMEDIATE;
+          force_composited = true;
+        } else {
+          gpu_present_mode = SDL_GPU_PRESENTMODE_MAILBOX;
+        }
+#else
         gpu_present_mode = SDL_GPU_PRESENTMODE_MAILBOX;
+#endif
         break;
       case PRESENT_MODE_VSYNC:
         gpu_present_mode = SDL_GPU_PRESENTMODE_VSYNC;
@@ -392,8 +441,7 @@ class ApplicationImpl : public Application {
       default:
         break;
     }
-    SDL_SetGPUSwapchainParameters(
-        gpu_device_, sdl_window_, SDL_GPU_SWAPCHAINCOMPOSITION_SDR, gpu_present_mode);
+    ApplyPresentMode(gpu_present_mode, force_composited);
   }
 
   void RequestExit() override {
@@ -438,6 +486,8 @@ class ApplicationImpl : public Application {
           current_screen->OnEvents(std::span(events).subspan(0, num_events));
         }
       }
+
+      UpdateWindowSize();
 
       if (should_exit_) {
         return true;
@@ -535,23 +585,37 @@ class ApplicationImpl : public Application {
       }
       display_ = *display;
 
-      SDL_Rect bounds;
-      SDL_GetDisplayBounds(display_.display_id, &bounds);
+      SDL_Rect usable_bounds;
+      SDL_GetDisplayUsableBounds(display_.display_id, &usable_bounds);
+      int width = 1280;
+      int height = 720;
+      if (usable_bounds.w > 0 && usable_bounds.w < width) {
+        width = usable_bounds.w;
+      }
+      if (usable_bounds.h > 0 && usable_bounds.h < height) {
+        height = usable_bounds.h;
+      }
 
       SDL_PropertiesID props = SDL_CreateProperties();
-      SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_X_NUMBER, bounds.x);
-      SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_Y_NUMBER, bounds.y);
-      SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, 0);
-      SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, 0);
+      SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, "FpsAimForge");
+      SDL_SetNumberProperty(props,
+                            SDL_PROP_WINDOW_CREATE_X_NUMBER,
+                            SDL_WINDOWPOS_CENTERED_DISPLAY(display_.display_id));
+      SDL_SetNumberProperty(props,
+                            SDL_PROP_WINDOW_CREATE_Y_NUMBER,
+                            SDL_WINDOWPOS_CENTERED_DISPLAY(display_.display_id));
+      SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, width);
+      SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, height);
       SDL_WindowFlags window_flags =
-          (SDL_WindowFlags)(SDL_WINDOW_FULLSCREEN | SDL_WINDOW_HIGH_PIXEL_DENSITY);
-      SDL_SetBooleanProperty(props, SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER, window_flags);
+          (SDL_WindowFlags)(SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
+      SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER, window_flags);
 
       sdl_window_ = SDL_CreateWindowWithProperties(props);
       SDL_DestroyProperties(props);
       if (sdl_window_ == nullptr) {
         return std::format("Failed to create window: {}", SDL_GetError());
       }
+      SDL_SetWindowMinimumSize(sdl_window_, 320, 240);
     }
 
     trace.Add("SDL_CreateGPUDevice");
@@ -573,6 +637,8 @@ class ApplicationImpl : public Application {
     if (gpu_device_ == nullptr) {
       return std::format("Failed to create GPU device: {}", SDL_GetError());
     }
+    const char* gpu_driver_name = SDL_GetGPUDeviceDriver(gpu_device_);
+    is_metal_ = gpu_driver_name != nullptr && SDL_strcmp(gpu_driver_name, "metal") == 0;
 
     trace.Add("SDL_ClaimWindowForGPUDevice");
     if (!SDL_ClaimWindowForGPUDevice(gpu_device_, sdl_window_)) {
@@ -581,21 +647,7 @@ class ApplicationImpl : public Application {
     EnableVsync();
 
     trace.Add("SDL_GetWindowSize");
-
-    bool use_usable_bounds = false;
-#if __APPLE__
-    // The laptop notch messes things up. Need a more reliable way to get this screen size.
-    use_usable_bounds = true;
-#endif
-
-    if (use_usable_bounds) {
-      SDL_Rect safe_area;
-      SDL_GetDisplayUsableBounds(display_.display_id, &safe_area);
-      window_width_ = safe_area.w;
-      window_height_ = safe_area.h;
-    } else {
-      SDL_GetWindowSize(sdl_window_, &window_width_, &window_height_);
-    }
+    UpdateWindowSize();
 
     state_->initialization_times.sdl.end = stopwatch.GetElapsedMicros();
 
@@ -682,8 +734,8 @@ class ApplicationImpl : public Application {
     if (!std::filesystem::exists(shader_dir)) {
       return std::format("Compiled shader folder missing at \"{}\".", shader_dir.string());
     }
-    renderer_ = CreateRenderer(
-        texture_dirs, shader_dir, screen_info(), msaa_sample_count_, gpu_device_, sdl_window_);
+    renderer_ =
+        CreateRenderer(texture_dirs, shader_dir, msaa_sample_count_, gpu_device_, sdl_window_);
     if (!renderer_) {
       return "Failed to initialize renderer.";
     }
@@ -859,6 +911,26 @@ class ApplicationImpl : public Application {
   }
 
  private:
+  void UpdateWindowSize() {
+    int width = 0;
+    int height = 0;
+    SDL_GetWindowSize(sdl_window_, &width, &height);
+    if (width > 0 && height > 0) {
+      window_width_ = width;
+      window_height_ = height;
+    }
+  }
+
+  void ApplyPresentMode(SDL_GPUPresentMode mode, bool force_composited) {
+    SDL_SetGPUSwapchainParameters(
+        gpu_device_, sdl_window_, SDL_GPU_SWAPCHAINCOMPOSITION_SDR, mode);
+#ifdef __APPLE__
+    if (is_metal_) {
+      SetMetalLayerOpaque(sdl_window_, !force_composited);
+    }
+#endif
+  }
+
   SDL_Window* sdl_window_ = nullptr;
   SDL_Surface* icon_ = nullptr;
   SDL_GPUDevice* gpu_device_ = nullptr;
@@ -902,6 +974,7 @@ class ApplicationImpl : public Application {
   i64 application_start_time_micros_ = 0;
   bool imgui_initialized_ = false;
   bool http_initialized_ = false;
+  bool is_metal_ = false;
   std::filesystem::path settings_path_;
 };
 

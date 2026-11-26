@@ -140,6 +140,7 @@ class Scenario : public Screen {
   void BeginRunWithOptionalCountdown();
 
   void RefreshState();
+  void UpdateProjection();
 
   void DoneAdjustingCrosshairSize();
   void DoneAdjustingHealthBarSize();

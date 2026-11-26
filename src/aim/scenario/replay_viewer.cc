@@ -530,6 +530,7 @@ class ReplayViewerScreen : public Screen {
     ImGui::End();
 
     LookAtInfo look_at = replay_view_->camera.GetLookAt();
+    projection_ = GetPerspectiveTransformation(app_.screen_info(), replay.room.horizontal_fov());
     app_.renderer().RenderScenario(projection_,
                                    replay.room,
                                    replay.shot_type,

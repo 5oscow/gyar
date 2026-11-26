@@ -85,17 +85,13 @@ SDL_GPUShader* LoadShader(SDL_GPUDevice* device,
 class RendererImpl : public Renderer {
  public:
   RendererImpl(const std::vector<std::filesystem::path>& texture_dirs,
-               ScreenInfo screen_info,
                SDL_GPUSampleCount msaa_sample_count,
                SDL_GPUDevice* device,
                SDL_Window* sdl_window)
       : device_(device),
         sdl_window_(sdl_window),
         msaa_sample_count_(msaa_sample_count),
-        texture_manager_(texture_dirs, device) {
-    viewport_width_ = screen_info.width;
-    viewport_height_ = screen_info.height;
-  }
+        texture_manager_(texture_dirs, device) {}
 
   ~RendererImpl() override {
     Cleanup();
@@ -166,31 +162,6 @@ class RendererImpl : public Renderer {
         LoadShader(device_, shader_dir, "texture.frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 1, 1);
     position_and_tex_coord_vertex_shader_ = LoadShader(
         device_, shader_dir, "position_and_texture_coord.vert", SDL_GPU_SHADERSTAGE_VERTEX, 1);
-
-    SDL_GPUTextureCreateInfo depth_texture_info{};
-    depth_texture_info.type = SDL_GPU_TEXTURETYPE_2D;
-    depth_texture_info.width = viewport_width_;
-    depth_texture_info.height = viewport_height_;
-
-    depth_texture_info.layer_count_or_depth = 1;
-    depth_texture_info.num_levels = 1;
-    depth_texture_info.sample_count = msaa_sample_count_;
-    depth_texture_info.format = SDL_GPU_TEXTUREFORMAT_D32_FLOAT;
-    depth_texture_info.usage = SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET;
-    depth_texture_ = SDL_CreateGPUTexture(device_, &depth_texture_info);
-
-    if (msaa_sample_count_ != SDL_GPU_SAMPLECOUNT_1) {
-      SDL_GPUTextureCreateInfo render_texture_info{};
-      render_texture_info.type = SDL_GPU_TEXTURETYPE_2D;
-      render_texture_info.width = viewport_width_;
-      render_texture_info.height = viewport_height_;
-      render_texture_info.layer_count_or_depth = 1;
-      render_texture_info.num_levels = 1;
-      render_texture_info.format = SDL_GetGPUSwapchainTextureFormat(device_, sdl_window_);
-      render_texture_info.usage = SDL_GPU_TEXTUREUSAGE_COLOR_TARGET;
-      render_texture_info.sample_count = msaa_sample_count_;
-      msaa_render_texture_ = SDL_CreateGPUTexture(device_, &render_texture_info);
-    }
 
     if (!CreateTextureQuadPipeline()) {
       return false;
@@ -312,14 +283,16 @@ class RendererImpl : public Renderer {
 
     SDL_GPUCommandBuffer* command_buffer = SDL_AcquireGPUCommandBuffer(device_);
 
-    SDL_GPUTexture* swapchain_texture;
+    SDL_GPUTexture* swapchain_texture = nullptr;
+    Uint32 width = 0;
+    Uint32 height = 0;
     SDL_WaitAndAcquireGPUSwapchainTexture(command_buffer,
                                           sdl_window_,
                                           &swapchain_texture,
-                                          nullptr,
-                                          nullptr);  // Acquire a swapchain texture
+                                          &width,
+                                          &height);  // Acquire a swapchain texture
 
-    if (swapchain_texture != nullptr && !is_minimized) {
+    if (swapchain_texture != nullptr && !is_minimized && EnsureRenderTargets(width, height)) {
       // This is mandatory: call ImGui_ImplSDLGPU3_PrepareDrawData() to upload the vertex/index
       // buffer!
       ImGui_ImplSDLGPU3_PrepareDrawData(draw_data, command_buffer);
@@ -380,13 +353,22 @@ class RendererImpl : public Renderer {
         (draw_data->DisplaySize.x <= 0.0f || draw_data->DisplaySize.y <= 0.0f);
     ctx->command_buffer = SDL_AcquireGPUCommandBuffer(device_);
     ctx->times->acquire_swapchain = ctx->stopwatch->GetElapsedMicros();
+    Uint32 width = 0;
+    Uint32 height = 0;
     SDL_AcquireGPUSwapchainTexture(ctx->command_buffer,
                                    sdl_window_,
                                    &ctx->swapchain_texture,
-                                   nullptr,
-                                   nullptr);  // Acquire a swapchain texture
+                                   &width,
+                                   &height);  // Acquire a swapchain texture
 
     if (ctx->swapchain_texture == nullptr) {
+      ctx->times->submit_swapchain_command_buffer = ctx->stopwatch->GetElapsedMicros();
+      SDL_SubmitGPUCommandBuffer(ctx->command_buffer);
+      ctx->times->start_render.end = ctx->stopwatch->GetElapsedMicros();
+      return false;
+    }
+
+    if (!EnsureRenderTargets(width, height)) {
       ctx->times->submit_swapchain_command_buffer = ctx->stopwatch->GetElapsedMicros();
       SDL_SubmitGPUCommandBuffer(ctx->command_buffer);
       ctx->times->start_render.end = ctx->stopwatch->GetElapsedMicros();
@@ -436,6 +418,62 @@ class RendererImpl : public Renderer {
   }
 
  private:
+  bool EnsureRenderTargets(Uint32 width, Uint32 height) {
+    if (width == render_target_width_ && height == render_target_height_ &&
+        depth_texture_ != nullptr) {
+      return true;
+    }
+
+    if (depth_texture_ != nullptr) {
+      SDL_ReleaseGPUTexture(device_, depth_texture_);
+      depth_texture_ = nullptr;
+    }
+    if (msaa_render_texture_ != nullptr) {
+      SDL_ReleaseGPUTexture(device_, msaa_render_texture_);
+      msaa_render_texture_ = nullptr;
+    }
+    render_target_width_ = 0;
+    render_target_height_ = 0;
+
+    SDL_GPUTextureCreateInfo depth_texture_info{};
+    depth_texture_info.type = SDL_GPU_TEXTURETYPE_2D;
+    depth_texture_info.width = width;
+    depth_texture_info.height = height;
+    depth_texture_info.layer_count_or_depth = 1;
+    depth_texture_info.num_levels = 1;
+    depth_texture_info.sample_count = msaa_sample_count_;
+    depth_texture_info.format = SDL_GPU_TEXTUREFORMAT_D32_FLOAT;
+    depth_texture_info.usage = SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET;
+    depth_texture_ = SDL_CreateGPUTexture(device_, &depth_texture_info);
+    if (depth_texture_ == nullptr) {
+      Logger::get()->error("ERROR: depth texture SDL_CreateGPUTexture failed: {}", SDL_GetError());
+      return false;
+    }
+
+    if (msaa_sample_count_ != SDL_GPU_SAMPLECOUNT_1) {
+      SDL_GPUTextureCreateInfo render_texture_info{};
+      render_texture_info.type = SDL_GPU_TEXTURETYPE_2D;
+      render_texture_info.width = width;
+      render_texture_info.height = height;
+      render_texture_info.layer_count_or_depth = 1;
+      render_texture_info.num_levels = 1;
+      render_texture_info.format = SDL_GetGPUSwapchainTextureFormat(device_, sdl_window_);
+      render_texture_info.usage = SDL_GPU_TEXTUREUSAGE_COLOR_TARGET;
+      render_texture_info.sample_count = msaa_sample_count_;
+      msaa_render_texture_ = SDL_CreateGPUTexture(device_, &render_texture_info);
+      if (msaa_render_texture_ == nullptr) {
+        Logger::get()->error("ERROR: MSAA texture SDL_CreateGPUTexture failed: {}", SDL_GetError());
+        SDL_ReleaseGPUTexture(device_, depth_texture_);
+        depth_texture_ = nullptr;
+        return false;
+      }
+    }
+
+    render_target_width_ = width;
+    render_target_height_ = height;
+    return true;
+  }
+
   void RenderDrawData(const DrawData& draw_data,
                       const SolidColorInstances& solid_color_instances,
                       RenderContext* ctx) {
@@ -898,8 +936,8 @@ class RendererImpl : public Renderer {
   unsigned int textured_cylinder_wall_vertices_offset_;
   unsigned int textured_quad_vertices_offset_;
 
-  int viewport_width_ = 0;
-  int viewport_height_ = 0;
+  Uint32 render_target_width_ = 0;
+  Uint32 render_target_height_ = 0;
 
   TextureManager texture_manager_;
   DrawData draw_data_;
@@ -909,12 +947,11 @@ class RendererImpl : public Renderer {
 
 std::unique_ptr<Renderer> CreateRenderer(const std::vector<std::filesystem::path>& texture_dirs,
                                          const std::filesystem::path& shader_dir,
-                                         ScreenInfo screen_info,
                                          SDL_GPUSampleCount msaa_sample_count,
                                          SDL_GPUDevice* device,
                                          SDL_Window* sdl_window) {
-  auto renderer = std::make_unique<RendererImpl>(
-      texture_dirs, screen_info, msaa_sample_count, device, sdl_window);
+  auto renderer =
+      std::make_unique<RendererImpl>(texture_dirs, msaa_sample_count, device, sdl_window);
   if (!renderer->Initialize(shader_dir)) {
     return {};
   }
