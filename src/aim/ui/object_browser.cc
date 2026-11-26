@@ -276,7 +276,21 @@ class ObjectBrowserImpl : public ObjectBrowser {
     bool is_scenario = type_ == ObjectType::SCENARIO;
     bool is_playlist = type_ == ObjectType::PLAYLIST;
 
-    if (ImGui::Button(name)) {
+    bool is_current = false;
+    if (!is_selector_) {
+      if (is_scenario) {
+        auto current = app_.scenario_manager().GetCurrentScenario();
+        is_current = current && current->name == name;
+      } else if (is_playlist) {
+        auto run = app_.playlist_manager().GetCurrentRun();
+        is_current = run && run->playlist.name == name;
+      }
+    }
+
+    float star_width =
+        ImGui::GetIconButtonWidth(icons::kStar) + ImGui::GetStyle().ItemSpacing.x;
+    float row_width = ImGui::GetContentRegionAvail().x - star_width;
+    if (ImGui::Selectable(name.c_str(), is_current, 0, ImVec2(row_width, 0))) {
       result->selected_object_name = name;
     }
     ImGui::HelpTooltip(name, 0.6);

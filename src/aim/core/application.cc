@@ -86,6 +86,115 @@ void SetMetalLayerOpaque(SDL_Window* window, bool opaque) {
 }
 #endif
 
+ImVec4 WithAlpha(ImVec4 color, float alpha) {
+  return ImVec4(color.x, color.y, color.z, alpha);
+}
+
+// Modern, minimal dark UI. Neutral near-black surfaces, white-alpha overlays
+// for hierarchy, and the logo blue as the single accent color.
+void SetupModernStyle() {
+  ImGuiStyle& style = ImGui::GetStyle();
+  ImGui::StyleColorsDark();
+
+  style.Alpha = 1.0f;
+  style.DisabledAlpha = 0.45f;
+  style.WindowPadding = ImVec2(14, 12);
+  style.WindowRounding = 10.0f;
+  style.WindowBorderSize = 1.0f;
+  style.ChildRounding = 6.0f;
+  style.ChildBorderSize = 1.0f;
+  style.PopupRounding = 8.0f;
+  style.PopupBorderSize = 1.0f;
+  style.FramePadding = ImVec2(10, 6);
+  style.FrameRounding = 6.0f;
+  style.FrameBorderSize = 0.0f;
+  style.ItemSpacing = ImVec2(10, 7);
+  style.ItemInnerSpacing = ImVec2(8, 6);
+  style.CellPadding = ImVec2(8, 4);
+  style.IndentSpacing = 18.0f;
+  style.ScrollbarSize = 13.0f;
+  style.ScrollbarRounding = 8.0f;
+  style.ScrollbarPadding = 3.0f;
+  style.GrabMinSize = 11.0f;
+  style.GrabRounding = 6.0f;
+  style.ImageRounding = 4.0f;
+  style.TabRounding = 6.0f;
+  style.TabBorderSize = 0.0f;
+  style.TabBarOverlineSize = 2.0f;
+  style.TreeLinesSize = 1.0f;
+  style.TreeLinesRounding = 4.0f;
+  style.MenuItemRounding = 5.0f;
+  style.SelectableRounding = 5.0f;
+  style.SeparatorSize = 1.0f;
+  style.AntiAliasedLines = true;
+  style.AntiAliasedFill = true;
+
+  const ImVec4 accent = ImVec4(0.36f, 0.65f, 0.92f, 1.00f);
+  const ImVec4 accent_bright = ImVec4(0.52f, 0.76f, 0.98f, 1.00f);
+
+  ImVec4* colors = style.Colors;
+  colors[ImGuiCol_Text] = ImVec4(0.92f, 0.93f, 0.96f, 1.00f);
+  colors[ImGuiCol_TextDisabled] = ImVec4(0.45f, 0.47f, 0.52f, 1.00f);
+  colors[ImGuiCol_WindowBg] = ImVec4(0.066f, 0.073f, 0.090f, 1.00f);
+  colors[ImGuiCol_ChildBg] = ImVec4(0.00f, 0.00f, 0.00f, 0.00f);
+  colors[ImGuiCol_PopupBg] = ImVec4(0.095f, 0.105f, 0.130f, 0.99f);
+  colors[ImGuiCol_Border] = ImVec4(1.00f, 1.00f, 1.00f, 0.08f);
+  colors[ImGuiCol_BorderShadow] = ImVec4(0.00f, 0.00f, 0.00f, 0.00f);
+  colors[ImGuiCol_FrameBg] = ImVec4(1.00f, 1.00f, 1.00f, 0.055f);
+  colors[ImGuiCol_FrameBgHovered] = ImVec4(1.00f, 1.00f, 1.00f, 0.10f);
+  colors[ImGuiCol_FrameBgActive] = ImVec4(1.00f, 1.00f, 1.00f, 0.15f);
+  colors[ImGuiCol_TitleBg] = ImVec4(0.050f, 0.055f, 0.070f, 1.00f);
+  colors[ImGuiCol_TitleBgActive] = ImVec4(0.070f, 0.080f, 0.100f, 1.00f);
+  colors[ImGuiCol_TitleBgCollapsed] = ImVec4(0.050f, 0.055f, 0.070f, 1.00f);
+  colors[ImGuiCol_MenuBarBg] = ImVec4(0.080f, 0.085f, 0.105f, 1.00f);
+  colors[ImGuiCol_ScrollbarBg] = ImVec4(0.00f, 0.00f, 0.00f, 0.00f);
+  colors[ImGuiCol_ScrollbarGrab] = ImVec4(1.00f, 1.00f, 1.00f, 0.15f);
+  colors[ImGuiCol_ScrollbarGrabHovered] = ImVec4(1.00f, 1.00f, 1.00f, 0.25f);
+  colors[ImGuiCol_ScrollbarGrabActive] = ImVec4(1.00f, 1.00f, 1.00f, 0.35f);
+  colors[ImGuiCol_CheckMark] = accent;
+  colors[ImGuiCol_CheckboxSelectedBg] = WithAlpha(accent, 0.25f);
+  colors[ImGuiCol_SliderGrab] = WithAlpha(accent, 0.80f);
+  colors[ImGuiCol_SliderGrabActive] = accent;
+  colors[ImGuiCol_Button] = ImVec4(1.00f, 1.00f, 1.00f, 0.09f);
+  colors[ImGuiCol_ButtonHovered] = ImVec4(1.00f, 1.00f, 1.00f, 0.16f);
+  colors[ImGuiCol_ButtonActive] = ImVec4(1.00f, 1.00f, 1.00f, 0.22f);
+  colors[ImGuiCol_Header] = WithAlpha(accent, 0.28f);
+  colors[ImGuiCol_HeaderHovered] = ImVec4(1.00f, 1.00f, 1.00f, 0.10f);
+  colors[ImGuiCol_HeaderActive] = WithAlpha(accent, 0.40f);
+  colors[ImGuiCol_Separator] = ImVec4(1.00f, 1.00f, 1.00f, 0.10f);
+  colors[ImGuiCol_SeparatorHovered] = WithAlpha(accent, 0.60f);
+  colors[ImGuiCol_SeparatorActive] = accent;
+  colors[ImGuiCol_ResizeGrip] = ImVec4(1.00f, 1.00f, 1.00f, 0.10f);
+  colors[ImGuiCol_ResizeGripHovered] = ImVec4(1.00f, 1.00f, 1.00f, 0.20f);
+  colors[ImGuiCol_ResizeGripActive] = ImVec4(1.00f, 1.00f, 1.00f, 0.30f);
+  colors[ImGuiCol_InputTextCursor] = accent;
+  colors[ImGuiCol_Tab] = ImVec4(1.00f, 1.00f, 1.00f, 0.05f);
+  colors[ImGuiCol_TabHovered] = WithAlpha(accent, 0.50f);
+  colors[ImGuiCol_TabSelected] = WithAlpha(accent, 0.30f);
+  colors[ImGuiCol_TabSelectedOverline] = accent;
+  colors[ImGuiCol_TabDimmed] = ImVec4(1.00f, 1.00f, 1.00f, 0.03f);
+  colors[ImGuiCol_TabDimmedSelected] = WithAlpha(accent, 0.20f);
+  colors[ImGuiCol_TabDimmedSelectedOverline] = WithAlpha(accent, 0.60f);
+  colors[ImGuiCol_PlotLines] = accent;
+  colors[ImGuiCol_PlotLinesHovered] = accent_bright;
+  colors[ImGuiCol_PlotHistogram] = accent;
+  colors[ImGuiCol_PlotHistogramHovered] = accent_bright;
+  colors[ImGuiCol_TableHeaderBg] = ImVec4(1.00f, 1.00f, 1.00f, 0.05f);
+  colors[ImGuiCol_TableBorderStrong] = ImVec4(1.00f, 1.00f, 1.00f, 0.12f);
+  colors[ImGuiCol_TableBorderLight] = ImVec4(1.00f, 1.00f, 1.00f, 0.06f);
+  colors[ImGuiCol_TableRowBg] = ImVec4(0.00f, 0.00f, 0.00f, 0.00f);
+  colors[ImGuiCol_TableRowBgAlt] = ImVec4(1.00f, 1.00f, 1.00f, 0.025f);
+  colors[ImGuiCol_TextLink] = accent;
+  colors[ImGuiCol_TextSelectedBg] = WithAlpha(accent, 0.35f);
+  colors[ImGuiCol_TreeLines] = ImVec4(1.00f, 1.00f, 1.00f, 0.20f);
+  colors[ImGuiCol_DragDropTarget] = accent;
+  colors[ImGuiCol_DragDropTargetBg] = WithAlpha(accent, 0.20f);
+  colors[ImGuiCol_NavCursor] = accent;
+  colors[ImGuiCol_NavWindowingHighlight] = WithAlpha(accent, 0.70f);
+  colors[ImGuiCol_NavWindowingDimBg] = ImVec4(0.00f, 0.00f, 0.00f, 0.40f);
+  colors[ImGuiCol_ModalWindowDimBg] = ImVec4(0.00f, 0.00f, 0.00f, 0.55f);
+}
+
 void InitializeImGui(const std::string& imgui_ini_filename,
                      SDL_Window* sdl_window,
                      SDL_GPUDevice* gpu_device,
@@ -101,19 +210,7 @@ void InitializeImGui(const std::string& imgui_ini_filename,
   io.IniFilename = imgui_ini_filename.c_str();
   // io.IniFilename = nullptr;
 
-  ImGuiStyle& style = ImGui::GetStyle();
-  style.WindowRounding = 6;
-  style.FrameRounding = 4;
-  // style.Colors.
-
-  // ImGui::StyleColorsDark();
-  // SetupColorScheme();
-  ImGui::StyleColorsClassic();
-  style.Colors[ImGuiCol_WindowBg] = ImVec4(0.07f, 0.07f, 0.1f, 1.00f);
-  style.Colors[ImGuiCol_PopupBg] = style.Colors[ImGuiCol_WindowBg];
-  style.Colors[ImGuiCol_Tab] = ImVec4(0.2f, 0.2f, 0.3f, 1.00f);  // Dim inactive
-  style.AntiAliasedLines = true;
-  style.AntiAliasedFill = true;
+  SetupModernStyle();
 
   // Setup Platform/Renderer backends
   ImGui_ImplSDL3_InitForSDLGPU(sdl_window);
@@ -483,6 +580,14 @@ class ApplicationImpl : public Application {
           int max_to_read = std::min<int>(events.size(), current_event_count);
           int num_events = SDL_PeepEvents(
               events.data(), max_to_read, SDL_GETEVENT, SDL_EVENT_FIRST, SDL_EVENT_LAST);
+#ifdef __APPLE__
+          for (int i = 0; i < num_events; ++i) {
+            if (IsScanoutAffectingEvent(events[i])) {
+              ApplyCompositingMode();
+              break;
+            }
+          }
+#endif
           current_screen->OnEvents(std::span(events).subspan(0, num_events));
         }
       }
@@ -925,11 +1030,39 @@ class ApplicationImpl : public Application {
     SDL_SetGPUSwapchainParameters(
         gpu_device_, sdl_window_, SDL_GPU_SWAPCHAINCOMPOSITION_SDR, mode);
 #ifdef __APPLE__
-    if (is_metal_) {
-      SetMetalLayerOpaque(sdl_window_, !force_composited);
-    }
+    force_composited_ = force_composited;
+    ApplyCompositingMode();
 #endif
   }
+
+#ifdef __APPLE__
+  // macOS can scan an opaque fullscreen layer out directly, bypassing the
+  // compositor. That is what allows tearing. When compositing is forced
+  // (mailbox-style presentation) the layer must stay non-opaque so every frame
+  // goes through WindowServer, which can only present complete frames.
+  // WindowServer re-evaluates scanout eligibility on window state changes, so
+  // this is reapplied on fullscreen/resize/display events too.
+  void ApplyCompositingMode() {
+    if (is_metal_ && sdl_window_ != nullptr) {
+      SetMetalLayerOpaque(sdl_window_, !force_composited_);
+    }
+  }
+
+  static bool IsScanoutAffectingEvent(const SDL_Event& event) {
+    switch (event.type) {
+      case SDL_EVENT_WINDOW_ENTER_FULLSCREEN:
+      case SDL_EVENT_WINDOW_LEAVE_FULLSCREEN:
+      case SDL_EVENT_WINDOW_RESIZED:
+      case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
+      case SDL_EVENT_WINDOW_MOVED:
+      case SDL_EVENT_WINDOW_DISPLAY_CHANGED:
+      case SDL_EVENT_WINDOW_SHOWN:
+        return true;
+      default:
+        return false;
+    }
+  }
+#endif
 
   SDL_Window* sdl_window_ = nullptr;
   SDL_Surface* icon_ = nullptr;
@@ -975,6 +1108,7 @@ class ApplicationImpl : public Application {
   bool imgui_initialized_ = false;
   bool http_initialized_ = false;
   bool is_metal_ = false;
+  bool force_composited_ = false;
   std::filesystem::path settings_path_;
 };
 

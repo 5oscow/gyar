@@ -386,7 +386,8 @@ class ScenariosComponentImpl : public ScenariosComponent {
           "This scenario references/extends the following scenario. Editing the referenced "
           "scenario will alter the behavior of this scenario.");
       ImGui::SameLine();
-      if (ImGui::Button(referenced_scenario)) {
+      if (ImGui::Selectable(referenced_scenario.c_str(), false, 0,
+                            ImVec2(ImGui::GetContentRegionAvail().x, 0))) {
         app_.scenario_manager().SetCurrentScenario(referenced_scenario);
       }
       const char* popup_id = "ReferencedScenarioMenu";
@@ -405,7 +406,8 @@ class ScenariosComponentImpl : public ScenariosComponent {
       ImGui::LoopId loop_id;
       for (const std::string& name : referencing_scenarios_) {
         auto lid = loop_id.Get();
-        if (ImGui::Button(name)) {
+        if (ImGui::Selectable(name.c_str(), false, 0,
+                              ImVec2(ImGui::GetContentRegionAvail().x, 0))) {
           app_.scenario_manager().SetCurrentScenario(name);
         }
         const char* popup_id = "ReferencingScenarioMenu";
@@ -422,7 +424,8 @@ class ScenariosComponentImpl : public ScenariosComponent {
       ImGui::Text("Related playlists");
       ImGui::Indent();
       auto related_playlist_button = [](const std::string& name, Application& app) {
-        if (ImGui::Button(name)) {
+        if (ImGui::Selectable(name.c_str(), false, 0,
+                              ImVec2(ImGui::GetContentRegionAvail().x, 0))) {
           app.playlist_manager().SetCurrentPlaylist(name);
           app.state().go_to_app_screen = AppScreen::PLAYLISTS;
         }
@@ -452,7 +455,8 @@ class ScenariosComponentImpl : public ScenariosComponent {
       ImGui::Text("Related guides");
       ImGui::Indent();
       auto related_guide_button = [](const std::string& name, Application& app) {
-        if (ImGui::Button(name)) {
+        if (ImGui::Selectable(name.c_str(), false, 0,
+                              ImVec2(ImGui::GetContentRegionAvail().x, 0))) {
           app.guide_manager().SetCurrentGuide(name);
           app.state().go_to_app_screen = AppScreen::GUIDES;
         }
