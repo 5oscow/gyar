@@ -417,6 +417,15 @@ void Scenario::OnTick() {
       camera_.Update(positive ? counts_per_tick : -counts_per_tick, 0, radians_per_dot_);
     }
   }
+  // Debug/test hook: AIM_AUTOAIM=1 keeps the crosshair dead-centered on the
+  // first target every tick. Used for controlled hit-sound continuity tests.
+  static const char* autoaim_env = getenv("AIM_AUTOAIM");
+  if (autoaim_env != nullptr && is_running()) {
+    const auto& targets = target_manager_.GetTargets();
+    if (!targets.empty()) {
+      camera_.SetPitchYawLookingAtPoint(targets[0].position);
+    }
+  }
   switch (run_state_) {
     case ScenarioRunState::RUNNING:
       OnRunningTick();

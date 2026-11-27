@@ -28,6 +28,14 @@ class TrackingSound {
     bool invoked = invoker_.MaybeInvoke(stopwatch_.GetElapsedMicros());
     if (invoked) {
       SoundType type = is_hitting ? SoundType::TRACKING_HIT : SoundType::TRACKING_MISS;
+      static const bool soundlog = getenv("AIM_SOUNDLOG") != nullptr;
+      if (soundlog) {
+        FILE* f = fopen("/tmp/aim_soundlog.txt", "a");
+        if (f != nullptr) {
+          fprintf(f, "%lld %s\n", (long long)now_micros, type == SoundType::TRACKING_HIT ? "HIT" : "MISS");
+          fclose(f);
+        }
+      }
       app_.sound_manager().PlayLoadedSound(settings_, type);
       if (replay != nullptr) {
         replay->PlaySound(now_micros, type);
