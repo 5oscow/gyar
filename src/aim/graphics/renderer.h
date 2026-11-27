@@ -47,7 +47,8 @@ class Renderer {
                               const HealthBarSettings& health_bar,
                               const std::vector<Target>& targets,
                               const LookAtInfo& look_at,
-                              RenderContext* ctx = nullptr) = 0;
+                              RenderContext* ctx = nullptr,
+                              float motion_blur = 0) = 0;
 
   virtual void Cleanup() = 0;
 };

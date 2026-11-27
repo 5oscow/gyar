@@ -87,6 +87,11 @@ message Settings {
   repeated float default_cm_per_360s = 26;
 
   MovementSettings movement = 27;
+
+  // Motion blur strength for the 3D scene. 0 disables blur. A value of 1 blends
+  // roughly the last half-refresh of motion into the current frame. UI and
+  // crosshair are never blurred.
+  float motion_blur = 28;
 }
 
 message MovementSettings {

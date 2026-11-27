@@ -231,6 +231,19 @@ class SettingsScreen : public UiScreen {
       ImGui::SameLine();
       ImGui::TextDisabled("requires restart");
 
+      ImGui::InputFloat(ImGui::InputFloatParams("MotionBlur")
+                            .set_label("Motion blur")
+                            .set_default(0)
+                            .set_step(0.1, 0.5)
+                            .set_width(char_x_ * 10)
+                            .set_min(0)
+                            .set_max(3),
+                        PROTO_FLOAT_FIELD(Settings, &updater_.settings, motion_blur));
+      ImGui::SameLine();
+      ImGui::HelpMarker(
+          "Blends recent frames of the 3D scene together for smoother perceived motion. "
+          "0 disables. 1 is a natural amount. The crosshair and UI are never blurred.");
+
       ImGui::AlignTextToFramePadding();
       ImGui::Text("Choose display");
       bool has_explicit_display = !updater_.settings.explicit_display_name().empty();

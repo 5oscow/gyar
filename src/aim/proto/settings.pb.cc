@@ -347,7 +347,8 @@ inline constexpr Settings::Impl_::Impl_(
         proximity_min_shots_per_second_{0},
         proximity_max_shots_per_second_{0},
         disable_replays_{false},
-        msaa_level_{static_cast< ::aim::MsaaLevel >(0)} {}
+        msaa_level_{static_cast< ::aim::MsaaLevel >(0)},
+        motion_blur_{0} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR Settings::Settings(::_pbi::ConstantInitialized)
@@ -396,7 +397,7 @@ const ::uint32_t
         2,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_._has_bits_),
-        29, // hasbit index offset
+        30, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.dpi_),
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.cm_per_360_),
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.theme_name_),
@@ -423,6 +424,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.db_backups_),
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.default_cm_per_360s_),
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.movement_),
+        PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.motion_blur_),
         10,
         11,
         1,
@@ -449,6 +451,7 @@ const ::uint32_t
         8,
         0,
         9,
+        26,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::aim::MovementSettings, _impl_._has_bits_),
         5, // hasbit index offset
@@ -579,13 +582,13 @@ static const ::_pbi::MigrationSchema
         {0, sizeof(::aim::HealthBarSettings)},
         {9, sizeof(::aim::BackupSettings)},
         {18, sizeof(::aim::Settings)},
-        {73, sizeof(::aim::MovementSettings)},
-        {80, sizeof(::aim::SoundItem)},
-        {89, sizeof(::aim::SoundSettings)},
-        {112, sizeof(::aim::ScenarioSettings)},
-        {135, sizeof(::aim::ScenarioSettingsConfig)},
-        {158, sizeof(::aim::KeyMapping)},
-        {169, sizeof(::aim::Keybinds)},
+        {75, sizeof(::aim::MovementSettings)},
+        {82, sizeof(::aim::SoundItem)},
+        {91, sizeof(::aim::SoundSettings)},
+        {114, sizeof(::aim::ScenarioSettings)},
+        {137, sizeof(::aim::ScenarioSettingsConfig)},
+        {160, sizeof(::aim::KeyMapping)},
+        {171, sizeof(::aim::Keybinds)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::aim::_HealthBarSettings_default_instance_._instance,
@@ -607,7 +610,7 @@ const char descriptor_table_protodef_settings_2eproto[] ABSL_ATTRIBUTE_SECTION_V
     "J\004\010\003\020\004J\004\010\004\020\005J\004\010\005\020\006\"j\n\016BackupSettings\022\036\n\017"
     "disable_backups\030\001 \001(\010B\005\252\001\002\010\002\022\033\n\023backup_e"
     "very_n_days\030\002 \001(\005\022\033\n\023max_backups_to_keep"
-    "\030\003 \001(\005\"\363\006\n\010Settings\022\013\n\003dpi\030\001 \001(\002\022\022\n\ncm_p"
+    "\030\003 \001(\005\"\210\007\n\010Settings\022\013\n\003dpi\030\001 \001(\002\022\022\n\ncm_p"
     "er_360\030\002 \001(\002\022\022\n\ntheme_name\030\004 \001(\t\022\037\n\020enab"
     "le_metronome\030\003 \001(\010B\005\252\001\002\010\002\022\025\n\rmetronome_b"
     "pm\030\005 \001(\002\022\026\n\016crosshair_size\030\006 \001(\002\022\036\n\026curr"
@@ -629,63 +632,63 @@ const char descriptor_table_protodef_settings_2eproto[] ABSL_ATTRIBUTE_SECTION_V
     "it_display_name\030\030 \001(\t\022\'\n\ndb_backups\030\031 \001("
     "\0132\023.aim.BackupSettings\022\033\n\023default_cm_per"
     "_360s\030\032 \003(\002\022\'\n\010movement\030\033 \001(\0132\025.aim.Move"
-    "mentSettings\"E\n\020MovementSettings\022\027\n\017enab"
-    "le_movement\030\001 \001(\010\022\030\n\020speed_multiplier\030\002 "
-    "\001(\002\"G\n\tSoundItem\022\014\n\004name\030\001 \001(\t\022\024\n\014volume"
-    "_level\030\002 \001(\002\022\026\n\016pitch_modifier\030\003 \001(\002\"\366\002\n"
-    "\rSoundSettings\022\033\n\023master_volume_level\030\001 "
-    "\001(\002\022\"\n\nclick_miss\030\002 \001(\0132\016.aim.SoundItem\022"
-    "!\n\tclick_hit\030\003 \001(\0132\016.aim.SoundItem\022\"\n\ncl"
-    "ick_kill\030\004 \001(\0132\016.aim.SoundItem\022\036\n\006reload"
-    "\030\005 \001(\0132\016.aim.SoundItem\022%\n\rtracking_miss\030"
-    "\006 \001(\0132\016.aim.SoundItem\022$\n\014tracking_hit\030\007 "
-    "\001(\0132\016.aim.SoundItem\022%\n\rtracking_kill\030\010 \001"
-    "(\0132\016.aim.SoundItem\022&\n\016target_expired\030\t \001"
-    "(\0132\016.aim.SoundItem\022!\n\tmetronome\030\014 \001(\0132\016."
-    "aim.SoundItem\"\303\002\n\020ScenarioSettings\022\022\n\ncm"
-    "_per_360\030\001 \001(\002\022\022\n\ntheme_name\030\002 \001(\t\022\025\n\rme"
-    "tronome_bpm\030\003 \001(\002\022\026\n\016crosshair_size\030\004 \001("
-    "\002\022\026\n\016crosshair_name\030\005 \001(\t\022!\n\022auto_hold_t"
-    "racking\030\007 \001(\010B\005\252\001\002\010\002\022*\n\nhealth_bar\030\010 \001(\013"
-    "2\026.aim.HealthBarSettings\022\037\n\020enable_metro"
-    "nome\030\t \001(\010B\005\252\001\002\010\002\022!\n\031tracking_shots_per_"
-    "second\030\n \001(\002\022\'\n\010movement\030\013 \001(\0132\025.aim.Mov"
-    "ementSettingsJ\004\010\006\020\007\"\306\004\n\026ScenarioSettings"
-    "Config\0222\n\ncm_per_360\030\001 \001(\0162\036.aim.Scenari"
-    "oSettingsStoreType\0222\n\ntheme_name\030\002 \001(\0162\036"
-    ".aim.ScenarioSettingsStoreType\0225\n\rmetron"
-    "ome_bpm\030\003 \001(\0162\036.aim.ScenarioSettingsStor"
-    "eType\0226\n\016crosshair_size\030\004 \001(\0162\036.aim.Scen"
-    "arioSettingsStoreType\0226\n\016crosshair_name\030"
-    "\005 \001(\0162\036.aim.ScenarioSettingsStoreType\022:\n"
-    "\022auto_hold_tracking\030\006 \001(\0162\036.aim.Scenario"
-    "SettingsStoreType\0222\n\nhealth_bar\030\007 \001(\0162\036."
-    "aim.ScenarioSettingsStoreType\0228\n\020enable_"
-    "metronome\030\010 \001(\0162\036.aim.ScenarioSettingsSt"
-    "oreType\022A\n\031tracking_shots_per_second\030\t \001"
-    "(\0162\036.aim.ScenarioSettingsStoreType\0220\n\010mo"
-    "vement\030\n \001(\0162\036.aim.ScenarioSettingsStore"
-    "Type\"T\n\nKeyMapping\022\020\n\010mapping1\030\001 \001(\t\022\020\n\010"
-    "mapping2\030\002 \001(\t\022\020\n\010mapping3\030\003 \001(\t\022\020\n\010mapp"
-    "ing4\030\004 \001(\t\"\330\003\n\010Keybinds\022\035\n\004fire\030\001 \001(\0132\017."
-    "aim.KeyMapping\022)\n\020restart_scenario\030\002 \001(\013"
-    "2\017.aim.KeyMapping\022&\n\rnext_scenario\030\003 \001(\013"
-    "2\017.aim.KeyMapping\022\'\n\016quick_settings\030\004 \001("
-    "\0132\017.aim.KeyMapping\022.\n\025adjust_crosshair_s"
-    "ize\030\005 \001(\0132\017.aim.KeyMapping\022(\n\017quick_metr"
-    "onome\030\006 \001(\0132\017.aim.KeyMapping\022&\n\redit_sce"
-    "nario\030\007 \001(\0132\017.aim.KeyMapping\022/\n\026adjust_h"
-    "ealth_bar_size\030\010 \001(\0132\017.aim.KeyMapping\022\035\n"
-    "\004left\030\t \001(\0132\017.aim.KeyMapping\022\036\n\005right\030\n "
-    "\001(\0132\017.aim.KeyMapping\022 \n\007forward\030\013 \001(\0132\017."
-    "aim.KeyMapping\022\035\n\004back\030\014 \001(\0132\017.aim.KeyMa"
-    "pping*p\n\tMsaaLevel\022\026\n\022MSAA_LEVEL_UNKNOWN"
-    "\020\000\022\022\n\016MSAA_LEVEL_OFF\020\001\022\021\n\rMSAA_LEVEL_2X\020"
-    "\002\022\021\n\rMSAA_LEVEL_4X\020\004\022\021\n\rMSAA_LEVEL_8X\020\010*"
-    "q\n\031ScenarioSettingsStoreType\022(\n$SCENARIO"
-    "_SETTINGS_STORE_TYPE_UNKNOWN\020\000\022\026\n\022STORE_"
-    "PER_SCENARIO\020\001\022\022\n\016STORE_GLOBALLY\020\002b\010edit"
-    "ionsp\350\007"
+    "mentSettings\022\023\n\013motion_blur\030\034 \001(\002\"E\n\020Mov"
+    "ementSettings\022\027\n\017enable_movement\030\001 \001(\010\022\030"
+    "\n\020speed_multiplier\030\002 \001(\002\"G\n\tSoundItem\022\014\n"
+    "\004name\030\001 \001(\t\022\024\n\014volume_level\030\002 \001(\002\022\026\n\016pit"
+    "ch_modifier\030\003 \001(\002\"\366\002\n\rSoundSettings\022\033\n\023m"
+    "aster_volume_level\030\001 \001(\002\022\"\n\nclick_miss\030\002"
+    " \001(\0132\016.aim.SoundItem\022!\n\tclick_hit\030\003 \001(\0132"
+    "\016.aim.SoundItem\022\"\n\nclick_kill\030\004 \001(\0132\016.ai"
+    "m.SoundItem\022\036\n\006reload\030\005 \001(\0132\016.aim.SoundI"
+    "tem\022%\n\rtracking_miss\030\006 \001(\0132\016.aim.SoundIt"
+    "em\022$\n\014tracking_hit\030\007 \001(\0132\016.aim.SoundItem"
+    "\022%\n\rtracking_kill\030\010 \001(\0132\016.aim.SoundItem\022"
+    "&\n\016target_expired\030\t \001(\0132\016.aim.SoundItem\022"
+    "!\n\tmetronome\030\014 \001(\0132\016.aim.SoundItem\"\303\002\n\020S"
+    "cenarioSettings\022\022\n\ncm_per_360\030\001 \001(\002\022\022\n\nt"
+    "heme_name\030\002 \001(\t\022\025\n\rmetronome_bpm\030\003 \001(\002\022\026"
+    "\n\016crosshair_size\030\004 \001(\002\022\026\n\016crosshair_name"
+    "\030\005 \001(\t\022!\n\022auto_hold_tracking\030\007 \001(\010B\005\252\001\002\010"
+    "\002\022*\n\nhealth_bar\030\010 \001(\0132\026.aim.HealthBarSet"
+    "tings\022\037\n\020enable_metronome\030\t \001(\010B\005\252\001\002\010\002\022!"
+    "\n\031tracking_shots_per_second\030\n \001(\002\022\'\n\010mov"
+    "ement\030\013 \001(\0132\025.aim.MovementSettingsJ\004\010\006\020\007"
+    "\"\306\004\n\026ScenarioSettingsConfig\0222\n\ncm_per_36"
+    "0\030\001 \001(\0162\036.aim.ScenarioSettingsStoreType\022"
+    "2\n\ntheme_name\030\002 \001(\0162\036.aim.ScenarioSettin"
+    "gsStoreType\0225\n\rmetronome_bpm\030\003 \001(\0162\036.aim"
+    ".ScenarioSettingsStoreType\0226\n\016crosshair_"
+    "size\030\004 \001(\0162\036.aim.ScenarioSettingsStoreTy"
+    "pe\0226\n\016crosshair_name\030\005 \001(\0162\036.aim.Scenari"
+    "oSettingsStoreType\022:\n\022auto_hold_tracking"
+    "\030\006 \001(\0162\036.aim.ScenarioSettingsStoreType\0222"
+    "\n\nhealth_bar\030\007 \001(\0162\036.aim.ScenarioSetting"
+    "sStoreType\0228\n\020enable_metronome\030\010 \001(\0162\036.a"
+    "im.ScenarioSettingsStoreType\022A\n\031tracking"
+    "_shots_per_second\030\t \001(\0162\036.aim.ScenarioSe"
+    "ttingsStoreType\0220\n\010movement\030\n \001(\0162\036.aim."
+    "ScenarioSettingsStoreType\"T\n\nKeyMapping\022"
+    "\020\n\010mapping1\030\001 \001(\t\022\020\n\010mapping2\030\002 \001(\t\022\020\n\010m"
+    "apping3\030\003 \001(\t\022\020\n\010mapping4\030\004 \001(\t\"\330\003\n\010Keyb"
+    "inds\022\035\n\004fire\030\001 \001(\0132\017.aim.KeyMapping\022)\n\020r"
+    "estart_scenario\030\002 \001(\0132\017.aim.KeyMapping\022&"
+    "\n\rnext_scenario\030\003 \001(\0132\017.aim.KeyMapping\022\'"
+    "\n\016quick_settings\030\004 \001(\0132\017.aim.KeyMapping\022"
+    ".\n\025adjust_crosshair_size\030\005 \001(\0132\017.aim.Key"
+    "Mapping\022(\n\017quick_metronome\030\006 \001(\0132\017.aim.K"
+    "eyMapping\022&\n\redit_scenario\030\007 \001(\0132\017.aim.K"
+    "eyMapping\022/\n\026adjust_health_bar_size\030\010 \001("
+    "\0132\017.aim.KeyMapping\022\035\n\004left\030\t \001(\0132\017.aim.K"
+    "eyMapping\022\036\n\005right\030\n \001(\0132\017.aim.KeyMappin"
+    "g\022 \n\007forward\030\013 \001(\0132\017.aim.KeyMapping\022\035\n\004b"
+    "ack\030\014 \001(\0132\017.aim.KeyMapping*p\n\tMsaaLevel\022"
+    "\026\n\022MSAA_LEVEL_UNKNOWN\020\000\022\022\n\016MSAA_LEVEL_OF"
+    "F\020\001\022\021\n\rMSAA_LEVEL_2X\020\002\022\021\n\rMSAA_LEVEL_4X\020"
+    "\004\022\021\n\rMSAA_LEVEL_8X\020\010*q\n\031ScenarioSettings"
+    "StoreType\022(\n$SCENARIO_SETTINGS_STORE_TYP"
+    "E_UNKNOWN\020\000\022\026\n\022STORE_PER_SCENARIO\020\001\022\022\n\016S"
+    "TORE_GLOBALLY\020\002b\010editionsp\350\007"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_settings_2eproto_deps[1] = {
@@ -695,7 +698,7 @@ static ::absl::once_flag descriptor_table_settings_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_settings_2eproto = {
     false,
     false,
-    3367,
+    3388,
     descriptor_table_protodef_settings_2eproto,
     "settings.proto",
     &descriptor_table_settings_2eproto_once,
@@ -1399,9 +1402,9 @@ Settings::Settings(
                offsetof(Impl_, dpi_),
            reinterpret_cast<const char*>(&from._impl_) +
                offsetof(Impl_, dpi_),
-           offsetof(Impl_, msaa_level_) -
+           offsetof(Impl_, motion_blur_) -
                offsetof(Impl_, dpi_) +
-               sizeof(Impl_::msaa_level_));
+               sizeof(Impl_::motion_blur_));
 
   // @@protoc_insertion_point(copy_constructor:aim.Settings)
 }
@@ -1419,9 +1422,9 @@ inline void Settings::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   ::memset(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, keybinds_),
            0,
-           offsetof(Impl_, msaa_level_) -
+           offsetof(Impl_, motion_blur_) -
                offsetof(Impl_, keybinds_) +
-               sizeof(Impl_::msaa_level_));
+               sizeof(Impl_::motion_blur_));
 }
 Settings::~Settings() {
   // @@protoc_insertion_point(destructor:aim.Settings)
@@ -1501,16 +1504,16 @@ Settings::GetClassData() const {
   return Settings_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<5, 26, 6, 98, 2>
+const ::_pbi::TcParseTable<5, 27, 6, 98, 2>
 Settings::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(Settings, _impl_._has_bits_),
     0, // no _extensions_
-    27, 248,  // max_field_number, fast_idx_mask
+    28, 248,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4160750592,  // skipmap
+    4026532864,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    26,  // num_field_entries
+    27,  // num_field_entries
     6,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     Settings_class_data_.base(),
@@ -1626,7 +1629,10 @@ Settings::_table_ = {
     {::_pbi::TcParser::FastMtS2,
      {474, 9, 5,
       PROTOBUF_FIELD_OFFSET(Settings, _impl_.movement_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // float motion_blur = 28;
+    {::_pbi::TcParser::FastF32S2,
+     {485, 26, 0,
+      PROTOBUF_FIELD_OFFSET(Settings, _impl_.motion_blur_)}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
@@ -1685,6 +1691,8 @@ Settings::_table_ = {
     {PROTOBUF_FIELD_OFFSET(Settings, _impl_.default_cm_per_360s_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedFloat)},
     // .aim.MovementSettings movement = 27;
     {PROTOBUF_FIELD_OFFSET(Settings, _impl_.movement_), _Internal::kHasBitsOffset + 9, 5, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // float motion_blur = 28;
+    {PROTOBUF_FIELD_OFFSET(Settings, _impl_.motion_blur_), _Internal::kHasBitsOffset + 26, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::aim::Keybinds>()},
@@ -1760,10 +1768,10 @@ PROTOBUF_NOINLINE void Settings::Clear() {
         reinterpret_cast<char*>(&_impl_.proximity_max_shots_per_second_) -
         reinterpret_cast<char*>(&_impl_.auto_hold_tracking_)) + sizeof(_impl_.proximity_max_shots_per_second_));
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x03000000U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x07000000U)) {
     ::memset(&_impl_.disable_replays_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.msaa_level_) -
-        reinterpret_cast<char*>(&_impl_.disable_replays_)) + sizeof(_impl_.msaa_level_));
+        reinterpret_cast<char*>(&_impl_.motion_blur_) -
+        reinterpret_cast<char*>(&_impl_.disable_replays_)) + sizeof(_impl_.motion_blur_));
   }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
@@ -1981,6 +1989,13 @@ PROTOBUF_NOINLINE void Settings::Clear() {
         stream);
   }
 
+  // float motion_blur = 28;
+  if (CheckHasBit(cached_has_bits, 0x04000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        28, this_._internal_motion_blur(), target);
+  }
+
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
     target =
         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -2006,7 +2021,7 @@ PROTOBUF_NOINLINE void Settings::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  total_size += ::absl::popcount(0x00f00000U & cached_has_bits) * 6;
+  total_size += ::absl::popcount(0x04f00000U & cached_has_bits) * 6;
   total_size += ::absl::popcount(0x00043c00U & cached_has_bits) * 5;
   total_size += static_cast<bool>(0x01000000U & cached_has_bits) * 3;
   if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
@@ -2241,12 +2256,15 @@ void Settings::MergeImpl(::google::protobuf::MessageLite& to_msg,
       _this->_impl_.proximity_max_shots_per_second_ = from._impl_.proximity_max_shots_per_second_;
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x03000000U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x07000000U)) {
     if (CheckHasBit(cached_has_bits, 0x01000000U)) {
       _this->_impl_.disable_replays_ = from._impl_.disable_replays_;
     }
     if (CheckHasBit(cached_has_bits, 0x02000000U)) {
       _this->_impl_.msaa_level_ = from._impl_.msaa_level_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x04000000U)) {
+      _this->_impl_.motion_blur_ = from._impl_.motion_blur_;
     }
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
@@ -2273,8 +2291,8 @@ void Settings::InternalSwap(Settings* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) 
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.current_crosshair_name_, &other->_impl_.current_crosshair_name_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.explicit_display_name_, &other->_impl_.explicit_display_name_, arena);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(Settings, _impl_.msaa_level_)
-      + sizeof(Settings::_impl_.msaa_level_)
+      PROTOBUF_FIELD_OFFSET(Settings, _impl_.motion_blur_)
+      + sizeof(Settings::_impl_.motion_blur_)
       - PROTOBUF_FIELD_OFFSET(Settings, _impl_.keybinds_)>(
           reinterpret_cast<char*>(&_impl_.keybinds_),
           reinterpret_cast<char*>(&other->_impl_.keybinds_));

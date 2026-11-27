@@ -525,7 +525,9 @@ void Scenario::OnWaitingForClickTick() {
                                  theme_,
                                  settings_.health_bar(),
                                  target_manager_.GetTargets(),
-                                 look_at_);
+                                 look_at_,
+                                 nullptr,
+                                 settings_.motion_blur());
 }
 
 void Scenario::OnStartCountdownClickTick() {
@@ -600,7 +602,9 @@ void Scenario::OnStartCountdownClickTick() {
                                  theme_,
                                  settings_.health_bar(),
                                  target_manager_.GetTargets(),
-                                 look_at_);
+                                 look_at_,
+                                 nullptr,
+                                 settings_.motion_blur());
 }
 
 void Scenario::MaybeHandleMovement() {
@@ -776,7 +780,8 @@ void Scenario::OnRunningTick() {
                                  settings_.health_bar(),
                                  target_manager_.GetTargets(),
                                  look_at_,
-                                 &ctx);
+                                 &ctx,
+                                 settings_.motion_blur());
 
   current_times_.render.end = timer_.GetElapsedMicros();
   UpdatePerfStats();

@@ -2827,6 +2827,7 @@ class Settings final : public ::google::protobuf::Message
     kProximityMaxShotsPerSecondFieldNumber = 21,
     kDisableReplaysFieldNumber = 22,
     kMsaaLevelFieldNumber = 23,
+    kMotionBlurFieldNumber = 28,
   };
   // repeated float default_cm_per_360s = 26;
   int default_cm_per_360s_size() const;
@@ -3156,11 +3157,22 @@ class Settings final : public ::google::protobuf::Message
   void _internal_set_msaa_level(::aim::MsaaLevel value);
 
   public:
+  // float motion_blur = 28;
+  bool has_motion_blur() const;
+  void clear_motion_blur() ;
+  float motion_blur() const;
+  void set_motion_blur(float value);
+
+  private:
+  float _internal_motion_blur() const;
+  void _internal_set_motion_blur(float value);
+
+  public:
   // @@protoc_insertion_point(class_scope:aim.Settings)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<5, 26,
+  static const ::google::protobuf::internal::TcParseTable<5, 27,
                                    6, 98,
                                    2>
       _table_;
@@ -3208,6 +3220,7 @@ class Settings final : public ::google::protobuf::Message
     float proximity_max_shots_per_second_;
     bool disable_replays_;
     int msaa_level_;
+    float motion_blur_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -4699,6 +4712,35 @@ inline void Settings::set_allocated_movement(::aim::MovementSettings* PROTOBUF_N
 
   _impl_.movement_ = reinterpret_cast<::aim::MovementSettings*>(value);
   // @@protoc_insertion_point(field_set_allocated:aim.Settings.movement)
+}
+
+// float motion_blur = 28;
+inline bool Settings::has_motion_blur() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x04000000U);
+  return value;
+}
+inline void Settings::clear_motion_blur() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.motion_blur_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x04000000U);
+}
+inline float Settings::motion_blur() const {
+  // @@protoc_insertion_point(field_get:aim.Settings.motion_blur)
+  return _internal_motion_blur();
+}
+inline void Settings::set_motion_blur(float value) {
+  _internal_set_motion_blur(value);
+  SetHasBit(_impl_._has_bits_[0], 0x04000000U);
+  // @@protoc_insertion_point(field_set:aim.Settings.motion_blur)
+}
+inline float Settings::_internal_motion_blur() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.motion_blur_;
+}
+inline void Settings::_internal_set_motion_blur(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.motion_blur_ = value;
 }
 
 // -------------------------------------------------------------------

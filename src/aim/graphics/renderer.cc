@@ -1,4 +1,7 @@
+#include <chrono>
 #include "renderer.h"
+#include <cmath>
+#include <glm/gtc/matrix_transform.hpp>
 
 #include <cassert>
 
@@ -131,6 +134,12 @@ class RendererImpl : public Renderer {
       SDL_ReleaseGPUTexture(device_, msaa_render_texture_);
       msaa_render_texture_ = nullptr;
     }
+    for (SDL_GPUTexture** tex : {&scene_texture_, &accum_texture_a_}) {
+      if (*tex != nullptr) {
+        SDL_ReleaseGPUTexture(device_, *tex);
+        *tex = nullptr;
+      }
+    }
     texture_manager_.clear();
   }
 
@@ -160,10 +169,15 @@ class RendererImpl : public Renderer {
         LoadShader(device_, shader_dir, "solid_color_instanced.frag", SDL_GPU_SHADERSTAGE_FRAGMENT);
     texture_fragment_shader_ =
         LoadShader(device_, shader_dir, "texture.frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 1, 1);
+    motion_blur_fragment_shader_ = LoadShader(
+        device_, shader_dir, "motion_blur.frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 2, 1);
     position_and_tex_coord_vertex_shader_ = LoadShader(
         device_, shader_dir, "position_and_texture_coord.vert", SDL_GPU_SHADERSTAGE_VERTEX, 1);
 
     if (!CreateTextureQuadPipeline()) {
+      return false;
+    }
+    if (!CreateMotionBlurPipeline()) {
       return false;
     }
     if (!CreateSolidColorPipeline()) {
@@ -238,9 +252,14 @@ class RendererImpl : public Renderer {
     SDL_GPUColorTargetInfo target_info = {};
     target_info.clear_color = SDL_FColor{0, 0, 0, 1.0};
     target_info.load_op = SDL_GPU_LOADOP_CLEAR;
-    target_info.texture =
-        msaa_sample_count_ == SDL_GPU_SAMPLECOUNT_1 ? ctx->swapchain_texture : msaa_render_texture_;
+    target_info.texture = msaa_sample_count_ == SDL_GPU_SAMPLECOUNT_1
+                              ? (motion_blur_active_ ? scene_texture_ : ctx->swapchain_texture)
+                              : msaa_render_texture_;
     target_info.store_op = SDL_GPU_STOREOP_STORE;
+    if (motion_blur_active_ && msaa_sample_count_ != SDL_GPU_SAMPLECOUNT_1) {
+      target_info.resolve_texture = scene_texture_;
+      target_info.store_op = SDL_GPU_STOREOP_RESOLVE;
+    }
     target_info.mip_level = 0;
     target_info.layer_or_depth_plane = 0;
     target_info.cycle = true;
@@ -333,14 +352,19 @@ class RendererImpl : public Renderer {
                       const HealthBarSettings& health_bar,
                       const std::vector<Target>& targets,
                       const LookAtInfo& look_at,
-                      RenderContext* ctx) override {
+                      RenderContext* ctx,
+                      float motion_blur = 0) override {
     RenderContext ctx_local;
     if (ctx == nullptr) {
       ctx = &ctx_local;
     }
 
     if (StartRender(ctx)) {
+      motion_blur_active_ = motion_blur > 0.001f && motion_blur_fragment_shader_ != nullptr;
       DrawScenario(projection, room, shot_type, theme, health_bar, targets, look_at, ctx);
+      if (motion_blur_active_) {
+        RenderMotionBlurPasses(ctx, motion_blur);
+      }
       FinishRender(ctx);
     }
   }
@@ -386,7 +410,7 @@ class RendererImpl : public Renderer {
     // Setup and start a render pass
     SDL_GPUColorTargetInfo target_info = {};
     target_info.load_op = SDL_GPU_LOADOP_LOAD;
-    if (msaa_sample_count_ == SDL_GPU_SAMPLECOUNT_1) {
+    if (msaa_sample_count_ == SDL_GPU_SAMPLECOUNT_1 || motion_blur_active_) {
       target_info.texture = ctx->swapchain_texture;
       target_info.store_op = SDL_GPU_STOREOP_STORE;
     } else {
@@ -415,6 +439,195 @@ class RendererImpl : public Renderer {
     SDL_SubmitGPUCommandBuffer(ctx->command_buffer);
 
     ctx->times->finish_render.end = ctx->stopwatch->GetElapsedMicros();
+  }
+
+  void RenderMotionBlurPasses(RenderContext* ctx, float motion_blur) {
+    if (scene_texture_ == nullptr || accum_texture_a_ == nullptr) {
+      return;
+    }
+
+    // Compute scene weight from elapsed wall-clock time since the last rendered frame.
+    // Uses an independent monotonic clock: the scenario run stopwatch pauses and resets in
+    // ways that would corrupt the integration step.
+    static std::chrono::steady_clock::time_point last_blur_time{};
+    auto now_time = std::chrono::steady_clock::now();
+    float dt_seconds = std::chrono::duration<float>(now_time - last_blur_time).count();
+    last_blur_time = now_time;
+    // A strength of 1 integrates with a time constant of half a 60hz refresh.
+    float tau_seconds = motion_blur * 0.0083f;
+    float scene_weight = 1.0f;
+    if (!accum_invalid_ && dt_seconds > 0.0f && dt_seconds < 0.05f && tau_seconds > 0.0f) {
+      scene_weight = 1.0f - expf(-dt_seconds / tau_seconds);
+      // Keep the integration step in the numerically stable range.
+      if (scene_weight < 0.02f) {
+        scene_weight = 0.02f;
+      }
+    }
+
+    // Accumulate the scene into the persistent accumulation texture using fixed-function
+    // blending: dst = src * w + dst * (1 - w). The fragment shader encodes w in alpha.
+    SDL_GPUColorTargetInfo accum_target_info = {};
+    accum_target_info.texture = accum_texture_a_;
+    // On the first frame after (re)creation the content is undefined, so clear it. The weight
+    // is forced to 1 on that frame anyway. Afterwards the previous content must be preserved
+    // because blending reads it back.
+    accum_target_info.load_op = accum_invalid_ ? SDL_GPU_LOADOP_CLEAR : SDL_GPU_LOADOP_LOAD;
+    accum_target_info.clear_color = SDL_FColor{0, 0, 0, 1.0f};
+    accum_target_info.store_op = SDL_GPU_STOREOP_STORE;
+    accum_target_info.mip_level = 0;
+    accum_target_info.layer_or_depth_plane = 0;
+    accum_target_info.cycle = false;
+    accum_invalid_ = false;
+
+    SDL_GPURenderPass* accum_pass =
+        SDL_BeginGPURenderPass(ctx->command_buffer, &accum_target_info, 1, nullptr);
+    SDL_BindGPUGraphicsPipeline(accum_pass, motion_blur_pipeline_);
+
+    SDL_GPUBufferBinding binding{};
+    binding.buffer = packed_textured_vertex_buffer_;
+    binding.offset = 0;
+    SDL_BindGPUVertexBuffers(accum_pass, 0, &binding, 1);
+
+    TexScaleAndTransform tex_scale_and_transform{};
+    tex_scale_and_transform.tex_scale = glm::vec4(1.0f, 1.0f, 0.0f, 0.0f);
+    glm::mat4 rot = glm::rotate(glm::mat4(1.0f), glm::radians(90.0f), glm::vec3(1, 0, 0));
+    glm::mat4 scl = glm::scale(glm::mat4(1.0f), glm::vec3(2.0f, 2.0f, 1.0f));
+    tex_scale_and_transform.transform = scl * rot;
+    SDL_PushGPUVertexUniformData(ctx->command_buffer,
+                                 0,
+                                 &tex_scale_and_transform.tex_scale[0],
+                                 sizeof(TexScaleAndTransform));
+
+    glm::vec4 weights(scene_weight, 0, 0, 0);
+    SDL_PushGPUFragmentUniformData(ctx->command_buffer, 0, &weights[0], sizeof(glm::vec4));
+
+    SDL_GPUTextureSamplerBinding sampler_bindings[1] = {};
+    sampler_bindings[0].texture = scene_texture_;
+    sampler_bindings[0].sampler = blur_sampler_;
+    SDL_BindGPUFragmentSamplers(accum_pass, 0, sampler_bindings, 1);
+
+    SDL_DrawGPUPrimitives(accum_pass, kQuadNumVertices, 1, textured_quad_vertices_offset_, 0);
+    SDL_EndGPURenderPass(accum_pass);
+
+    // Copy the accumulated result to the swapchain. A weight of 1 makes the shader output
+    // alpha 1 and the copy pipeline has blending disabled, so this is a straight copy.
+    SDL_GPUColorTargetInfo copy_target_info = {};
+    copy_target_info.texture = ctx->swapchain_texture;
+    copy_target_info.load_op = SDL_GPU_LOADOP_CLEAR;
+    copy_target_info.clear_color = SDL_FColor{0, 0, 0, 1.0f};
+    copy_target_info.store_op = SDL_GPU_STOREOP_STORE;
+    copy_target_info.mip_level = 0;
+    copy_target_info.layer_or_depth_plane = 0;
+    copy_target_info.cycle = false;
+
+    SDL_GPURenderPass* copy_pass =
+        SDL_BeginGPURenderPass(ctx->command_buffer, &copy_target_info, 1, nullptr);
+    SDL_BindGPUGraphicsPipeline(copy_pass, motion_blur_copy_pipeline_);
+    SDL_BindGPUVertexBuffers(copy_pass, 0, &binding, 1);
+    SDL_PushGPUVertexUniformData(ctx->command_buffer,
+                                 0,
+                                 &tex_scale_and_transform.tex_scale[0],
+                                 sizeof(TexScaleAndTransform));
+    glm::vec4 copy_weights(1.0f, 0.0f, 0, 0);
+    SDL_PushGPUFragmentUniformData(ctx->command_buffer, 0, &copy_weights[0], sizeof(glm::vec4));
+    SDL_GPUTextureSamplerBinding copy_sampler_bindings[1] = {};
+    copy_sampler_bindings[0].texture = accum_texture_a_;
+    copy_sampler_bindings[0].sampler = blur_sampler_;
+    SDL_BindGPUFragmentSamplers(copy_pass, 0, copy_sampler_bindings, 1);
+    SDL_DrawGPUPrimitives(copy_pass, kQuadNumVertices, 1, textured_quad_vertices_offset_, 0);
+    SDL_EndGPURenderPass(copy_pass);
+  }
+
+  bool CreateMotionBlurPipeline() {
+    if (motion_blur_fragment_shader_ == nullptr) {
+      return true;  // Blur unavailable; feature disabled.
+    }
+
+    SDL_GPUGraphicsPipelineTargetInfo target_info = {};
+    target_info.num_color_targets = 1;
+    target_info.has_depth_stencil_target = false;
+
+    SDL_GPUColorTargetDescription color_target_desc[1];
+    color_target_desc[0].format = SDL_GPU_TEXTUREFORMAT_R16G16B16A16_FLOAT;
+    SDL_GPUColorTargetBlendState blend_state = {};
+    blend_state.enable_blend = true;
+    blend_state.src_color_blendfactor = SDL_GPU_BLENDFACTOR_SRC_ALPHA;
+    blend_state.dst_color_blendfactor = SDL_GPU_BLENDFACTOR_ONE_MINUS_SRC_ALPHA;
+    blend_state.color_blend_op = SDL_GPU_BLENDOP_ADD;
+    blend_state.src_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ZERO;
+    blend_state.dst_alpha_blendfactor = SDL_GPU_BLENDFACTOR_ONE;
+    blend_state.alpha_blend_op = SDL_GPU_BLENDOP_ADD;
+    color_target_desc[0].blend_state = blend_state;
+    target_info.color_target_descriptions = color_target_desc;
+
+    SDL_GPUGraphicsPipelineCreateInfo pipeline_info{};
+    pipeline_info.target_info = target_info;
+    pipeline_info.primitive_type = SDL_GPU_PRIMITIVETYPE_TRIANGLELIST;
+    pipeline_info.vertex_shader = position_and_tex_coord_vertex_shader_;
+    pipeline_info.fragment_shader = motion_blur_fragment_shader_;
+    pipeline_info.rasterizer_state.fill_mode = SDL_GPU_FILLMODE_FILL;
+    pipeline_info.rasterizer_state.cull_mode = SDL_GPU_CULLMODE_NONE;
+    pipeline_info.rasterizer_state.front_face = SDL_GPU_FRONTFACE_COUNTER_CLOCKWISE;
+    pipeline_info.multisample_state.sample_count = SDL_GPU_SAMPLECOUNT_1;
+
+    SDL_GPUVertexBufferDescription vertex_buffer_descriptions[1];
+    vertex_buffer_descriptions[0].slot = 0;
+    vertex_buffer_descriptions[0].pitch = sizeof(VertexAndTexCoord);
+    vertex_buffer_descriptions[0].input_rate = SDL_GPU_VERTEXINPUTRATE_VERTEX;
+    vertex_buffer_descriptions[0].instance_step_rate = 0;
+
+    pipeline_info.vertex_input_state.num_vertex_buffers = 1;
+    pipeline_info.vertex_input_state.vertex_buffer_descriptions = vertex_buffer_descriptions;
+
+    SDL_GPUVertexAttribute vertex_attributes[2];
+    vertex_attributes[0].location = 0;
+    vertex_attributes[0].buffer_slot = 0;
+    vertex_attributes[0].format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3;
+    vertex_attributes[0].offset = 0;
+
+    vertex_attributes[1].location = 1;
+    vertex_attributes[1].buffer_slot = 0;
+    vertex_attributes[1].format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2;
+    vertex_attributes[1].offset = sizeof(float) * 3;
+
+    pipeline_info.vertex_input_state.num_vertex_attributes = 2;
+    pipeline_info.vertex_input_state.vertex_attributes = vertex_attributes;
+
+    motion_blur_pipeline_ = SDL_CreateGPUGraphicsPipeline(device_, &pipeline_info);
+    if (motion_blur_pipeline_ == nullptr) {
+      fprintf(stderr, "BLUR-ERROR float pipeline: %s\n", SDL_GetError());
+      fflush(stderr);
+      return false;
+    }
+
+    SDL_GPUColorTargetDescription copy_color_target_desc[1];
+    copy_color_target_desc[0].format = SDL_GetGPUSwapchainTextureFormat(device_, sdl_window_);
+    copy_color_target_desc[0].blend_state = {};
+    SDL_GPUGraphicsPipelineCreateInfo copy_pipeline_info = pipeline_info;
+    SDL_GPUGraphicsPipelineTargetInfo copy_target_info2 = pipeline_info.target_info;
+    copy_target_info2.num_color_targets = 1;
+    copy_target_info2.color_target_descriptions = copy_color_target_desc;
+    copy_pipeline_info.target_info = copy_target_info2;
+    motion_blur_copy_pipeline_ = SDL_CreateGPUGraphicsPipeline(device_, &copy_pipeline_info);
+    if (motion_blur_copy_pipeline_ == nullptr) {
+      Logger::get()->error("Failed to create motion blur copy pipeline: {}", SDL_GetError());
+      return false;
+    }
+
+    SDL_GPUSamplerCreateInfo sampler_info{};
+    sampler_info.min_filter = SDL_GPU_FILTER_NEAREST;
+    sampler_info.mag_filter = SDL_GPU_FILTER_NEAREST;
+    sampler_info.mipmap_mode = SDL_GPU_SAMPLERMIPMAPMODE_NEAREST;
+    sampler_info.address_mode_u = SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE;
+    sampler_info.address_mode_v = SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE;
+    sampler_info.address_mode_w = SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE;
+    blur_sampler_ = SDL_CreateGPUSampler(device_, &sampler_info);
+    if (blur_sampler_ == nullptr) {
+      Logger::get()->error("ERROR: blur sampler creation failed: {}", SDL_GetError());
+      return false;
+    }
+
+    return true;
   }
 
  private:
@@ -468,6 +681,31 @@ class RendererImpl : public Renderer {
         return false;
       }
     }
+
+    SDL_GPUTextureFormat swapchain_format = SDL_GetGPUSwapchainTextureFormat(device_, sdl_window_);
+    for (SDL_GPUTexture** tex :
+         {&scene_texture_, &accum_texture_a_}) {
+      if (*tex != nullptr) {
+        SDL_ReleaseGPUTexture(device_, *tex);
+        *tex = nullptr;
+      }
+      SDL_GPUTextureCreateInfo tex_info{};
+      tex_info.type = SDL_GPU_TEXTURETYPE_2D;
+      tex_info.width = width;
+      tex_info.height = height;
+      tex_info.layer_count_or_depth = 1;
+      tex_info.num_levels = 1;
+      tex_info.sample_count = SDL_GPU_SAMPLECOUNT_1;
+      tex_info.format = tex == &scene_texture_ ? swapchain_format
+                                               : SDL_GPU_TEXTUREFORMAT_R16G16B16A16_FLOAT;
+      tex_info.usage = SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER;
+      *tex = SDL_CreateGPUTexture(device_, &tex_info);
+      if (*tex == nullptr) {
+        Logger::get()->error("ERROR: blur texture creation failed: {}", SDL_GetError());
+        return false;
+      }
+    }
+    accum_invalid_ = true;
 
     render_target_width_ = width;
     render_target_height_ = height;
@@ -941,6 +1179,17 @@ class RendererImpl : public Renderer {
 
   TextureManager texture_manager_;
   DrawData draw_data_;
+
+  // Motion blur state.
+  SDL_GPUShader* motion_blur_fragment_shader_ = nullptr;
+  SDL_GPUGraphicsPipeline* motion_blur_pipeline_ = nullptr;
+  SDL_GPUGraphicsPipeline* motion_blur_copy_pipeline_ = nullptr;
+  SDL_GPUSampler* blur_sampler_ = nullptr;
+  SDL_GPUTexture* scene_texture_ = nullptr;
+  SDL_GPUTexture* accum_texture_a_ = nullptr;
+  bool accum_invalid_ = true;
+  bool motion_blur_active_ = false;
+  i64 last_blur_render_micros_ = 0;
 };
 
 }  // namespace
