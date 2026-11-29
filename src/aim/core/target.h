@@ -82,6 +82,15 @@ struct Target {
   int health_clicks = -1;
   int click_count = 0;
 
+  // Stretches a sphere target vertically into a spheroid: its half height is radius times this.
+  float vertical_scale = 1;
+
+  // Drawn as an axis aligned box with these half extents instead of a sphere (when nonzero).
+  glm::vec3 box_half_extents{0};
+  // A head sphere drawn at position + head_offset (when head_radius > 0).
+  float head_radius = 0;
+  glm::vec3 head_offset{0};
+
   bool HasHealth() const {
     return health_seconds > 0 || health_clicks > 0;
   }

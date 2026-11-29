@@ -19,5 +19,6 @@ std::unique_ptr<Scenario> CreateSineScenario(const CreateScenarioParams& params)
 std::unique_ptr<Scenario> CreateWaypointScenario(const CreateScenarioParams& params);
 std::unique_ptr<Scenario> CreateStrafeScenario(const CreateScenarioParams& params);
 std::unique_ptr<Scenario> CreateBounceScenario(const CreateScenarioParams& params);
+std::unique_ptr<Scenario> CreateKovaaksScenario(const CreateScenarioParams& params);
 
 }  // namespace aim

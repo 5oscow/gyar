@@ -77,10 +77,6 @@ class CenteringScenario : public BaseScenario {
   }
 
  protected:
-  ShotType::TypeCase GetDefaultShotType() override {
-    return ShotType::kTrackingInvincible;
-  }
-
   void FillInNewTarget(Target* target) override {
     glm::vec3 pos3(start_point_.x, start_point_.y, 0);
     target->SetWallPosition(pos3, def_.room());

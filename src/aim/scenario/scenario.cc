@@ -14,6 +14,10 @@
 #include "aim/common/times.h"
 #include "aim/common/util.h"
 #include "aim/core/application.h"
+#include "aim/core/stats_manager.h"
+#include "aim/ui/run_hud.h"
+#include "aim/ui/test_hooks.h"
+#include "aim/ui/ui_style.h"
 #include "aim/core/camera.h"
 #include "aim/core/play_time_manager.h"
 #include "aim/core/playlist_manager.h"
@@ -26,6 +30,8 @@
 #include "aim/proto/common.pb.h"
 #include "aim/proto/settings.pb.h"
 #include "aim/scenario/metronome.h"
+#include "aim/scenario/run_analysis.h"
+#include "aim/scenario/scenario_details.h"
 #include "aim/scenario/scenario_factory.h"
 #include "aim/scenario/scenario_timer.h"
 #include "aim/ui/editor/scenario_editor_common.h"
@@ -98,7 +104,7 @@ Scenario::~Scenario() {
 }
 
 void Scenario::FlushPlayTime() {
-  if (play_time_flushed_) {
+  if (play_time_flushed_ || is_preview()) {
     return;
   }
   play_time_flushed_ = true;
@@ -123,18 +129,26 @@ Scenario::Scenario(const CreateScenarioParams& params)
       from_scenario_editor_(params.from_scenario_editor),
       create_params_(params) {
   delayed_tasks_.reserve(50);
-  theme_ = app_.settings_manager().GetCurrentTheme();
-  settings_ = app_.settings_manager().GetCurrentSettingsForScenario(scenario_name_);
+  // A preview shows the scenario as it would play without making its settings the current ones.
+  settings_ = params.preview ? app_.settings_manager().PeekSettingsForScenario(scenario_name_)
+                             : app_.settings_manager().GetCurrentSettingsForScenario(scenario_name_);
+  theme_ = app_.settings_manager().GetTheme(settings_.theme_name());
 
   NameInfo name_info = GetNameInfo(scenario_name_);
   force_enable_movement_ = name_info.is_move;
 
   target_score_ = GetTargetScore(scenario_name_, def_, app_.playlist_manager().GetCurrentRun());
+  if (!params.preview) {
+    AggregateScenarioStats stats = app_.stats_manager().GetAggregateStats(scenario_name_);
+    if (stats.total_runs > 0) {
+      best_score_ = (float)stats.high_score_stats.score;
+    }
+  }
 
   bool requires_per_frame_target_data = RequiresPerFrameTargetData(def_);
   u16 replay_fps = requires_per_frame_target_data ? kReplayFps : kStaticReplayFps;
   timer_ = ScenarioTimer(replay_fps);
-  if (!from_scenario_editor_ &&
+  if (!from_scenario_editor_ && !params.preview &&
       ShouldRecordReplay(def_, requires_per_frame_target_data, settings_)) {
     replay_ = std::make_unique<ReplayRecorder>(scenario_name_,
                                                def_.room(),
@@ -161,12 +175,39 @@ bool Scenario::movement_enabled() {
   return settings_.movement().enable_movement() || force_enable_movement_;
 }
 
+bool Scenario::ShouldRenderFrame(bool force) {
+  Renderer& renderer = app_.renderer();
+  if (!renderer.IsPacedPresentation()) {
+    return force || timer_.LastFrameRenderStartedMicrosAgo() > max_render_age_micros_;
+  }
+  // A forced render would only queue an extra frame for the same refresh, adding latency.
+  if (renderer.ShouldPresentFrame()) {
+    return true;
+  }
+  i64 now_micros = GetNowEpochMicros();
+  if (settings_.motion_blur() > 0.001f && now_micros - last_accumulate_micros_ > max_render_age_micros_) {
+    last_accumulate_micros_ = now_micros;
+    UpdateProjection();
+    renderer.AccumulateScenario(projection_,
+                                def_.room(),
+                                def_.shot_type().type_case(),
+                                theme_,
+                                settings_.health_bar(),
+                                target_manager_.GetTargets(),
+                                look_at_,
+                                settings_.motion_blur());
+  }
+  return false;
+}
+
 void Scenario::UpdateProjection() {
-  projection_ = GetPerspectiveTransformation(app_.screen_info(), def_.room().horizontal_fov());
+  projection_ = GetPerspectiveTransformation(app_.screen_info(), def_.room());
 }
 
 void Scenario::RefreshState() {
-  settings_ = app_.settings_manager().GetCurrentSettingsForScenario(scenario_name_);
+  settings_ = create_params_.preview
+                  ? app_.settings_manager().PeekSettingsForScenario(scenario_name_)
+                  : app_.settings_manager().GetCurrentSettingsForScenario(scenario_name_);
   app_.sound_manager().LoadSounds(settings_);
   float render_fps = FirstGreaterThanZero(settings_.max_render_fps(), kDefaultTargetRenderFps);
   max_render_age_micros_ = (1 / (float)(render_fps + 1)) * 1000 * 1000;
@@ -192,9 +233,20 @@ void Scenario::RefreshState() {
   radians_per_dot_ = CmPer360ToRadiansPerDot(effective_cm_per_360_, dpi);
 
   is_click_held_ = false;
-  crosshair_ = app_.settings_manager().GetCurrentCrosshair();
+  crosshair_ = app_.settings_manager().GetCrosshair(settings_.current_crosshair_name());
   crosshair_size_ = settings_.crosshair_size();
-  theme_ = app_.settings_manager().GetCurrentTheme();
+  theme_ = app_.settings_manager().GetTheme(settings_.theme_name());
+  on_target_crosshair_ = crosshair_;
+  for (auto& layer : *on_target_crosshair_.mutable_layers()) {
+    layer.clear_override_color();
+  }
+  on_target_theme_ = theme_;
+  {
+    ImU32 c = OnTargetColor(settings_.hit_feedback());
+    *on_target_theme_.mutable_crosshair()->mutable_color() = ToStoredColor(
+        (int)(c >> IM_COL32_R_SHIFT) & 0xFF, (int)(c >> IM_COL32_G_SHIFT) & 0xFF,
+        (int)(c >> IM_COL32_B_SHIFT) & 0xFF);
+  }
 
   {
     auto& h = theme_.health_bar();
@@ -257,16 +309,19 @@ void Scenario::OnEvent(const SDL_Event& event) {
 
     if (KeyMappingMatchesEvent(event_name, settings_.keybinds().fire())) {
       is_click_held_ = true;
+      fire_down_time_ns_ = event.common.timestamp;
       if (is_running()) {
         if (KeyMappingMatchesEvent(event_name, settings_.keybinds().fire())) {
           i64 now_micros = timer_.GetElapsedMicros();
           if (now_micros - last_click_time_micros_ > kClickDebounceMicros) {
             update_data_.has_click = true;
+            update_data_.click_time_ns = event.common.timestamp;
             last_click_time_micros_ = now_micros;
           }
         }
       } else if (is_waiting_for_click_to_start()) {
         update_data_.has_click = true;
+        update_data_.click_time_ns = event.common.timestamp;
       }
     }
 
@@ -343,8 +398,12 @@ void Scenario::BeginRunWithOptionalCountdown() {
 
 void Scenario::OnAttach() {
   app_.SetPresentMode(settings_.present_mode());
-  SDL_SetWindowRelativeMouseMode(app_.sdl_window(), true);
+  // Not for a hidden window (headless captures and tests), so the real mouse is never taken.
+  if ((SDL_GetWindowFlags(app_.sdl_window()) & SDL_WINDOW_HIDDEN) == 0) {
+    SDL_SetWindowRelativeMouseMode(app_.sdl_window(), true);
+  }
   RefreshState();
+  app_.renderer().PrepareForScenario(settings_.motion_blur());
   timer_.StartLoop();
   if (is_running()) {
     timer_.ResumeRun();
@@ -353,6 +412,9 @@ void Scenario::OnAttach() {
 
 void Scenario::OnDetach() {
   timer_.PauseRun();
+  if (metronome_) {
+    metronome_->Stop();
+  }
   OnPause();
 }
 
@@ -367,7 +429,7 @@ void Scenario::OnTickStart() {
     PopSelf();
     return;
   }
-  if (timer_.GetElapsedSeconds() >= def_.duration_seconds()) {
+  if (timer_.GetElapsedSeconds() >= GetDurationSeconds()) {
     HandleScenarioDone();
     return;
   }
@@ -403,29 +465,6 @@ void Scenario::OnTickStart() {
 }
 
 void Scenario::OnTick() {
-  // Debug/test hook: AIM_AUTOSHAKE=<counts_per_tick> synthesizes a violent
-  // square-wave camera shake through the exact same input path as real mouse
-  // motion. Used for frame-by-frame motion artifact analysis.
-  static const char* autoshake_env = getenv("AIM_AUTOSHAKE");
-  if (autoshake_env != nullptr && (is_running() || is_start_countdown())) {
-    float counts_per_tick = atof(autoshake_env);
-    if (counts_per_tick > 0) {
-      uint64_t ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                        std::chrono::steady_clock::now().time_since_epoch())
-                        .count();
-      bool positive = (ms / 120) % 2 == 0;
-      camera_.Update(positive ? counts_per_tick : -counts_per_tick, 0, radians_per_dot_);
-    }
-  }
-  // Debug/test hook: AIM_AUTOAIM=1 keeps the crosshair dead-centered on the
-  // first target every tick. Used for controlled hit-sound continuity tests.
-  static const char* autoaim_env = getenv("AIM_AUTOAIM");
-  if (autoaim_env != nullptr && is_running()) {
-    const auto& targets = target_manager_.GetTargets();
-    if (!targets.empty()) {
-      camera_.SetPitchYawLookingAtPoint(targets[0].position);
-    }
-  }
   switch (run_state_) {
     case ScenarioRunState::RUNNING:
       OnRunningTick();
@@ -458,8 +497,7 @@ void Scenario::OnWaitingForClickTick() {
   }
   look_at_ = camera_.GetLookAt();
   timer_.OnStartFrame();
-  bool do_render = timer_.LastFrameRenderStartedMicrosAgo() > max_render_age_micros_;
-  if (!do_render) {
+  if (!ShouldRenderFrame(false)) {
     return;
   }
   timer_.OnStartRender();
@@ -468,54 +506,7 @@ void Scenario::OnWaitingForClickTick() {
   ImGui::NewSdlFrame();
   app_.BeginFullscreenWindow();
   app_.crosshair_renderer().Draw(crosshair_, crosshair_size_, theme_, app_.screen_info().center);
-
-  ImGui::PushStyleColor(ImGuiCol_Text, ToImCol32(theme_.target_color()));
-
-  ImGui::Text("%s", scenario_name_.c_str());
-  if (settings_.enable_metronome() && settings_.metronome_bpm() > 0) {
-    ImGui::Text("bpm: %.0f", settings_.metronome_bpm());
-  }
-  ImGui::Text("theme: %s", settings_.theme_name().c_str());
-  ImGui::Text("cm/360: %.0f", effective_cm_per_360_);
-  ImGui::TextFmt("duration: {}s", MaybeIntToString(def_.duration_seconds(), 1));
-  if (movement_enabled()) {
-    ImGui::Text("movement enabled");
-  }
-
-  {
-    auto bold = app_.font_manager().UseLargeBold();
-    std::string message = "Click to Start";
-    ImVec2 text_size = ImGui::CalcTextSize(message.c_str());
-    ImGui::SetCursorPosX(app_.screen_info().center.x - text_size.x * 0.5);
-    ImGui::SetCursorPosY(app_.screen_info().center.y - text_size.y * 1.75);
-    ImGui::Text(message);
-  }
-
-  ImVec2 text_size = ImGui::CalcTextSize(scenario_name_.c_str());
-  ImGui::SetCursorPosX(app_.screen_info().center.x - text_size.x * 0.5);
-  ImGui::SetCursorPosY(app_.screen_info().center.y + text_size.y * 1);
-  ImGui::Text("%s", scenario_name_.c_str());
-
-  if (target_score_ > 0) {
-    std::string message = std::format("Target score: {}", MaybeIntToString(target_score_, 2));
-    text_size = ImGui::CalcTextSize(message.c_str());
-    ImGui::SetCursorPosX(app_.screen_info().center.x - text_size.x * 0.5);
-    ImGui::Text("%s", message.c_str());
-  }
-
-  if (!shot_type_string_.empty()) {
-    std::string message = std::format("Shot type: {}", shot_type_string_);
-    text_size = ImGui::CalcTextSize(message.c_str());
-    ImGui::SetCursorPosX(app_.screen_info().center.x - text_size.x * 0.5);
-    ImGui::Text("%s", message.c_str());
-  }
-
-  std::string message = std::format("cm/360: {}", MaybeIntToString(effective_cm_per_360_, 1));
-  text_size = ImGui::CalcTextSize(message.c_str());
-  ImGui::SetCursorPosX(app_.screen_info().center.x - text_size.x * 0.5);
-  ImGui::Text("%s", message.c_str());
-
-  ImGui::PopStyleColor();
+  DrawStartCard();
   ImGui::End();
 
   UpdateProjection();
@@ -542,8 +533,7 @@ void Scenario::OnStartCountdownClickTick() {
 
   look_at_ = camera_.GetLookAt();
   timer_.OnStartFrame();
-  bool do_render = timer_.LastFrameRenderStartedMicrosAgo() > max_render_age_micros_;
-  if (!do_render) {
+  if (!ShouldRenderFrame(false)) {
     return;
   }
   timer_.OnStartRender();
@@ -553,44 +543,7 @@ void Scenario::OnStartCountdownClickTick() {
   app_.BeginFullscreenWindow();
   app_.crosshair_renderer().Draw(crosshair_, crosshair_size_, theme_, app_.screen_info().center);
 
-  ImGui::PushStyleColor(ImGuiCol_Text, ToImCol32(theme_.target_color()));
-  ImGui::Text("%s", scenario_name_.c_str());
-  ImGui::Text("fps: %d", (int)ImGui::GetIO().Framerate);
-  ImGui::PopStyleColor();
-
-  {
-    // Draw the countdown progress bar.
-    float time_remaining_percent = (wait_seconds - elapsed_seconds) / wait_seconds;
-
-    ScreenInfo screen_info = app_.screen_info();
-
-    float char_x = ImGui::GetDefaultCharSizeX();
-    float width = char_x * 20;
-
-    float left_width = width * time_remaining_percent;
-
-    float center_y = screen_info.height / 2.0f;
-    float y_min = center_y - char_x * 14;
-    float y_max = y_min + char_x * 2;
-
-    ImVec2 top_left(0, y_min);
-    ImVec2 bottom_right(width, y_max);
-
-    ImVec2 top_mid(left_width, y_min);
-    ImVec2 bottom_mid(left_width, y_max);
-
-    float x_offset = (screen_info.width - width) / 2.0f;
-
-    top_left.x += x_offset;
-    bottom_right.x += x_offset;
-    top_mid.x += x_offset;
-    bottom_mid.x += x_offset;
-
-    ImDrawList* draw_list = ImGui::GetWindowDrawList();
-
-    draw_list->AddRectFilled(top_left, bottom_mid, GetHealthColor());
-    draw_list->AddRectFilled(top_mid, bottom_right, GetHealthBackgroundColor());
-  }
+  DrawCountdown(wait_seconds - elapsed_seconds, wait_seconds);
 
   ImGui::End();
 
@@ -711,32 +664,48 @@ void Scenario::OnRunningTick() {
         replay_->SetCameraPosition(replay_frame_number, camera_.GetPosition());
       }
       replay_->SnapshotTargets(replay_frame_number, target_manager_.GetTargets());
+      RecordTrackingFrame(replay_frame_number);
     }
   }
 
   // Update state
   current_times_.update_start = timer_.GetElapsedMicros();
   if (metronome_) {
-    metronome_->DoTick(timer_.GetElapsedMicros());
+    metronome_->DoTick();
   }
   look_at_ = camera_.GetLookAt();
   MaybeHandleMovement();
 
-  update_data_.is_click_held = is_click_held_ || settings_.auto_hold_tracking();
-  for (auto& task : delayed_tasks_) {
-    if (task.fn.has_value() && task.run_time_seconds < timer_.GetElapsedSeconds()) {
-      std::function<void()> fn = std::move(*task.fn);
-      task.fn = {};
-      fn();
+  bool bot_holds_fire = false;
+  if (testing::Autoplay()) {
+    // A scripted test plays this run.
+    double now = timer_.GetElapsedSeconds();
+    PreviewAim(now, std::clamp(now - autoplay_last_seconds_, 0.0, 0.05));
+    autoplay_last_seconds_ = now;
+    look_at_ = camera_.GetLookAt();
+    bot_holds_fire = update_data_.is_click_held;
+    // It also fires the odd shot wherever it happens to be looking (even with nothing to aim at),
+    // so misses are played through too.
+    ShotType::TypeCase shot_type = GetShotType();
+    bool clicks = !IsTrackingShotType(shot_type) && shot_type != ShotType::kPoke &&
+                  shot_type != ShotType::kPokeInstant;
+    if (clicks && !update_data_.has_click && now >= autoplay_next_stray_ &&
+        now - preview_last_shot_ >= std::max<double>(0.2, def_.shot_type().click_rate_seconds())) {
+      update_data_.has_click = true;
+      preview_last_shot_ = now;
+      autoplay_next_stray_ = now + 1.0;
     }
   }
+  update_data_.is_click_held =
+      bot_holds_fire || is_click_held_ || settings_.auto_hold_tracking();
+  RunDueDelayedTasks();
   UpdateState(&update_data_);
   num_state_updates_++;
   current_times_.update_end = timer_.GetElapsedMicros();
 
-  // Render if forced or if the last render was over ~1ms ago.
-  bool do_render = update_data_.force_render ||
-                   timer_.LastFrameRenderStartedMicrosAgo() > max_render_age_micros_;
+  // Render if forced or if the last render was over ~1ms ago (or, paced, when the display wants
+  // its next frame).
+  bool do_render = ShouldRenderFrame(update_data_.force_render);
   if (!do_render) {
     current_times_.render.start = 0;
     current_times_.render.end = 0;
@@ -752,20 +721,10 @@ void Scenario::OnRunningTick() {
   app_.BeginFullscreenWindow();
 
   current_times_.draw_crosshair = timer_.GetElapsedMicros();
-  app_.crosshair_renderer().Draw(crosshair_, crosshair_size_, theme_, app_.screen_info().center);
+  DrawRunCrosshair();
 
   DrawAdditionalUiElements();
-
-  ImGui::PushStyleColor(ImGuiCol_Text, ToImCol32(theme_.target_color()));
-  float elapsed_seconds = timer_.GetElapsedSeconds();
-  ImGui::Text("time: %.1f", elapsed_seconds);
-  ImGui::Text("fps: %d", fps_);
-  ImGui::Text("ups: %.1fk", state_updates_per_second_);
-  ImGui::Text("cm/360: %.0f", effective_cm_per_360_);
-  if (settings_.enable_metronome() && settings_.metronome_bpm() > 0) {
-    ImGui::Text("bpm: %.0f", settings_.metronome_bpm());
-  }
-  ImGui::PopStyleColor();
+  DrawRunHudAndFeedback();
 
   ImGui::End();
 
@@ -787,6 +746,216 @@ void Scenario::OnRunningTick() {
   UpdatePerfStats();
 }
 
+void Scenario::DrawRunCrosshair() {
+  const ImVec2 center = app_.screen_info().center;
+  if (settings_.hit_feedback().color_on_target() && !is_preview()) {
+    std::optional<AimTarget> aim = FindAimTarget(look_at_.front, look_at_, nullptr);
+    if (aim && glm::length(aim->offset) <= 1.0f) {
+      app_.crosshair_renderer().Draw(on_target_crosshair_, crosshair_size_, on_target_theme_, center);
+      return;
+    }
+  }
+  app_.crosshair_renderer().Draw(crosshair_, crosshair_size_, theme_, center);
+}
+
+void Scenario::DrawRunHudAndFeedback() {
+  ImDrawList* dl = ImGui::GetWindowDrawList();
+  const ScreenInfo& screen = app_.screen_info();
+  ImVec2 min(0, 0);
+  ImVec2 max((float)screen.width, (float)screen.height);
+  double elapsed = timer_.GetElapsedSeconds();
+
+  const HitFeedbackSettings& hf = settings_.hit_feedback();
+  if (hf.show_hit_marker()) {
+    DrawHitMarker(dl, screen.center, hf, (float)(elapsed - last_hit_seconds_), last_hit_kill_);
+  }
+
+  // The score is worked out a few times a second; that's plenty for reading it.
+  int frame = ImGui::GetFrameCount();
+  if (frame - hud_stats_frame_ >= 6) {
+    hud_stats_frame_ = frame;
+    if (std::optional<StatsDbRow> row = GetStatsRow()) {
+      hud_score_ = (float)row->score;
+      ShotType::TypeCase shot = GetShotType();
+      bool tracking = shot == ShotType::kTrackingInvincible || shot == ShotType::kTrackingProximity;
+      float shots = tracking ? (float)elapsed : row->info.num_shots();
+      if (shots > 0.05f) {
+        hud_accuracy_ = std::clamp(row->info.num_hits() / shots, 0.0f, 1.0f);
+      }
+    }
+  }
+  RunHudValues values;
+  values.total_seconds = std::max(0.0f, GetDurationSeconds());
+  values.seconds_left = values.total_seconds > 0 ? values.total_seconds - (float)elapsed
+                                                 : (float)elapsed;
+  values.score = hud_score_;
+  values.best_score = best_score_;
+  values.accuracy = hud_accuracy_;
+  values.kills = hud_kills_;
+  values.debug_line = std::format("{} fps  ·  {:.1f}k ups  ·  {:.0f} cm/360", fps_,
+                                  state_updates_per_second_, effective_cm_per_360_);
+  if (settings_.enable_metronome() && settings_.metronome_bpm() > 0) {
+    values.debug_line += std::format("  ·  {:.0f} bpm", settings_.metronome_bpm());
+  }
+  DrawRunHud(dl, min, max, settings_.hud(), values, app_.font_manager().display_font());
+}
+
+void Scenario::DrawStartCard() {
+  using namespace ui::color;
+  ImDrawList* dl = ImGui::GetWindowDrawList();
+  const ScreenInfo& screen = app_.screen_info();
+  float sw = (float)screen.width;
+  float sh = (float)screen.height;
+  float u = std::max(0.6f, sh / 1080.0f);
+  ImFont* bold = app_.font_manager().semibold_font();
+  ImFont* regular = ImGui::GetFont();
+
+  // Dim the room so the card reads, leaving the crosshair area visible.
+  dl->AddRectFilled(ImVec2(0, 0), ImVec2(sw, sh), IM_COL32(0, 0, 0, 90));
+
+  float card_w = std::min(sw * 0.86f, 600 * u);
+  float pad = std::round(30 * u);
+  float name_size = std::round(34 * u);
+  float body_size = std::round(17 * u);
+  float caption_size = std::round(12 * u);
+  float stat_size = std::round(26 * u);
+
+  std::string name = scenario_name_;
+  float name_max = card_w - pad * 2;
+  if (bold->CalcTextSizeA(name_size, FLT_MAX, 0, name.c_str()).x > name_max) {
+    // Cut long names to the card, a whole UTF-8 character at a time.
+    std::string base = scenario_name_;
+    while (!base.empty() &&
+           bold->CalcTextSizeA(name_size, FLT_MAX, 0, (base + "…").c_str()).x > name_max) {
+      base.pop_back();
+      while (!base.empty() && (base.back() & 0xC0) == 0x80) {
+        base.pop_back();
+      }
+    }
+    name = base + "…";
+  }
+
+  struct Stat {
+    std::string caption;
+    std::string value;
+    ImU32 color;
+  };
+  std::vector<Stat> stats;
+  if (best_score_) {
+    stats.push_back({"Your best", MaybeIntToString(*best_score_, 1), ui::ToU32(kHighlight)});
+  }
+  if (target_score_ > 0) {
+    stats.push_back({"Target", MaybeIntToString(target_score_, 1), ui::ToU32(kAccentSoft)});
+  }
+  if (GetDurationSeconds() > 0) {
+    stats.push_back({"Time", std::format("{}s", MaybeIntToString(GetDurationSeconds(), 1)),
+                     ui::ToU32(kText)});
+  }
+  stats.push_back({"cm/360", MaybeIntToString(effective_cm_per_360_, 1), ui::ToU32(kText)});
+
+  std::vector<std::string> notes;
+  if (settings_.enable_metronome() && settings_.metronome_bpm() > 0) {
+    notes.push_back(std::format("Metronome {:.0f} bpm", settings_.metronome_bpm()));
+  }
+  if (movement_enabled()) {
+    notes.push_back("Movement on");
+  }
+  notes.push_back(std::format("Theme {}", settings_.theme_name()));
+  std::string note_line;
+  for (const std::string& n : notes) {
+    note_line += (note_line.empty() ? "" : "  ·  ") + n;
+  }
+
+  float stats_h = caption_size + 6 * u + stat_size;
+  float card_h = pad + caption_size + 10 * u + name_size + 22 * u + stats_h + 24 * u + 1 +
+                 22 * u + body_size * 1.3f + 14 * u + body_size + pad;
+  // Above the crosshair, so the crosshair stays in view.
+  float cy = sh * 0.5f - card_h * 0.5f - std::min(sh * 0.12f, 120 * u);
+  cy = std::max(cy, 24 * u);
+  ImVec2 card_min(std::round((sw - card_w) * 0.5f), std::round(cy));
+  ImVec2 card_max(card_min.x + card_w, std::round(cy + card_h));
+  float rounding = ui::CardRounding() * u * 1.2f;
+  dl->AddRectFilled(ImVec2(card_min.x, card_min.y + 6 * u), ImVec2(card_max.x, card_max.y + 10 * u),
+                    IM_COL32(0, 0, 0, 70), rounding);
+  dl->AddRectFilled(card_min, card_max, ui::ToU32(kChrome, 0.94f), rounding);
+  dl->AddRect(card_min, card_max, ui::ToU32(kWhite, 0.08f), rounding);
+  // Accent edge along the top.
+  dl->AddRectFilled(ImVec2(card_min.x + rounding, card_min.y),
+                    ImVec2(card_max.x - rounding, card_min.y + std::max(2.0f, 3 * u)),
+                    ui::ToU32(kAccent, 0.9f));
+
+  float x = card_min.x + pad;
+  float y = card_min.y + pad;
+  std::string kind = shot_type_string_.empty() ? "Scenario" : shot_type_string_;
+  ui::DrawCaption(dl, ImVec2(x, y), kind, ui::ToU32(kAccentSoft), caption_size);
+  y += caption_size + 10 * u;
+  dl->AddText(bold, name_size, ImVec2(x, y), ui::ToU32(kText), name.c_str());
+  y += name_size + 22 * u;
+
+  float col_x = x;
+  for (size_t i = 0; i < stats.size(); ++i) {
+    const Stat& st = stats[i];
+    ui::DrawCaption(dl, ImVec2(col_x, y), st.caption, ui::ToU32(kTextFaint), caption_size);
+    dl->AddText(bold, stat_size, ImVec2(col_x, y + caption_size + 6 * u), st.color, st.value.c_str());
+    float w = std::max(ui::CaptionWidth(st.caption, caption_size),
+                       bold->CalcTextSizeA(stat_size, FLT_MAX, 0, st.value.c_str()).x);
+    col_x += w + 36 * u;
+  }
+  y += stats_h + 24 * u;
+  dl->AddLine(ImVec2(card_min.x + pad, y), ImVec2(card_max.x - pad, y), ui::ToU32(kWhite, 0.07f));
+  y += 22 * u;
+
+  // "Click to start", gently pulsing, with the key hints next to it.
+  float pulse = ui::GetInterfaceSettings().reduce_motion()
+                    ? 1.0f
+                    : 0.72f + 0.28f * (0.5f + 0.5f * std::sin((float)ImGui::GetTime() * 3.2f));
+  float cta_size = std::round(body_size * 1.3f);
+  dl->AddText(bold, cta_size, ImVec2(x, y), ui::ToU32(kText, pulse), "Click to start");
+  float hint_x = card_max.x - pad;
+  auto keycap = [&](const char* key, const char* label) {
+    float lw = regular->CalcTextSizeA(body_size, FLT_MAX, 0, label).x;
+    float kw = bold->CalcTextSizeA(body_size * 0.85f, FLT_MAX, 0, key).x + 14 * u;
+    float kh = body_size * 1.35f;
+    float ky = y + (cta_size - kh) * 0.5f;
+    hint_x -= lw;
+    dl->AddText(regular, body_size, ImVec2(hint_x, y + (cta_size - body_size) * 0.5f),
+                ui::ToU32(kTextMuted), label);
+    hint_x -= 8 * u + kw;
+    dl->AddRectFilled(ImVec2(hint_x, ky), ImVec2(hint_x + kw, ky + kh), ui::ToU32(kWhite, 0.08f),
+                      5 * u);
+    dl->AddRect(ImVec2(hint_x, ky), ImVec2(hint_x + kw, ky + kh), ui::ToU32(kWhite, 0.12f), 5 * u);
+    dl->AddText(bold, body_size * 0.85f,
+                ImVec2(hint_x + 7 * u, ky + (kh - body_size * 0.85f) * 0.5f), ui::ToU32(kText), key);
+    hint_x -= 22 * u;
+  };
+  keycap("Esc", "Back");
+  y += cta_size + 14 * u;
+  dl->AddText(regular, body_size * 0.92f, ImVec2(x, y), ui::ToU32(kTextFaint), note_line.c_str());
+}
+
+void Scenario::DrawCountdown(float seconds_left, float total_seconds) {
+  using namespace ui::color;
+  ImDrawList* dl = ImGui::GetWindowDrawList();
+  const ScreenInfo& screen = app_.screen_info();
+  float u = std::max(0.6f, screen.height / 1080.0f);
+  ImVec2 c(screen.center.x, screen.center.y - 150 * u);
+  float r = 44 * u;
+  float frac = total_seconds > 0 ? std::clamp(seconds_left / total_seconds, 0.0f, 1.0f) : 0;
+  dl->AddCircleFilled(c, r + 10 * u, IM_COL32(0, 0, 0, 110), 64);
+  dl->AddCircle(c, r, ui::ToU32(kWhite, 0.12f), 64, 4 * u);
+  if (frac > 0) {
+    float a0 = -3.14159265f * 0.5f;
+    dl->PathArcTo(c, r, a0, a0 + frac * 2 * 3.14159265f, 64);
+    dl->PathStroke(ui::ToU32(kAccent), 4 * u);
+  }
+  std::string n = std::format("{}", (int)std::ceil(std::max(0.0f, seconds_left)));
+  ImFont* bold = app_.font_manager().display_font();
+  float size = std::round(46 * u);
+  ImVec2 ts = bold->CalcTextSizeA(size, FLT_MAX, 0, n.c_str());
+  dl->AddText(bold, size, ImVec2(std::round(c.x - ts.x * 0.5f), std::round(c.y - ts.y * 0.5f)),
+              ui::ToU32(kText), n.c_str());
+}
+
 void Scenario::HandleScenarioDone() {
   if (from_scenario_editor_) {
     PopSelf();
@@ -794,6 +963,9 @@ void Scenario::HandleScenarioDone() {
   }
 
   run_state_ = ScenarioRunState::DONE;
+  if (metronome_) {
+    metronome_->Stop();
+  }
   OnScenarioDone();
 
   std::shared_ptr<PlaylistRun> playlist_run = app_.playlist_manager().GetCurrentRun();
@@ -830,11 +1002,7 @@ void Scenario::HandleScenarioDone() {
 }
 
 ShotType::TypeCase Scenario::GetShotType() {
-  ShotType::TypeCase shot_type = def_.shot_type().type_case();
-  if (shot_type == ShotType::TYPE_NOT_SET) {
-    shot_type = GetDefaultShotType();
-  }
-  return shot_type;
+  return GetEffectiveShotType(def_);
 }
 
 void Scenario::UpdatePerfStats() {
@@ -894,8 +1062,127 @@ void Scenario::AddRemoveTargetEvent(u16 target_id) {
   }
 }
 
+std::optional<Scenario::AimTarget> Scenario::FindAimTarget(const glm::vec3& direction,
+                                                           const LookAtInfo& look_at,
+                                                           const std::vector<u16>* candidates) {
+  std::optional<std::vector<u16>> own_candidates;
+  if (candidates == nullptr) {
+    own_candidates = GetAimCandidateIds();
+    if (own_candidates) {
+      candidates = &*own_candidates;
+    }
+  }
+  const glm::vec3 origin = camera_.GetPosition();
+  std::optional<AimTarget> closest;
+  float closest_size = 0;
+  auto consider = [&](Target& target) {
+    if (!target.CanHit()) {
+      return;
+    }
+    std::optional<glm::vec2> offset =
+        GetShotOffset(origin, direction, look_at.right, look_at.up, GetAimShape(target));
+    if (offset && (!closest || glm::length(*offset) < closest_size)) {
+      closest = AimTarget{&target, *offset};
+      closest_size = glm::length(*offset);
+    }
+  };
+  if (candidates != nullptr) {
+    for (u16 id : *candidates) {
+      if (Target* target = target_manager_.GetMutableTarget(id)) {
+        consider(*target);
+      }
+    }
+  } else {
+    for (Target& target : target_manager_.GetMutableTargets()) {
+      consider(target);
+    }
+  }
+  return closest;
+}
+
+void Scenario::RecordShot(const glm::vec3& direction,
+                          std::optional<u16> hit_target_id,
+                          bool hit_head,
+                          const std::vector<u16>* candidates) {
+  if (!replay_) {
+    return;
+  }
+  std::optional<glm::vec2> offset;
+  if (hit_target_id) {
+    if (Target* target = target_manager_.GetMutableTarget(*hit_target_id)) {
+      bool head = hit_head && target->head_radius > 0;
+      offset = GetShotOffset(camera_.GetPosition(),
+                             direction,
+                             look_at_.right,
+                             look_at_.up,
+                             head ? GetHeadAimShape(*target) : GetAimShape(*target));
+    }
+  } else if (std::optional<AimTarget> aim = FindAimTarget(direction, look_at_, candidates)) {
+    offset = aim->offset;
+  }
+  replay_->AddShot(timer_.GetElapsedMicros(), hit_target_id.has_value(), offset);
+}
+
+void Scenario::RecordTrackingFrame(i64 replay_frame_number) {
+  if (!replay_ || !replay_->records_tracking()) {
+    return;
+  }
+  LookAtInfo look_at = camera_.GetLookAt();
+  ReplayTrackingFrame frame;
+  if (std::optional<AimTarget> aim = FindAimTarget(look_at.front, look_at, nullptr)) {
+    frame.valid = true;
+    frame.target_id = aim->target->id;
+    frame.offset = aim->offset;
+    frame.target_angles = camera_.GetPitchYawLookingAt(aim->target->position);
+  }
+  replay_->SetTrackingFrame(replay_frame_number, frame);
+}
+
+void Scenario::RecordKill(u16 target_id) {
+  if (replay_) {
+    replay_->AddKill(timer_.GetElapsedMicros(), target_id);
+  }
+}
+
+namespace {
+
+// Input timestamps older than this are not trusted for scheduling sounds.
+constexpr u64 kMaxInputAgeNs = 50'000'000;
+
+u64 RecentInputTimeOrZero(u64 input_time_ns) {
+  u64 now_ns = SDL_GetTicksNS();
+  if (input_time_ns == 0 || input_time_ns > now_ns || now_ns - input_time_ns > kMaxInputAgeNs) {
+    return 0;
+  }
+  return input_time_ns;
+}
+
+}  // namespace
+
+u64 Scenario::GetHoldStartTimeNs() const {
+  return RecentInputTimeOrZero(fire_down_time_ns_);
+}
+
 void Scenario::PlaySound(SoundType type) {
-  app_.sound_manager().PlayLoadedSound(settings_.sounds(), type);
+  if (is_preview()) {
+    return;
+  }
+  {
+    // Hit feedback and the kill count follow the sounds, which every scenario type plays.
+    double now = timer_.GetElapsedSeconds();
+    if (type == SoundType::CLICK_KILL || type == SoundType::TRACKING_KILL) {
+      ++hud_kills_;
+      last_hit_seconds_ = now;
+      last_hit_kill_ = true;
+    } else if (type == SoundType::CLICK_HIT && !(last_hit_kill_ && last_hit_seconds_ == now)) {
+      last_hit_seconds_ = now;
+      last_hit_kill_ = false;
+    }
+  }
+  // A sound caused by this frame's click is heard relative to the click itself, not to when the
+  // frame got around to it, so every shot sounds with the same delay.
+  u64 time_ns = update_data_.has_click ? RecentInputTimeOrZero(update_data_.click_time_ns) : 0;
+  app_.sound_manager().PlayLoadedSound(settings_.sounds(), type, 1.0f, time_ns);
   if (replay_) {
     replay_->PlaySound(timer_.GetElapsedMicros(), type);
   }
@@ -963,6 +1250,159 @@ Target Scenario::GetTargetTemplate(const TargetProfile& profile) {
   }
   target.health_regen_rate = def_.shot_type().health_regen_rate();
   return target;
+}
+
+void Scenario::RunDueDelayedTasks() {
+  for (auto& task : delayed_tasks_) {
+    if (task.fn.has_value() && task.run_time_seconds < timer_.GetElapsedSeconds()) {
+      std::function<void()> fn = std::move(*task.fn);
+      task.fn = {};
+      fn();
+    }
+  }
+}
+
+namespace {
+
+// How long the preview bot takes to react to a new target before moving.
+constexpr double kPreviewReactionSeconds = 0.12;
+// How fast the preview bot closes in on its target (per second, exponential).
+constexpr float kPreviewFlickRate = 11;
+constexpr float kPreviewTrackRate = 14;
+// It fires when this close to the target's centre (in target sizes), at most this often.
+constexpr float kPreviewFireOffset = 0.6f;
+constexpr double kPreviewShotInterval = 0.2;
+// Previews simulate in steps this long (the run clock counts whole milliseconds), catching up
+// on at most this much real time per frame.
+constexpr double kPreviewStepSeconds = 0.001;
+constexpr double kPreviewMaxFrameSeconds = 0.1;
+
+}  // namespace
+
+void Scenario::RefreshPreviewLook() {
+  settings_ = app_.settings_manager().PeekSettingsForScenario(scenario_name_);
+  theme_ = app_.settings_manager().GetTheme(settings_.theme_name());
+}
+
+void Scenario::StartPreview() {
+  if (preview_started_) {
+    return;
+  }
+  preview_started_ = true;
+  run_state_ = ScenarioRunState::RUNNING;
+  timer_.StartLoop();
+  timer_.StartManualRun();
+  look_at_ = camera_.GetLookAt();
+  Initialize();
+  initialized_ = true;
+  preview_wall_clock_.Start();
+}
+
+void Scenario::PreviewAdvance(double seconds) {
+  StartPreview();
+  double remaining = seconds;
+  while (remaining >= kPreviewStepSeconds) {
+    float duration = GetDurationSeconds();
+    if (duration > 0 && timer_.GetElapsedSeconds() >= duration) {
+      return;
+    }
+    remaining -= kPreviewStepSeconds;
+    timer_.AdvanceManualRun(static_cast<float>(kPreviewStepSeconds));
+    timer_.OnStartFrame();
+    update_data_ = {};
+    double now = timer_.GetElapsedSeconds();
+    look_at_ = camera_.GetLookAt();
+    PreviewAim(now, kPreviewStepSeconds);
+    look_at_ = camera_.GetLookAt();
+    RunDueDelayedTasks();
+    UpdateState(&update_data_);
+  }
+}
+
+bool Scenario::PreviewTick() {
+  StartPreview();
+  // The UI draws at most ~100 times a second (and far less when idle), while a real run updates
+  // thousands of times a second. Simulating in small fixed steps of the run's own clock keeps
+  // target movement, collisions, spawns and timers the same as when playing it.
+  double wall_seconds = std::chrono::duration<double>(preview_wall_clock_.GetElapsed()).count();
+  preview_unsimulated_seconds_ +=
+      std::clamp(wall_seconds - preview_last_wall_seconds_, 0.0, kPreviewMaxFrameSeconds);
+  preview_last_wall_seconds_ = wall_seconds;
+
+  while (preview_unsimulated_seconds_ >= kPreviewStepSeconds) {
+    // With no duration it runs until the caller starts it over.
+    float duration = GetDurationSeconds();
+    if (duration > 0 && timer_.GetElapsedSeconds() >= duration) {
+      return false;
+    }
+    preview_unsimulated_seconds_ -= kPreviewStepSeconds;
+    timer_.AdvanceManualRun(static_cast<float>(kPreviewStepSeconds));
+    timer_.OnStartFrame();
+    update_data_ = {};
+    double now = timer_.GetElapsedSeconds();
+    look_at_ = camera_.GetLookAt();
+    PreviewAim(now, kPreviewStepSeconds);
+    look_at_ = camera_.GetLookAt();
+    RunDueDelayedTasks();
+    UpdateState(&update_data_);
+  }
+  float duration = GetDurationSeconds();
+  return duration <= 0 || timer_.GetElapsedSeconds() < duration;
+}
+
+void Scenario::PreviewAim(double now, double dt) {
+  ShotType::TypeCase shot_type = GetShotType();
+  const bool tracking = IsTrackingShotType(shot_type);
+  const bool poke = shot_type == ShotType::kPoke || shot_type == ShotType::kPokeInstant;
+  update_data_.is_click_held = tracking;
+
+  Target* target =
+      preview_target_id_ ? target_manager_.GetMutableTarget(*preview_target_id_) : nullptr;
+  if (target == nullptr || !target->CanHit()) {
+    // The next target: the one nearest the crosshair, or any if none is in front.
+    target = nullptr;
+    if (std::optional<AimTarget> aim = FindAimTarget(look_at_.front, look_at_, nullptr)) {
+      target = aim->target;
+    } else {
+      std::optional<std::vector<u16>> candidates = GetAimCandidateIds();
+      for (Target& t : target_manager_.GetMutableTargets()) {
+        bool allowed = !candidates || std::find(candidates->begin(), candidates->end(), t.id) !=
+                                          candidates->end();
+        if (allowed && t.CanHit()) {
+          target = &t;
+          break;
+        }
+      }
+    }
+    preview_target_id_ = target ? std::optional<u16>(target->id) : std::nullopt;
+    preview_target_since_ = now;
+  }
+  if (target == nullptr) {
+    return;
+  }
+
+  if (tracking || now - preview_target_since_ >= kPreviewReactionSeconds) {
+    PitchYaw goal = camera_.GetPitchYawLookingAt(target->position);
+    float rate = tracking ? kPreviewTrackRate : kPreviewFlickRate;
+    float f = 1 - std::exp(-rate * static_cast<float>(dt));
+    float yaw_step = std::remainder(goal.yaw - camera_.GetYaw(), 2 * static_cast<float>(M_PI));
+    float pitch_step = goal.pitch - camera_.GetPitch();
+    camera_.UpdatePitchYaw({camera_.GetPitch() + pitch_step * f, camera_.GetYaw() + yaw_step * f});
+    look_at_ = camera_.GetLookAt();
+  }
+  if (tracking || poke) {
+    return;
+  }
+  std::optional<glm::vec2> offset = GetShotOffset(
+      camera_.GetPosition(), look_at_.front, look_at_.right, look_at_.up, GetAimShape(*target));
+  // Like a player, it waits out the scenario's own fire rate limit.
+  double shot_interval =
+      std::max<double>(kPreviewShotInterval, def_.shot_type().click_rate_seconds());
+  if (offset && glm::length(*offset) < kPreviewFireOffset &&
+      now - preview_last_shot_ >= shot_interval) {
+    update_data_.has_click = true;
+    preview_last_shot_ = now;
+  }
 }
 
 void Scenario::RunAfterSeconds(float delay_seconds, std::function<void()>&& fn) {

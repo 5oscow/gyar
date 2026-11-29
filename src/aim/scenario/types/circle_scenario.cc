@@ -51,10 +51,6 @@ class CircleScenario : public BaseScenario {
   }
 
  protected:
-  ShotType::TypeCase GetDefaultShotType() override {
-    return ShotType::kTrackingInvincible;
-  }
-
   void FillInNewTarget(Target* target) override {
     // This should only be called once during initialize.
     target->wall_position = initial_position_;

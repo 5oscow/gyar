@@ -334,6 +334,10 @@ void ApplyDynamicSuffixOverrides(const NameInfo& name_info, ScenarioDef* def) {
   }
   if (name_info.duration) {
     def->set_duration_seconds(*name_info.duration);
+    if (def->has_kovaaks_def()) {
+      // An imported scenario runs for its own length.
+      def->mutable_kovaaks_def()->set_duration_seconds(*name_info.duration);
+    }
   }
   if (name_info.fov) {
     def->mutable_room()->set_horizontal_fov(*name_info.fov);

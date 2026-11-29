@@ -291,10 +291,6 @@ class AngleStrafeScenario : public BaseScenario {
   }
 
  protected:
-  ShotType::TypeCase GetDefaultShotType() override {
-    return ShotType::kTrackingInvincible;
-  }
-
   void FillInNewTarget(Target* target) override {
     glm::vec3 pos(0, 0, 0);
     if (target_placer_) {

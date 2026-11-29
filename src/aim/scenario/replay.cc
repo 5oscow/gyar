@@ -44,6 +44,11 @@ ReplayRecorder::ReplayRecorder(const std::string& scenario_name,
   replay_->target_metadata.reserve(500);
 
   replay_->scores.reserve(130 * kRecordScoresPerSecond);
+  replay_->shots.reserve(1000);
+  if (IsTrackingShotType(shot_type)) {
+    replay_->tracking.resize(max_replay_frame_number);
+  }
+  replay_->kills.reserve(500);
 }
 
 void ReplayRecorder::FillInMissingPitchYaws() {
@@ -127,6 +132,26 @@ void ReplayRecorder::AddScore(float score) {
   replay_->scores.push_back(score);
 }
 
+void ReplayRecorder::AddShot(i64 now_micros, bool is_hit, std::optional<glm::vec2> offset) {
+  ReplayShot& shot = replay_->shots.emplace_back();
+  shot.time_micros = now_micros;
+  shot.is_hit = is_hit;
+  if (offset) {
+    shot.has_offset = true;
+    shot.offset = *offset;
+  }
+}
+
+void ReplayRecorder::SetTrackingFrame(i64 frame_number, const ReplayTrackingFrame& frame) {
+  if (frame_number >= 0 && frame_number < (i64)replay_->tracking.size()) {
+    replay_->tracking[frame_number] = frame;
+  }
+}
+
+void ReplayRecorder::AddKill(i64 now_micros, u16 target_id) {
+  replay_->kills.push_back({static_cast<u32>(now_micros), target_id});
+}
+
 ReplayEvent& ReplayRecorder::AddEvent(i64 now_micros, ReplayEventType type) {
   replay_->events.push_back({});
   ReplayEvent& event = replay_->events.back();
@@ -185,6 +210,9 @@ float Replay::GetApproximateSizeMb() const {
   size_bytes += events.size() * sizeof(ReplayEvent);
   size_bytes += scores.size() * sizeof(float);
   size_bytes += camera_positions.size() * sizeof(float) * 3;
+  size_bytes += shots.size() * sizeof(ReplayShot);
+  size_bytes += kills.size() * sizeof(ReplayKill);
+  size_bytes += tracking.size() * sizeof(ReplayTrackingFrame);
 
   return size_bytes / 1000000.0f;
 }

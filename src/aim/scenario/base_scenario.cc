@@ -12,7 +12,6 @@
 
 namespace aim {
 namespace {
-constexpr const float kPokeBallKillTimeSeconds = 0.1;
 
 float GetPartialHitValue(const Target& target) {
   return 1 - target.GetHealthPercent();
@@ -164,12 +163,6 @@ void BaseScenario::HandleProximityTrackingHits(UpdateStateData* data) {
     return;
   }
 
-  if (!proximity_tracking_sound_) {
-    proximity_tracking_sound_ =
-        std::make_unique<ProximityTrackingSound>(settings_.sounds(),
-                                                 settings_.proximity_min_shots_per_second(),
-                                                 settings_.proximity_max_shots_per_second());
-  }
   std::optional<float> normalized_distance_from_center;
   const auto& targets = target_manager_.GetTargets();
   if (targets.size() > 0) {
@@ -203,16 +196,28 @@ void BaseScenario::HandleProximityTrackingHits(UpdateStateData* data) {
     }
   }
 
-  proximity_tracking_sound_->DoTick(
-      timer_.GetElapsedMicros(), normalized_distance_from_center, replay_.get());
+  if (!proximity_tracking_sound_ && !is_preview()) {
+    proximity_tracking_sound_ =
+        std::make_unique<ProximityTrackingSound>(settings_.sounds(),
+                                                 settings_.proximity_min_shots_per_second(),
+                                                 settings_.proximity_max_shots_per_second(),
+                                                 normalized_distance_from_center,
+                                                 GetHoldStartTimeNs());
+  }
+  if (proximity_tracking_sound_) {
+    proximity_tracking_sound_->DoTick(
+        timer_.GetElapsedMicros(), normalized_distance_from_center, replay_.get());
+  }
 }
 
 void BaseScenario::HandleTrackingHits(UpdateStateData* data) {
   if (data->is_click_held) {
     auto maybe_hit_target_id = target_manager_.GetNearestHitTarget(camera_, look_at_.front);
-    if (!tracking_sound_) {
+    if (!tracking_sound_ && !is_preview()) {
       tracking_sound_ = std::make_unique<TrackingSound>(settings_.sounds(),
-                                                        settings_.tracking_shots_per_second());
+                                                        settings_.tracking_shots_per_second(),
+                                                        maybe_hit_target_id.has_value(),
+                                                        GetHoldStartTimeNs());
     }
     stats_.shot_stopwatch.Start();
     if (maybe_hit_target_id.has_value()) {
@@ -248,13 +253,16 @@ void BaseScenario::HandleTrackingHits(UpdateStateData* data) {
               PlaySound(SoundType::TRACKING_KILL);
               target.kill_sound_played = true;
             }
+            RecordKill(target.id);
             AddNewTarget(target.id);
           }
         }
       }
     }
-    tracking_sound_->DoTick(
-        timer_.GetElapsedMicros(), maybe_hit_target_id.has_value(), replay_.get());
+    if (tracking_sound_) {
+      tracking_sound_->DoTick(
+          timer_.GetElapsedMicros(), maybe_hit_target_id.has_value(), replay_.get());
+    }
   } else {
     TrackingHoldDone();
   }
@@ -275,6 +283,7 @@ void BaseScenario::HandleTrackingHits(UpdateStateData* data) {
         if (remaining_health_seconds <= remove_if_below_health_seconds) {
           stats_.num_hits += GetPartialHitValue(target);
           stats_.num_kills++;
+          RecordKill(target.id);
           AddNewTarget(target.id);
         }
       }
@@ -340,6 +349,8 @@ void BaseScenario::HandlePokeInstantHits(UpdateStateData* data) {
     data->force_render = true;
 
     auto hit_target_id = *maybe_hit_target_id;
+    RecordShot(look_at_.front, hit_target_id);
+    RecordKill(hit_target_id);
     AddNewTarget(hit_target_id);
 
     if (replay_) {
@@ -382,6 +393,8 @@ void BaseScenario::HandlePokeHits(UpdateStateData* data) {
     data->force_render = true;
 
     auto hit_target_id = *maybe_hit_target_id;
+    RecordShot(look_at_.front, hit_target_id);
+    RecordKill(hit_target_id);
     AddNewTarget(hit_target_id);
 
     if (replay_) {
@@ -430,6 +443,7 @@ void BaseScenario::HandleClickHits(UpdateStateData* data) {
   if (replay_) {
     replay_->AddMouseClick(timer_.GetElapsedMicros(), maybe_hit_target_id.has_value());
   }
+  RecordShot(look_at_.front, maybe_hit_target_id);
 
   bool is_hit = maybe_hit_target_id.has_value();
   if (!is_hit) {
@@ -505,6 +519,7 @@ void BaseScenario::HandleClickHits(UpdateStateData* data) {
     stats_.num_kills++;
     data->force_render = true;
     auto hit_target_id = *maybe_hit_target_id;
+    RecordKill(hit_target_id);
     AddNewTarget(hit_target_id);
     PlaySound(SoundType::CLICK_KILL);
   } else {

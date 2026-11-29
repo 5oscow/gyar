@@ -26,6 +26,14 @@ class ScenarioTimer {
     run_stopwatch_.Start();
   }
 
+  // For a run whose clock is moved forward by hand (previews) instead of running by itself.
+  void StartManualRun() {
+    has_started_run_ = true;
+  }
+  void AdvanceManualRun(float seconds) {
+    run_stopwatch_.AddElapsedSeconds(seconds);
+  }
+
   float GetElapsedSeconds() {
     return run_stopwatch_.GetElapsedSeconds();
   }

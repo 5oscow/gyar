@@ -32,6 +32,8 @@ std::unique_ptr<Scenario> CreateScenario(const CreateScenarioParams& unevaluated
       return CreateStrafeScenario(params);
     case ScenarioDef::kBounceDef:
       return CreateBounceScenario(params);
+    case ScenarioDef::kKovaaksDef:
+      return CreateKovaaksScenario(params);
     default:
       break;
   }

@@ -253,7 +253,14 @@ class ReplayView {
           break;
         case ReplayEventType::PLAY_SOUND:
           if (sound_settings.has_value()) {
-            app_.sound_manager().PlayLoadedSound(*sound_settings, event.data.play_sound.sound);
+            // Keep the recorded spacing between sounds instead of snapping them to frames.
+            i64 late_micros = (i64)now_micros - (i64)event.time_micros;
+            u64 now_ns = SDL_GetTicksNS();
+            u64 time_ns = late_micros >= 0 && late_micros < 50000 && now_ns > (u64)late_micros * 1000
+                              ? now_ns - (u64)late_micros * 1000
+                              : 0;
+            app_.sound_manager().PlayLoadedSound(
+                *sound_settings, event.data.play_sound.sound, 1.0f, time_ns);
           }
           break;
         case ReplayEventType::MOUSE_CLICK:
@@ -334,11 +341,13 @@ class ReplayViewerScreen : public Screen {
         timer_(replay->replay_fps),
         replay_view_(std::make_unique<ReplayView>(replay, *app)) {
     float approximate_mb = replay->GetApproximateSizeMb();
-    settings_ = app->settings_manager().GetCurrentSettingsForScenario(replay->scenario_name);
-    crosshair_ = app->settings_manager().GetCurrentCrosshair();
-    theme_ = app->settings_manager().GetCurrentTheme();
+    settings_ = app->settings_manager().PeekSettingsForScenario(replay->scenario_name);
+    // The sounds of this scenario's settings may not be the ones loaded for the last run.
+    app->sound_manager().LoadSounds(settings_);
+    crosshair_ = app->settings_manager().GetCrosshair(settings_.current_crosshair_name());
+    theme_ = app->settings_manager().GetTheme(settings_.theme_name());
 
-    projection_ = GetPerspectiveTransformation(app_.screen_info(), replay->room.horizontal_fov());
+    projection_ = GetPerspectiveTransformation(app_.screen_info(), replay->room);
     std::optional<int> existing_playback_speed = app->local_store().GetInt(kPlaybackSpeedKey);
     if (existing_playback_speed) {
       playback_speed_ = static_cast<PlaybackSpeed>(*existing_playback_speed);
@@ -530,7 +539,7 @@ class ReplayViewerScreen : public Screen {
     ImGui::End();
 
     LookAtInfo look_at = replay_view_->camera.GetLookAt();
-    projection_ = GetPerspectiveTransformation(app_.screen_info(), replay.room.horizontal_fov());
+    projection_ = GetPerspectiveTransformation(app_.screen_info(), replay.room);
     app_.renderer().RenderScenario(projection_,
                                    replay.room,
                                    replay.shot_type,

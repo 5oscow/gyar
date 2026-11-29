@@ -36,10 +36,6 @@ class WallArcScenario : public BaseScenario {
   }
 
  protected:
-  ShotType::TypeCase GetDefaultShotType() override {
-    return ShotType::kTrackingInvincible;
-  }
-
   void FillInNewTarget(Target* target) override {
     target->wall_position = wall_start_;
   }
