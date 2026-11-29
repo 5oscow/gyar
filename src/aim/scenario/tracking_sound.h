@@ -1,6 +1,10 @@
 #pragma once
 
-#include "aim/common/times.h"
+#include <optional>
+
+#include "SDL3/SDL_timer.h"
+#include "aim/audio/audio_engine.h"
+#include "aim/audio/sound_manager.h"
 #include "aim/common/util.h"
 #include "aim/core/application.h"
 #include "aim/scenario/replay.h"
@@ -13,101 +17,124 @@ constexpr const float kDefaultHitSoundsPerSecond = 9;
 constexpr const float kDefaultSlowHitSoundsPerSecond = 5;
 constexpr const float kDefaultFastHitSoundsPerSecond = 15;
 
-class TrackingSound {
+// Owns a cadence on the audio engine: a stream of ticks generated on the audio thread on an exact
+// sample grid, so the spacing between ticks is exactly what was asked for no matter what the game
+// loop is doing. Stops when destroyed.
+class CadencePlayer {
  public:
-  TrackingSound(SoundSettings settings, float hits_per_second)
-      : settings_(settings),
-        invoker_(TimedInvokerParams::TimesPerSecond(
-                     FirstGreaterThanZero(hits_per_second, kDefaultHitSoundsPerSecond)),
-                 [] {}) {
-    stopwatch_.Start();
-  }
-
-  void DoTick(i64 now_micros, bool is_hitting, ReplayRecorder* replay) {
-    is_hitting_ = is_hitting;
-    bool invoked = invoker_.MaybeInvoke(stopwatch_.GetElapsedMicros());
-    if (invoked) {
-      SoundType type = is_hitting ? SoundType::TRACKING_HIT : SoundType::TRACKING_MISS;
-      static const bool soundlog = getenv("AIM_SOUNDLOG") != nullptr;
-      if (soundlog) {
-        FILE* f = fopen("/tmp/aim_soundlog.txt", "a");
-        if (f != nullptr) {
-          fprintf(f, "%lld %s\n", (long long)now_micros, type == SoundType::TRACKING_HIT ? "HIT" : "MISS");
-          fclose(f);
-        }
-      }
-      app_.sound_manager().PlayLoadedSound(settings_, type);
-      if (replay != nullptr) {
-        replay->PlaySound(now_micros, type);
-      }
+  CadencePlayer(const CadenceParams& params, u64 start_ns, float initial_distance)
+      : engine_(GetUiApp().sound_manager().engine()) {
+    if (engine_ != nullptr) {
+      id_ = engine_->StartCadence(params, start_ns == 0 ? SDL_GetTicksNS() : start_ns);
+      engine_->SetCadenceState(id_, initial_distance);
     }
   }
 
- private:
-  Application& app_ = GetUiApp();
-  SoundSettings settings_;
-  Stopwatch stopwatch_;
-  TimedInvoker invoker_;
-  bool is_hitting_ = false;
-};
-
-class ProximityTrackingSound {
- public:
-  ProximityTrackingSound(SoundSettings settings,
-                         float slow_hits_per_second,
-                         float fast_hits_per_second)
-      : settings_(settings),
-        slow_interval_micros_(TimesPerSecondToIntervalMicros(
-            FirstGreaterThanZero(slow_hits_per_second, kDefaultSlowHitSoundsPerSecond))),
-        fast_interval_micros_(TimesPerSecondToIntervalMicros(
-            FirstGreaterThanZero(fast_hits_per_second, kDefaultFastHitSoundsPerSecond))) {
-    stopwatch_.Start();
+  ~CadencePlayer() {
+    if (engine_ != nullptr) {
+      engine_->StopCadence(id_, SDL_GetTicksNS());
+    }
   }
 
-  // Optional value from 0 to 1. 0 should play at fast rate. 1 at slow rate.
-  // If not hitting, should play shoot sound at slow rate.
-  void DoTick(float replay_now_micros,
-              std::optional<float> normalized_distance_from_center,
-              ReplayRecorder* replay) {
-    i64 now_micros = stopwatch_.GetElapsedMicros();
-    i64 time_since_last_invoke_micros = now_micros - last_play_time_micros_;
+  CadencePlayer(const CadencePlayer&) = delete;
+  CadencePlayer& operator=(const CadencePlayer&) = delete;
 
-    if (last_play_time_micros_ < 0) {
-      // Play initial sound.
-      last_play_time_micros_ = now_micros;
-      PlaySound(normalized_distance_from_center.has_value(), replay_now_micros, replay);
+  // distance: 0 = center of the target, 1 = edge, negative = off target.
+  void SetState(float distance) {
+    if (engine_ != nullptr) {
+      engine_->SetCadenceState(id_, distance);
+    }
+  }
+
+  // Records the ticks the audio thread played into the replay at the times they were due.
+  void RecordTicks(i64 replay_now_micros, SoundType hit, SoundType miss, ReplayRecorder* replay) {
+    if (engine_ == nullptr) {
       return;
     }
-
-    // How far between fast -> slow. 0 = fast, 0.5 = middle, 1= slow
-    float multiplier = std::clamp(normalized_distance_from_center.value_or(1.0f), 0.0f, 1.0f);
-    i64 interval_range = std::abs(slow_interval_micros_ - fast_interval_micros_) * multiplier;
-
-    i64 desired_interval = fast_interval_micros_ + interval_range;
-
-    if (time_since_last_invoke_micros >= desired_interval) {
-      last_play_time_micros_ = now_micros;
-      PlaySound(normalized_distance_from_center.has_value(), replay_now_micros, replay);
+    u64 now_ns = SDL_GetTicksNS();
+    CadenceTick tick;
+    while (engine_->PopCadenceTick(id_, &tick)) {
+      GetUiApp().sound_manager().CountCadenceTick(tick.hit ? hit : miss);
+      if (replay == nullptr) {
+        continue;
+      }
+      i64 ago_micros = tick.time_ns < now_ns ? (i64)((now_ns - tick.time_ns) / 1000) : 0;
+      replay->PlaySound(std::max<i64>(replay_now_micros - ago_micros, 0), tick.hit ? hit : miss);
     }
   }
 
  private:
-  void PlaySound(bool is_hitting, i64 replay_now_micros, ReplayRecorder* replay) {
-    SoundType type = is_hitting ? SoundType::TRACKING_HIT : SoundType::TRACKING_MISS;
-    app_.sound_manager().PlayLoadedSound(settings_, type);
-    if (replay != nullptr) {
-      replay->PlaySound(replay_now_micros, type);
-    }
+  AudioEngine* engine_ = nullptr;
+  u32 id_ = 0;
+};
+
+inline CadenceParams MakeTrackingCadenceParams(const SoundSettings& settings,
+                                               double fast_interval_seconds,
+                                               double slow_interval_seconds) {
+  SoundManager& sounds = GetUiApp().sound_manager();
+  CadenceParams params;
+  params.hit = sounds.GetCadenceSound(settings.tracking_hit());
+  params.miss = sounds.GetCadenceSound(settings.tracking_miss());
+  params.fast_interval_seconds = fast_interval_seconds;
+  params.slow_interval_seconds = slow_interval_seconds;
+  return params;
+}
+
+// Plays the tracking hit or miss sound at a fixed rate while the fire button is held.
+class TrackingSound {
+ public:
+  TrackingSound(const SoundSettings& settings,
+                float hits_per_second,
+                bool is_hitting,
+                u64 start_ns = 0)
+      : player_(MakeTrackingCadenceParams(
+                    settings,
+                    1.0 / FirstGreaterThanZero(hits_per_second, kDefaultHitSoundsPerSecond),
+                    1.0 / FirstGreaterThanZero(hits_per_second, kDefaultHitSoundsPerSecond)),
+                start_ns,
+                is_hitting ? 0.0f : -1.0f) {}
+
+  void DoTick(i64 replay_now_micros, bool is_hitting, ReplayRecorder* replay) {
+    player_.SetState(is_hitting ? 0.0f : -1.0f);
+    player_.RecordTicks(replay_now_micros, SoundType::TRACKING_HIT, SoundType::TRACKING_MISS, replay);
   }
 
-  Application& app_ = GetUiApp();
-  SoundSettings settings_;
-  Stopwatch stopwatch_;
+ private:
+  CadencePlayer player_;
+};
 
-  i64 slow_interval_micros_;
-  i64 fast_interval_micros_;
+// Plays the tracking sound faster the closer the aim is to the center of the target.
+class ProximityTrackingSound {
+ public:
+  ProximityTrackingSound(const SoundSettings& settings,
+                         float slow_hits_per_second,
+                         float fast_hits_per_second,
+                         std::optional<float> normalized_distance_from_center,
+                         u64 start_ns = 0)
+      : player_(MakeTrackingCadenceParams(
+                    settings,
+                    1.0 / FirstGreaterThanZero(fast_hits_per_second, kDefaultFastHitSoundsPerSecond),
+                    1.0 / FirstGreaterThanZero(slow_hits_per_second, kDefaultSlowHitSoundsPerSecond)),
+                start_ns,
+                ToDistance(normalized_distance_from_center)) {}
 
-  i64 last_play_time_micros_ = -1;
+  // Value from 0 to 1 when on the target. 0 plays at the fast rate, 1 at the slow rate. Off the
+  // target the miss sound plays at the slow rate.
+  void DoTick(i64 replay_now_micros,
+              std::optional<float> normalized_distance_from_center,
+              ReplayRecorder* replay) {
+    player_.SetState(ToDistance(normalized_distance_from_center));
+    player_.RecordTicks(replay_now_micros, SoundType::TRACKING_HIT, SoundType::TRACKING_MISS, replay);
+  }
+
+ private:
+  static float ToDistance(std::optional<float> normalized_distance_from_center) {
+    return normalized_distance_from_center.has_value()
+               ? std::clamp(*normalized_distance_from_center, 0.0f, 1.0f)
+               : -1.0f;
+  }
+
+  CadencePlayer player_;
 };
 
 }  // namespace aim

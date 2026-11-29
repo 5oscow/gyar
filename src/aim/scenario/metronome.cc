@@ -1,22 +1,42 @@
 #include "metronome.h"
 
+#include "SDL3/SDL_timer.h"
+#include "aim/audio/sound_manager.h"
 #include "aim/core/application.h"
 
 namespace aim {
 
 Metronome::Metronome(float target_bpm, const SoundItem& sound, Application* app) {
-  if (target_bpm > 0) {
-    float seconds_per_target = 60 / target_bpm;
-    TimedInvokerParams metronome_params;
-    metronome_params.interval_micros = seconds_per_target * 1000000;
-    maybe_invoker_ =
-        TimedInvoker(metronome_params, [=] { app->sound_manager().PlayLoadedSound(sound); });
+  if (target_bpm <= 0) {
+    return;
   }
+  engine_ = app->sound_manager().engine();
+  CadenceSound beat = app->sound_manager().GetCadenceSound(sound);
+  if (engine_ == nullptr || beat.clip == nullptr) {
+    return;
+  }
+  params_.hit = beat;
+  params_.miss = beat;
+  params_.fast_interval_seconds = 60.0 / target_bpm;
+  params_.slow_interval_seconds = params_.fast_interval_seconds;
+  enabled_ = true;
 }
 
-void Metronome::DoTick(i64 time_micros) {
-  if (maybe_invoker_) {
-    maybe_invoker_->MaybeInvoke(time_micros);
+Metronome::~Metronome() {
+  Stop();
+}
+
+void Metronome::DoTick() {
+  if (!enabled_ || cadence_id_ != 0) {
+    return;
+  }
+  cadence_id_ = engine_->StartCadence(params_, SDL_GetTicksNS());
+}
+
+void Metronome::Stop() {
+  if (cadence_id_ != 0) {
+    engine_->StopCadence(cadence_id_, SDL_GetTicksNS());
+    cadence_id_ = 0;
   }
 }
 
