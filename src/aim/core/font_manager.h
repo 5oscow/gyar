@@ -87,7 +87,7 @@ class FontManager {
     return ScopedFont(medium_bold_font_);
   }
 
-  // Semi bold, for navigation, headings and emphasis.
+  // Emphasis weight (Chakra Petch Bold), for navigation, headings and emphasis.
   ScopedFont UseSemiBold() {
     return ScopedFont(semibold_font_);
   }
@@ -104,7 +104,7 @@ class FontManager {
   ImFont* semibold_font() {
     return semibold_font_;
   }
-  // The display face (Chakra Petch): titles, captions, big numbers and the HUD.
+  // Chakra Petch SemiBold for titles, captions, big numbers and the HUD.
   ScopedFont UseDisplay(float size) {
     return ScopedFont(display_font_, size);
   }
