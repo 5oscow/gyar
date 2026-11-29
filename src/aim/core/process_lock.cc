@@ -29,7 +29,7 @@ class ProcessLockImpl : public ProcessLock {
  public:
   ProcessLockImpl() : pid_(GetPid()) {
     FileSystem fs;
-    lock_file_path_ = fs.GetUserDataPath("aimforge_pid_lock.txt");
+    lock_file_path_ = fs.GetUserDataPath("gyar_pid_lock.txt");
   }
 
   // Returns an existing process that holds the lock or empty if this process has succesfully
@@ -66,9 +66,9 @@ class ProcessLockImpl : public ProcessLock {
       return {};
     }
 
-    // Check if the pid is a valid FpsAimForge process.
+    // Check if the pid is a valid gyar process.
     std::string process_name = GetProcessNameFromPid(existing_pid);
-    if (process_name == "FpsAimForge.exe" || process_name == "FpsAimForge") {
+    if (process_name == "gyar.exe" || process_name == "gyar") {
       return existing_pid;
     }
 

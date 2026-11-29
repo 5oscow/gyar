@@ -1,3 +1,5 @@
+<img src="src/resources/images/logo_large.png" alt="gyar logo" width="160">
+
 # gyar — get your aim right
 
 gyar is an open source aim trainer focused on fast, honest practice and self improvement.
@@ -11,7 +13,7 @@ Since the fork, gyar adds among other things:
 * Frame pacing, present timing and time-based motion blur.
 * Run analysis, insights and benchmark screens.
 
-The code, build targets and data folders still use the FpsAimForge name for now.
+Coming from FpsAimForge? The first time gyar runs it copies your FpsAimForge user folder (settings, stats, scenarios) into a new gyar folder and leaves the old one untouched. FpsAimForge crosshair codes (`FAF1-...`) still import.
 
 Major goals:
 * Creating and editing scenarios is actually simple.
@@ -38,18 +40,18 @@ Scenarios and playlists are distributed in "bundles" which are namespaced collec
 This allows sharing these bundles without naming collisions. The files are placed within the bundles folder in the user folder which can be opened from the settings page.
 
 # Technical Overview
-FpsAimForge is a c++ app built on top of SDL3 (and the GPU api) and ImGui. Stats and settings are tracked using sqlite3 and scenarios and other config files are represented using json serialized protobufs. The app uses a simple custom "engine" that can efficiently render scenarios. It is currently fairly well optimized and can run at 5000 fps or capped at 1200 fps with 500k state updates per second (event polling, hit detection, etc). The code is also simple and focused enough that further optimizations should be straightforward to implement (compared to using something like Unreal). Effort was also put into making sure the worst frame is still good and can be easily viewed after a run in the perf tab. Typically the worst frame has a latency which projects 1300 fps.
+gyar is a c++ app built on top of SDL3 (and the GPU api) and ImGui. Stats and settings are tracked using sqlite3 and scenarios and other config files are represented using json serialized protobufs. The app uses a simple custom "engine" that can efficiently render scenarios. It is currently fairly well optimized and can run at 5000 fps or capped at 1200 fps with 500k state updates per second (event polling, hit detection, etc). The code is also simple and focused enough that further optimizations should be straightforward to implement (compared to using something like Unreal). Effort was also put into making sure the worst frame is still good and can be easily viewed after a run in the perf tab. Typically the worst frame has a latency which projects 1300 fps.
 
 # Building
 The project is built with CMake and Ninja.
 To build on windows you can install Visual Studio (not Visual Studio Code) and select "Desktop development in c++" during
-installation. This will automatically install versions for CMake and Ninja. You can open the folder in Visual Studio and build the FpsAimForge.exe target.
+installation. This will automatically install versions for CMake and Ninja. You can open the folder in Visual Studio and build the gyar.exe target.
 
 On Unix like systems you will need to make sure CMake and [Ninja](https://ninja-build.org/) are installed (and a c++ compiler).
 Then run the following commands:
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build --target FpsAimForge && ./build/bin/FpsAimForge
+cmake --build build --target gyar && ./build/bin/gyar
 ```
 
 To build protoc run:
@@ -60,10 +62,17 @@ ls build/bin/protoc
 
 Use test.sh to run tests. It optionally takes a filter. Or run the following commands:
 ```bash
-cmake --build build --target FpsAimForgeTests
+cmake --build build --target gyarTests
 cd build
 ctest
 ```
+
+On macOS, package the build as an app with:
+```bash
+packaging/macos/make_app.sh
+open build/gyar.app
+```
+The logo is drawn by `tools/logo/make_logo.py`.
 
 # Credits
 gyar is built on [FpsAimForge](https://github.com/mjohns/FpsAimForge), created by mjohns. The original project is on [Steam](https://store.steampowered.com/app/5165380/FpsAimForge/), [Reddit](https://www.reddit.com/r/FpsAimForge/), [Discord](https://discord.gg/R8Bsf8y8T) and [YouTube](https://www.youtube.com/@FpsAimForge). Those channels belong to FpsAimForge, not gyar.

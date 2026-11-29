@@ -471,33 +471,33 @@ std::optional<ImportedCrosshair> ImportValorantCrosshairCode(std::string_view co
 std::string ExportCrosshairCode(const Crosshair& crosshair, float crosshair_size) {
   std::string bytes;
   crosshair.SerializeToString(&bytes);
-  return std::format("FAF1-{}-{}", (int)std::lround(crosshair_size * 10),
+  return std::format("GYAR1-{}-{}", (int)std::lround(crosshair_size * 10),
                      absl::WebSafeBase64Escape(bytes));
 }
 
-std::optional<ImportedCrosshair> ImportFpsAimForgeCrosshairCode(std::string_view code,
-                                                                std::string* error) {
+std::optional<ImportedCrosshair> ImportGyarCrosshairCode(std::string_view code, std::string* error) {
   std::string s = Trim(code);
   std::string_view view = s;
-  if (!absl::ConsumePrefix(&view, "FAF1-")) {
-    *error = "That isn't an FpsAimForge crosshair code.";
+  // FAF1- is the same format from FpsAimForge, which gyar was forked from.
+  if (!absl::ConsumePrefix(&view, "GYAR1-") && !absl::ConsumePrefix(&view, "FAF1-")) {
+    *error = "That isn't a gyar crosshair code.";
     return {};
   }
   size_t dash = view.find('-');
   if (dash == std::string_view::npos) {
-    *error = "That FpsAimForge code is cut short.";
+    *error = "That gyar code is cut short.";
     return {};
   }
   auto size = ParseFloat(view.substr(0, dash));
   std::string bytes;
   if (!size || !absl::WebSafeBase64Unescape(view.substr(dash + 1), &bytes)) {
-    *error = "That FpsAimForge code is damaged.";
+    *error = "That gyar code is damaged.";
     return {};
   }
   ImportedCrosshair result;
-  result.source = "FpsAimForge";
+  result.source = "gyar";
   if (!result.crosshair.ParseFromString(bytes) || result.crosshair.layers_size() == 0) {
-    *error = "That FpsAimForge code is damaged.";
+    *error = "That gyar code is damaged.";
     return {};
   }
   result.crosshair_size = *size / 10.0f;
@@ -510,8 +510,8 @@ std::optional<ImportedCrosshair> ImportCrosshairCode(std::string_view code, std:
     *error = "Paste a crosshair code first.";
     return {};
   }
-  if (s.starts_with("FAF1-")) {
-    return ImportFpsAimForgeCrosshairCode(s, error);
+  if (s.starts_with("GYAR1-") || s.starts_with("FAF1-")) {
+    return ImportGyarCrosshairCode(s, error);
   }
   if (s.starts_with("CSGO") || s.starts_with("csgo") ||
       (s.starts_with("CS") && s.size() == 2 + 44)) {
@@ -520,7 +520,7 @@ std::optional<ImportedCrosshair> ImportCrosshairCode(std::string_view code, std:
   if (s.find(';') != std::string::npos) {
     return ImportValorantCrosshairCode(s, error);
   }
-  *error = "Paste a Valorant, CS2 or FpsAimForge (FAF1-...) crosshair code.";
+  *error = "Paste a Valorant, CS2 or gyar (GYAR1-...) crosshair code.";
   return {};
 }
 

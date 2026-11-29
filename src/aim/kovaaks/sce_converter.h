@@ -7,7 +7,7 @@
 #include "aim/kovaaks/sce_file.h"
 #include "aim/proto/scenario.pb.h"
 
-// Converts a KovaaK's scenario into an FpsAimForge scenario played by KovaaksScenario.
+// Converts a KovaaK's scenario into a gyar scenario played by KovaaksScenario.
 //
 // Only what the runtime reproduces faithfully is converted. A scenario that relies on anything
 // else (moving bots, abilities, projectiles, special scoring rules, ...) is refused, with the

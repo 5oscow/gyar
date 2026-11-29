@@ -8,7 +8,7 @@
 namespace aim::testing {
 
 // Every widget drawn in the last frame, with its label and where it is, for scripted UI tests
-// (see --af_capture_script). Only recorded once EnableItemRecording() is called.
+// (see --gyar_capture_script). Only recorded once EnableItemRecording() is called.
 struct RecordedItem {
   ImGuiID id = 0;
   std::string label;

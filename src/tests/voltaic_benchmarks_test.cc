@@ -141,11 +141,11 @@ TEST(VoltaicBenchmarksTest, BadJson) {
   EXPECT_NE(error, "");
 }
 
-// Checks the saved benchmark list, when FPSAIMFORGE_KOVAAKS_CORPUS points at the import folder.
+// Checks the saved benchmark list, when GYAR_KOVAAKS_CORPUS points at the import folder.
 TEST(VoltaicBenchmarksTest, SavedBenchmarkList) {
-  const char* corpus = std::getenv("FPSAIMFORGE_KOVAAKS_CORPUS");
+  const char* corpus = std::getenv("GYAR_KOVAAKS_CORPUS");
   if (corpus == nullptr) {
-    GTEST_SKIP() << "FPSAIMFORGE_KOVAAKS_CORPUS is not set";
+    GTEST_SKIP() << "GYAR_KOVAAKS_CORPUS is not set";
   }
   auto json = ReadFileContentAsString(std::filesystem::path(corpus) / "voltaic_benchmarks.json");
   ASSERT_TRUE(json.has_value());

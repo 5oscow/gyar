@@ -293,7 +293,7 @@ TEST(KovaaksMapTest, UnrealRotationYawTurnsForwardToRight) {
   EXPECT_NEAR(forward.y, 0, 1e-5);
 }
 
-// Converts every scenario under FPSAIMFORGE_KOVAAKS_CORPUS when it is set and checks that each
+// Converts every scenario under GYAR_KOVAAKS_CORPUS when it is set and checks that each
 // converted scenario is self-consistent. KovaaK's scenarios are not redistributable, so they are
 // never checked in.
 // Runs every bot against the real map for a while and checks that it stays on the map: no
@@ -306,7 +306,7 @@ void SimulateMovingBots(const std::string& name, const ScenarioDef& def) {
     return std::uniform_real_distribution<float>(min, max)(engine);
   };
   glm::vec3 player = ToVec3(def.room().camera_position());
-  bool print = std::getenv("FPSAIMFORGE_KOVAAKS_PRINT_REPORT") != nullptr;
+  bool print = std::getenv("GYAR_KOVAAKS_PRINT_REPORT") != nullptr;
   for (const KovaaksBot& bot : k.bots()) {
     if (bot.helper()) {
       continue;
@@ -446,7 +446,7 @@ void SimulatePlayer(const std::string& name, const ScenarioDef& def) {
   ASSERT_TRUE(std::isfinite(end.x) && std::isfinite(end.y) && std::isfinite(end.z)) << name;
   // Standing still never drops the player out of the world.
   EXPECT_FALSE(HasFallenOutOfWorld(k, rest)) << name << " player at rest";
-  if (std::getenv("FPSAIMFORGE_KOVAAKS_PRINT_REPORT") != nullptr) {
+  if (std::getenv("GYAR_KOVAAKS_PRINT_REPORT") != nullptr) {
     std::cout << std::format(
                      "PLAYER {}: drops {:.1f} at rest (on ground {}), moves {:.0f}, top speed "
                      "{:.0f}, out of world after moving {}",
@@ -509,7 +509,7 @@ void SimulateWithHelpers(const std::string& name, const ScenarioDef& def) {
     EXPECT_GE(low[axis], map_min[axis]) << name << " axis " << axis;
     EXPECT_LE(high[axis], map_max[axis]) << name << " axis " << axis;
   }
-  if (std::getenv("FPSAIMFORGE_KOVAAKS_PRINT_REPORT") != nullptr) {
+  if (std::getenv("GYAR_KOVAAKS_PRINT_REPORT") != nullptr) {
     std::cout << std::format(
                      "SIM GROUP {}: x {:.0f}..{:.0f}, y {:.0f}..{:.0f}, z {:.0f}..{:.0f}, "
                      "ground {:.0f}%",
@@ -538,16 +538,16 @@ TEST(KovaaksRegenTest, NegativeRegenDrainsHealth) {
 }
 
 TEST(KovaaksImportTest, ConvertsLocalCorpus) {
-  const char* corpus = std::getenv("FPSAIMFORGE_KOVAAKS_CORPUS");
+  const char* corpus = std::getenv("GYAR_KOVAAKS_CORPUS");
   if (corpus == nullptr || !std::filesystem::is_directory(corpus)) {
-    GTEST_SKIP() << "FPSAIMFORGE_KOVAAKS_CORPUS is not set";
+    GTEST_SKIP() << "GYAR_KOVAAKS_CORPUS is not set";
   }
   KovaaksImportResult result = ConvertKovaaksFolder(corpus);
-  if (std::getenv("FPSAIMFORGE_KOVAAKS_PRINT_REPORT") != nullptr) {
+  if (std::getenv("GYAR_KOVAAKS_PRINT_REPORT") != nullptr) {
     std::cout << result.report << std::endl;
   }
   EXPECT_GT(result.bundle.scenarios_size(), 0);
-  if (const char* out = std::getenv("FPSAIMFORGE_KOVAAKS_BUNDLE_OUT")) {
+  if (const char* out = std::getenv("GYAR_KOVAAKS_BUNDLE_OUT")) {
     WriteJsonMessageToFile(out, result.bundle);
   }
   for (const BundleScenario& scenario : result.bundle.scenarios()) {

@@ -76,7 +76,7 @@ tokens come from `InterfaceSettings` at runtime (`ui::ApplyInterfaceSettings`).
 - **Crosshairs:**
   - A preset gallery.
   - Layers can be rotated (X shapes), set to T-style or given circle segments.
-  - Import codes from Valorant and CS2, plus a portable FpsAimForge code.
+  - Import codes from Valorant and CS2, plus a portable gyar code.
   - A hit marker and a change of crosshair colour when on a target.
 - **Themes:** a preset gallery, plus target hit flash and target outline/glow.
 - **HUD:** pick which items show (timer, score, accuracy, kills, fps), their position and their

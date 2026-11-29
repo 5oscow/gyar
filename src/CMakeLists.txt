@@ -1,4 +1,4 @@
-set(NAME "FpsAimForge")
+set(NAME "gyar")
 
 set(PROJECT_SOURCES
     main.cc

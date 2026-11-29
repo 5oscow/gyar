@@ -1,4 +1,4 @@
-set(NAME FpsAimForgeTests)
+set(NAME gyarTests)
 
 set(TEST_SOURCES
   "aim_db_test.cc"
@@ -14,6 +14,7 @@ set(TEST_SOURCES
   "ui_scale_test.cc"
   "fuzzy_match_test.cc"
   "crosshair_codes_test.cc"
+  "file_system_test.cc"
   "motion_blur_test.cc"
   "name_util_test.cc"
   "playlist_manager_test.cc"

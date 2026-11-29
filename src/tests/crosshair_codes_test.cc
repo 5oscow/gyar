@@ -174,17 +174,18 @@ TEST(CrosshairCodesTest, Cs2NewFormatRoundTrip) {
   EXPECT_EQ(decoded->screen_height, 1080);
 }
 
-TEST(CrosshairCodesTest, FpsAimForgeRoundTrip) {
+TEST(CrosshairCodesTest, GyarRoundTrip) {
   Crosshair crosshair;
   auto* layer = crosshair.add_layers();
   layer->mutable_plus()->set_t_style(true);
   layer->set_rotation(45);
   crosshair.add_layers()->mutable_circle()->set_segments(4);
   std::string code = ExportCrosshairCode(crosshair, 17.5f);
+  EXPECT_TRUE(code.starts_with("GYAR1-")) << code;
   std::string error;
   auto imported = ImportCrosshairCode(code, &error);
   ASSERT_TRUE(imported) << error;
-  EXPECT_EQ(imported->source, "FpsAimForge");
+  EXPECT_EQ(imported->source, "gyar");
   EXPECT_NEAR(imported->crosshair_size, 17.5f, 1e-4);
   ASSERT_EQ(imported->crosshair.layers_size(), 2);
   EXPECT_TRUE(imported->crosshair.layers(0).plus().t_style());
@@ -192,11 +193,26 @@ TEST(CrosshairCodesTest, FpsAimForgeRoundTrip) {
   EXPECT_EQ(imported->crosshair.layers(1).circle().segments(), 4);
 }
 
+TEST(CrosshairCodesTest, ImportsFpsAimForgeCodes) {
+  Crosshair crosshair;
+  crosshair.add_layers()->mutable_circle()->set_segments(3);
+  std::string code = ExportCrosshairCode(crosshair, 12);
+  ASSERT_TRUE(code.starts_with("GYAR1-"));
+  std::string legacy = "FAF1-" + code.substr(6);
+  std::string error;
+  auto imported = ImportCrosshairCode(legacy, &error);
+  ASSERT_TRUE(imported) << error;
+  EXPECT_NEAR(imported->crosshair_size, 12, 1e-4);
+  ASSERT_EQ(imported->crosshair.layers_size(), 1);
+  EXPECT_EQ(imported->crosshair.layers(0).circle().segments(), 3);
+}
+
 TEST(CrosshairCodesTest, UnknownCodes) {
   std::string error;
   EXPECT_FALSE(ImportCrosshairCode("", &error));
   EXPECT_FALSE(ImportCrosshairCode("hello", &error));
   EXPECT_FALSE(ImportCrosshairCode("FAF1-150-!!!", &error));
+  EXPECT_FALSE(ImportCrosshairCode("GYAR1-150-!!!", &error));
 }
 
 }  // namespace

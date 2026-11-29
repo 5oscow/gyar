@@ -91,7 +91,7 @@ struct TierProgress {
   int complete_rank = -1;
 };
 
-// The benchmark scenario name a run in FpsAimForge counts for: "KovaaKs VT Pasu Novice S5" and
+// The benchmark scenario name a run in gyar counts for: "KovaaKs VT Pasu Novice S5" and
 // "KovaaKs VT Pasu Novice S5 45cm" both count for "VT Pasu Novice S5". Empty for other runs.
 std::string BenchmarkScenarioName(const std::string& run_scenario_name);
 

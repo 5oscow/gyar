@@ -4,7 +4,7 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-project("FpsAimForge")
+project("gyar")
 
 option(ENABLE_ASAN "Enable AddressSanitizer" OFF)
 

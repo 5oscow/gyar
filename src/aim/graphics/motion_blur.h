@@ -11,7 +11,7 @@ namespace aim {
 
 // Shutter accurate motion blur planning.
 //
-// AimForge renders far faster than the display refreshes (often 1000+ fps on a 60hz panel), so
+// gyar renders far faster than the display refreshes (often 1000+ fps on a 60hz panel), so
 // the renderer produces many sub-frames for every image the display actually shows. Real
 // motion blur is what a camera with an open shutter records: the average of the light arriving
 // over the exposure. We reproduce that with a sliding box filter over the last

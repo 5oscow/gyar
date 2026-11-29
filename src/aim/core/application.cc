@@ -76,22 +76,22 @@
 #include "spdlog/spdlog.h"
 
 ABSL_FLAG(std::string,
-          af_capture_dir,
+          gyar_capture_dir,
           "",
           "Headless screenshots: run with a hidden window, save a PNG of each capture step here "
           "and exit.");
 ABSL_FLAG(std::string,
-          af_capture_steps,
+          gyar_capture_steps,
           "home,scenarios,playlists,guides,create,customize,bundles,benchmarks,insights,results,"
           "palette,settings,crosshair,theme,editor",
           "Comma separated pages to capture.");
-ABSL_FLAG(int, af_capture_width, 1280, "Window width for captures.");
-ABSL_FLAG(int, af_capture_height, 720, "Window height for captures.");
-ABSL_FLAG(int, af_capture_frames, 100, "Frames to run each capture step before saving it.");
+ABSL_FLAG(int, gyar_capture_width, 1280, "Window width for captures.");
+ABSL_FLAG(int, gyar_capture_height, 720, "Window height for captures.");
+ABSL_FLAG(int, gyar_capture_frames, 100, "Frames to run each capture step before saving it.");
 ABSL_FLAG(std::string,
-          af_capture_script,
+          gyar_capture_script,
           "",
-          "With --af_capture_dir: a file of UI actions to play (goto, click, rclick, dclick, move, "
+          "With --gyar_capture_dir: a file of UI actions to play (goto, click, rclick, dclick, move, "
           "drag, scroll, key, type, wait, shot, dump, log, scenario, sounds, sweep, autoplay), one "
           "per line, for headless end to end tests. Coordinates are in window points.");
 
@@ -257,7 +257,7 @@ void InstallNewPresets(const std::string& dir_name,
   }
 }
 
-std::optional<std::string> InitializeAimForgeFolder(FileSystem* fs) {
+std::optional<std::string> InitializeUserFolder(FileSystem* fs) {
   auto resources_path = fs->GetUserDataPath("resources");
   if (!CreateDirectories(resources_path)) {
     return std::format("Unable to create folder \"{}\"", resources_path.string());
@@ -652,20 +652,20 @@ class ApplicationImpl : public Application {
   }
 
   static bool IsCapturing() {
-    return !absl::GetFlag(FLAGS_af_capture_dir).empty();
+    return !absl::GetFlag(FLAGS_gyar_capture_dir).empty();
   }
 
   void TickCapture() {
     if (!IsCapturing()) {
       return;
     }
-    if (!absl::GetFlag(FLAGS_af_capture_script).empty()) {
+    if (!absl::GetFlag(FLAGS_gyar_capture_script).empty()) {
       TickScript();
       return;
     }
     if (capture_steps_.empty() && capture_step_ == 0) {
       for (std::string_view step :
-           absl::StrSplit(absl::GetFlag(FLAGS_af_capture_steps), ',', absl::SkipEmpty())) {
+           absl::StrSplit(absl::GetFlag(FLAGS_gyar_capture_steps), ',', absl::SkipEmpty())) {
         capture_steps_.emplace_back(step);
       }
     }
@@ -675,7 +675,7 @@ class ApplicationImpl : public Application {
     }
     std::string step = capture_steps_[capture_step_];
     ++capture_frame_;
-    int frames = std::max(10, absl::GetFlag(FLAGS_af_capture_frames));
+    int frames = std::max(10, absl::GetFlag(FLAGS_gyar_capture_frames));
     // "step#N" captures after N frames instead.
     if (size_t hash = step.find('#'); hash != std::string::npos) {
       frames = std::max(10, std::atoi(step.c_str() + hash + 1));
@@ -698,7 +698,7 @@ class ApplicationImpl : public Application {
     }
     if (capture_frame_ == frames) {
       std::filesystem::path path =
-          std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) / (step + ".png");
+          std::filesystem::path(absl::GetFlag(FLAGS_gyar_capture_dir)) / (step + ".png");
       renderer_->RequestUiCapture(path.string());
     }
     if (capture_frame_ > frames && !renderer_->HasPendingUiCapture()) {
@@ -793,7 +793,7 @@ class ApplicationImpl : public Application {
   }
 
   void WriteScriptDump(const std::string& name) {
-    std::filesystem::path dir(absl::GetFlag(FLAGS_af_capture_dir));
+    std::filesystem::path dir(absl::GetFlag(FLAGS_gyar_capture_dir));
     WriteJsonMessageToFile(dir / (name + ".settings.json"), settings_manager_->GetCurrentSettings());
     std::ofstream out(dir / (name + ".state.txt"));
     auto current = scenario_manager_->GetCurrentScenario();
@@ -878,7 +878,7 @@ class ApplicationImpl : public Application {
   // Plays one script action over as many frames as it needs.
   void TickScript() {
     if (script_.empty() && script_index_ == 0) {
-      std::ifstream in(absl::GetFlag(FLAGS_af_capture_script));
+      std::ifstream in(absl::GetFlag(FLAGS_gyar_capture_script));
       std::string line;
       while (std::getline(in, line)) {
         if (!line.empty() && line.back() == '\r') {
@@ -928,7 +928,7 @@ class ApplicationImpl : public Application {
         std::optional<ImVec2> center = FindScriptItem(text);
         if (!center) {
           Logger::get()->warn("Script: no widget matches \"{}\"", text);
-          std::ofstream fail(std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) /
+          std::ofstream fail(std::filesystem::path(absl::GetFlag(FLAGS_gyar_capture_dir)) /
                                  "failures.txt",
                              std::ios::app);
           fail << "line " << script_index_ + 1 << ": no widget matches \"" << text << "\"\n";
@@ -951,7 +951,7 @@ class ApplicationImpl : public Application {
       return;
     }
     if (op == "items") {
-      std::ofstream out(std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) /
+      std::ofstream out(std::filesystem::path(absl::GetFlag(FLAGS_gyar_capture_dir)) /
                         ((args.size() > 1 ? args[1] : std::string("items")) + ".items.txt"));
       float k = ScriptUiToWindow();
       for (const auto& item : testing::LastFrameItems()) {
@@ -988,7 +988,7 @@ class ApplicationImpl : public Application {
       bool found = f > 2 && FindScriptItem(text).has_value();
       bool timed_out = (SDL_GetTicksNS() - script_wait_start_ns_) / 1e9 >= 120;
       if (timed_out && !found) {
-        std::ofstream fail(std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) /
+        std::ofstream fail(std::filesystem::path(absl::GetFlag(FLAGS_gyar_capture_dir)) /
                                "failures.txt",
                            std::ios::app);
         fail << "line " << script_index_ + 1 << ": timed out waiting for \"" << text << "\"\n";
@@ -1052,7 +1052,7 @@ class ApplicationImpl : public Application {
     } else if (op == "shot") {
       if (f == 0) {
         std::filesystem::path path =
-            std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) / (args[1] + ".png");
+            std::filesystem::path(absl::GetFlag(FLAGS_gyar_capture_dir)) / (args[1] + ".png");
         renderer_->RequestUiCapture(path.string());
       }
       done = f >= 2 && !renderer_->HasPendingUiCapture();
@@ -1060,7 +1060,7 @@ class ApplicationImpl : public Application {
       // "scenario NAME": selects the scenario.
       std::string name = line.size() > 9 ? line.substr(9) : "";
       if (!scenario_manager_->SetCurrentScenario(name)) {
-        std::ofstream fail(std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) /
+        std::ofstream fail(std::filesystem::path(absl::GetFlag(FLAGS_gyar_capture_dir)) /
                                "failures.txt",
                            std::ios::app);
         fail << "line " << script_index_ + 1 << ": no scenario \"" << name << "\"\n";
@@ -1073,7 +1073,7 @@ class ApplicationImpl : public Application {
         sound_manager_->ResetStats();
         sweep_engine_base_ = SweepEngineStats();
       } else {
-        std::ofstream out(std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) /
+        std::ofstream out(std::filesystem::path(absl::GetFlag(FLAGS_gyar_capture_dir)) /
                           ((args.size() > 1 ? args[1] : "sounds") + ".sounds.txt"));
         out << SweepHeader() << "\n" << SweepLine("DUMP", scenario_manager_->GetCurrentScenarioName(), 0)
             << "\n";
@@ -1155,7 +1155,7 @@ class ApplicationImpl : public Application {
 
   bool TickSoundSweep(float seconds, int shard, int shards, const std::string& filter) {
     std::filesystem::path path =
-        std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) / "sweep.tsv";
+        std::filesystem::path(absl::GetFlag(FLAGS_gyar_capture_dir)) / "sweep.tsv";
     if (!sweep_started_) {
       sweep_started_ = true;
       std::vector<std::string> names = *scenario_manager_->scenario_names();
@@ -1405,8 +1405,8 @@ class ApplicationImpl : public Application {
       int width = 1280;
       int height = 720;
       if (IsCapturing()) {
-        width = absl::GetFlag(FLAGS_af_capture_width);
-        height = absl::GetFlag(FLAGS_af_capture_height);
+        width = absl::GetFlag(FLAGS_gyar_capture_width);
+        height = absl::GetFlag(FLAGS_gyar_capture_height);
       }
       if (usable_bounds.w > 0 && usable_bounds.w < width) {
         width = usable_bounds.w;
@@ -1416,7 +1416,7 @@ class ApplicationImpl : public Application {
       }
 
       SDL_PropertiesID props = SDL_CreateProperties();
-      SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, "FpsAimForge");
+      SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, "gyar");
       SDL_SetNumberProperty(props,
                             SDL_PROP_WINDOW_CREATE_X_NUMBER,
                             SDL_WINDOWPOS_CENTERED_DISPLAY(display_.display_id));
@@ -1511,9 +1511,9 @@ class ApplicationImpl : public Application {
 
     bool is_new_user = !std::filesystem::exists(file_system_->GetUserDataPath());
 
-    auto maybe_error = InitializeAimForgeFolder(file_system_.get());
+    auto maybe_error = InitializeUserFolder(file_system_.get());
     if (maybe_error) {
-      logger_->warn("Failed to initialize aim forge folder. {}", *maybe_error);
+      logger_->warn("Failed to initialize the user folder. {}", *maybe_error);
       return maybe_error;
     }
     db_ = CreateAimDb(file_system_->GetUserDataPath("db/aim.db"));
@@ -1676,7 +1676,7 @@ class ApplicationImpl : public Application {
 
     auto add = [&](const std::string& line) { result += (line + "\n"); };
 
-    add(std::format("Version: {}", kAimForgeVersion));
+    add(std::format("Version: {}", kGyarVersion));
     add("");
 
     {
@@ -1942,7 +1942,7 @@ std::unique_ptr<Application> CreateNewApplication() {
   auto maybe_error = application->InitializeWindow(stopwatch);
   if (maybe_error) {
     SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,
-                             "FpsAimForge Window Initialization Error",
+                             "gyar Window Initialization Error",
                              maybe_error->c_str(),
                              nullptr);
     return {};
@@ -1951,7 +1951,7 @@ std::unique_ptr<Application> CreateNewApplication() {
   maybe_error = application->InitializeCritical(stopwatch);
   if (maybe_error) {
     SDL_ShowSimpleMessageBox(
-        SDL_MESSAGEBOX_ERROR, "FpsAimForge Initialization Error", maybe_error->c_str(), nullptr);
+        SDL_MESSAGEBOX_ERROR, "gyar Initialization Error", maybe_error->c_str(), nullptr);
     return {};
   }
 

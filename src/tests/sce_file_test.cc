@@ -126,12 +126,12 @@ TEST(SceFileTest, RejectsMalformedText) {
   EXPECT_EQ(ParseSce("Name=x\n").file->map_format(), SceMapFormat::kNone);
 }
 
-// Parses every .sce under FPSAIMFORGE_KOVAAKS_CORPUS when it is set. KovaaK's scenarios are not
+// Parses every .sce under GYAR_KOVAAKS_CORPUS when it is set. KovaaK's scenarios are not
 // redistributable, so they are never checked in.
 TEST(SceFileTest, ParsesLocalCorpus) {
-  const char* corpus = std::getenv("FPSAIMFORGE_KOVAAKS_CORPUS");
+  const char* corpus = std::getenv("GYAR_KOVAAKS_CORPUS");
   if (corpus == nullptr || !std::filesystem::is_directory(corpus)) {
-    GTEST_SKIP() << "FPSAIMFORGE_KOVAAKS_CORPUS is not set";
+    GTEST_SKIP() << "GYAR_KOVAAKS_CORPUS is not set";
   }
   int parsed = 0;
   for (const auto& entry : std::filesystem::recursive_directory_iterator(corpus)) {

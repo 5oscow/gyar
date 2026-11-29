@@ -1,5 +1,5 @@
 #!/bin/bash
 
-cmake --build build --target FpsAimForge || exit 1
+cmake --build build --target gyar || exit 1
 echo "BUILT"
-./build/bin/FpsAimForge $@
+./build/bin/gyar $@

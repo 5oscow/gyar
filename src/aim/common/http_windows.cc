@@ -178,7 +178,7 @@ bool DownloadFile(const std::string& url,
 
 void GlobalInitializeHttp() {
   // if (g_winhttp_session == nullptr) {
-  //   g_winhttp_session = WinHttpOpen(L"FpsAimForge",
+  //   g_winhttp_session = WinHttpOpen(L"gyar",
   //                                   WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
   //                                   WINHTTP_NO_PROXY_NAME,
   //                                   WINHTTP_NO_PROXY_BYPASS,

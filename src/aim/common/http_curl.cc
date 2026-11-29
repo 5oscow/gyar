@@ -39,7 +39,7 @@ bool DownloadFile(const std::string& url,
   }
   auto curl_cleanup = absl::MakeCleanup([=]() { curl_easy_cleanup(curl); });
 
-  struct curl_slist* curl_headers = curl_slist_append(nullptr, "User-Agent: FpsAimForge");
+  struct curl_slist* curl_headers = curl_slist_append(nullptr, "User-Agent: gyar");
   for (const HttpHeader& header : headers) {
     curl_headers = curl_slist_append(curl_headers, header.GetHeader().c_str());
   }

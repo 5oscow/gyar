@@ -541,7 +541,7 @@ class SettingsScreen : public UiScreen {
     ImGui::HelpTooltip("Display, GPU and settings details for bug reports");
 
     GroupGap();
-    ui::SectionLabel("Community");
+    ui::SectionLabel("Project");
     ImGui::Dummy(ImVec2(0, 2));
     DrawContactSettings();
   }
@@ -707,17 +707,12 @@ class SettingsScreen : public UiScreen {
     const CommunityLink links[] = {
         {icons::kCode,
          "GitHub",
-         "Source code, releases and the issue tracker",
-         "https://github.com/mjohns/FpsAimForge"},
+         "Source code and the issue tracker",
+         "https://github.com/5oscow/gyar"},
         {icons::kForum,
-         "Reddit",
-         "Share scenarios, playlists and scores",
-         "https://www.reddit.com/r/FpsAimForge/"},
-        {icons::kSmartDisplay,
-         "YouTube",
-         "Walkthroughs and update videos",
-         "https://www.youtube.com/@FpsAimForge"},
-        {icons::kChat, "Discord", "Chat with other players", "https://discord.gg/R8Bsf8y8T"},
+         "FpsAimForge",
+         "The original project gyar was forked from, by mjohns",
+         "https://github.com/mjohns/FpsAimForge"},
     };
 
     float font_size = ImGui::GetFontSize();

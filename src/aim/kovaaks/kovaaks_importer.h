@@ -7,7 +7,7 @@
 
 #include "aim/proto/bundle.pb.h"
 
-// Turns a folder of KovaaK's scenario files into an FpsAimForge bundle.
+// Turns a folder of KovaaK's scenario files into a gyar bundle.
 namespace aim::kovaaks {
 
 inline constexpr const char* kKovaaksBundleName = "KovaaKs";

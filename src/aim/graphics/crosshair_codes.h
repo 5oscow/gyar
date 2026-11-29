@@ -6,7 +6,7 @@
 
 #include "aim/proto/crosshair.pb.h"
 
-// Converting crosshairs to and from share codes: FpsAimForge's own codes (exact) and codes from
+// Converting crosshairs to and from share codes: gyar's own codes (exact) and codes from
 // other games (as close as our layers allow).
 namespace aim {
 
@@ -18,7 +18,7 @@ struct ImportedCrosshair {
   Crosshair crosshair;
   // Set settings.crosshair_size to this for the crosshair to look as in the other game.
   float crosshair_size = kImportedCrosshairSize;
-  // Where the code came from ("Valorant", "CS2", "FpsAimForge").
+  // Where the code came from ("Valorant", "CS2", "gyar").
   std::string source;
   // What could not be carried over, for the user.
   std::string notes;
@@ -34,10 +34,10 @@ std::optional<ImportedCrosshair> ImportValorantCrosshairCode(std::string_view co
 // CS2 / CS:GO share codes like "CSGO-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX".
 std::optional<ImportedCrosshair> ImportCs2CrosshairCode(std::string_view code, std::string* error);
 
-// FpsAimForge codes ("FAF1-..."), which hold the crosshair exactly.
+// gyar codes ("GYAR1-..."), which hold the crosshair exactly. Import also takes the identical
+// "FAF1-..." codes from FpsAimForge, which gyar was forked from.
 std::string ExportCrosshairCode(const Crosshair& crosshair, float crosshair_size);
-std::optional<ImportedCrosshair> ImportFpsAimForgeCrosshairCode(std::string_view code,
-                                                                std::string* error);
+std::optional<ImportedCrosshair> ImportGyarCrosshairCode(std::string_view code, std::string* error);
 
 // The decoded fields of a CS2 share code, exposed for tests. Covers the old "CSGO-" codes (versions
 // 1, 3 and 4) and the 44 character "CS..." codes CS2 makes now.
