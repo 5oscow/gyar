@@ -24,3 +24,7 @@ target_include_directories(imgui PUBLIC imgui)
 target_compile_features(imgui PRIVATE cxx_std_20)
 
 target_link_libraries(imgui PUBLIC SDL3::SDL3)
+
+# Lets scripted UI tests find widgets by label (hooks in src/aim/ui/test_hooks.cc; off unless a
+# test turns them on, so they cost nothing otherwise).
+target_compile_definitions(imgui PUBLIC IMGUI_ENABLE_TEST_ENGINE)

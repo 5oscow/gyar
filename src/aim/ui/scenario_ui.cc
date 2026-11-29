@@ -20,8 +20,10 @@
 #include "aim/ui/editor/scenario_editor_common.h"
 #include "aim/ui/editor/scenario_editor_screen.h"
 #include "aim/ui/object_browser.h"
+#include "aim/ui/scenario_preview.h"
 #include "aim/ui/select_variation_dialog.h"
 #include "aim/ui/stats/stats_screen.h"
+#include "aim/ui/ui_style.h"
 #include "imgui.h"
 
 namespace aim {
@@ -214,9 +216,17 @@ class ScenariosComponentImpl : public ScenariosComponent {
     }
 
     ImGuiTableFlags flags = ImGuiTableFlags_BordersInnerV;
-    if (ImGui::BeginTable("ScenarioColumns", 2, flags)) {
-      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, GetDefaultObjectBrowserWidth());
-      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
+    bool grid = browser_->IsGridView();
+    if (ImGui::BeginTable(grid ? "ScenarioGridColumns" : "ScenarioColumns", 2, flags)) {
+      if (grid) {
+        // Cards get the room; the selected scenario sits in a panel on the right.
+        ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed,
+                                std::round(ImGui::GetFontSize() * 26));
+      } else {
+        ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, GetDefaultObjectBrowserWidth());
+        ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
+      }
 
       ImGui::TableNextColumn();
       DrawScenarioBrowserPanel();
@@ -231,18 +241,14 @@ class ScenariosComponentImpl : public ScenariosComponent {
  private:
   void DrawScenarioBrowserPanel() {
     ImGui::IdGuard cid("ScenarioBrowser");
-    ImGui::Spacing();
-    if (ImGui::Button(std::format("{} Scenario", icons::kAdd))) {
+    ObjectBrowser::Result result;
+    browser_->Draw(&result);
+    if (result.create_new_clicked) {
       ScenarioEditorOptions opts;
       opts.scenario_name = "";
       opts.is_new_copy = true;
       app_.PushNextScreen(CreateScenarioEditorScreen(opts));
     }
-
-    ImGui::SpacedSeparator();
-
-    ObjectBrowser::Result result;
-    browser_->Draw(&result);
     if (result.selected_object_name) {
       app_.scenario_manager().SetCurrentScenario(*result.selected_object_name);
     }
@@ -271,12 +277,18 @@ class ScenariosComponentImpl : public ScenariosComponent {
     const ScenarioItem& item = *maybe_current_scenario;
     std::optional<ScenarioDef> evaluated_def =
         app_.scenario_manager().GetEvaluatedScenarioDef(item.name);
-    ImGui::Spacing();
-    if (ImGui::Button(std::format("{}", icons::kPlayArrow))) {
+    if (ui::PrimaryButton(std::format("{}", icons::kPlayArrow))) {
       app_.state().scenario_run_option = ScenarioRunOption::START_CURRENT;
     }
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+      ImGui::SetTooltip("Start scenario");
+    }
     ImGui::SameLine();
-    ImGui::Text(item.name);
+    {
+      auto font = app_.font_manager().UseSemiBold(std::round(ImGui::GetFontSize() * 1.18f));
+      ImGui::AlignTextToFramePadding();
+      ImGui::Text(item.name);
+    }
     const NameInfo name_info = GetNameInfo(item.name);
 
     ImGui::SameLine();
@@ -291,79 +303,102 @@ class ScenariosComponentImpl : public ScenariosComponent {
     DrawStarButton(ObjectType::SCENARIO, item.name, app_);
 
     if (evaluated_def) {
-      std::vector<std::string> chips;
-      auto type_it = kScenarioTypeDisplayNameMap.find(evaluated_def->type_case());
-      if (type_it != kScenarioTypeDisplayNameMap.end()) {
-        chips.push_back(type_it->second);
+      if (tags_scenario_name_ != item.name || ImGui::GetFrameCount() - tags_frame_ > 60) {
+        tags_ = GetScenarioTags(*evaluated_def);
+        tags_scenario_name_ = item.name;
+        tags_frame_ = ImGui::GetFrameCount();
       }
-
-      auto shot_type_it = kShotTypeDisplayNameMap.find(evaluated_def->shot_type().type_case());
-      if (shot_type_it != kShotTypeDisplayNameMap.end()) {
-        chips.push_back(shot_type_it->second);
-      }
-
-      if (chips.size() > 0) {
-        ImGui::SpacedSeparator();
-        // TODO: Use better visual type other than disabled button.
-        ImGui::BeginDisabled();
-        ImGui::LoopId lid;
-        for (int i = 0; i < chips.size(); ++i) {
-          auto id = lid.Get();
-          if (i > 0) {
-            ImGui::SameLine();
-          }
-          ImGui::Button(chips[i]);
-        }
-        ImGui::EndDisabled();
-      }
-
-      if (evaluated_def->score_targets().target_score() > 0) {
-        ImGui::AlignTextToFramePadding();
-        ImGui::TextFmt("Target score: {}",
-                       MaybeIntToString(evaluated_def->score_targets().target_score(), 1));
-      }
-
-      ImGui::AlignTextToFramePadding();
-      std::string l_string = MaybeIntToString(evaluated_def->level_overrides().level_offset(), 1);
-      ImGui::TextFmt("Base level: {}", l_string);
-      ImGui::SameLine();
-      ImGui::HelpMarker(std::format("Scenario \"{}\" is equivalent to \"{} L{}\"",
-                                    name_info.base_name,
-                                    name_info.base_name,
-                                    l_string));
-    }
-
-    auto stats = app_.stats_manager().GetAggregateStats(item.name);
-    if (stats.total_runs > 0) {
-      ImGui::IdGuard cid("HighScore");
-      ImGui::SpacedSeparator();
-      ImGui::AlignTextToFramePadding();
-      ImGui::Text("High score");
-      ImGui::SameLine();
-      if (ImGui::Button(MaybeIntToString(stats.high_score_stats.score))) {
-        app_.GetCurrentScreen()->PushNextScreen(
-            CreateStatsScreen(item.name, stats.high_score_stats.stats_id, false));
-      }
-      ImGui::HelpTooltip("View stats for run.");
-      std::string high_score_time = GetHowLongAgoStringFromEpochSeconds(
-          stats.high_score_stats.epoch_seconds, GetNowEpochSeconds());
-      ImGui::SameLine();
-      ImGui::TextFmt("({})", high_score_time);
-
-      std::string last_run_str = GetHowLongAgoStringFromEpochSeconds(
-          stats.last_run_stats.epoch_seconds, GetNowEpochSeconds());
-      if (stats.total_runs == 1) {
-        ImGui::TextFmt("1 run ({})", last_run_str);
-      } else {
-        ImGui::TextFmt("{} runs ({})", stats.total_runs, last_run_str);
-      }
+      ImGui::Dummy(ImVec2(0, 2));
+      DrawScenarioTags(tags_);
     }
 
     std::string description = FirstNonEmpty(item.unevaluated_def.description(),
                                             item.unevaluated_def.reference_def().description());
     if (description.size() > 0) {
-      ImGui::SpacedSeparator();
+      ImGui::Dummy(ImVec2(0, 2));
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextMuted);
       ImGui::TextWrapped(description);
+      ImGui::PopStyleColor();
+    }
+
+    // The scenario playing itself.
+    ImGui::Dummy(ImVec2(0, 6));
+    float preview_width =
+        std::min(ImGui::GetContentRegionAvail().x, std::round(ImGui::GetFontSize() * 36));
+    preview_.Draw(item.name,
+                  ImVec2(preview_width, std::round(preview_width / ScenarioPreview::ViewAspectRatio())));
+
+    // Stat tiles: best score, runs, target and level.
+    ImGui::Dummy(ImVec2(0, 6));
+    bool any_tile = false;
+    // Tiles wrap onto another line when the panel is narrow.
+    float tiles_right = ImGui::GetCursorScreenPos().x + ImGui::GetContentRegionAvail().x;
+    auto next_tile = [&]() {
+      if (any_tile) {
+        float last_right = ImGui::GetItemRectMax().x;
+        if (tiles_right - last_right > ImGui::GetFontSize() * 7.5f) {
+          ImGui::SameLine(0, 10);
+        } else {
+          ImGui::Dummy(ImVec2(0, 2));
+        }
+      }
+      any_tile = true;
+    };
+    auto stats = app_.stats_manager().GetAggregateStats(item.name);
+    if (stats.total_runs > 0) {
+      std::string high_score_time = GetHowLongAgoStringFromEpochSeconds(
+          stats.high_score_stats.epoch_seconds, GetNowEpochSeconds());
+      next_tile();
+      if (ui::StatTile("HighScore",
+                       "Best",
+                       MaybeIntToString(stats.high_score_stats.score),
+                       high_score_time,
+                       true)) {
+        app_.GetCurrentScreen()->PushNextScreen(
+            CreateStatsScreen(item.name, stats.high_score_stats.stats_id, false));
+      }
+      if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+        ImGui::SetTooltip("View the stats for this run");
+      }
+      std::string last_run_str = GetHowLongAgoStringFromEpochSeconds(
+          stats.last_run_stats.epoch_seconds, GetNowEpochSeconds());
+      next_tile();
+      if (ui::StatTile(
+              "Runs", "Runs", std::format("{}", stats.total_runs), "last " + last_run_str, true)) {
+        app_.GetCurrentScreen()->PushNextScreen(
+            CreateStatsScreen(item.name, stats.last_run_stats.stats_id, false));
+      }
+      if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+        ImGui::SetTooltip("View the stats for your latest run");
+      }
+    }
+    if (evaluated_def) {
+      if (evaluated_def->score_targets().target_score() > 0) {
+        next_tile();
+        ui::StatTile("Target",
+                     "Target score",
+                     MaybeIntToString(evaluated_def->score_targets().target_score(), 1));
+      }
+      std::string l_string = MaybeIntToString(evaluated_def->level_overrides().level_offset(), 1);
+      // Only for scenarios that are a level of another one.
+      bool has_base_level = evaluated_def->level_overrides().level_offset() != 0;
+      if (has_base_level) {
+        next_tile();
+        ui::StatTile("Level", "Base level", l_string);
+      }
+      if (has_base_level && ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+        ImGui::SetTooltip("%s",
+                          std::format("Scenario \"{}\" is equivalent to \"{} L{}\"",
+                                      name_info.base_name,
+                                      name_info.base_name,
+                                      l_string)
+                              .c_str());
+      }
+    }
+    if (stats.total_runs == 0) {
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextFaint);
+      ImGui::Text("No runs yet. Press Play to set your first score.");
+      ImGui::PopStyleColor();
     }
 
     if (cached_scenario_name_ != item.name) {
@@ -377,7 +412,7 @@ class ScenariosComponentImpl : public ScenariosComponent {
 
     std::string referenced_scenario = item.unevaluated_def.reference_def().scenario_name();
     if (!referenced_scenario.empty()) {
-      ImGui::SpacedSeparator();
+      ImGui::Dummy(ImVec2(0, 8));
       ImGui::IdGuard cid("ReferencedScenario");
       ImGui::AlignTextToFramePadding();
       ImGui::Text("Referenced scenario");
@@ -396,8 +431,8 @@ class ScenariosComponentImpl : public ScenariosComponent {
     }
 
     if (!referencing_scenarios_.empty()) {
-      ImGui::SpacedSeparator();
-      ImGui::Text("Referencing scenarios");
+      ImGui::Dummy(ImVec2(0, 8));
+      ui::SectionLabel("Referencing scenarios");
       ImGui::SameLine();
       ImGui::HelpMarker(
           "Scenarios that extend this scenario. Changing this scenario would change the following "
@@ -420,11 +455,10 @@ class ScenariosComponentImpl : public ScenariosComponent {
     NameInfo base_name = GetNameInfo(item.name);
     {
       ImGui::IdGuard playlist_id("RelatedPlaylists");
-      ImGui::SpacedSeparator();
-      ImGui::Text("Related playlists");
-      ImGui::Indent();
+      ImGui::Dummy(ImVec2(0, 8));
+      ui::SectionLabel("Related playlists");
       auto related_playlist_button = [](const std::string& name, Application& app) {
-        if (ImGui::Selectable(name.c_str(), false, 0,
+        if (ImGui::Selectable(std::format("{}  {}", icons::kList, name).c_str(), false, 0,
                               ImVec2(ImGui::GetContentRegionAvail().x, 0))) {
           app.playlist_manager().SetCurrentPlaylist(name);
           app.state().go_to_app_screen = AppScreen::PLAYLISTS;
@@ -446,16 +480,14 @@ class ScenariosComponentImpl : public ScenariosComponent {
           related_playlist_button(playlist_name, app_);
         }
       }
-      ImGui::Unindent();
     }
 
     {
       ImGui::IdGuard playlist_id("RelatedGuides");
-      ImGui::SpacedSeparator();
-      ImGui::Text("Related guides");
-      ImGui::Indent();
+      ImGui::Dummy(ImVec2(0, 8));
+      ui::SectionLabel("Related guides");
       auto related_guide_button = [](const std::string& name, Application& app) {
-        if (ImGui::Selectable(name.c_str(), false, 0,
+        if (ImGui::Selectable(std::format("{}  {}", icons::kMap, name).c_str(), false, 0,
                               ImVec2(ImGui::GetContentRegionAvail().x, 0))) {
           app.guide_manager().SetCurrentGuide(name);
           app.state().go_to_app_screen = AppScreen::GUIDES;
@@ -467,12 +499,14 @@ class ScenariosComponentImpl : public ScenariosComponent {
       guide_name.is_level_variations = true;
       guide_name.is_cm360_variations = true;
       related_guide_button(guide_name.GetFullName(), app_);
-
-      ImGui::Unindent();
     }
   }
 
   Application& app_ = GetUiApp();
+  ScenarioPreview preview_{app_};
+  std::string tags_scenario_name_;
+  ScenarioTags tags_;
+  int tags_frame_ = 0;
   std::unique_ptr<ObjectBrowser> browser_ = CreateObjectBrowser(ObjectType::SCENARIO);
 
   // The scenario which cached information was stored for

@@ -3,7 +3,9 @@
 #include <algorithm>
 #include <format>
 #include <optional>
+#include <unordered_map>
 
+#include "aim/common/proto_util.h"
 #include "aim/common/files.h"
 #include "aim/common/imgui_ext.h"
 #include "aim/common/mat_icons.h"
@@ -11,6 +13,9 @@
 #include "aim/common/util.h"
 #include "aim/core/settings_manager.h"
 #include "aim/graphics/crosshair_renderer.h"
+#include "aim/core/scenario_manager.h"
+#include "aim/ui/scenario_preview.h"
+#include "aim/ui/ui_style.h"
 #include "imgui/misc/cpp/imgui_stdlib.h"
 
 namespace aim {
@@ -26,8 +31,17 @@ const std::vector<std::pair<CrosshairLayer::TypeCase, std::string>> kCrosshairTy
 
 class CrosshairEditorScreen : public UiScreen {
  public:
-  explicit CrosshairEditorScreen() : UiScreen() {
+  explicit CrosshairEditorScreen(CrosshairEditorOptions options)
+      : UiScreen(), options_(std::move(options)) {
     LoadCrosshairList();
+    if (options_.create_new) {
+      OpenNewCrosshair();
+      opened_directly_ = true;
+    } else if (!options_.selected_crosshair.empty() &&
+               app_.settings_manager().CrosshairExists(options_.selected_crosshair)) {
+      OpenExistingCrosshair(options_.selected_crosshair);
+      opened_directly_ = true;
+    }
   }
 
  protected:
@@ -36,12 +50,18 @@ class CrosshairEditorScreen : public UiScreen {
     ImVec2 char_size = ImGui::CalcTextSize("A");
     char_x_ = char_size.x;
 
-    BeginMainWindow("CrosshairEditor");
+    float gutter = ui::PageGutter();
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(gutter * 1.3f, gutter * 0.85f));
+    app_.BeginFullscreenWindow("CrosshairEditor");
+    ImGui::PopStyleVar();
     notification_popup_.Draw();
     auto to_delete = delete_confirmation_dialog_.Draw("Delete");
     if (to_delete) {
       app_.settings_manager().DeleteCrosshair(*to_delete);
       LoadCrosshairList();
+    }
+    if (discard_dialog_.Draw("Discard")) {
+      BackToCrosshairList();
     }
     if (editing_single_crosshair_) {
       DrawCrosshairEditor();
@@ -52,22 +72,13 @@ class CrosshairEditorScreen : public UiScreen {
   }
 
  private:
-  bool BeginMainWindow(const std::string& name) {
-    float width = app_.screen_info().width * 0.6;
-    float height = app_.screen_info().height * 0.8;
-
-    ImGui::SetNextWindowPos(ImVec2((app_.screen_info().width - width) / 2.0,
-                                   (app_.screen_info().height - height) / 2.0));
-    ImGui::SetNextWindowSize(ImVec2(width, height));
-    return ImGui::Begin(
-        name.c_str(), nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove);
-  }
-
   void OpenExistingCrosshair(const std::string& name) {
     current_crosshair_name_ = name;
     original_crosshair_name_ = name;
     is_new_crosshair_ = false;
     crosshair_ = app_.settings_manager().GetCrosshair(name);
+    saved_crosshair_ = crosshair_;
+    saved_name_ = current_crosshair_name_;
     editing_single_crosshair_ = true;
   }
 
@@ -76,6 +87,8 @@ class CrosshairEditorScreen : public UiScreen {
     original_crosshair_name_ = current_crosshair_name_;
     is_new_crosshair_ = true;
     crosshair_ = app_.settings_manager().GetCrosshair(name);
+    saved_crosshair_ = crosshair_;
+    saved_name_ = current_crosshair_name_;
     editing_single_crosshair_ = true;
   }
 
@@ -84,59 +97,124 @@ class CrosshairEditorScreen : public UiScreen {
     original_crosshair_name_ = current_crosshair_name_;
     is_new_crosshair_ = true;
     crosshair_ = GetDefaultCrosshair();
+    saved_crosshair_ = crosshair_;
+    saved_name_ = current_crosshair_name_;
     editing_single_crosshair_ = true;
   }
 
   void DrawCrosshairListEditor() {
     ImGui::IdGuard cid("CrosshairListEditor");
-    ImGui::LoopId loop_id;
-    if (ImGui::Button(std::format("{} Back", icons::kArrowBack))) {
+    const ImGuiStyle& style = ImGui::GetStyle();
+    float font_size = ImGui::GetFontSize();
+
+    // Header: back, title and the page actions.
+    if (ui::GhostButton(std::format("{}  Back", icons::kArrowBack))) {
       PopSelf();
     }
-    Line();
-    if (ImGui::Button(std::format("{} Crosshair", icons::kAdd))) {
+    ImGui::Dummy(ImVec2(0, 4));
+    float header_top = ImGui::GetCursorPosY();
+    float right_edge = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x;
+    ImGui::BeginGroup();
+    ui::PageTitle("Crosshairs", "Click a crosshair to edit it. Right click for more options.");
+    ImGui::EndGroup();
+    float header_height = ImGui::GetItemRectSize().y;
+    ImVec2 after_header = ImGui::GetCursorPos();
+
+    std::string new_label = std::format("{}  New crosshair", icons::kAdd);
+    std::string folder_label = std::format("{}  Folder", icons::kOpenInNew);
+    float button_height = std::round(ImGui::GetFrameHeight() + 6);
+    float new_width = ImGui::CalcTextSize(new_label.c_str()).x + style.FramePadding.x * 2 + 16;
+    float folder_width = ImGui::CalcTextSize(folder_label.c_str()).x + style.FramePadding.x * 2;
+    float button_y = header_top + (header_height - button_height) * 0.5f;
+    ImGui::SetCursorPos(ImVec2(right_edge - new_width, button_y));
+    if (ui::PrimaryButton(new_label, ImVec2(new_width, button_height))) {
       OpenNewCrosshair();
     }
-    Line();
-    ImGui::BeginChild("CrosshairListContent");
-    ImGui::AlignTextToFramePadding();
-    ImGui::Text("Crosshairs");
-    ImGui::SameLine();
+    ImGui::SetCursorPos(ImVec2(right_edge - new_width - 8 - folder_width, button_y));
     auto folder = app_.file_system().GetUserDataPath("resources/crosshairs");
-    if (ImGui::Button(icons::kOpenInNew)) {
+    if (ui::GhostButton(folder_label, ImVec2(folder_width, button_height))) {
       OpenFolderInExplorer(folder);
     }
     ImGui::HelpTooltip(std::format("Open \"{}\"", folder.string()));
-    ImGui::Spacing();
-    ImGui::Indent();
-    for (const std::string& crosshair_name : crosshair_names_) {
+    ImGui::SetCursorPos(after_header);
+    ImGui::Dummy(ImVec2(0, std::round(font_size * 0.8f)));
+
+    // Gallery of live previews.
+    ImGui::BeginChild("CrosshairGallery");
+    const float card_width = std::round(font_size * 7.5f);
+    const float preview_height = std::round(font_size * 5.5f);
+    const float label_height = std::round(font_size * 2.0f);
+    const float card_height = preview_height + label_height;
+    const float gap = 12;
+    int columns = std::max(1, (int)((ImGui::GetContentRegionAvail().x + gap) / (card_width + gap)));
+    const std::string current_name = app_.settings_manager().GetCurrentSettings().current_crosshair_name();
+
+    ImDrawList* draw_list = ImGui::GetWindowDrawList();
+    // Cards are placed explicitly: image crosshairs submit their own ImGui items, which would
+    // throw off SameLine based layout.
+    const ImVec2 origin = ImGui::GetCursorScreenPos();
+    ImGui::LoopId loop_id;
+    for (int i = 0; i < (int)crosshair_names_.size(); ++i) {
+      const std::string& crosshair_name = crosshair_names_[i];
       auto lid = loop_id.Get();
-      if (ImGui::Button(crosshair_name)) {
+      ImVec2 pos(origin.x + (i % columns) * (card_width + gap),
+                 origin.y + (i / columns) * (card_height + gap));
+      ImGui::SetCursorScreenPos(pos);
+      bool clicked = ImGui::InvisibleButton("##Card", ImVec2(card_width, card_height));
+      bool hovered = ImGui::IsItemHovered();
+      bool in_use = crosshair_name == current_name;
+      if (clicked) {
         OpenExistingCrosshair(crosshair_name);
       }
       const char* popup_id = "CrosshairItemMenu";
       if (ImGui::BeginPopupContextItem(popup_id)) {
-        if (ImGui::Selectable("Copy")) {
-          OpenCrosshairCopy(crosshair_name);
-        }
-        if (ImGui::Selectable("Edit")) {
+        if (ImGui::Selectable(std::format("{}  Edit", icons::kEdit).c_str())) {
           OpenExistingCrosshair(crosshair_name);
         }
-        if (ImGui::Selectable("Delete")) {
+        if (ImGui::Selectable(std::format("{}  Copy", icons::kContentCopy).c_str())) {
+          OpenCrosshairCopy(crosshair_name);
+        }
+        ImGui::Separator();
+        if (ImGui::Selectable(std::format("{}  Delete", icons::kDelete).c_str())) {
           delete_confirmation_dialog_.NotifyOpen(std::format("Delete \"{}\"?", crosshair_name),
                                                  crosshair_name);
         }
         ImGui::EndPopup();
       }
-      ImGui::OpenPopupOnItemClick(popup_id, ImGuiPopupFlags_MouseButtonRight);
-      ImGui::SameLine();
-      if (ImGui::MenuButton()) {
-        ImGui::OpenPopup(popup_id);
+
+      ImVec2 max(pos.x + card_width, pos.y + card_height);
+      ImVec2 preview_max(max.x, pos.y + preview_height);
+      draw_list->AddRectFilled(pos, max, ui::ToU32(ui::color::kSurface), 10.0f);
+      // The same picture as the Customize gallery: a mid grey backdrop like a wall in game, and
+      // every crosshair at one size, enlarged, so shapes compare.
+      draw_list->AddRectFilled(pos, preview_max, ui::ToU32(ImVec4(0.30f, 0.31f, 0.33f, 1)), 10.0f,
+                               ImDrawFlags_RoundCornersTop);
+      auto preview = preview_crosshairs_.find(crosshair_name);
+      if (preview != preview_crosshairs_.end()) {
+        constexpr float kTileCrosshairSize = 16;
+        DrawCrosshairInRect(app_, preview->second, kTileCrosshairSize, preview_theme_, pos,
+                            preview_max,
+                            std::clamp(preview_height * 0.3f / kTileCrosshairSize, 1.0f, 3.0f));
+      }
+      if (in_use) {
+        ui::SelectionOutline(draw_list, pos, max, 10.0f);
+        ui::SelectedBadge(draw_list, pos, max);
+      } else {
+        draw_list->AddRect(pos, max, ui::ToU32(ui::color::kWhite, hovered ? 0.22f : 0.07f), 10.0f);
       }
 
-      // Draw the crosshair too?
+      float text_y = preview_max.y + (label_height - font_size) * 0.5f;
+      std::string label = ui::Ellipsize(crosshair_name, card_width - 20);
+      draw_list->AddText(ImVec2(pos.x + 10, text_y),
+                         ui::ToU32(hovered || in_use ? ui::color::kText : ui::color::kTextMuted),
+                         label.c_str());
+      if (hovered && ImGui::IsItemHovered(ImGuiHoveredFlags_DelayNormal)) {
+        ImGui::SetTooltip("%s%s", crosshair_name.c_str(), in_use ? " (in use)" : "");
+      }
     }
-    ImGui::Unindent();
+    int rows = ((int)crosshair_names_.size() + columns - 1) / columns;
+    ImGui::SetCursorScreenPos(ImVec2(origin.x, origin.y + rows * (card_height + gap)));
+    ImGui::Dummy(ImVec2(0, gap));
     ImGui::EndChild();
   }
 
@@ -172,6 +250,11 @@ class CrosshairEditorScreen : public UiScreen {
           std::format("Unable to save crosshair \"{}\"", current_crosshair_name_));
       return false;
     }
+    if (options_.use_after_save) {
+      SettingsUpdater updater = app_.settings_manager().CreateUpdater();
+      updater.settings.set_current_crosshair_name(current_crosshair_name_);
+      updater.SaveIfChangesMade(app_.scenario_manager().GetCurrentScenarioName());
+    }
     LoadCrosshairList();
     return true;
   }
@@ -181,27 +264,85 @@ class CrosshairEditorScreen : public UiScreen {
     std::sort(crosshair_names_.begin(),
               crosshair_names_.end(),
               [](const std::string& lhs, const std::string& rhs) { return lhs < rhs; });
+    preview_crosshairs_.clear();
+    for (const std::string& name : crosshair_names_) {
+      preview_crosshairs_[name] = app_.settings_manager().GetCrosshair(name);
+    }
+    preview_theme_ = app_.settings_manager().GetCurrentTheme();
   }
 
   void BackToCrosshairList() {
+    if (opened_directly_) {
+      PopSelf();
+      return;
+    }
     crosshair_ = GetDefaultCrosshair();
     current_crosshair_name_ = "";
     is_new_crosshair_ = false;
     editing_single_crosshair_ = false;
   }
 
-  void DrawCrosshairEditor() {
-    if (ImGui::Button(std::format("{} Back", icons::kArrowBack))) {
+  bool HasUnsavedChanges() {
+    return editing_single_crosshair_ &&
+           (is_new_crosshair_ || current_crosshair_name_ != saved_name_ ||
+            !IsEquivalentProto(crosshair_, saved_crosshair_));
+  }
+
+  // Leaves the crosshair being edited, asking first if there are edits to lose.
+  void RequestBack() {
+    if (HasUnsavedChanges() && !is_new_crosshair_) {
+      discard_dialog_.NotifyOpen("Discard your changes to this crosshair?", true);
+    } else if (is_new_crosshair_ && !IsEquivalentProto(crosshair_, saved_crosshair_)) {
+      discard_dialog_.NotifyOpen("Discard this new crosshair?", true);
+    } else {
       BackToCrosshairList();
     }
-    ImGui::SameLine();
-    if (ImGui::Button(std::format("{} Save", icons::kSave))) {
+  }
+
+  void OnEvent(const SDL_Event& event, bool user_is_typing) override {
+    if (!IsEscapeKeyDown(event) || user_is_typing ||
+        ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel)) {
+      return;
+    }
+    if (editing_single_crosshair_) {
+      RequestBack();
+    } else {
+      PopSelf();
+    }
+  }
+
+  void DrawCrosshairEditor() {
+    const ImGuiStyle& style = ImGui::GetStyle();
+    if (ui::GhostButton(std::format("{}  Back", icons::kArrowBack))) {
+      RequestBack();
+    }
+    ImGui::Dummy(ImVec2(0, 4));
+    float header_top = ImGui::GetCursorPosY();
+    float right_edge = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x;
+    ImGui::BeginGroup();
+    ui::PageTitle(is_new_crosshair_ ? "New crosshair" : "Edit crosshair",
+                  "Build it from layers. Nothing changes until you save.");
+    ImGui::EndGroup();
+    float header_height = ImGui::GetItemRectSize().y;
+    ImVec2 after_header = ImGui::GetCursorPos();
+    std::string save_label = std::format("{}  Save", icons::kCheck);
+    float button_height = std::round(ImGui::GetFrameHeight() + 6);
+    float save_width = ImGui::CalcTextSize(save_label.c_str()).x + style.FramePadding.x * 2 + 16;
+    float cancel_width = ImGui::CalcTextSize("Cancel").x + style.FramePadding.x * 2 + 8;
+    float button_y = header_top + (header_height - button_height) * 0.5f;
+    ImGui::SetCursorPos(ImVec2(right_edge - save_width, button_y));
+    if (ui::PrimaryButton(save_label, ImVec2(save_width, button_height))) {
       if (SaveCurrentCrosshair()) {
         BackToCrosshairList();
+        return;
       }
     }
-
-    Line();
+    ImGui::SetCursorPos(ImVec2(right_edge - save_width - 8 - cancel_width, button_y));
+    if (ui::GhostButton("Cancel", ImVec2(cancel_width, button_height))) {
+      RequestBack();
+    }
+    ImGui::SetCursorPos(after_header);
+    ImGui::Dummy(ImVec2(0, std::round(ImGui::GetFontSize() * 0.5f)));
 
     Crosshair& c = crosshair_;
 
@@ -330,11 +471,39 @@ class CrosshairEditorScreen : public UiScreen {
                             .set_range(0.01, 1),
                         PROTO_FLOAT_FIELD(CrosshairLayer, &l, alpha));
 
+      ImGui::InputFloat(ImGui::InputFloatParams("RotationInput")
+                            .set_label("Rotation")
+                            .set_step(5, 45)
+                            .set_width(char_x_ * 12)
+                            .set_zero_is_unset()
+                            .set_range(-180, 180),
+                        PROTO_FLOAT_FIELD(CrosshairLayer, &l, rotation));
+      ImGui::SameLine();
+      ImGui::HelpMarker("Degrees clockwise. 45 turns a plus into an X.");
+
+      ImGui::InputFloat(ImGui::InputFloatParams("OffsetXInput")
+                            .set_label("Offset x")
+                            .set_step(0.05, 0.25)
+                            .set_width(char_x_ * 10)
+                            .set_zero_is_unset()
+                            .set_range(-4, 4),
+                        PROTO_FLOAT_FIELD(CrosshairLayer, &l, offset_x));
+      ImGui::SameLine();
+      ImGui::InputFloat(ImGui::InputFloatParams("OffsetYInput")
+                            .set_label("y")
+                            .set_step(0.05, 0.25)
+                            .set_width(char_x_ * 10)
+                            .set_zero_is_unset()
+                            .set_range(-4, 4),
+                        PROTO_FLOAT_FIELD(CrosshairLayer, &l, offset_y));
+      ImGui::SameLine();
+      ImGui::HelpMarker("Moves the layer away from the centre, in crosshair sizes (+y is down).");
+
       bool use_outline_color = l.use_outline_color() || l.circle().use_outline_color();
       ImGui::AlignTextToFramePadding();
       ImGui::Text("Use outline color");
       ImGui::SameLine();
-      ImGui::Checkbox("##UseOutline", &use_outline_color);
+      aim::ui::Toggle("##UseOutline", &use_outline_color);
       l.set_use_outline_color(use_outline_color);
       ImGui::SameLine();
       ImGui::HelpMarker("Replace the layer's color with the outline color from the theme.");
@@ -343,7 +512,7 @@ class CrosshairEditorScreen : public UiScreen {
       ImGui::Text("Color");
       bool has_color = l.has_override_color();
       ImGui::SameLine();
-      ImGui::Checkbox("##HasColor", &has_color);
+      aim::ui::Toggle("##HasColor", &has_color);
       ImGui::SameLine();
       ImGui::HelpMarker("Override the color defined by the theme.");
       if (has_color) {
@@ -359,7 +528,7 @@ class CrosshairEditorScreen : public UiScreen {
         ImGui::Text("Outline color");
         bool has_outline_color = l.has_override_outline_color();
         ImGui::SameLine();
-        ImGui::Checkbox("##HasOutlineColor", &has_outline_color);
+        aim::ui::Toggle("##HasOutlineColor", &has_outline_color);
         if (has_outline_color) {
           ImGui::SameLine();
           ImGui::InputStoredColor("##OutlineColor", l.mutable_override_outline_color(), char_x_);
@@ -399,6 +568,13 @@ class CrosshairEditorScreen : public UiScreen {
                           .set_width(char_x_ * 9)
                           .set_zero_is_unset(),
                       PROTO_FLOAT_FIELD(DotCrosshair, c, outline_thickness));
+    bool square = c->square();
+    ImGui::AlignTextToFramePadding();
+    ImGui::Text("Square");
+    ImGui::SameLine();
+    if (aim::ui::Toggle("##Square", &square)) {
+      c->set_square(square);
+    }
   }
 
   void DrawCrosshairCircleEditor(CircleCrosshair* c) {
@@ -411,6 +587,38 @@ class CrosshairEditorScreen : public UiScreen {
                           .set_default(1.5)
                           .set_min(0.1),
                       PROTO_FLOAT_FIELD(CircleCrosshair, c, thickness));
+
+    int segments = c->segments();
+    ImGui::AlignTextToFramePadding();
+    ImGui::Text("Segments");
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(ImGui::FitInputWidth(char_x_ * 9, "0000", true));
+    if (ImGui::InputInt("##Segments", &segments, 1, 2)) {
+      segments = std::clamp(segments, 0, 24);
+      if (segments <= 1) {
+        c->clear_segments();
+      } else {
+        c->set_segments(segments);
+      }
+    }
+    ImGui::SameLine();
+    ImGui::HelpMarker("Splits the ring into arcs. 0 or 1 is a full ring.");
+    if (c->segments() > 1) {
+      ImGui::InputFloat(ImGui::InputFloatParams("SegmentGap")
+                            .set_label("Gap between arcs")
+                            .set_step(1, 5)
+                            .set_width(char_x_ * 9)
+                            .set_default(20)
+                            .set_range(0, 170),
+                        PROTO_FLOAT_FIELD(CircleCrosshair, c, segment_gap_degrees));
+      ImGui::InputFloat(ImGui::InputFloatParams("SegmentOffset")
+                            .set_label("Turn arcs by")
+                            .set_step(5, 45)
+                            .set_width(char_x_ * 9)
+                            .set_zero_is_unset()
+                            .set_range(-180, 180),
+                        PROTO_FLOAT_FIELD(CircleCrosshair, c, segment_offset_degrees));
+    }
   }
 
   void DrawCrosshairImageEditor(ImageCrosshair* c) {
@@ -478,6 +686,16 @@ class CrosshairEditorScreen : public UiScreen {
                           .set_width(char_x_ * 9)
                           .set_min(0),
                       PROTO_FLOAT_FIELD(PlusCrosshair, c, rounding));
+
+    bool t_style = c->t_style();
+    ImGui::AlignTextToFramePadding();
+    ImGui::Text("T style");
+    ImGui::SameLine();
+    if (aim::ui::Toggle("##TStyle", &t_style)) {
+      c->set_t_style(t_style);
+    }
+    ImGui::SameLine();
+    ImGui::HelpMarker("Leaves out the top arm.");
   }
 
   void DrawCrosshairDiamondEditor(DiamondCrosshair* c) {
@@ -503,8 +721,13 @@ class CrosshairEditorScreen : public UiScreen {
                       PROTO_FLOAT_FIELD(DiamondCrosshair, c, outline_thickness));
   }
 
+  // Crosshairs are drawn larger than in game so their shape is easy to see.
+  static constexpr float kPreviewCrosshairSize = 26;
+
   float char_x_ = 0;
   std::vector<std::string> crosshair_names_;
+  std::unordered_map<std::string, Crosshair> preview_crosshairs_;
+  Theme preview_theme_;
 
   Crosshair crosshair_;
   std::string original_crosshair_name_;
@@ -513,12 +736,18 @@ class CrosshairEditorScreen : public UiScreen {
   ImGui::NotificationPopup notification_popup_{"Notification"};
   ImGui::ConfirmationDialog<std::string> delete_confirmation_dialog_{"DeleteConfirmationDialog"};
   bool editing_single_crosshair_ = false;
+  CrosshairEditorOptions options_;
+  // The crosshair as it was opened or last saved.
+  Crosshair saved_crosshair_;
+  std::string saved_name_;
+  ImGui::ConfirmationDialog<bool> discard_dialog_{"DiscardConfirmationDialog"};
+  bool opened_directly_ = false;
 };
 
 }  // namespace
 
-std::unique_ptr<UiScreen> CreateCrosshairEditorScreen() {
-  return std::make_unique<CrosshairEditorScreen>();
+std::unique_ptr<UiScreen> CreateCrosshairEditorScreen(CrosshairEditorOptions options) {
+  return std::make_unique<CrosshairEditorScreen>(std::move(options));
 }
 
 }  // namespace aim

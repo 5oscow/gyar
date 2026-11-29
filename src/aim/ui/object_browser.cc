@@ -18,10 +18,12 @@
 #include "aim/core/scenario_manager.h"
 #include "aim/core/stats_manager.h"
 #include "aim/ui/editor/scenario_editor_screen.h"
+#include "aim/ui/scenario_preview.h"
 #include "aim/ui/search_selector.h"
 #include "aim/ui/select_variation_dialog.h"
 #include "aim/ui/stats/stats_screen.h"
 #include "aim/ui/ui_app.h"
+#include "aim/ui/ui_style.h"
 #include "editor/scenario_editor_common.h"
 #include "imgui.h"
 
@@ -31,7 +33,7 @@ namespace {
 enum TargetScoreFilter { NO_FILTER, HAS_TARGET_SCORE, MISSING_TARGET_SCORE };
 
 inline const std::vector<std::pair<TargetScoreFilter, std::string>> kTargetScoreFilters{
-    {TargetScoreFilter::NO_FILTER, ""},
+    {TargetScoreFilter::NO_FILTER, "Any"},
     {TargetScoreFilter::HAS_TARGET_SCORE, "Has target score"},
     {TargetScoreFilter::MISSING_TARGET_SCORE, "No target score"},
 };
@@ -98,6 +100,8 @@ class ObjectBrowserImpl : public ObjectBrowser {
   explicit ObjectBrowserImpl(ObjectType type, bool is_selector)
       : is_selector_(is_selector), type_(type), bundle_names_(SecondsToMicros(0.6)) {
     bundle_names_.SetLoader([&]() { return app_.bundle_manager().GetBundleNames(); });
+    grid_view_ = !is_selector_ && type_ == ObjectType::SCENARIO &&
+                 !app_.local_store().GetBool("ScenarioBrowserListView");
     auto maybe_initial_view_type = app_.local_store().GetInt(GetViewTypeKey(type, is_selector_));
     if (maybe_initial_view_type) {
       view_type_ = static_cast<ViewType>(*maybe_initial_view_type);
@@ -151,87 +155,9 @@ class ObjectBrowserImpl : public ObjectBrowser {
     //   ImGui::SpacedSeparator();
     // }
 
-    ImGui::AlignTextToFramePadding();
-    ImGui::Text("%s", icons::kFilterList);
-    ImGui::SameLine();
-    if (ImGui::ChipSelector("##ViewType",
-                            &view_type_,
-                            {
-                                {ViewType::ALL, "All"},
-                                {ViewType::RECENT, "Recent"},
-                                {ViewType::STARRED, "Starred"},
-                                {ViewType::BASE, "Base"},
-                            })) {
-      app_.local_store().PutInt(GetViewTypeKey(type_, is_selector_), (int)view_type_);
-    }
+    DrawToolbar(result);
 
-    if (num_matches_ > 0) {
-      ImGui::SameLine();
-      std::string maybe_s = num_matches_ == 1 ? "" : "s";
-      ImGui::TextDisabled(std::format(
-          "   {} {}{}", num_matches_, absl::AsciiStrToLower(ObjectTypeToString(type_)), maybe_s));
-    }
-
-    float spacing = ImGui::GetStyle().ItemSpacing.x;
-    float search_icon_right_size = spacing + ImGui::GetDefaultCharSizeX() * 2;
-
-    if (ImGui::TreeNode("Advanced filters")) {
-      ImGui::AlignTextToFramePadding();
-      ImGui::Text("Bundle");
-      ImGui::SameLine();
-      ImGui::SimpleDropdown("BundlePicker", &bundle_name_filter_, bundle_names_.value());
-      if (!bundle_name_filter_.empty()) {
-        ImGui::SameLine();
-        if (ImGui::ClearButton("ClearBundle")) {
-          bundle_name_filter_ = "";
-        }
-      }
-
-      ImGui::AlignTextToFramePadding();
-      ImGui::Text("Shot type");
-      ImGui::SameLine();
-      ImGui::SimpleTypeDropdown("ShotTypeFilterDropdown", &shot_type_filter_, shot_types_);
-      if (shot_type_filter_ != ShotType::TYPE_NOT_SET) {
-        ImGui::SameLine();
-        if (ImGui::ClearButton("ClearShotType")) {
-          shot_type_filter_ = ShotType::TYPE_NOT_SET;
-        }
-      }
-
-      ImGui::AlignTextToFramePadding();
-      ImGui::Text("Target score");
-      ImGui::SameLine();
-      ImGui::SimpleTypeDropdown(
-          "TargetScoreFilterDropdown", &target_score_filter_, kTargetScoreFilters);
-      if (target_score_filter_ != TargetScoreFilter::NO_FILTER) {
-        ImGui::SameLine();
-        if (ImGui::ClearButton("ClearTargetScore")) {
-          target_score_filter_ = TargetScoreFilter::NO_FILTER;
-        }
-      }
-
-      ImGui::TreePop();
-    } else {
-      ClearAdvancedFilters();
-    }
-
-    float available_width = ImGui::GetContentRegionAvail().x;
-    ImGui::SetNextItemWidth(available_width - search_icon_right_size);
-    ImGui::InputTextWithHint("##SearchInput", icons::kSearch, &search_text_);
-    ImGui::SameLine();
-    if (search_text_.size() > 0) {
-      if (ImGui::ClearButton("ClearSearchText")) {
-        search_text_ = "";
-      }
-    } else {
-      ImGui::HelpMarker(
-          "Filter results using case insensitive prefix search on words within the name. Spaces "
-          "between search terms means name must match all provided terms. This allows further "
-          "refining results by adding more terms/filters. \"cli\" matches \"AF Clicking\" and "
-          "\"AF MyClick\" as camel case words get split when matching. \"cli m\" matches \"AF "
-          "MyClick\". Use search terms like \"-cli\" to exclude matches.");
-    }
-
+    ImGui::Dummy(ImVec2(0, 2));
     ImGui::BeginChild("SearchContent");
     auto child_cleanup = absl::MakeCleanup([] { ImGui::EndChild(); });
 
@@ -243,6 +169,16 @@ class ObjectBrowserImpl : public ObjectBrowser {
       UpdateFilteredNames();
     }
 
+    if (num_matches_ == 0) {
+      DrawEmptyState();
+      return;
+    }
+
+    if (grid_view_) {
+      DrawGrid(result);
+      return;
+    }
+
     ImGuiListClipper clipper;
     if (filtered_names_indices_) {
       clipper.Begin(filtered_names_indices_->size());
@@ -251,7 +187,7 @@ class ObjectBrowserImpl : public ObjectBrowser {
           int names_i = (*filtered_names_indices_)[i];
           const std::string& name = all_names_.get(names_i);
           ImGui::IdGuard cid(name, names_i);
-          DrawItem(name, all_names_.IsReadonly(i), result);
+          DrawItem(name, all_names_.IsReadonly(names_i), result);
         }
       }
     } else {
@@ -266,7 +202,225 @@ class ObjectBrowserImpl : public ObjectBrowser {
     }
   }
 
+  bool IsGridView() const override {
+    return grid_view_;
+  }
+
  private:
+  // What an empty list says, so it never looks broken.
+  void DrawEmptyState() {
+    std::string plural = TypeNamePlural();
+    std::string text;
+    if (!search_text_.empty() || HasAdvancedFilters()) {
+      text = search_text_.empty() ? std::format("No {} match these filters.", plural)
+                                  : std::format("No {} match \"{}\".", plural, search_text_);
+    } else if (view_type_ == ViewType::STARRED) {
+      text = std::format("Nothing starred yet. Star {} with {} to keep them here.", plural,
+                         icons::kStar);
+    } else if (view_type_ == ViewType::RECENT) {
+      text = std::format("No recent {} yet.", plural);
+    } else {
+      text = std::format("No {} yet.", plural);
+    }
+    ImGui::Dummy(ImVec2(0, ImGui::GetFontSize() * 1.5f));
+    float w = ImGui::GetContentRegionAvail().x;
+    ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + w);
+    ImGui::PushStyleColor(ImGuiCol_Text, ui::ToU32(ui::color::kTextMuted));
+    ImGui::TextWrapped("%s", text.c_str());
+    ImGui::PopStyleColor();
+    ImGui::PopTextWrapPos();
+  }
+
+  void DrawGrid(Result* result) {
+    int count = filtered_names_indices_ ? (int)filtered_names_indices_->size() : all_names_.size();
+    float font = ImGui::GetFontSize();
+    float avail = ImGui::GetContentRegionAvail().x - ImGui::GetStyle().ScrollbarSize;
+    float gap = std::round(font * 0.75f);
+    float min_w = font * 12.5f;
+    int per_row = std::max(1, (int)((avail + gap) / (min_w + gap)));
+    float card_w = std::floor((avail - gap * (per_row - 1)) / per_row);
+    float card_h = ScenarioCardHeight(card_w);
+    int rows = (count + per_row - 1) / per_row;
+    auto current = app_.scenario_manager().GetCurrentScenario();
+    ImGuiListClipper clipper;
+    clipper.Begin(rows, card_h + gap);
+    while (clipper.Step()) {
+      for (int row = clipper.DisplayStart; row < clipper.DisplayEnd; ++row) {
+        for (int col = 0; col < per_row; ++col) {
+          int i = row * per_row + col;
+          if (i >= count) {
+            break;
+          }
+          int names_i = filtered_names_indices_ ? (*filtered_names_indices_)[i] : i;
+          const std::string& name = all_names_.get(names_i);
+          if (col > 0) {
+            ImGui::SameLine(0, gap);
+          }
+          ImGui::IdGuard cid(name, names_i);
+          bool starred = app_.labels_manager().IsStarred(type_, name);
+          ScenarioCardState card =
+              DrawScenarioCard(name,
+                               ImVec2(card_w, card_h),
+                               current && current->name == name,
+                               GetScenarioSummary(name),
+                               &grid_preview_,
+                               starred ? std::string(icons::kStar) : "");
+          if (card.clicked) {
+            result->selected_object_name = name;
+          }
+          if (card.double_clicked) {
+            result->selected_object_name = name;
+            app_.state().scenario_run_option = ScenarioRunOption::START_CURRENT;
+          }
+          DrawItemMenu(name, all_names_.IsReadonly(names_i), result);
+        }
+        ImGui::Dummy(ImVec2(0, gap - ImGui::GetStyle().ItemSpacing.y));
+      }
+    }
+  }
+
+  std::string TypeNamePlural() {
+    std::string lower = absl::AsciiStrToLower(ObjectTypeToString(type_));
+    return num_matches_ == 1 ? lower : lower + "s";
+  }
+
+  void DrawToolbar(Result* result) {
+    const ImGuiStyle& style = ImGui::GetStyle();
+    float right_edge = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x;
+
+    if (ui::SegmentedControl("##ViewType",
+                             &view_type_,
+                             std::vector<std::pair<ViewType, std::string>>{
+                                 {ViewType::ALL, "All"},
+                                 {ViewType::RECENT, "Recent"},
+                                 {ViewType::STARRED, "Starred"},
+                                 {ViewType::BASE, "Base"},
+                             })) {
+      app_.local_store().PutInt(GetViewTypeKey(type_, is_selector_), (int)view_type_);
+    }
+
+    if (!is_selector_) {
+      std::string new_label = std::format("{}  New", icons::kAdd);
+      float new_width = ImGui::CalcTextSize(new_label.c_str()).x + style.FramePadding.x * 2;
+      if (type_ == ObjectType::SCENARIO) {
+        // Right after the view chips, so the toggle stays put when the layout changes.
+        ImGui::SameLine(0, std::round(ImGui::GetFontSize() * 0.6f));
+        if (ui::IconButton(icons::kViewList, "List", !grid_view_)) {
+          grid_view_ = false;
+          app_.local_store().PutBool("ScenarioBrowserListView", true);
+        }
+        ImGui::SameLine(0, 2);
+        if (ui::IconButton(icons::kGridView, "Cards with pictures", grid_view_)) {
+          grid_view_ = true;
+          app_.local_store().PutBool("ScenarioBrowserListView", false);
+        }
+      }
+      ImGui::SameLine();
+      ImGui::SetCursorPosX(right_edge - new_width);
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kAccentSoft);
+      if (ui::GhostButton(new_label)) {
+        result->create_new_clicked = true;
+      }
+      ImGui::PopStyleColor();
+      if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+        ImGui::SetTooltip("Create a new %s", absl::AsciiStrToLower(ObjectTypeToString(type_)).c_str());
+      }
+    }
+
+    // Search row: [search field] [filters toggle]
+    float filter_button_width = ImGui::GetFrameHeight();
+    float search_width = ImGui::GetContentRegionAvail().x - filter_button_width - style.ItemSpacing.x;
+    std::string hint = num_matches_ > 0 && search_text_.empty() && !HasAdvancedFilters()
+                           ? std::format("Search {} {}", num_matches_, TypeNamePlural())
+                           : std::format("Search {}", TypeNamePlural());
+    ui::SearchField("##SearchInput", hint, &search_text_, search_width);
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayNormal) && search_text_.empty()) {
+      ImGui::SetTooltip(
+          "Matches the start of words, ignoring case. \"cli\" matches \"AF Clicking\" and \"AF "
+          "MyClick\".\nSeparate terms with spaces to require all of them, and use \"-cli\" to "
+          "exclude matches.");
+    }
+    ImGui::SameLine();
+    bool filters_active = HasAdvancedFilters();
+    if (ui::IconButton(icons::kFilterList,
+                       show_advanced_filters_ ? "Hide filters" : "Filter by bundle, shot type and "
+                                                                 "target score",
+                       show_advanced_filters_ || filters_active)) {
+      show_advanced_filters_ = !show_advanced_filters_;
+    }
+
+    if (show_advanced_filters_) {
+      DrawAdvancedFilters();
+    } else {
+      ClearAdvancedFilters();
+    }
+
+    if (!search_text_.empty() || filters_active) {
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextFaint);
+      if (num_matches_ > 0) {
+        ImGui::Text("%s", std::format("{} {}", num_matches_, TypeNamePlural()).c_str());
+      } else {
+        ImGui::Text("%s", std::format("No {} match", absl::AsciiStrToLower(ObjectTypeToString(type_)) + "s").c_str());
+      }
+      ImGui::PopStyleColor();
+    }
+  }
+
+  void DrawAdvancedFilters() {
+    ImGui::Dummy(ImVec2(0, 2));
+    ImGui::Indent(4);
+    float label_width = ImGui::CalcTextSize("Target score").x + 16;
+    float start_x = ImGui::GetCursorPosX();
+    auto label = [&](const char* text) {
+      ImGui::AlignTextToFramePadding();
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextMuted);
+      ImGui::Text("%s", text);
+      ImGui::PopStyleColor();
+      ImGui::SameLine();
+      ImGui::SetCursorPosX(start_x + label_width);
+    };
+
+    float dropdown_w = std::round(ImGui::GetFontSize() * 11);
+    label("Bundle");
+    {
+      std::string shown = bundle_name_filter_.empty() ? "Any" : bundle_name_filter_;
+      std::vector<std::string> options = {"Any"};
+      const auto names = bundle_names_.value();
+      options.insert(options.end(), names.begin(), names.end());
+      if (ImGui::SimpleDropdown("BundlePicker", &shown, options, dropdown_w)) {
+        bundle_name_filter_ = shown == "Any" ? "" : shown;
+      }
+    }
+    if (!bundle_name_filter_.empty()) {
+      ImGui::SameLine();
+      if (ImGui::ClearButton("ClearBundle")) {
+        bundle_name_filter_ = "";
+      }
+    }
+
+    label("Shot type");
+    ImGui::SimpleTypeDropdown("ShotTypeFilterDropdown", &shot_type_filter_, shot_types_,
+                              dropdown_w);
+    if (shot_type_filter_ != ShotType::TYPE_NOT_SET) {
+      ImGui::SameLine();
+      if (ImGui::ClearButton("ClearShotType")) {
+        shot_type_filter_ = ShotType::TYPE_NOT_SET;
+      }
+    }
+
+    label("Target score");
+    ImGui::SimpleTypeDropdown(
+        "TargetScoreFilterDropdown", &target_score_filter_, kTargetScoreFilters, dropdown_w);
+    if (target_score_filter_ != TargetScoreFilter::NO_FILTER) {
+      ImGui::SameLine();
+      if (ImGui::ClearButton("ClearTargetScore")) {
+        target_score_filter_ = TargetScoreFilter::NO_FILTER;
+      }
+    }
+    ImGui::Unindent(4);
+    ImGui::Dummy(ImVec2(0, 2));
+  }
+
   void DrawItem(const std::string& name, bool is_readonly_object, Result* result) {
     if (!ItemExists(name)) {
       DrawMissingItem(name);
@@ -290,11 +444,38 @@ class ObjectBrowserImpl : public ObjectBrowser {
     float star_width =
         ImGui::GetIconButtonWidth(icons::kStar) + ImGui::GetStyle().ItemSpacing.x;
     float row_width = ImGui::GetContentRegionAvail().x - star_width;
-    if (ImGui::Selectable(name.c_str(), is_current, 0, ImVec2(row_width, 0))) {
+    ImVec2 row_min = ImGui::GetCursorScreenPos();
+    float label_width = row_width - ImGui::GetStyle().ItemSpacing.x;
+    std::string label = std::format("{}###{}", ui::Ellipsize(name, label_width), name);
+    if (ImGui::Selectable(label.c_str(), is_current, 0, ImVec2(row_width, 0))) {
       result->selected_object_name = name;
     }
-    ImGui::HelpTooltip(name, 0.6);
+    // Double click plays, like the cards.
+    if (is_scenario && !is_selector_ && ImGui::IsItemHovered() &&
+        ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)) {
+      result->selected_object_name = name;
+      app_.state().scenario_run_option = ScenarioRunOption::START_CURRENT;
+    }
+    ImVec2 row_max = ImGui::GetItemRectMax();
+    row_max.x += star_width;
+    bool row_hovered = ImGui::IsWindowHovered() && ImGui::IsMouseHoveringRect(row_min, row_max);
+    if (ImGui::CalcTextSize(name.c_str()).x > row_width) {
+      ImGui::HelpTooltip(name, 0.6);
+    }
 
+    DrawItemMenu(name, is_readonly_object, result);
+
+    ImGui::SameLine();
+    if (row_hovered || app_.labels_manager().IsStarred(type_, name)) {
+      DrawStarButton(type_, name, app_);
+    } else {
+      ImGui::Dummy(ImVec2(ImGui::GetIconButtonWidth(icons::kStar), ImGui::GetTextLineHeight()));
+    }
+  }
+
+  // The right click menu of the last item.
+  void DrawItemMenu(const std::string& name, bool is_readonly_object, Result* result) {
+    bool is_scenario = type_ == ObjectType::SCENARIO;
     if (!is_selector_) {
       const char* menu_id = "ItemMenu";
       if (ImGui::BeginPopupContextItem(menu_id)) {
@@ -338,13 +519,21 @@ class ObjectBrowserImpl : public ObjectBrowser {
             delete_confirmation_dialog_.NotifyOpen(std::format("Delete \"{}\"?", name), name);
           }
         }
+        if (is_scenario) {
+          bool starred = app_.labels_manager().IsStarred(type_, name);
+          if (ImGui::Selectable(std::format("{} {}", starred ? icons::kStarBorder : icons::kStar,
+                                            starred ? "Unstar" : "Star"))) {
+            if (starred) {
+              app_.labels_manager().UnstarItem(type_, name);
+            } else {
+              app_.labels_manager().StarItem(type_, name);
+            }
+          }
+        }
         ImGui::EndPopup();
       }
       ImGui::OpenPopupOnItemClick(menu_id, ImGuiPopupFlags_MouseButtonRight);
     }
-
-    ImGui::SameLine();
-    DrawStarButton(type_, name, app_);
   }
 
   void DrawAddScenarioToPlaylistMenu(const std::string& name) {
@@ -594,14 +783,17 @@ class ObjectBrowserImpl : public ObjectBrowser {
   ViewType view_type_ = ViewType::ALL;
   ImGui::ConfirmationDialog<std::string> delete_confirmation_dialog_{"DeleteConfirmationDialog"};
   AllNames all_names_;
+  bool grid_view_ = false;
+  ScenarioPreview grid_preview_{GetUiApp()};
   std::optional<std::vector<int>> filtered_names_indices_;
   SelectVariationDialog select_variation_dialog_{"ObjectBrowserVariationDialog", type_};
   Lazy<std::vector<std::string>> bundle_names_;
   std::string bundle_name_filter_;
   std::string handled_bundle_name_filter_;
   i64 num_matches_ = 0;
+  bool show_advanced_filters_ = false;
 
-  std::vector<std::pair<ShotType::TypeCase, std::string>> shot_types_{{ShotType::TYPE_NOT_SET, ""}};
+  std::vector<std::pair<ShotType::TypeCase, std::string>> shot_types_{{ShotType::TYPE_NOT_SET, "Any"}};
 };
 
 }  // namespace
@@ -617,7 +809,10 @@ float GetDefaultObjectBrowserWidth() {
 
 void DrawStarButton(ObjectType type, const std::string& name, Application& app) {
   if (app.labels_manager().IsStarred(type, name)) {
-    if (ImGui::IconButton(icons::kStar)) {
+    ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kStar);
+    bool clicked = ImGui::IconButton(icons::kStar);
+    ImGui::PopStyleColor();
+    if (clicked) {
       app.labels_manager().UnstarItem(type, name);
     }
   } else {

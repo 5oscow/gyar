@@ -1,0 +1,61 @@
+{
+ "roofAppearance": {
+  "texture": {
+   "textureName": "Concrete.png"
+  },
+  "mixColor": {
+   "hex": "#1B2430"
+  },
+  "mixPercent": 0.6
+ },
+ "sideAppearance": {
+  "texture": {
+   "textureName": "Concrete.png"
+  },
+  "mixColor": {
+   "hex": "#1B2430"
+  },
+  "mixPercent": 0.55
+ },
+ "frontAppearance": {
+  "texture": {
+   "textureName": "Concrete.png"
+  },
+  "mixColor": {
+   "hex": "#1B2430"
+  },
+  "mixPercent": 0.45
+ },
+ "floorAppearance": {
+  "texture": {
+   "textureName": "Concrete.png"
+  },
+  "mixColor": {
+   "hex": "#141B24"
+  },
+  "mixPercent": 0.6
+ },
+ "crosshair": {
+  "color": {
+   "hex": "#FFFFFF"
+  },
+  "outlineColor": {
+   "hex": "#000000"
+  }
+ },
+ "targetColor": {
+  "hex": "#4BD5FF"
+ },
+ "ghostTargetColor": {
+  "hex": "#5D6B78"
+ },
+ "healthBar": {
+  "healthColor": {
+   "hex": "#4BD5FF"
+  },
+  "backgroundColor": {
+   "hex": "#121820"
+  },
+  "backgroundAlpha": 0.45
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "layers": [
+  {
+   "alpha": 1,
+   "scale": 2.0,
+   "circle": {
+    "thickness": 2,
+    "segments": 4,
+    "segmentGapDegrees": 40,
+    "segmentOffsetDegrees": 45
+   }
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 #include "copy_playlist_dialog.h"
+#include "aim/ui/ui_style.h"
 
 #include "aim/common/imgui_ext.h"
 #include "aim/common/object_type.h"
@@ -26,7 +27,7 @@ bool CopyPlaylistDialog::Draw(Application& app) {
       ImGui::AlignTextToFramePadding();
       ImGui::Text("Make new copies of all scenarios");
       ImGui::SameLine();
-      ImGui::Checkbox("##DeepCopy", &deep_copy_);
+      aim::ui::Toggle("##DeepCopy", &deep_copy_);
 
       if (deep_copy_) {
         ImGui::Indent();
@@ -34,7 +35,7 @@ bool CopyPlaylistDialog::Draw(Application& app) {
         ImGui::AlignTextToFramePadding();
         ImGui::Text("As references");
         ImGui::SameLine();
-        ImGui::Checkbox("##AsReferences", &as_references_);
+        aim::ui::Toggle("##AsReferences", &as_references_);
         ImGui::SameLine();
         ImGui::HelpMarker(
             "Versions in new playlist will have a different name (stats, settings, ..), but will "

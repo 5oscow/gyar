@@ -1,0 +1,65 @@
+{
+ "roofAppearance": {
+  "texture": {
+   "textureName": "Dark Grid.png",
+   "scale": 5.4
+  },
+  "mixColor": {
+   "hex": "#3B0F7A"
+  },
+  "mixPercent": 0.45
+ },
+ "sideAppearance": {
+  "texture": {
+   "textureName": "Dark Grid.png",
+   "scale": 5.4
+  },
+  "mixColor": {
+   "hex": "#5B21B6"
+  },
+  "mixPercent": 0.4
+ },
+ "frontAppearance": {
+  "texture": {
+   "textureName": "Dark Grid.png",
+   "scale": 5.4
+  },
+  "mixColor": {
+   "hex": "#5B21B6"
+  },
+  "mixPercent": 0.3
+ },
+ "floorAppearance": {
+  "texture": {
+   "textureName": "Dark Grid.png",
+   "scale": 5.4
+  },
+  "mixColor": {
+   "hex": "#3B0F7A"
+  },
+  "mixPercent": 0.45
+ },
+ "crosshair": {
+  "color": {
+   "hex": "#00FFD5"
+  },
+  "outlineColor": {
+   "hex": "#000000"
+  }
+ },
+ "targetColor": {
+  "hex": "#FF2BD6"
+ },
+ "ghostTargetColor": {
+  "hex": "#6B4A8C"
+ },
+ "healthBar": {
+  "healthColor": {
+   "hex": "#FF2BD6"
+  },
+  "backgroundColor": {
+   "hex": "#1A0B2E"
+  },
+  "backgroundAlpha": 0.45
+ }
+}

@@ -1,4 +1,5 @@
 #include "target_editor.h"
+#include "aim/ui/ui_style.h"
 
 #include <functional>
 #include <string>
@@ -65,7 +66,7 @@ void DrawTargetProfile(float char_x, ScenarioDef& def, TargetProfile* profile) {
   ImGui::Text("Use pill shape");
   ImGui::SameLine();
   bool use_pill = profile->has_pill();
-  ImGui::Checkbox("##UsePill", &use_pill);
+  aim::ui::Toggle("##UsePill", &use_pill);
   ImGui::SameLine();
   ImGui::HelpMarker("Switch from sphere target to a pill (capsule) shaped target.");
   if (use_pill) {
@@ -85,7 +86,7 @@ void DrawTargetProfile(float char_x, ScenarioDef& def, TargetProfile* profile) {
   ImGui::AlignTextToFramePadding();
   ImGui::Text("Pulse");
   ImGui::SameLine();
-  ImGui::Checkbox("##PulseCheckbox", &has_growth);
+  aim::ui::Toggle("##PulseCheckbox", &has_growth);
   ImGui::SameLine();
   ImGui::HelpMarker(
       "Target will grow to a certain size over some duration. If it is not killed by "
@@ -190,7 +191,7 @@ void DrawTargetEditor(ScenarioDef& def) {
   ImGui::AlignTextToFramePadding();
   ImGui::Text("Number of targets");
   ImGui::SameLine();
-  ImGui::SetNextItemWidth(char_x * 8);
+  ImGui::SetNextItemWidth(ImGui::FitInputWidth(char_x * 8, "0000", true));
   ImGui::InputInt("##NumberEntry", &num_targets, 1, 1);
   t->set_num_targets(num_targets);
 
@@ -265,7 +266,7 @@ void DrawTargetEditor(ScenarioDef& def) {
   ImGui::AlignTextToFramePadding();
   ImGui::Text("Delayed targets");
   ImGui::SameLine();
-  ImGui::Checkbox("##DelayTargetsCheckbox", &has_delayed_targets);
+  aim::ui::Toggle("##DelayTargetsCheckbox", &has_delayed_targets);
   ImGui::SameLine();
   ImGui::HelpMarker(
       "Targets will only be added for the first time after the specified delay. If num_targets=3 "

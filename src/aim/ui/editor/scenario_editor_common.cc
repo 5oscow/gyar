@@ -1,4 +1,5 @@
 #include "scenario_editor_common.h"
+#include "aim/ui/ui_style.h"
 
 #include <functional>
 
@@ -48,7 +49,7 @@ void DrawTargetRegion(float char_x, bool support_depth, TargetRegion* region) {
     ImGui::Text("Exclude inner rectangle");
     ImGui::SameLine();
     bool use_inner = t->has_inner_x_length() || t->has_inner_y_length();
-    ImGui::Checkbox("##InnerCheckbox", &use_inner);
+    aim::ui::Toggle("##InnerCheckbox", &use_inner);
     if (use_inner) {
       ImGui::IdGuard lid("InnerInputs");
       ImGui::Indent();
@@ -140,7 +141,7 @@ void DrawTargetRegion(float char_x, bool support_depth, TargetRegion* region) {
     ImGui::Text("Offset");
     ImGui::SameLine();
     bool use_offsets = region->has_x_offset() || region->has_y_offset();
-    ImGui::Checkbox("##OffsetsCheckbox", &use_offsets);
+    aim::ui::Toggle("##OffsetsCheckbox", &use_offsets);
     if (use_offsets) {
       ImGui::Indent();
       ImGui::AlignTextToFramePadding();
@@ -279,7 +280,7 @@ void DrawOptionalJitteredRegionLengthEditor(const std::string& id,
                                             float default_value) {
   ImGui::IdGuard cid(id);
   bool has_value = length.has();
-  ImGui::Checkbox("##UseRegionLength", &has_value);
+  aim::ui::Toggle("##UseRegionLength", &has_value);
   if (has_value) {
     ImGui::SameLine();
     DrawJitteredRegionLengthEditor("RegionLength",
@@ -299,7 +300,7 @@ void DrawOptionalRegionLengthEditor(const std::string& id,
                                     float default_value) {
   ImGui::IdGuard cid(id);
   bool has_value = length.has();
-  ImGui::Checkbox("##UseRegionLength", &has_value);
+  aim::ui::Toggle("##UseRegionLength", &has_value);
   if (has_value) {
     ImGui::SameLine();
     DrawRegionLengthEditor("RegionLength", default_type, length.get_mutable(), default_value);
@@ -324,7 +325,7 @@ void DrawOptionalRegionVec2Editor(const std::string& id, PtrField<RegionVec2> fi
   ImGui::IdGuard cid(id);
 
   bool has_value = field.has();
-  ImGui::Checkbox("##UseRegionVec2", &has_value);
+  aim::ui::Toggle("##UseRegionVec2", &has_value);
   if (has_value) {
     ImGui::Indent();
     DrawRegionVec2Editor("RegionVec2", field.get_mutable());
@@ -505,8 +506,12 @@ ImGui::InputFloatParams GetDefaultMultiplierInputParams(const std::string& label
       .set_default(1);
 }
 
-const std::unordered_map<ScenarioDef::TypeCase, std::string> kScenarioTypeDisplayNameMap =
-    BuildDisplayNameMap(kScenarioTypes);
+const std::unordered_map<ScenarioDef::TypeCase, std::string> kScenarioTypeDisplayNameMap = [] {
+  auto names = BuildDisplayNameMap(kScenarioTypes);
+  // Imported, not editable, so not offered as a type in the editor.
+  names[ScenarioDef::kKovaaksDef] = "KovaaK's";
+  return names;
+}();
 
 const std::unordered_map<ShotType::TypeCase, std::string> kShotTypeDisplayNameMap =
     BuildDisplayNameMap(kShotTypes);
@@ -526,7 +531,7 @@ void DrawScoreTargetsEditor(PtrField<ScoreTargets> score_targets) {
   ImGui::SameLine();
   bool has_score_targets = score_targets.has();
   ImGui::SameLine();
-  ImGui::Checkbox("##ScoreTargetsCheckbox", &has_score_targets);
+  aim::ui::Toggle("##ScoreTargetsCheckbox", &has_score_targets);
   if (has_score_targets) {
     ScoreTargets* t = score_targets.get_mutable();
     ImGui::SameLine();

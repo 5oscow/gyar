@@ -19,15 +19,19 @@
 #include "aim/proto/scenario.pb.h"
 #include "aim/scenario/scenario.h"
 #include "aim/scenario/scenario_factory.h"
+#include "aim/ui/app_shell.h"
 #include "aim/ui/bundle_pack_update_dialog.h"
 #include "aim/ui/bundle_ui.h"
+#include "aim/ui/create_page.h"
+#include "aim/ui/customize_page.h"
 #include "aim/ui/guide_ui.h"
+#include "aim/ui/home_dashboard.h"
 #include "aim/ui/object_browser.h"
 #include "aim/ui/playlist_ui.h"
 #include "aim/ui/scenario_ui.h"
 #include "aim/ui/stats/stats_screen.h"
-#include "aim/ui/top_bar.h"
 #include "aim/ui/ui_screen.h"
+#include "aim/ui/ui_style.h"
 #include "imgui.h"
 #include "imgui/backends/imgui_impl_sdl3.h"
 
@@ -35,7 +39,6 @@ namespace aim {
 namespace {
 
 const char* kSelectedAppScreenKey = "SelectedAppScreen";
-const char* kLeftNavCollapsedKey = "LeftNavCollapsed";
 
 class SetInitialDpiDialog {
  public:
@@ -71,7 +74,7 @@ class SetInitialDpiDialog {
       ImGui::Spacing();
 
       float char_x = ImGui::GetDefaultCharSizeX();
-      ImGui::SetNextItemWidth(char_x * 12);
+      ImGui::SetNextItemWidth(ImGui::FitInputWidth(char_x * 12, "0000", true));
       ImGui::InputInt("##DpiInput", &dpi_input_value_, 100, 200);
 
       ImGui::SameLine();
@@ -147,7 +150,10 @@ class HomeScreen : public UiScreen {
         ResumeCurrentScenario();
       }
       if (*run_option == ScenarioRunOption::PLAYLIST_NEXT) {
-        HandlePlaylistNext();
+        HandlePlaylistNext(/*only_if_selected_is_in_playlist=*/false);
+      }
+      if (*run_option == ScenarioRunOption::NEXT_KEY) {
+        HandlePlaylistNext(/*only_if_selected_is_in_playlist=*/true);
       }
     }
     state_.scenario_run_option = {};
@@ -218,7 +224,10 @@ class HomeScreen : public UiScreen {
   }
 
   void DrawScreen() override {
-    if (app_.BeginFullscreenWindow()) {
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
+    bool visible = app_.BeginFullscreenWindow();
+    ImGui::PopStyleVar();
+    if (visible) {
       DrawScreenInternal();
     }
     ImGui::End();
@@ -243,11 +252,25 @@ class HomeScreen : public UiScreen {
       set_dpi_dialog_.NotifyOpen();
     }
 
-    TopBar::Result top_bar_result;
     bool needs_update = !bundle_packs_updated_ && bundle_pack_updates_available_.has_value() &&
                         !bundle_pack_updates_available_->empty();
-    top_bar_->DrawEx(needs_update, &top_bar_result);
-    if (top_bar_result.do_update_clicked && bundle_pack_updates_available_.has_value()) {
+
+    AppShell::Options shell_options;
+    shell_options.page = ToShellPage(app_screen_);
+    shell_options.is_home_screen = true;
+    shell_options.update_available = needs_update;
+    shell_options.hide_title =
+        app_screen_ == AppScreen::HOME || app_screen_ == AppScreen::CUSTOMIZE ||
+        app_screen_ == AppScreen::CREATE;
+    AppShell::Result shell_result;
+    app_shell_->Draw(shell_options, &shell_result, [&]() { DrawPageContent(); });
+
+    if (shell_result.navigate_to && *shell_result.navigate_to != app_screen_) {
+      app_screen_ = *shell_result.navigate_to;
+      app_.local_store().PutInt(kSelectedAppScreenKey, (int)app_screen_);
+    }
+
+    if (shell_result.do_update_clicked && bundle_pack_updates_available_.has_value()) {
       std::vector<BundlePackUpdateDialog::Item> items;
       for (auto& entry : *bundle_pack_updates_available_) {
         const std::string& pack_name = entry.first;
@@ -257,8 +280,6 @@ class HomeScreen : public UiScreen {
           auto& item = items.back();
           item.bundle_pack_name = pack_name;
           item.url = maybe_pack->source_url();
-          // std::cout << std::format("Update {} -> {}", item.bundle_pack_name, item.url) <<
-          // std::endl;
         }
       }
       if (items.size() > 0) {
@@ -275,48 +296,34 @@ class HomeScreen : public UiScreen {
                                                                  *bundle_pack_updates_available_);
       }
     }
+  }
 
-    ImGui::Spacing();
-    ImGui::Spacing();
-
-    ImGuiTableFlags main_column_flags =
-        ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersV;
-
-    if (ImGui::BeginTable("MainColumns", 2, main_column_flags)) {
-      bool left_nav_collapsed = app_.local_store().GetBool(kLeftNavCollapsedKey);
-      float left_size = ImGui::GetDefaultCharSizeX() * 9;
-      if (left_nav_collapsed) {
-        auto font = app_.font_manager().UseMedium();
-        left_size = ImGui::CalcTextSize(icons::kList).x;
+  void DrawPageContent() {
+    if (ImGui::BeginChild("PrimaryContent")) {
+      if (app_screen_ == AppScreen::SCENARIOS) {
+        scenarios_component_->Show();
       }
-      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, left_size);
-      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
-      ImGui::TableNextRow();
-
-      ImGui::TableNextColumn();
-      DrawLeftNav(left_nav_collapsed);
-
-      ImGui::TableNextColumn();
-
-      if (ImGui::BeginChild("PrimaryContent")) {
-        if (app_screen_ == AppScreen::SCENARIOS) {
-          scenarios_component_->Show();
-        }
-        if (app_screen_ == AppScreen::PLAYLISTS) {
-          DrawPlaylistsScreen();
-        }
-        if (app_screen_ == AppScreen::BUNDLES) {
-          bundle_ui_component_->Show();
-        }
-        if (app_screen_ == AppScreen::GUIDES) {
-          guides_component_->Show();
-        }
-        last_app_screen_ = app_screen_;
+      if (app_screen_ == AppScreen::PLAYLISTS) {
+        DrawPlaylistsScreen();
       }
-      ImGui::EndChild();
-
-      ImGui::EndTable();
+      if (app_screen_ == AppScreen::BUNDLES) {
+        bundle_ui_component_->Show();
+      }
+      if (app_screen_ == AppScreen::GUIDES) {
+        guides_component_->Show();
+      }
+      if (app_screen_ == AppScreen::HOME) {
+        home_dashboard_->Draw();
+      }
+      if (app_screen_ == AppScreen::CREATE) {
+        create_page_->Draw();
+      }
+      if (app_screen_ == AppScreen::CUSTOMIZE) {
+        customize_page_->Draw();
+      }
+      last_app_screen_ = app_screen_;
     }
+    ImGui::EndChild();
   }
 
   void OnEvent(const SDL_Event& event, bool user_is_typing) override {
@@ -348,82 +355,30 @@ class HomeScreen : public UiScreen {
     return "";
   }
 
-  void HandlePlaylistNext() {
+  void HandlePlaylistNext(bool only_if_selected_is_in_playlist) {
     std::shared_ptr<PlaylistRun> run = app_.playlist_manager().GetCurrentRun();
     if (run == nullptr) {
       RunCurrentScenario();
       return;
+    }
+    // "Next" moves on through the playlist, but only while the selected scenario is part of it:
+    // after picking something else to play, it starts that instead of jumping back.
+    auto current = app_.scenario_manager().GetCurrentScenario();
+    if (only_if_selected_is_in_playlist && current) {
+      bool in_playlist = false;
+      for (const PlaylistItemProgress& progress : run->progress_list) {
+        in_playlist = in_playlist || progress.item.scenario() == current->name;
+      }
+      if (!in_playlist) {
+        RunCurrentScenario();
+        return;
+      }
     }
     std::optional<std::string> next_scenario = run->Next();
     if (next_scenario) {
       app_.scenario_manager().SetCurrentScenario(*next_scenario);
     }
     RunCurrentScenario();
-  }
-
-  void DrawLeftNav(bool left_nav_collapsed) {
-    AppScreen original_app_screen = app_screen_;
-
-    auto font =
-        left_nav_collapsed ? app_.font_manager().UseMedium() : app_.font_manager().UseDefault();
-
-    ImGui::Spacing();
-    if (ImGui::Selectable(
-            left_nav_collapsed ? icons::kKeyboardDoubleArrowRight : icons::kKeyboardDoubleArrowLeft,
-            false)) {
-      app_.local_store().PutBool(kLeftNavCollapsedKey, !left_nav_collapsed);
-    }
-    ImGui::HelpTooltip(left_nav_collapsed ? "Expand" : "Collapse");
-
-    ImGui::SpacedSeparator();
-
-    float tooltip_delay_seconds = 0.6;
-    auto item_selectable =
-        [&](const std::string& icon, const std::string& name, AppScreen this_app_screen) {
-          std::string text = left_nav_collapsed ? icon : std::format("{} {}", icon, name);
-          if (ImGui::Selectable(text, app_screen_ == this_app_screen)) {
-            app_screen_ = this_app_screen;
-          }
-          if (left_nav_collapsed) {
-            ImGui::HelpTooltip(name, tooltip_delay_seconds);
-          }
-        };
-
-    item_selectable(icons::kMap, "Guides", AppScreen::GUIDES);
-    item_selectable(icons::kList, "Playlists", AppScreen::PLAYLISTS);
-    item_selectable(icons::kCenterFocusWeak, "Scenarios", AppScreen::SCENARIOS);
-    item_selectable(icons::kAutoAwesomeMotion, "Bundles", AppScreen::BUNDLES);
-    auto latest_run = app_.stats_manager().GetLatestRun();
-    if (latest_run) {
-      auto* icon = icons::kAssignment;
-      std::string text = left_nav_collapsed ? icon : std::format("{} Results", icon);
-      if (ImGui::Selectable(text.c_str(), false)) {
-        PushNextScreen(CreateStatsScreen(latest_run->scenario_name, latest_run->run_id, false));
-      }
-      if (left_nav_collapsed) {
-        ImGui::HelpTooltip("Results", tooltip_delay_seconds);
-      }
-    }
-
-    if (original_app_screen != app_screen_) {
-      app_.local_store().PutInt(kSelectedAppScreenKey, (int)app_screen_);
-    }
-
-    if (kIsDebugBuild) {
-      ImGui::SetCursorAtBottom(ImGui::GetFrameHeight() * 3);
-
-      std::string init_txt =
-          std::format("{:.2f}s init", app_.state().initialization_times.total.GetSeconds());
-      ImGui::Text(init_txt);
-      ImGui::HelpTooltip(init_txt);
-
-      std::string bundle_txt = std::format(
-          "{:.2f}s bundle", app_.state().initialization_times.load_bundles.GetSeconds());
-      ImGui::Text(bundle_txt);
-      ImGui::HelpTooltip(bundle_txt);
-
-      ImGui::Text("%d", (int)ImGui::GetIO().Framerate);
-    }
   }
 
   void DrawPlaylistsScreen() {
@@ -456,7 +411,7 @@ class HomeScreen : public UiScreen {
     }
   }
 
-  AppScreen app_screen_ = AppScreen::PLAYLISTS;
+  AppScreen app_screen_ = AppScreen::HOME;
   std::optional<AppScreen> last_app_screen_;
 
   std::unique_ptr<PlaylistComponent> playlist_component_;
@@ -467,7 +422,10 @@ class HomeScreen : public UiScreen {
   SetInitialDpiDialog set_dpi_dialog_;
   std::unique_ptr<BundlePackUpdateDialog> bundle_pack_update_dialog_ =
       CreateBundlePackUpdateDialog();
-  std::unique_ptr<TopBar> top_bar_ = CreateTopBar();
+  std::unique_ptr<AppShell> app_shell_ = CreateAppShell();
+  std::unique_ptr<HomeDashboard> home_dashboard_ = CreateHomeDashboard();
+  std::unique_ptr<CreatePage> create_page_ = CreateCreatePage();
+  std::unique_ptr<CustomizePage> customize_page_ = CreateCustomizePage();
   ImGui::NotificationPopup notification_popup_{"Notification"};
 
   // The bundle packs that have updates available.

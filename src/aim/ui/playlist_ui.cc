@@ -16,8 +16,10 @@
 #include "aim/ui/editor/scenario_editor_screen.h"
 #include "aim/ui/object_browser.h"
 #include "aim/ui/playlist_editor_screen.h"
+#include "aim/ui/scenario_preview.h"
 #include "aim/ui/select_variation_dialog.h"
 #include "aim/ui/ui_app.h"
+#include "aim/ui/ui_style.h"
 #include "imgui.h"
 #include "imgui_internal.h"
 
@@ -59,8 +61,11 @@ class PlaylistComponentImpl : public PlaylistComponent {
       }
     }
 
-    ImGui::AlignTextToFramePadding();
-    ImGui::Text(playlist_name);
+    {
+      auto font = app_.font_manager().UseSemiBold(std::round(ImGui::GetFontSize() * 1.18f));
+      ImGui::AlignTextToFramePadding();
+      ImGui::Text(playlist_name);
+    }
 
     const char* menu_id = "CurrentPlaylistMenu";
     if (ImGui::BeginPopupContextItem(menu_id)) {
@@ -132,6 +137,7 @@ class PlaylistComponentImpl : public PlaylistComponent {
     const PlaylistDef& def = run->playlist.def();
 
     bool hide_description = app_.local_store().GetBool(kHideDescriptionsKey);
+    ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextMuted);
     if (!hide_description) {
       if (def.levels().base_scenario().size() > 0) {
         auto maybe_base =
@@ -149,15 +155,120 @@ class PlaylistComponentImpl : public PlaylistComponent {
         ImGui::TextWrapped(description);
       }
     }
+    ImGui::PopStyleColor();
 
-    ImGui::Spacing();
-    ImGui::Spacing();
-    PlaylistRunComponent("PlaylistRun", run);
+    ImGui::Dummy(ImVec2(0, 4));
+    DrawProgressSummary(*run);
+    ImGui::Dummy(ImVec2(0, 4));
+    DrawRunWithPreview(run);
   }
 
  private:
+  // The scenario list with a preview of the scenario last pointed at (the current one until then):
+  // beside the list when there's room, otherwise above it.
+  void DrawRunWithPreview(const std::shared_ptr<PlaylistRun>& run) {
+    if (run.get() != preview_run_ || preview_scenario_.empty()) {
+      preview_run_ = run.get();
+      preview_scenario_.clear();
+      const auto& items = run->progress_list;
+      if (!items.empty()) {
+        int index = std::clamp(run->current_index, 0, (int)items.size() - 1);
+        preview_scenario_ = items[index].item.scenario();
+      }
+    }
+
+    float font = ImGui::GetFontSize();
+    float spacing = std::round(font * 1.2f);
+    ImVec2 avail = ImGui::GetContentRegionAvail();
+    float list_width = std::min(ImGui::GetDefaultCharSizeX() * 60, avail.x);
+    float side_width = std::min(font * 30, avail.x - list_width - spacing);
+    std::string hovered;
+    if (preview_scenario_.empty()) {
+      PlaylistRunComponent("PlaylistRun", run, &hovered);
+    } else if (side_width >= font * 16) {
+      ImGui::BeginChild("PlaylistList", ImVec2(list_width, 0));
+      PlaylistRunComponent("PlaylistRun", run, &hovered);
+      ImGui::EndChild();
+      ImGui::SameLine(0, spacing);
+      ImGui::BeginChild("PlaylistPreview", ImVec2(side_width, 0));
+      preview_card_.Draw(preview_scenario_);
+      ImGui::EndChild();
+    } else {
+      float max_height = std::max(font * 6, std::round(avail.y * 0.3f));
+      preview_card_.Draw(preview_scenario_, max_height);
+      ImGui::Dummy(ImVec2(0, 4));
+      PlaylistRunComponent("PlaylistRun", run, &hovered);
+    }
+    if (!hovered.empty()) {
+      preview_scenario_ = hovered;
+    }
+  }
+
+  // "3 of 12 complete" with a progress bar and a button to continue with the next scenario.
+  void DrawProgressSummary(PlaylistRun& run) {
+    int total = (int)run.progress_list.size();
+    if (total == 0) {
+      return;
+    }
+    int done = 0;
+    for (const PlaylistItemProgress& progress : run.progress_list) {
+      if (progress.IsDone()) {
+        ++done;
+      }
+    }
+
+    const ImGuiStyle& style = ImGui::GetStyle();
+    std::string continue_label =
+        std::format("{}  {}", icons::kPlayArrow, done == 0 ? "Start playlist" : "Continue");
+    float button_width = ImGui::CalcTextSize(continue_label.c_str()).x + style.FramePadding.x * 2;
+    float available = std::min(ImGui::GetContentRegionAvail().x, ImGui::GetDefaultCharSizeX() * 60);
+
+    float line_start_x = ImGui::GetCursorPosX();
+    ImGui::AlignTextToFramePadding();
+    if (done == total) {
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kSuccess);
+      ImGui::Text("%s", std::format("{}  Complete", icons::kCheck).c_str());
+      ImGui::PopStyleColor();
+    } else {
+      ImGui::Text("%s", std::format("{} of {} complete", done, total).c_str());
+    }
+    ImGui::SameLine();
+
+    // Progress bar between the label and the button.
+    float bar_start = ImGui::GetCursorPosX() + 6;
+    float bar_end = line_start_x + available - button_width - style.ItemSpacing.x - 6;
+    if (bar_end > bar_start + 20) {
+      ImVec2 pos = ImGui::GetCursorScreenPos();
+      float bar_h = 6;
+      float y = pos.y + (ImGui::GetFrameHeight() - bar_h) * 0.5f;
+      float x0 = pos.x + 6;
+      float x1 = x0 + (bar_end - bar_start);
+      ImDrawList* draw_list = ImGui::GetWindowDrawList();
+      draw_list->AddRectFilled(
+          ImVec2(x0, y), ImVec2(x1, y + bar_h), ui::ToU32(ui::color::kWhite, 0.07f), bar_h);
+      float fraction = (float)done / (float)total;
+      if (fraction > 0) {
+        draw_list->AddRectFilled(ImVec2(x0, y),
+                                 ImVec2(x0 + std::max(bar_h, (x1 - x0) * fraction), y + bar_h),
+                                 ui::ToU32(done == total ? ui::color::kSuccess : ui::color::kAccent),
+                                 bar_h);
+      }
+    }
+    ImGui::SetCursorPosX(line_start_x + available - button_width);
+    if (done < total && ImGui::Button(continue_label)) {
+      app_.state().scenario_run_option = ScenarioRunOption::PLAYLIST_NEXT;
+      app_.ReturnToHomeScreen();
+    }
+    if (done == total) {
+      ImGui::Dummy(ImVec2(button_width, ImGui::GetFrameHeight()));
+    }
+  }
+
   SelectVariationDialog select_variation_dialog_{"PlaylistVariation", ObjectType::PLAYLIST};
   Application& app_;
+  ScenarioPreviewCard preview_card_{app_};
+  const PlaylistRun* preview_run_ = nullptr;
+  std::string preview_scenario_;
 
   ImGui::ConfirmationDialog<Playlist> delete_confirmation_dialog_{"DeleteConfirmationDialog1"};
   CopyPlaylistDialog copy_dialog_{"CopyPlaylistDialog"};
@@ -174,18 +285,14 @@ class PlaylistListComponentImpl : public PlaylistListComponent {
 
     ImVec2 char_size = ImGui::CalcTextSize("A");
 
-    ImGui::Spacing();
-    if (ImGui::Button(std::format("{} Playlist", icons::kAdd))) {
+    ObjectBrowser::Result browser_result;
+    browser_->Draw(&browser_result);
+    if (browser_result.create_new_clicked) {
       PlaylistEditorOptions opts;
       opts.name = "";
       opts.is_new_playlist = true;
       app_.PushNextScreen(CreatePlaylistEditorScreen(opts));
     }
-
-    ImGui::SpacedSeparator();
-
-    ObjectBrowser::Result browser_result;
-    browser_->Draw(&browser_result);
 
     if (browser_result.copy_object_name) {
       auto playlist = app_.playlist_manager().GetPlaylist(*browser_result.copy_object_name);
@@ -278,7 +385,9 @@ void PlaylistRunRightClickMenu(const std::string& scenario_name, PlaylistRun& ru
   ImGui::OpenPopupOnItemClick(popup_id, ImGuiPopupFlags_MouseButtonRight);
 }
 
-void PlaylistRunComponent(const std::string& id, std::shared_ptr<PlaylistRun> run) {
+void PlaylistRunComponent(const std::string& id,
+                          std::shared_ptr<PlaylistRun> run,
+                          std::string* hovered_scenario) {
   ImGui::IdGuard cid(id);
   if (!ImGui::BeginChild("PlaylistRunComponent")) {
     ImGui::EndChild();
@@ -346,19 +455,31 @@ void PlaylistRunComponent(const std::string& id, std::shared_ptr<PlaylistRun> ru
   float available_width = ImGui::GetContentRegionAvail().x;
   float max_total_width = ImGui::GetDefaultCharSizeX() * 60;
 
-  ImGuiTableFlags flags =
-      ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersV | ImGuiTableFlags_Borders;
-  if (!ImGui::BeginTable("PlaylistRuns",
-                         has_score_level ? 4 : 3,
-                         flags,
-                         ImVec2(std::min(available_width, max_total_width), 0))) {
+  ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH |
+                          ImGuiTableFlags_ScrollY | ImGuiTableFlags_PadOuterX;
+  ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(10, 6));
+  bool table_open = ImGui::BeginTable("PlaylistRuns",
+                                      has_score_level ? 4 : 3,
+                                      flags,
+                                      ImVec2(std::min(available_width, max_total_width), 0));
+  ImGui::PopStyleVar();
+  if (!table_open) {
+    ImGui::EndChild();
     return;
   }
-  ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
-  ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, progress_width);
-  ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, progress_width);
+  float best_width = ImGui::CalcTextSize("Best 0000").x;
+  ImGui::TableSetupScrollFreeze(0, 1);
+  ImGui::TableSetupColumn("Scenario", ImGuiTableColumnFlags_WidthStretch);
+  ImGui::TableSetupColumn("Best", ImGuiTableColumnFlags_WidthFixed, best_width);
   if (has_score_level) {
-    ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, progress_width);
+    ImGui::TableSetupColumn("Level", ImGuiTableColumnFlags_WidthFixed, best_width);
+  }
+  ImGui::TableSetupColumn("Plays", ImGuiTableColumnFlags_WidthFixed, progress_width * 1.4f);
+  {
+    ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextFaint);
+    ImGui::PushStyleColor(ImGuiCol_TableHeaderBg, ImVec4(0, 0, 0, 0));
+    ImGui::TableHeadersRow();
+    ImGui::PopStyleColor(2);
   }
 
   for (int i = 0; i < progress_items.size(); ++i) {
@@ -370,14 +491,21 @@ void PlaylistRunComponent(const std::string& id, std::shared_ptr<PlaylistRun> ru
 
     ImGui::TableNextColumn();
     std::string label = item.scenario();
-    if (ImGui::Selectable(label.c_str(), is_selected)) {
+    std::string shown = ui::Ellipsize(label, ImGui::GetContentRegionAvail().x);
+    if (ImGui::Selectable(std::format("{}###{}", shown, label).c_str(), is_selected)) {
       run->current_index = i;
       app.state().scenario_run_option = ScenarioRunOption::START_CURRENT;
       app.scenario_manager().SetCurrentScenario(item.scenario());
       app.ReturnToHomeScreen();
     }
+    if (hovered_scenario != nullptr &&
+        ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort | ImGuiHoveredFlags_NoSharedDelay)) {
+      *hovered_scenario = item.scenario();
+    }
     PlaylistRunRightClickMenu(item.scenario(), *run);
-    ImGui::HelpTooltip(label, 0.8);
+    if (shown != label) {
+      ImGui::HelpTooltip(label, 0.4);
+    }
 
     ImGui::TableNextColumn();
     if (scores[i] > 0) {
@@ -402,7 +530,15 @@ void PlaylistRunComponent(const std::string& id, std::shared_ptr<PlaylistRun> ru
 
     ImGui::TableNextColumn();
     std::string progress_text = std::format("{}/{}", progress.runs_done, item.num_plays());
-    ImGui::Text(progress_text);
+    if (progress.IsDone()) {
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kSuccess);
+      ImGui::Text("%s", std::format("{} {}", icons::kCheck, progress_text).c_str());
+      ImGui::PopStyleColor();
+    } else {
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextMuted);
+      ImGui::Text(progress_text);
+      ImGui::PopStyleColor();
+    }
   }
 
   ImGui::EndTable();

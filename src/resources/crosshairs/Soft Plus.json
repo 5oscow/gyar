@@ -1,0 +1,14 @@
+{
+ "layers": [
+  {
+   "alpha": 0.85,
+   "scale": 1,
+   "plus": {
+    "horizontalSize": 0.7,
+    "verticalSize": 0.7,
+    "thickness": 0.45,
+    "rounding": 1.5
+   }
+  }
+ ]
+}

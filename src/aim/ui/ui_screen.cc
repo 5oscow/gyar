@@ -65,7 +65,7 @@ void UiScreen::HandleDefaultScenarioEvents(const SDL_Event& event,
     return;
   }
 
-  auto settings = app_.settings_manager().GetCurrentSettingsForScenario(scenario_name);
+  auto settings = app_.settings_manager().PeekSettingsForScenario(scenario_name);
   std::string event_name = absl::AsciiStrToLower(GetKeyNameForEvent(event));
   if (scenario_name.size() > 0 &&
       KeyMappingMatchesEvent(event_name, settings.keybinds().edit_scenario())) {
@@ -79,7 +79,7 @@ void UiScreen::HandleDefaultScenarioEvents(const SDL_Event& event,
     ReturnHome();
   }
   if (KeyMappingMatchesEvent(event_name, settings.keybinds().next_scenario())) {
-    state_.scenario_run_option = ScenarioRunOption::PLAYLIST_NEXT;
+    state_.scenario_run_option = ScenarioRunOption::NEXT_KEY;
     ReturnHome();
   }
   if (KeyMappingMatchesEvent(event_name, settings.keybinds().quick_settings())) {

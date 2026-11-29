@@ -1,0 +1,255 @@
+#pragma once
+
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "imgui.h"
+
+namespace aim {
+class InterfaceSettings;
+}
+
+// The FpsAimForge design system: color tokens, the ImGui theme and a small set of widgets that
+// every screen shares so the app reads as one product.
+namespace aim::ui {
+
+namespace color {
+
+// The tokens are set from the user's interface settings (see ApplyInterfaceSettings), so read
+// them at draw time rather than copying them into statics.
+
+// Surfaces, darkest to lightest.
+inline ImVec4 kAppBg = ImVec4(0.059f, 0.067f, 0.075f, 1.0f);        // #0F1113
+inline ImVec4 kChrome = ImVec4(0.071f, 0.078f, 0.090f, 1.0f);       // #121417
+inline ImVec4 kSidebarBg = kChrome;
+inline ImVec4 kSurface = ImVec4(0.090f, 0.102f, 0.114f, 1.0f);      // #171A1D
+inline ImVec4 kSurfaceHigh = ImVec4(0.118f, 0.133f, 0.149f, 1.0f);  // #1E2226
+
+// Text.
+inline ImVec4 kText = ImVec4(0.902f, 0.910f, 0.918f, 1.0f);       // #E6E8EA
+inline ImVec4 kTextMuted = ImVec4(0.604f, 0.631f, 0.659f, 1.0f);  // #9AA1A8
+inline ImVec4 kTextFaint = ImVec4(0.420f, 0.447f, 0.475f, 1.0f);  // #6B7279
+
+// Accent: what you can act on, selection and charts.
+inline ImVec4 kAccent = ImVec4(0.235f, 0.812f, 0.749f, 1.0f);        // #3CCFBF
+inline ImVec4 kAccentSoft = ImVec4(0.494f, 0.882f, 0.839f, 1.0f);    // lighter accent, for text
+inline ImVec4 kPrimary = kAccent;                                    // accent filled buttons
+inline ImVec4 kPrimaryHover = kAccentSoft;
+inline ImVec4 kPrimaryActive = kAccent;
+inline ImVec4 kOnPrimary = ImVec4(0.024f, 0.125f, 0.114f, 1.0f);     // text on kPrimary
+
+// Personal bests, stars and other highlights.
+inline ImVec4 kHighlight = ImVec4(0.949f, 0.706f, 0.353f, 1.0f);  // #F2B45A
+inline ImVec4 kStar = kHighlight;
+
+// Status.
+inline ImVec4 kSuccess = ImVec4(0.290f, 0.851f, 0.580f, 1.0f);  // #4AD994
+inline ImVec4 kWarning = ImVec4(1.0f, 0.690f, 0.250f, 1.0f);    // #FFB040
+inline ImVec4 kDanger = ImVec4(1.0f, 0.420f, 0.420f, 1.0f);     // #FF6B6B
+
+inline constexpr ImVec4 kWhite = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+
+}  // namespace color
+
+// Shared metrics.
+float SidebarWidth(bool collapsed);
+float PageGutter();
+
+ImU32 ToU32(const ImVec4& color, float alpha = 1.0f);
+ImVec4 WithAlpha(const ImVec4& color, float alpha);
+
+// Installs the FpsAimForge ImGui theme with the default look.
+void ApplyStyle();
+
+// Sets the colour tokens and the ImGui style from the user's interface settings. Cheap to call
+// every frame: does nothing unless the settings changed.
+void ApplyInterfaceSettings(const InterfaceSettings& settings);
+const InterfaceSettings& GetInterfaceSettings();
+
+// Corner rounding for cards and frames, scaled by the user's rounding setting.
+float CardRounding();
+float FrameRounding();
+
+// The accent ring around the selected tile or card. Drawn just inside min..max, so a tile at the
+// edge of a scrolling panel never has it cut off.
+void SelectionOutline(ImDrawList* dl, const ImVec2& min, const ImVec2& max, float rounding);
+
+// On/off switch, the one control for every yes/no setting. Takes a frame's height, so it lines
+// up with inputs and frame-aligned text. Text after "##" in the label is only an id.
+bool Toggle(const char* label, bool* value);
+
+// Slider with a thin track and a round handle; the value is written to its right, so the handle
+// never covers it. width is the whole control (track and value). Returns true while the value
+// changes.
+bool Slider(const char* id, float* value, float min, float max, const char* format, float width);
+
+// The round check in the top right corner of the selected (or in use) tile.
+void SelectedBadge(ImDrawList* dl, const ImVec2& tile_min, const ImVec2& tile_max);
+
+// Accent presets offered in the interface settings, as name and hex.
+const std::vector<std::pair<const char*, const char*>>& AccentPresets();
+
+// Filled accent button for the one primary action on a surface.
+bool PrimaryButton(const std::string& label, const ImVec2& size = ImVec2(0, 0));
+// Transparent button that only shows a background on hover.
+bool GhostButton(const std::string& label, const ImVec2& size = ImVec2(0, 0));
+// Square icon button with a hover background. Uses the current font.
+bool IconButton(const char* icon, const char* tooltip = nullptr, bool active = false);
+
+// Sidebar navigation row. Returns true when clicked.
+bool NavItem(const char* icon,
+             const std::string& label,
+             bool selected,
+             bool collapsed,
+             const std::string& shortcut = "",
+             bool enabled = true,
+             const std::string& disabled_reason = "");
+
+// Small muted heading above a group of items.
+void SectionLabel(const std::string& text);
+
+// Page title with an optional muted subtitle under it.
+void PageTitle(const std::string& title, const std::string& subtitle = "");
+
+// Pill shaped segmented control. Returns true if the selection changed.
+bool SegmentedControl(const char* id, int* selected_index, const std::vector<std::string>& labels);
+
+template <typename T>
+bool SegmentedControl(const char* id,
+                      T* value,
+                      const std::vector<std::pair<T, std::string>>& options) {
+  std::vector<std::string> labels;
+  int index = 0;
+  for (int i = 0; i < (int)options.size(); ++i) {
+    labels.push_back(options[i].second);
+    if (options[i].first == *value) {
+      index = i;
+    }
+  }
+  if (SegmentedControl(id, &index, labels)) {
+    *value = options[index].first;
+    return true;
+  }
+  return false;
+}
+
+// Full width two line list row: a title with a muted detail line under it and optional trailing
+// icons. Returns true when clicked.
+bool ListRow(const char* id,
+             const std::string& title,
+             const std::string& detail,
+             bool selected,
+             const std::string& trailing = "");
+
+// Search input with a leading search icon and an inline clear button.
+bool SearchField(const char* id, const std::string& hint, std::string* text, float width = -1);
+
+// Shortens text so it fits in max_width using the current font by replacing the middle with an
+// ellipsis, keeping the start and the more distinctive end. Cuts on UTF-8 character boundaries.
+std::string Ellipsize(const std::string& text, float max_width);
+
+// Small rounded label, e.g. a scenario type. Plain tags are for secondary facts, e.g. "60s".
+void Tag(const std::string& text, bool plain = false);
+
+// A number with a small caption above it. Returns true when clicked if clickable.
+bool StatTile(const char* id,
+              const std::string& caption,
+              const std::string& value,
+              const std::string& detail = "",
+              bool clickable = false);
+
+// Keyboard key hint, e.g. "Esc".
+void KeyCap(const std::string& text);
+
+// Text in a muted color.
+void MutedText(const std::string& text);
+
+// Platform specific modifier key name ("Cmd" on macOS, "Ctrl" elsewhere).
+const char* PrimaryModifierName();
+
+// Begin/End a card: a rounded surface with padding that groups related content.
+bool BeginCard(const char* id, const ImVec2& size = ImVec2(0, 0));
+void EndCard();
+
+// ---------------------------------------------------------------------------------------------
+// Overhaul components.
+
+// Small uppercase text with wide letter spacing, for metadata and section captions.
+void Caption(const std::string& text, const ImVec4& color = color::kTextFaint, float size = 0);
+// Width Caption would take.
+float CaptionWidth(const std::string& text, float size = 0);
+// Draws a caption at a position without moving the cursor.
+void DrawCaption(ImDrawList* draw_list,
+                 const ImVec2& pos,
+                 const std::string& text,
+                 ImU32 color,
+                 float size = 0);
+
+// A heading for a section of a page, with an optional action on the right ("See all").
+// Returns true when the action is clicked.
+bool SectionHeader(const std::string& title, const std::string& action = "");
+
+// Tab in the top navigation bar: a label with an accent underline when selected.
+bool TopNavTab(const char* icon, const std::string& label, bool selected, float height);
+
+// Circular badge with an icon in the middle, drawn at the cursor.
+void IconBadge(const char* icon, float diameter, const ImVec4& tint);
+void DrawIconBadge(ImDrawList* draw_list,
+                   const ImVec2& center,
+                   const char* icon,
+                   float diameter,
+                   const ImVec4& tint);
+
+// A rounded surface with its own hover and click handling, for bento tiles and cards. Content is
+// drawn between BeginTile and EndTile with the cursor starting at the padded top left; widgets
+// inside still work. EndTile leaves the cursor after the tile.
+struct TileState {
+  bool hovered = false;
+  bool clicked = false;
+  bool right_clicked = false;
+  bool double_clicked = false;
+  ImVec2 min;
+  ImVec2 max;
+};
+TileState BeginTile(const char* id,
+                    const ImVec2& size,
+                    bool selected = false,
+                    float padding = -1,
+                    bool interactive = true);
+void EndTile();
+
+// Thin rounded progress bar.
+void ProgressBar(float fraction, const ImVec2& size, const ImVec4& color = color::kAccent);
+
+// Small line chart with a soft fill under it. Values are scaled to fit.
+void Sparkline(const std::vector<float>& values,
+               const ImVec2& size,
+               const ImVec4& color = color::kAccent);
+
+// Selectable rounded chip, e.g. a filter. Returns true when clicked.
+bool Chip(const std::string& label, bool selected, const char* icon = nullptr);
+
+// Large number in the display style with a caption over it.
+void BigStat(const std::string& caption,
+             const std::string& value,
+             const std::string& detail = "",
+             const ImVec4& value_color = color::kText);
+
+// Fills a rect with the app backdrop (tone, and the dot grid / grid / glow pattern).
+void DrawBackdrop(ImDrawList* draw_list, const ImVec2& min, const ImVec2& max);
+
+// The big accent button used for Play. Shows the icon and label centered.
+bool PlayButton(const char* id, const std::string& label, const ImVec2& size);
+
+// Thin horizontal hairline across the available width.
+void Hairline(float alpha = 0.07f);
+
+// Gentle 0..1 animation toward target, keyed by id (instant when reduce motion is on).
+float Animate(ImGuiID id, float target, float speed = 12.0f);
+
+// Colour helpers.
+ImVec4 Mix(const ImVec4& a, const ImVec4& b, float t);
+ImVec4 Lighten(const ImVec4& c, float amount);
+
+}  // namespace aim::ui

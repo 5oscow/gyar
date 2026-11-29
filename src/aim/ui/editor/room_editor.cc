@@ -1,4 +1,5 @@
 #include "room_editor.h"
+#include "aim/ui/ui_style.h"
 
 #include <string>
 
@@ -61,7 +62,7 @@ void DrawRoomEditorInputs(Room& room, CameraUpdates* camera_updates) {
     ImGui::Text("Width");
     ImGui::SameLine();
     float width = room.simple_room().width();
-    ImGui::SetNextItemWidth(char_x * 12);
+    ImGui::SetNextItemWidth(ImGui::FitInputWidth(char_x * 12, "0000", true));
     ImGui::InputFloat("##RoomWidth", &width, 1, 25, "%.0f");
     room.mutable_simple_room()->set_width(width);
 
@@ -69,7 +70,7 @@ void DrawRoomEditorInputs(Room& room, CameraUpdates* camera_updates) {
     ImGui::Text("Height");
     ImGui::SameLine();
     float height = room.simple_room().height();
-    ImGui::SetNextItemWidth(char_x * 12);
+    ImGui::SetNextItemWidth(ImGui::FitInputWidth(char_x * 12, "0000", true));
     ImGui::InputFloat("##RoomHeight", &height, 1, 25, "%.0f");
     room.mutable_simple_room()->set_height(height);
 
@@ -88,7 +89,7 @@ void DrawRoomEditorInputs(Room& room, CameraUpdates* camera_updates) {
     ImGui::Text("Radius");
     ImGui::SameLine();
     float radius = room.barrel_room().radius();
-    ImGui::SetNextItemWidth(char_x * 12);
+    ImGui::SetNextItemWidth(ImGui::FitInputWidth(char_x * 12, "0000", true));
     ImGui::InputFloat("##RoomRadius", &radius, 1, 5, "%.0f");
     room.mutable_barrel_room()->set_radius(radius);
   }
@@ -98,14 +99,14 @@ void DrawRoomEditorInputs(Room& room, CameraUpdates* camera_updates) {
     ImGui::Text("Height");
     ImGui::SameLine();
     float height = room.cylinder_room().height();
-    ImGui::SetNextItemWidth(char_x * 12);
+    ImGui::SetNextItemWidth(ImGui::FitInputWidth(char_x * 12, "0000", true));
     ImGui::InputFloat("##RoomHeight", &height, 1, 10, "%.0f");
 
     bool use_width_degrees = room.cylinder_room().width_degrees() > 0;
     ImGui::AlignTextToFramePadding();
     ImGui::Text("Width as degrees");
     ImGui::SameLine();
-    ImGui::Checkbox("##WidthPercentCheckbox", &use_width_degrees);
+    aim::ui::Toggle("##WidthPercentCheckbox", &use_width_degrees);
 
     ImGui::AlignTextToFramePadding();
     ImGui::Text("Width");
@@ -119,7 +120,7 @@ void DrawRoomEditorInputs(Room& room, CameraUpdates* camera_updates) {
       current_width_degrees = room.cylinder_room().width_degrees();
     } else {
       float width = FirstGreaterThanZero(room.cylinder_room().width(), 100);
-      ImGui::SetNextItemWidth(char_x * 12);
+      ImGui::SetNextItemWidth(ImGui::FitInputWidth(char_x * 12, "0000", true));
       ImGui::InputFloat("##Width", &width, 1, 10, "%.0f");
       room.mutable_cylinder_room()->set_width(width);
       room.mutable_cylinder_room()->clear_width_degrees();
@@ -132,7 +133,7 @@ void DrawRoomEditorInputs(Room& room, CameraUpdates* camera_updates) {
     ImGui::Text("Radius");
     ImGui::SameLine();
     float radius = room.cylinder_room().radius();
-    ImGui::SetNextItemWidth(char_x * 12);
+    ImGui::SetNextItemWidth(ImGui::FitInputWidth(char_x * 12, "0000", true));
     ImGui::InputFloat("##RoomRadius", &radius, 1, 10, "%.0f");
     room.mutable_cylinder_room()->set_radius(radius);
 
@@ -169,7 +170,7 @@ void DrawRoomEditorInputs(Room& room, CameraUpdates* camera_updates) {
   ImGui::AlignTextToFramePadding();
   ImGui::Text("Set camera up");
   ImGui::SameLine();
-  ImGui::Checkbox("##CameraUp", &has_camera_up);
+  aim::ui::Toggle("##CameraUp", &has_camera_up);
   ImGui::SameLine();
   ImGui::HelpMarker(
       "Define up for the camera (usually the z axis). This allows you to rotate the entire "
@@ -191,7 +192,7 @@ void DrawRoomEditorInputs(Room& room, CameraUpdates* camera_updates) {
   ImGui::AlignTextToFramePadding();
   ImGui::Text("Set camera front");
   ImGui::SameLine();
-  ImGui::Checkbox("##CameraFront", &has_camera_front);
+  aim::ui::Toggle("##CameraFront", &has_camera_front);
   if (has_camera_front) {
     if (IsZero(room.camera_front())) {
       room.mutable_camera_front()->set_y(1);

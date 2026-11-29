@@ -9,6 +9,7 @@
 #include "aim/common/proto_util.h"
 #include "aim/common/simple_types.h"
 #include "aim/proto/scenario.pb.h"
+#include "aim/ui/ui_style.h"
 #include "google/protobuf/message.h"
 #include "imgui.h"
 #include "misc/cpp/imgui_stdlib.h"
@@ -57,7 +58,7 @@ void DrawOrderListEditor(const std::string& type_name,
     ImGui::AlignTextToFramePadding();
     ImGui::Text(type_name);
     ImGui::SameLine();
-    ImGui::SetNextItemWidth(char_x * 8);
+    ImGui::SetNextItemWidth(ImGui::FitInputWidth(char_x * 8, "00", true));
     ImGui::InputScalar("##OrderItemInput", ImGuiDataType_U32, &number, &step, nullptr, "%u");
     number = std::min<u32>(number, profile_list->size() - 1);
     order_list->Set(i, number);
@@ -118,7 +119,7 @@ void DrawProfileList(const std::string& id,
 
   bool use_order = order_list->size() > 0;
   ImGui::SameLine();
-  ImGui::Checkbox("##UseOrder", &use_order);
+  aim::ui::Toggle("##UseOrder", &use_order);
   ImGui::SameLine();
   ImGui::HelpMarker(
       "Specify the order in which profiles should be selected. 0, 1 means alternate between "
@@ -138,7 +139,7 @@ void DrawProfileList(const std::string& id,
   ImGui::AlignTextToFramePadding();
   ImGui::TextFmt("Initial {} selection order", lower_type_name);
   ImGui::SameLine();
-  ImGui::Checkbox("##HasStartOrder", &has_start_order);
+  aim::ui::Toggle("##HasStartOrder", &has_start_order);
   ImGui::SameLine();
   ImGui::HelpMarker(
       "Specify an explicit initial order of profiles to select. After these profiles are "

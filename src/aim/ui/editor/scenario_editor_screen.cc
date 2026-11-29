@@ -1,4 +1,5 @@
 #include "scenario_editor_screen.h"
+#include "aim/ui/ui_style.h"
 
 #include <format>
 #include <optional>
@@ -210,6 +211,9 @@ class ScenarioEditorScreen : public UiScreen {
     }
 
     is_new_scenario_ = opts.is_new_copy;
+    if (!opts.scenario_name.empty()) {
+      original_copy_source_ = opts.scenario_name;
+    }
 
     std::string default_writable_bundle_name =
         bundle_names_.empty() ? kUserBundleName : bundle_names_[0];
@@ -340,6 +344,81 @@ class ScenarioEditorScreen : public UiScreen {
     }
   }
 
+  // Back, the title, and the page actions on the right (the same layout as the other editors).
+  void DrawHeader() {
+    const ImGuiStyle& style = ImGui::GetStyle();
+    if (ui::GhostButton(std::format("{}  Back", icons::kArrowBack))) {
+      RequestBack();
+    }
+    ImGui::Dummy(ImVec2(0, 4));
+    float header_top = ImGui::GetCursorPosY();
+    float right_edge = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x;
+    ImGui::BeginGroup();
+    std::string subtitle;
+    if (def_.has_kovaaks_def()) {
+      subtitle = "Imported from KovaaK's. You can change its name, length, description and scores.";
+    } else if (is_new_scenario_ && original_copy_source_.size() > 0) {
+      subtitle = std::format("A copy of {}. Nothing is saved until you create it.",
+                             original_copy_source_);
+    } else if (is_new_scenario_) {
+      subtitle = "Nothing is saved until you create it.";
+    } else {
+      subtitle = "Nothing changes until you save.";
+    }
+    ui::PageTitle(is_new_scenario_ ? "New scenario" : "Edit scenario", subtitle);
+    ImGui::EndGroup();
+    float header_height = ImGui::GetItemRectSize().y;
+    ImVec2 after_header = ImGui::GetCursorPos();
+
+    std::string save_label = is_new_scenario_ ? std::format("{}  Create", icons::kCheck)
+                                              : std::format("{}  Save", icons::kCheck);
+    std::string play_label = std::format("{}  Test play", icons::kPlayArrow);
+    float button_height = std::round(ImGui::GetFrameHeight() + 6);
+    float save_width = ImGui::CalcTextSize(save_label.c_str()).x + style.FramePadding.x * 2 + 16;
+    float cancel_width = ImGui::CalcTextSize("Cancel").x + style.FramePadding.x * 2 + 8;
+    float play_width = ImGui::CalcTextSize(play_label.c_str()).x + style.FramePadding.x * 2 + 8;
+    float menu_width = ImGui::GetFrameHeight();
+    float button_y = header_top + (header_height - button_height) * 0.5f;
+    float x = right_edge - save_width;
+    ImGui::SetCursorPos(ImVec2(x, button_y));
+    if (ui::PrimaryButton(save_label, ImVec2(save_width, button_height))) {
+      if (SaveScenario()) {
+        PopSelf();
+      }
+    }
+    x -= 8 + cancel_width;
+    ImGui::SetCursorPos(ImVec2(x, button_y));
+    if (ui::GhostButton("Cancel", ImVec2(cancel_width, button_height))) {
+      RequestBack();
+    }
+    x -= 8 + play_width;
+    ImGui::SetCursorPos(ImVec2(x, button_y));
+    if (ui::GhostButton(play_label, ImVec2(play_width, button_height))) {
+      PlayScenario();
+    }
+    ImGui::HelpTooltip("Play the scenario as it is in the editor right now, without saving.", 0.4);
+    x -= 8 + menu_width;
+    ImGui::SetCursorPos(ImVec2(x, button_y + (button_height - ImGui::GetFrameHeight()) * 0.5f));
+    DrawMainMenuButton();
+    ImGui::SetCursorPos(after_header);
+    ImGui::Dummy(ImVec2(0, std::round(ImGui::GetFontSize() * 0.4f)));
+  }
+
+  bool HasUnsavedChanges() {
+    return has_saved_snapshot_ &&
+           (!IsEquivalentProto(def_, saved_def_) || name_.full_name() != saved_name_);
+  }
+
+  void RequestBack() {
+    if (HasUnsavedChanges()) {
+      discard_dialog_.NotifyOpen(is_new_scenario_ ? "Discard this new scenario?"
+                                                  : "Discard your changes to this scenario?",
+                                 true);
+    } else {
+      PopSelf();
+    }
+  }
+
   void DrawNameEntryInputs() {
     float width = ImGui::CalcTextSize(name_.bundle_name().c_str()).x;
     ImGui::SimpleDropdown(
@@ -413,10 +492,16 @@ class ScenarioEditorScreen : public UiScreen {
     if (!def_.has_reference_def() && def_.room().type_case() == Room::TYPE_NOT_SET) {
       *def_.mutable_room() = GetDefaultSimpleRoom();
     }
+    if (!has_saved_snapshot_) {
+      saved_def_ = def_;
+      saved_name_ = name_.full_name();
+      has_saved_snapshot_ = true;
+    }
 
-    float padding = char_x_ * 0.3;
-    float editor_start_y = ImGui::GetCursorPosY() + ImGui::GetTextLineHeight() * 1;
-    float editor_end_y = app_.screen_info().height - padding;
+    DrawHeader();
+    if (discard_dialog_.Draw("Discard")) {
+      PopSelf();
+    }
 
     auto available_size = ImGui::GetContentRegionAvail();
     ImGuiTableFlags flags = ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_BordersV |
@@ -443,12 +528,6 @@ class ScenarioEditorScreen : public UiScreen {
 
     ImGui::IdGuard cid("LeftColumn");
     ImGui::Spacing();
-    ImGui::Spacing();
-    DrawSaveButtons();
-    ImGui::SameLine();
-    DrawMainMenuButton();
-
-    ImGui::SpacedSeparator();
     DrawNameEntryInputs();
     ImGui::SpacedSeparator();
 
@@ -498,7 +577,7 @@ class ScenarioEditorScreen : public UiScreen {
       ImGui::AlignTextToFramePadding();
       ImGui::Text("Duration");
       ImGui::SameLine();
-      ImGui::SetNextItemWidth(char_x_ * 12);
+      ImGui::SetNextItemWidth(ImGui::FitInputWidth(char_x_ * 12, "0000", true));
       ImGui::InputFloat("##DurationSeconds", &duration_seconds, 5, 5, "%.0f");
       def_.set_duration_seconds(duration_seconds);
     }
@@ -512,10 +591,20 @@ class ScenarioEditorScreen : public UiScreen {
       InitializeScenarioType(def_, ScenarioDef::kStaticDef);
     }
     auto scenario_type = def_.type_case();
-    bool is_new_type = ImGui::SimpleTypeDropdown(
-        "ScenarioTypeDropdown", &scenario_type, kScenarioTypes, char_x_ * 15);
-    if (is_new_type) {
-      InitializeScenarioType(def_, scenario_type);
+    if (scenario_type == ScenarioDef::kKovaaksDef) {
+      // Imported: its targets and room come from the KovaaK's file, so there is no type to pick.
+      ImGui::TextUnformatted("KovaaK's (imported)");
+      ImGui::SameLine();
+      ImGui::HelpMarker(
+          "This scenario was converted from a KovaaK's file. Its targets, movement and room come "
+          "from that file and can't be edited here. You can still change its name, length, "
+          "description and target score.");
+    } else {
+      bool is_new_type = ImGui::SimpleTypeDropdown(
+          "ScenarioTypeDropdown", &scenario_type, kScenarioTypes, char_x_ * 15);
+      if (is_new_type) {
+        InitializeScenarioType(def_, scenario_type);
+      }
     }
 
     ImGui::SpacedSeparator();
@@ -525,7 +614,7 @@ class ScenarioEditorScreen : public UiScreen {
     ImGui::SameLine();
     if (def_.has_reference_def()) {
       bool has_shot_type = def_.reference_def().has_shot_type();
-      ImGui::Checkbox("##OverrideShotType", &has_shot_type);
+      aim::ui::Toggle("##OverrideShotType", &has_shot_type);
       if (has_shot_type) {
         ImGui::Indent();
         DrawShotTypeEditor(*def_.mutable_reference_def()->mutable_shot_type());
@@ -565,7 +654,7 @@ class ScenarioEditorScreen : public UiScreen {
       ImGui::AlignTextToFramePadding();
       ImGui::Text("Override referenced scenario's levels?");
       ImGui::SameLine();
-      ImGui::Checkbox("##LevelOverridesCheck", &has_level_overrides);
+      aim::ui::Toggle("##LevelOverridesCheck", &has_level_overrides);
       ImGui::SpacedSeparator();
       if (has_level_overrides) {
         ImGui::Indent();
@@ -610,7 +699,7 @@ class ScenarioEditorScreen : public UiScreen {
       ImGui::Text("Override referenced scenario's description?");
       ImGui::SameLine();
       bool has_desc = def_.reference_def().has_description();
-      ImGui::Checkbox("##OverrideDescCheck", &has_desc);
+      aim::ui::Toggle("##OverrideDescCheck", &has_desc);
       ImGui::SpacedSeparator();
       if (has_desc) {
         auto available_size = ImGui::GetContentRegionAvail();
@@ -694,7 +783,7 @@ class ScenarioEditorScreen : public UiScreen {
       ImGui::AlignTextToFramePadding();
       ImGui::Text("Set initial target location");
       ImGui::SameLine();
-      bool changed = ImGui::Checkbox("##UseTargetPlacement", &use_target_placement);
+      bool changed = aim::ui::Toggle("##UseTargetPlacement", &use_target_placement);
       ImGui::SpacedSeparator();
       if (use_target_placement) {
         DrawTargetPlacementStrategyEditor("Placement", strat->get_mutable());
@@ -746,6 +835,18 @@ class ScenarioEditorScreen : public UiScreen {
     if (ImGui::BeginTabBar("RightTabBar")) {
       if (def_.has_reference_def()) {
         DrawOverridesTab();
+      } else if (def_.has_kovaaks_def()) {
+        if (ImGui::BeginTabItem("Imported")) {
+          ImGui::Spacing();
+          ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextMuted);
+          ImGui::TextWrapped(
+              "Converted from the KovaaK's scenario \"%s\". Its targets, movement and room come "
+              "from the original file, so they aren't editable here.\n\nTo build your own version, "
+              "start from a template on the Create page.",
+              def_.kovaaks_def().source_name().c_str());
+          ImGui::PopStyleColor();
+          ImGui::EndTabItem();
+        }
       } else {
         DrawTargetTab(def_);
         DrawInitialTargetLocationTab(def_);
@@ -908,7 +1009,7 @@ class ScenarioEditorScreen : public UiScreen {
 
     auto look_at = camera.GetLookAt();
 
-    auto projection = GetPerspectiveTransformation(app_.screen_info(), room.horizontal_fov());
+    auto projection = GetPerspectiveTransformation(app_.screen_info(), room);
     app_.renderer().RenderScenario(projection,
                                    room,
                                    def_.shot_type().type_case(),
@@ -920,6 +1021,17 @@ class ScenarioEditorScreen : public UiScreen {
 
   void OnEvent(const SDL_Event& event, bool user_is_typing) override {
     if (user_is_typing) {
+      return;
+    }
+    if (IsEscapeKeyDown(event)) {
+      if (ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel)) {
+        return;
+      }
+      if (editing_room_) {
+        editing_room_ = false;
+      } else {
+        RequestBack();
+      }
       return;
     }
     if (IsMappableKeyDownEvent(event)) {
@@ -982,6 +1094,12 @@ class ScenarioEditorScreen : public UiScreen {
   float bake_level_ = 1;
   bool exit_after_notification_ = false;
   bool is_new_scenario_ = false;
+  // What the editor started from, to tell whether leaving would lose anything.
+  ScenarioDef saved_def_;
+  std::string saved_name_;
+  bool has_saved_snapshot_ = false;
+  std::string original_copy_source_;
+  ImGui::ConfirmationDialog<bool> discard_dialog_{"DiscardScenarioDialog"};
   ImGui::MultilineTextEntryDialog import_from_json_dialog_{"ImportFromJsonDialog"};
   ImGui::MultilineTextEntryDialog view_json_dialog_{"ViewJsonDialog"};
   CameraUpdates camera_updates_;

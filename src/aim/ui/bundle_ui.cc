@@ -8,10 +8,12 @@
 #include "aim/common/system.h"
 #include "aim/core/application.h"
 #include "aim/core/bundle_manager.h"
+#include "aim/core/font_manager.h"
 #include "aim/core/playlist_manager.h"
 #include "aim/core/scenario_manager.h"
 #include "aim/proto/bundle.pb.h"
 #include "aim/ui/bundle_pack_update_dialog.h"
+#include "aim/ui/ui_style.h"
 #include "imgui.h"
 
 namespace aim {
@@ -255,73 +257,139 @@ class BundleUiComponentImpl : public BundleUiComponent {
     auto added_name = add_dialog_.Draw(app_);
     if (added_name) {
       selected_bundle_name_ = *added_name;
+      view_ = View::BUNDLES;
     }
 
-    float char_x = ImGui::GetDefaultCharSizeX();
-    float default_list_width = char_x * 20;
-    float default_content_width = char_x * 40;
-    ImGuiTableFlags flags = ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_Resizable |
-                            ImGuiTableFlags_BordersInnerV;
-    if (ImGui::BeginTable("BundleColumns", 4, flags)) {
-      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, char_x * 20);
-      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, default_content_width);
-      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, char_x * 20);
-      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
-
-      ImGui::TableNextColumn();
-
-      ImGui::Spacing();
-
-      if (ImGui::Button(std::format("{} Bundle", icons::kAdd))) {
-        add_dialog_.NotifyOpen({});
-      }
-
-      ImGui::SpacedSeparator();
-
-      ImGui::BeginChild("BundleListColumn");
-      DrawBundlesList();
-      ImGui::EndChild();
-
-      ImGui::TableNextColumn();
-      DrawBundleRightPanel();
-
-      ImGui::TableNextColumn();
-      DrawBundlePackList();
-
-      ImGui::TableNextColumn();
-      DrawBundlePackRightPanel();
-
-      ImGui::EndTable();
-    }
-  }
-
- private:
-  void DrawBundlePackList() {
-    ImGui::IdGuard cid("BundlePackList");
-
-    auto added_name = add_pack_dialog_.Draw();
-    if (!added_name.empty()) {
-      selected_bundle_name_ = added_name;
+    auto added_pack_name = add_pack_dialog_.Draw();
+    if (!added_pack_name.empty()) {
+      selected_bundle_pack_name_ = added_pack_name;
+      view_ = View::PACKS;
       BundlePackInfo info;
-      info.set_bundle_pack_name(added_name);
+      info.set_bundle_pack_name(added_pack_name);
       app_.bundle_manager().UpdateBundlePackInfo(info);
     }
 
-    ImGui::Spacing();
-    if (ImGui::Button(std::format("{} Bundle pack", icons::kAdd))) {
-      add_pack_dialog_.NotifyOpen();
-    }
-    ImGui::SpacedSeparator();
+    float list_width = std::round(ImGui::GetFontSize() * 15);
+    ImGui::BeginChild("BundleListPane", ImVec2(list_width, 0));
+    DrawListPane();
+    ImGui::EndChild();
 
-    ImGui::BeginChild("BundlePackListColumn");
+    ImGui::SameLine(0, ui::PageGutter());
+    ImGui::BeginChild("BundleDetailPane", ImVec2(0, 0));
+    if (view_ == View::PACKS) {
+      DrawBundlePackRightPanel();
+    } else {
+      DrawBundleRightPanel();
+    }
+    ImGui::EndChild();
+  }
+
+ private:
+  enum class View {
+    BUNDLES,
+    PACKS,
+  };
+
+  void DrawListPane() {
+    const ImGuiStyle& style = ImGui::GetStyle();
+    float right_edge = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x;
+    ui::SegmentedControl("##BundleView",
+                         &view_,
+                         std::vector<std::pair<View, std::string>>{
+                             {View::BUNDLES, "Bundles"},
+                             {View::PACKS, "Packs"},
+                         });
+
+    std::string new_label = std::format("{}  New", icons::kAdd);
+    float new_width = ImGui::CalcTextSize(new_label.c_str()).x + style.FramePadding.x * 2;
+    ImGui::SameLine();
+    ImGui::SetCursorPosX(right_edge - new_width);
+    ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kAccentSoft);
+    if (ui::GhostButton(new_label)) {
+      if (view_ == View::PACKS) {
+        add_pack_dialog_.NotifyOpen();
+      } else {
+        add_dialog_.NotifyOpen({});
+      }
+    }
+    ImGui::PopStyleColor();
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+      ImGui::SetTooltip(view_ == View::PACKS ? "Add a bundle pack from a URL or file"
+                                             : "Create a new bundle for your own content");
+    }
+
+    ImGui::Dummy(ImVec2(0, 2));
+    ImGui::BeginChild("Rows", ImVec2(0, 0));
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(0, 2));
+    if (view_ == View::PACKS) {
+      DrawBundlePackList();
+    } else {
+      DrawBundlesList();
+    }
+    ImGui::PopStyleVar();
+    ImGui::EndChild();
+  }
+
+  void DrawBundlePackList() {
+    ImGui::IdGuard cid("BundlePackList");
     ImGui::LoopId loop_id;
     for (const std::string& bundle_pack : app_.bundle_manager().GetBundlePackNames()) {
       auto id_guard = loop_id.Get();
-      if (ImGui::Selectable(" " + bundle_pack, bundle_pack == selected_bundle_pack_name_)) {
+      auto pack = app_.bundle_manager().GetBundlePackInfo(bundle_pack);
+      std::string detail;
+      std::string trailing;
+      if (pack) {
+        int num_bundles = pack->bundle_names_size();
+        detail = std::format("{} {}", num_bundles, num_bundles == 1 ? "bundle" : "bundles");
+        if (!GetGithubRepoNameFromUrl(pack->source_url()).empty()) {
+          detail += "  ·  GitHub";
+        } else if (!pack->source_url().empty()) {
+          detail += "  ·  URL";
+        }
+        if (pack->archived()) {
+          trailing = icons::kArchive;
+        }
+      }
+      if (ui::ListRow("##Pack", bundle_pack, detail, bundle_pack == selected_bundle_pack_name_,
+                      trailing)) {
         selected_bundle_pack_name_ = bundle_pack;
       }
+      if (pack && pack->archived() && ImGui::IsItemHovered(ImGuiHoveredFlags_DelayNormal)) {
+        ImGui::SetTooltip("Archived: this pack is not loaded");
+      }
     }
-    ImGui::EndChild();
+  }
+
+  void DrawDetailTitle(const std::string& title, const std::vector<std::string>& tags) {
+    {
+      auto font = app_.font_manager().UseSemiBold(std::round(ImGui::GetFontSize() * 1.25f));
+      ImGui::TextUnformatted(title.c_str());
+    }
+    for (const std::string& tag : tags) {
+      ImGui::SameLine(0, 10);
+      float offset = std::round((ImGui::GetItemRectSize().y - ImGui::GetTextLineHeight()) * 0.5f);
+      ImGui::SetCursorPosY(ImGui::GetCursorPosY() + std::max(offset - 3, 0.0f));
+      ui::Tag(tag);
+    }
+  }
+
+  void DrawDetailSubtitle(const std::string& text) {
+    ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextMuted);
+    ImGui::TextUnformatted(text.c_str());
+    ImGui::PopStyleColor();
+  }
+
+  void DetailGap() {
+    ImGui::Dummy(ImVec2(0, std::round(ImGui::GetFontSize() * 0.6f)));
+  }
+
+  bool DangerButton(const std::string& label) {
+    ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kDanger);
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ui::WithAlpha(ui::color::kDanger, 0.14f));
+    ImGui::PushStyleColor(ImGuiCol_ButtonActive, ui::WithAlpha(ui::color::kDanger, 0.22f));
+    bool clicked = ImGui::Button(label.c_str());
+    ImGui::PopStyleColor(3);
+    return clicked;
   }
 
   void DrawBundlePackRightPanel() {
@@ -336,70 +404,101 @@ class BundleUiComponentImpl : public BundleUiComponent {
     }
     auto pack = app_.bundle_manager().GetBundlePackInfo(selected_bundle_pack_name_);
     if (!pack) {
+      ui::MutedText("Select a bundle pack");
       return;
     }
     const bool is_default_pack = selected_bundle_pack_name_ == kDefaultBundlePackName;
     BundlePackInfo info = *pack;
     bool open_edit = false;
-    ImGui::AlignTextToFramePadding();
-    ImGui::TextFmt("Bundle pack name: {}", info.bundle_pack_name());
 
-    ImGui::AlignTextToFramePadding();
-    ImGui::Text("URL");
-    ImGui::SameLine();
-    float open_icon_right_size = ImGui::GetDefaultCharSizeX() * 2.1;
-    ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - open_icon_right_size);
-    ImGui::InputText("##UrlInput", info.mutable_source_url(), ImGuiInputTextFlags_ReadOnly);
-    ImGui::SameLine();
-    if (ImGui::IconButton(icons::kOpenInNew)) {
-      OpenUrlInBrowser(info.source_url());
+    std::vector<std::string> tags;
+    if (is_default_pack) {
+      tags.push_back("Built in");
     }
-    ImGui::HelpTooltip("Open url in browser");
-
+    if (info.archived()) {
+      tags.push_back("Archived");
+    }
+    DrawDetailTitle(info.bundle_pack_name(), tags);
     std::string repo_name = GetGithubRepoNameFromUrl(info.source_url());
-    if (!repo_name.empty()) {
-      if (ImGui::InputBool(
-              "Automatically check for updates",
-              PROTO_BOOL_FIELD(BundlePackInfo, &info, automatically_check_for_updates))) {
-        open_edit = true;
+    if (info.source_url().empty()) {
+      DrawDetailSubtitle("Local bundle pack without an update URL");
+    } else {
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kAccentSoft);
+      ImGui::TextUnformatted(info.source_url().c_str());
+      ImGui::PopStyleColor();
+      if (ImGui::IsItemHovered()) {
+        ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+        ImGui::SetTooltip("Open in your browser");
+      }
+      if (ImGui::IsItemClicked()) {
+        OpenUrlInBrowser(info.source_url());
       }
     }
 
-    if (ImGui::InputBool("Archived", PROTO_BOOL_FIELD(BundlePackInfo, &info, archived))) {
-      open_edit = true;
-    }
-    ImGui::SameLine();
-    ImGui::HelpMarker("Bundle pack will not be loaded");
-
-    if (info.bundle_names_size() > 0) {
-      ImGui::Text("Bundles");
-      ImGui::Indent();
-      for (const std::string& bundle_name : info.bundle_names()) {
-        ImGui::Text(bundle_name);
-      }
-      ImGui::Unindent();
-    }
-
-    ImGui::SpacedSeparator();
-
-    if (ImGui::Button(std::format("{} Edit", icons::kEdit))) {
-      open_edit = true;
-    }
-
+    DetailGap();
     if (!info.source_url().empty()) {
-      if (ImGui::Button(std::format("{} Download update", icons::kDownload))) {
+      if (ui::PrimaryButton(std::format("{}  Download update", icons::kDownload))) {
         BundlePackUpdateDialog::Item item;
         item.bundle_pack_name = info.bundle_pack_name();
         item.url = info.source_url();
         bundle_pack_update_dialog_->NotifyOpen({item});
       }
+      ImGui::SameLine();
     }
+    if (ImGui::Button(std::format("{}  Edit", icons::kEdit))) {
+      open_edit = true;
+    }
+    ImGui::SameLine();
     DrawOpenBundlesFolderButton();
 
-    ImGui::SpacedSeparator();
+    DetailGap();
+    ui::StatTile("Bundles", "Bundles", std::to_string(info.bundle_names_size()));
 
+    DetailGap();
+    ui::SectionLabel("Options");
+    ImGui::Dummy(ImVec2(0, 2));
+    {
+      ImGui::FormLayout form(std::round(ImGui::CalcTextSize("Check for updates").x + 30));
+      if (!repo_name.empty()) {
+        if (ImGui::InputBool(
+                ImGui::InputBoolParams("AutoUpdate").set_label("Check for updates"),
+                PROTO_BOOL_FIELD(BundlePackInfo, &info, automatically_check_for_updates))) {
+          open_edit = true;
+        }
+        ImGui::SameLine();
+        ImGui::HelpMarker("Check GitHub for a newer release of this pack when the app starts");
+      }
+      if (ImGui::InputBool("Archived", PROTO_BOOL_FIELD(BundlePackInfo, &info, archived))) {
+        open_edit = true;
+      }
+      ImGui::SameLine();
+      ImGui::HelpMarker("Bundle pack will not be loaded");
+    }
+
+    if (info.bundle_names_size() > 0) {
+      DetailGap();
+      ui::SectionLabel("Bundles in this pack");
+      ImGui::Dummy(ImVec2(0, 2));
+      float right_edge = ImGui::GetCursorScreenPos().x + ImGui::GetContentRegionAvail().x;
+      bool first = true;
+      for (const std::string& bundle_name : info.bundle_names()) {
+        if (!first) {
+          float next_width = ImGui::CalcTextSize(bundle_name.c_str()).x + 30;
+          ImGui::SameLine(0, 6);
+          if (ImGui::GetCursorScreenPos().x + next_width > right_edge) {
+            ImGui::NewLine();
+          }
+        }
+        first = false;
+        ui::Tag(bundle_name);
+      }
+    }
+
+    DetailGap();
+    ImGui::Separator();
+    DetailGap();
     if (is_default_pack) {
-      if (ImGui::Button(std::format("{} Reset default pack", icons::kRefresh))) {
+      if (ImGui::Button(std::format("{}  Reset default pack", icons::kRefresh))) {
         auto src_pack_path =
             app_.file_system().GetBasePath("resources/bundles") / kDefaultBundlePackFilename;
         auto dest_pack_path =
@@ -413,7 +512,7 @@ class BundleUiComponentImpl : public BundleUiComponent {
       ImGui::SameLine();
       ImGui::HelpMarker("Reset Default.pack.bin to version shipped with application binary.");
     } else {
-      if (ImGui::Button(std::format("{} Delete", icons::kDelete))) {
+      if (DangerButton(std::format("{}  Delete pack", icons::kDelete))) {
         delete_pack_confirmation_dialog_.NotifyOpen(
             std::format("Delete \"{}\"?", info.bundle_pack_name()), info.bundle_pack_name());
       }
@@ -427,11 +526,13 @@ class BundleUiComponentImpl : public BundleUiComponent {
   void DrawBundleRightPanel() {
     if (!selected_bundle_name_.empty()) {
       DrawSelectedBundle();
+    } else {
+      ui::MutedText("Select a bundle");
     }
   }
 
   void DrawOpenBundlesFolderButton() {
-    if (ImGui::Button(std::format("{} Folder", icons::kOpenInNew))) {
+    if (ImGui::Button(std::format("{}  Folder", icons::kOpenInNew))) {
       OpenFolderInExplorer(app_.file_system().GetUserDataPath("bundles"));
     }
     ImGui::HelpTooltip("Open bundles folder in file explorer");
@@ -440,112 +541,123 @@ class BundleUiComponentImpl : public BundleUiComponent {
   void DrawSelectedBundle() {
     auto maybe_bundle_info = app_.bundle_manager().GetBundleInfo(selected_bundle_name_);
     if (!maybe_bundle_info) {
-      ImGui::Text("Could not find bundle: %s", selected_bundle_name_.c_str());
+      ui::MutedText(std::format("Could not find bundle: {}", selected_bundle_name_));
       return;
     }
     BundleInfo info = *maybe_bundle_info;
     LoadedBundleDetails details =
         app_.bundle_manager().GetLoadedBundleDetails(selected_bundle_name_);
-
-    ImGui::Text("Bundle name: %s", selected_bundle_name_.c_str());
+    bool can_delete = details.loaded_from_file || details.loaded_from_bundle_pack.empty();
+    const bool is_user_bundle = selected_bundle_name_ == kUserBundleName;
 
     bool need_update = false;
     bool reload_bundles_from_disk = false;
 
-    if (selected_bundle_name_ == kUserBundleName) {
+    std::vector<std::string> tags;
+    if (is_user_bundle) {
+      tags.push_back("Yours");
+    } else if (info.readonly()) {
+      tags.push_back("Readonly");
+    }
+    if (info.archived()) {
+      tags.push_back("Archived");
+    }
+    DrawDetailTitle(selected_bundle_name_, tags);
+    if (details.loaded_from_file) {
+      DrawDetailSubtitle(std::format("Loaded from \"{}.bundle.json\"", selected_bundle_name_));
+    } else if (!details.loaded_from_bundle_pack.empty()) {
+      DrawDetailSubtitle(
+          std::format("Loaded from bundle pack \"{}\"", details.loaded_from_bundle_pack));
+    } else {
+      DrawDetailSubtitle("Stored in your bundles folder");
+    }
+
+    DetailGap();
+    if (ImGui::Button(std::format("{}  Copy", icons::kContentCopy))) {
+      add_dialog_.NotifyOpen(selected_bundle_name_);
+    }
+    ImGui::HelpTooltip("Make an editable copy of this bundle");
+    ImGui::SameLine();
+    DrawOpenBundlesFolderButton();
+
+    DetailGap();
+    CachedBundleDetails cached_details = GetBundleDetails(selected_bundle_name_);
+    ui::StatTile("Scenarios", "Scenarios", std::to_string(cached_details.num_scenarios));
+    ImGui::SameLine(0, 8);
+    ui::StatTile("Playlists", "Playlists", std::to_string(cached_details.num_playlists));
+
+    if (is_user_bundle) {
       // Force user bundle being writable if necessary.
       if (info.readonly()) {
         info.set_readonly(false);
         need_update = true;
       }
     } else {
+      DetailGap();
+      ui::SectionLabel("Options");
+      ImGui::Dummy(ImVec2(0, 2));
+      ImGui::FormLayout form(std::round(ImGui::CalcTextSize("Load from pack").x + 30));
       bool readonly = info.readonly();
-      ImGui::AlignTextToFramePadding();
-      ImGui::Text("Readonly");
-      ImGui::SameLine();
-      if (ImGui::Checkbox("##ReadonlyInput", &readonly)) {
+      ImGui::FormLabel("Readonly");
+      if (aim::ui::Toggle("##ReadonlyInput", &readonly)) {
         info.set_readonly(readonly);
         need_update = true;
       }
+      ImGui::SameLine();
+      ImGui::HelpMarker("Scenarios and playlists in this bundle can not be edited");
 
       bool archived = info.archived();
-      ImGui::AlignTextToFramePadding();
-      ImGui::Text("Archived");
-      ImGui::SameLine();
-      if (ImGui::Checkbox("##ArchivedInput", &archived)) {
+      ImGui::FormLabel("Archived");
+      if (aim::ui::Toggle("##ArchivedInput", &archived)) {
         info.set_archived(archived);
         need_update = true;
         reload_bundles_from_disk = true;
       }
       ImGui::SameLine();
       ImGui::HelpMarker("Bundle will not be loaded");
-    }
-
-    ImGui::SpacedSeparator();
-
-    CachedBundleDetails cached_details = GetBundleDetails(selected_bundle_name_);
-    ImGui::TextFmt("{} scenarios", cached_details.num_scenarios);
-    if (cached_details.num_playlists > 0) {
-      ImGui::TextFmt("{} playlists", cached_details.num_playlists);
-    }
-
-    bool can_delete = details.loaded_from_file || details.loaded_from_bundle_pack.empty();
-    if (details.bundle_packs.size() > 0) {
-      ImGui::SpacedSeparator();
-      if (can_delete) {
-        ImGui::TextFmt("Loaded from bundle file \"{}.bundle.json\"", selected_bundle_name_);
-      } else {
-        ImGui::TextFmt("Loaded from bundle pack \"{}\"", details.loaded_from_bundle_pack);
-      }
-
-      ImGui::SpacedSeparator();
-      ImGui::AlignTextToFramePadding();
-      ImGui::TextFmt("Explicit bundle pack: {}", info.bundle_pack_name());
-      if (!info.bundle_pack_name().empty()) {
-        ImGui::SameLine();
-        if (ImGui::ClearButton("ClearExplicitBundlePack")) {
-          info.clear_bundle_pack_name();
-          need_update = true;
-        }
-      }
-      ImGui::SameLine();
-      ImGui::HelpMarker(
-          "Specify the bundle pack the bundle should be loaded from when it exists in multiple "
-          "packs. The bundle will only be loaded from this specific pack or an explicit "
-          "bundle.json file");
 
       if (details.bundle_packs.size() > 0) {
-        ImGui::Text("Select explicit bundle pack");
-        ImGui::Indent();
-        ImGui::LoopId loop_id;
-        for (const std::string& pack : details.bundle_packs) {
-          auto lid = loop_id.Get();
-          if (ImGui::Button(pack)) {
-            info.set_bundle_pack_name(pack);
-            need_update = true;
+        ImGui::FormLabel("Load from pack");
+        const std::string automatic = "Automatic";
+        const std::string& current =
+            info.bundle_pack_name().empty() ? automatic : info.bundle_pack_name();
+        ImGui::SetNextItemWidth(std::round(ImGui::GetFontSize() * 11));
+        if (ImGui::BeginCombo("##ExplicitBundlePack", current.c_str())) {
+          if (ImGui::Selectable(automatic.c_str(), info.bundle_pack_name().empty())) {
+            if (!info.bundle_pack_name().empty()) {
+              info.clear_bundle_pack_name();
+              need_update = true;
+            }
           }
+          ImGui::LoopId loop_id;
+          for (const std::string& pack : details.bundle_packs) {
+            auto lid = loop_id.Get();
+            if (ImGui::Selectable(pack.c_str(), pack == info.bundle_pack_name())) {
+              if (pack != info.bundle_pack_name()) {
+                info.set_bundle_pack_name(pack);
+                need_update = true;
+              }
+            }
+          }
+          ImGui::EndCombo();
         }
-        ImGui::Unindent();
+        ImGui::SameLine();
+        ImGui::HelpMarker(
+            "Specify the bundle pack the bundle should be loaded from when it exists in multiple "
+            "packs. The bundle will only be loaded from this specific pack or an explicit "
+            "bundle.json file");
       }
     }
 
-    ImGui::SpacedSeparator();
-
-    if (ImGui::Button(std::format("{} Copy", icons::kContentCopy))) {
-      add_dialog_.NotifyOpen(selected_bundle_name_);
-    }
-    DrawOpenBundlesFolderButton();
-
-    ImGui::SpacedSeparator();
-
     if (can_delete) {
-      if (ImGui::Button(
-              std::format("{} Delete \"{}.bundle.json\"", icons::kDelete, selected_bundle_name_))) {
+      DetailGap();
+      ImGui::Separator();
+      DetailGap();
+      if (DangerButton(
+              std::format("{}  Delete \"{}.bundle.json\"", icons::kDelete, selected_bundle_name_))) {
         delete_confirmation_dialog_.NotifyOpen(std::format("Delete \"{}\"?", selected_bundle_name_),
                                                selected_bundle_name_);
       }
-    } else {
-      ImGui::TextFmt("Loaded from bundle pack \"{}\"", details.loaded_from_bundle_pack);
     }
 
     if (need_update) {
@@ -561,28 +673,46 @@ class BundleUiComponentImpl : public BundleUiComponent {
     auto bundle_infos = app_.bundle_manager().GetBundleInfos();
     for (const BundleInfo& bundle : bundle_infos) {
       auto id_guard = loop_id.Get();
-      if (ImGui::Selectable(bundle.bundle_name().c_str(),
-                            bundle.bundle_name() == selected_bundle_name_)) {
-        selected_bundle_name_ = bundle.bundle_name();
-      }
-      if (bundle.archived()) {
-        ImGui::SameLine();
-        ImGui::Text("%s", icons::kArchive);
-        ImGui::HelpTooltip("Archived", 0.5);
-      } else if (bundle.readonly()) {
-        ImGui::SameLine();
-        ImGui::Text("%s", icons::kEditOff);
-        ImGui::HelpTooltip("Readonly", 0.5);
-      }
-
       const LoadedBundleDetails& details =
           app_.bundle_manager().GetLoadedBundleDetails(bundle.bundle_name());
-      bool can_delete = details.loaded_from_file || details.loaded_from_bundle_pack.empty();
-      if (can_delete) {
-        ImGui::SameLine();
-        ImGui::Text("%s", icons::kTextSnippet);
-        ImGui::HelpTooltip(
-            std::format("Bundle loaded from \"{}.bundle.json\"", bundle.bundle_name()), 0.5);
+      bool from_file = details.loaded_from_file || details.loaded_from_bundle_pack.empty();
+
+      CachedBundleDetails counts = GetBundleDetails(bundle.bundle_name());
+      std::string detail = std::format("{} scenarios", counts.num_scenarios);
+      if (counts.num_playlists > 0) {
+        detail += std::format("  ·  {} playlists", counts.num_playlists);
+      }
+
+      std::string trailing;
+      std::vector<std::string> status;
+      if (bundle.archived()) {
+        trailing += icons::kArchive;
+        status.push_back("Archived: not loaded");
+      } else if (bundle.readonly()) {
+        trailing += icons::kLock;
+        status.push_back("Readonly");
+      }
+      if (from_file) {
+        if (!trailing.empty()) {
+          trailing += " ";
+        }
+        trailing += icons::kTextSnippet;
+        status.push_back(std::format("Loaded from \"{}.bundle.json\"", bundle.bundle_name()));
+      }
+
+      if (ui::ListRow("##Bundle", bundle.bundle_name(), detail,
+                      bundle.bundle_name() == selected_bundle_name_, trailing)) {
+        selected_bundle_name_ = bundle.bundle_name();
+      }
+      if (!status.empty() && ImGui::IsItemHovered(ImGuiHoveredFlags_DelayNormal)) {
+        std::string text;
+        for (const std::string& line : status) {
+          if (!text.empty()) {
+            text += "\n";
+          }
+          text += line;
+        }
+        ImGui::SetTooltip("%s", text.c_str());
       }
     }
   }
@@ -616,6 +746,7 @@ class BundleUiComponentImpl : public BundleUiComponent {
       "DeletePackConfirmationDialog"};
   std::string selected_bundle_name_ = "AF";
   std::string selected_bundle_pack_name_ = kDefaultBundlePackName;
+  View view_ = View::BUNDLES;
   AddBundleDialog add_dialog_{"AddBundleDialog"};
   AddBundlePackDialog add_pack_dialog_;
   std::unordered_map<std::string, CachedBundleDetails> bundle_details_map_;

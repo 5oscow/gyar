@@ -18,6 +18,15 @@ inline constexpr ImGuiTableFlags kDefaultTableFlags =
 // Create a new ImGui frame backed by SDL3/GPU.
 void NewSdlFrame();
 
+// The whole UI is drawn this much smaller than laid out (see aim::ComputeUiScale): from the next
+// frame, DisplaySize is the window size divided by it.
+void SetUiScale(float scale);
+float GetUiScale();
+
+// Moves text onto whole device pixels so glyphs are drawn 1:1 instead of filtered (blurry), which
+// matters most with a fractional framebuffer scale (a scaled UI). Call after ImGui::Render().
+void SnapTextToDevicePixels(ImDrawData* draw_data);
+
 // ImGui::Text but taking same arguments as std::format to product the text.
 template <class... _Types>
 static void TextFmt(const std::format_string<_Types...> fmt, _Types&&... args) {
@@ -87,6 +96,10 @@ bool Button(const std::string& label, const ImVec2& size = ImVec2(0, 0));
 bool Selectable(const std::string& label, bool selected = false);
 
 float GetDefaultDropdownWidth(const std::string& value);
+// At least `requested` (<= 0 for "just fit"), but never too narrow for `widest_value`.
+float FitDropdownWidth(float requested, const std::string& widest_value);
+// At least `requested`, but never too narrow to show `text` (plus the - and + buttons).
+float FitInputWidth(float requested, const std::string& text, bool has_step_buttons);
 
 bool SimpleDropdown(const std::string& id,
                     std::string* value,
@@ -108,10 +121,18 @@ bool SimpleTypeDropdown(const std::string& id,
       break;
     }
   }
-  if (input_width > 0) {
-    ImGui::PushItemWidth(input_width);
-  } else {
-    ImGui::PushItemWidth(GetDefaultDropdownWidth(initial_value));
+  {
+    // Wide enough for any of the choices, so it never cuts its own text off.
+    const std::string* widest = &initial_value;
+    float widest_w = ImGui::CalcTextSize(initial_value.c_str()).x;
+    for (const auto& v : values) {
+      float w = ImGui::CalcTextSize(v.second.c_str()).x;
+      if (w > widest_w) {
+        widest_w = w;
+        widest = &v.second;
+      }
+    }
+    ImGui::PushItemWidth(FitDropdownWidth(input_width, *widest));
   }
 
   bool item_was_selected = false;
@@ -341,6 +362,21 @@ void InputOptionalStoredColor(const std::string& id,
 
 void SpacedSeparator();
 
+// While in scope, labeled rows (InputFloat, InputInt, InputBool and FormLabel) draw their label in
+// a muted color and align their controls to a column label_width from the row start.
+struct FormLayout {
+  explicit FormLayout(float label_width);
+  ~FormLayout();
+  FormLayout(const FormLayout&) = delete;
+  FormLayout& operator=(const FormLayout&) = delete;
+
+ private:
+  float previous_label_width_;
+};
+
+// Draws a row label followed by SameLine. Aligned when inside a FormLayout.
+void FormLabel(const std::string& label);
+
 float GetDefaultCharSizeX();
 
 bool Chip(const std::string& label, bool selected);
@@ -435,6 +471,10 @@ class MultilineTextEntryDialog {
   Popup popup_;
 };
 
+// The inside of a confirmation dialog: the question, then Cancel and the confirming button.
+// Returns true when either is pressed (or Esc, which cancels), with *confirmed saying which.
+bool DrawConfirmationBody(const std::string& text, const std::string& confirm_text, bool* confirmed);
+
 template <typename T>
 class ConfirmationDialog {
  public:
@@ -451,17 +491,11 @@ class ConfirmationDialog {
       return {};
     }
     std::optional<T> confirmed_result;
-    ImGui::Text(text_);
-
-    float button_width = ImGui::CalcTextSize("OK").x + ImGui::GetStyle().FramePadding.x * 2.0f;
-    ImGui::SetCursorPosX((ImGui::GetWindowSize().x - button_width) * 0.5f);
-
-    if (ImGui::Button(confirm_text.c_str())) {
-      confirmed_result = data_;
-      popup_.Close();
-    }
-    ImGui::SameLine();
-    if (ImGui::Button("Cancel")) {
+    bool confirmed = false;
+    if (DrawConfirmationBody(text_, confirm_text, &confirmed)) {
+      if (confirmed) {
+        confirmed_result = data_;
+      }
       popup_.Close();
     }
     popup_.End();

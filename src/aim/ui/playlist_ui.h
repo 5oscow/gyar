@@ -8,7 +8,10 @@
 
 namespace aim {
 
-void PlaylistRunComponent(const std::string& id, std::shared_ptr<PlaylistRun> playlist_run);
+// hovered_scenario, when given, is set to the scenario of the row under the mouse (if any).
+void PlaylistRunComponent(const std::string& id,
+                          std::shared_ptr<PlaylistRun> playlist_run,
+                          std::string* hovered_scenario = nullptr);
 
 class PlaylistComponent {
  public:

@@ -2,7 +2,9 @@
 
 #include <format>
 #include <optional>
+#include <unordered_map>
 
+#include "aim/common/proto_util.h"
 #include "aim/common/field.h"
 #include "aim/common/files.h"
 #include "aim/common/imgui_ext.h"
@@ -14,6 +16,8 @@
 #include "aim/core/settings_manager.h"
 #include "aim/graphics/crosshair_renderer.h"
 #include "aim/graphics/renderer.h"
+#include "aim/ui/theme_preview.h"
+#include "aim/ui/ui_style.h"
 
 namespace aim {
 namespace {
@@ -50,6 +54,7 @@ class ThemeEditor {
         current_theme_name_(theme_name),
         original_theme_name_(theme_name),
         current_theme_(current_theme),
+        saved_theme_(current_theme),
         theme_names_(std::move(theme_names)),
         texture_names_(std::move(texture_names)) {
     // See if all the walls have the same texture/scale and set flag if so.
@@ -90,7 +95,7 @@ class ThemeEditor {
     ImGui::AlignTextToFramePadding();
     ImGui::Text("Reference");
     ImGui::SameLine();
-    ImGui::Checkbox("##ReferenceCheck", &is_reference);
+    aim::ui::Toggle("##ReferenceCheck", &is_reference);
     ImGui::SameLine();
     // TODO: Improve help text to be more clear
     ImGui::HelpMarker(
@@ -204,7 +209,7 @@ class ThemeEditor {
         ImGui::AlignTextToFramePadding();
         ImGui::Text("Use same texture on all walls");
         ImGui::SameLine();
-        ImGui::Checkbox("##SameTextureCheck", &share_texture_and_scale_);
+        aim::ui::Toggle("##SameTextureCheck", &share_texture_and_scale_);
       } else {
         share_texture_and_scale_ = false;
       }
@@ -244,6 +249,12 @@ class ThemeEditor {
       return app_.settings_manager().GetTheme(current_theme_.reference());
     }
     return current_theme_;
+  }
+
+  // Whether there are edits that haven't been saved.
+  bool HasChanges() const {
+    return current_theme_name_ != original_theme_name_ ||
+           !IsEquivalentProto(current_theme_, saved_theme_);
   }
 
   bool Save(std::string* error_message) {
@@ -344,6 +355,8 @@ class ThemeEditor {
   std::string current_theme_name_;
   const std::string original_theme_name_;
   Theme current_theme_;
+  // As it was opened.
+  const Theme saved_theme_;
   const std::vector<std::string> theme_names_;
   const std::vector<std::string> texture_names_;
 
@@ -381,19 +394,25 @@ class ThemeEditorScreen : public UiScreen {
 
     if (options.selected_theme.size() > 0) {
       OpenExistingTheme(options.selected_theme);
+      // Leaving the editor goes back to where it was opened from, not to the list.
+      opened_directly_ = true;
     }
   }
 
  protected:
   void DrawTopBar() {
-    float width = char_x_ * 13.6;
-    float middle = app_.screen_info().width / 2.0;
-    // ImGui::SetNextWindowBgAlpha();
-    ImGui::SetNextWindowPos(ImVec2(middle - width / 2.0, char_x_ / 3.0));
-    ImGui::SetNextWindowSize(ImVec2(width, -1));
-    ImGui::Begin("TopBar", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove);
+    // Sized to its buttons, centred at the top of the room preview.
+    float middle = ImGui::GetIO().DisplaySize.x / 2.0f;
+    ImGui::SetNextWindowPos(ImVec2(middle, char_x_ * 1.2f), ImGuiCond_Always, ImVec2(0.5f, 0.0f));
+    ImGui::Begin("TopBar", nullptr,
+                 ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove |
+                     ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings);
 
-    if (ImGui::Button(std::format("{} Save", icons::kSave))) {
+    if (ui::GhostButton(std::format("{}  Back", icons::kArrowBack))) {
+      RequestBack();
+    }
+    ImGui::SameLine();
+    if (ui::PrimaryButton(std::format("{}  Save", icons::kCheck))) {
       std::string error_message = "Could not save theme";
       if (theme_editor_->Save(&error_message)) {
         LoadThemeList();
@@ -402,23 +421,11 @@ class ThemeEditorScreen : public UiScreen {
         notification_popup_.NotifyOpen(error_message);
       }
     }
-    ImGui::SameLine();
-    if (ImGui::Button(std::format("{} Back", icons::kArrowBack))) {
+    if (discard_dialog_.Draw("Discard")) {
       BackToThemeList();
     }
 
     ImGui::End();
-  }
-
-  bool BeginMainWindow(const std::string& name) {
-    float width = app_.screen_info().width * 0.6;
-    float height = app_.screen_info().height * 0.8;
-
-    ImGui::SetNextWindowPos(ImVec2((app_.screen_info().width - width) / 2.0,
-                                   (app_.screen_info().height - height) / 2.0));
-    ImGui::SetNextWindowSize(ImVec2(width, height));
-    return ImGui::Begin(
-        name.c_str(), nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove);
   }
 
   void DrawScreen() override {
@@ -427,7 +434,10 @@ class ThemeEditorScreen : public UiScreen {
     char_x_ = char_size.x;
 
     if (!theme_editor_) {
-      BeginMainWindow("ThemeList");
+      float gutter = ui::PageGutter();
+      ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(gutter * 1.3f, gutter * 0.85f));
+      app_.BeginFullscreenWindow("ThemeList");
+      ImGui::PopStyleVar();
       notification_popup_.Draw();
       auto to_delete = delete_confirmation_dialog_.Draw("Delete");
       if (to_delete) {
@@ -478,53 +488,121 @@ class ThemeEditorScreen : public UiScreen {
     ImGui::PopStyleVar();
   }
 
+  // Approximate flat color of a wall for previews. Textured walls use their mix color when they
+  // have one and a neutral stone tone otherwise.
+  static ImU32 PreviewWallColor(const WallAppearance& appearance, ImU32 fallback) {
+    if (appearance.has_color()) {
+      return ToImCol32(appearance.color());
+    }
+    if (appearance.has_mix_color() && appearance.mix_percent() > 0) {
+      return ToImCol32(appearance.mix_color());
+    }
+    return fallback;
+  }
+
   void DrawThemeListEditor() {
     ImGui::IdGuard cid("ThemeListEditor");
-    ImGui::LoopId loop_id;
-    if (ImGui::Button(std::format("{} Back", icons::kArrowBack))) {
+    const ImGuiStyle& style = ImGui::GetStyle();
+    float font_size = ImGui::GetFontSize();
+
+    if (ui::GhostButton(std::format("{}  Back", icons::kArrowBack))) {
       PopSelf();
     }
-    ImGui::SpacedSeparator();
-    if (ImGui::Button(std::format("{} Theme", icons::kAdd))) {
+    ImGui::Dummy(ImVec2(0, 4));
+    float header_top = ImGui::GetCursorPosY();
+    float right_edge = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x;
+    ImGui::BeginGroup();
+    ui::PageTitle("Themes", "Colors and textures of the room, targets and crosshair.");
+    ImGui::EndGroup();
+    float header_height = ImGui::GetItemRectSize().y;
+    ImVec2 after_header = ImGui::GetCursorPos();
+
+    std::string new_label = std::format("{}  New theme", icons::kAdd);
+    std::string folder_label = std::format("{}  Folder", icons::kOpenInNew);
+    float button_height = std::round(ImGui::GetFrameHeight() + 6);
+    float new_width = ImGui::CalcTextSize(new_label.c_str()).x + style.FramePadding.x * 2 + 16;
+    float folder_width = ImGui::CalcTextSize(folder_label.c_str()).x + style.FramePadding.x * 2;
+    float button_y = header_top + (header_height - button_height) * 0.5f;
+    ImGui::SetCursorPos(ImVec2(right_edge - new_width, button_y));
+    if (ui::PrimaryButton(new_label, ImVec2(new_width, button_height))) {
       OpenNewTheme();
     }
-    ImGui::SpacedSeparator();
-    ImGui::BeginChild("ThemesListContent");
-    ImGui::AlignTextToFramePadding();
-    ImGui::Text("Themes");
-    ImGui::SameLine();
+    ImGui::SetCursorPos(ImVec2(right_edge - new_width - 8 - folder_width, button_y));
     auto folder = app_.file_system().GetUserDataPath("resources/themes");
-    if (ImGui::Button(icons::kOpenInNew)) {
+    if (ui::GhostButton(folder_label, ImVec2(folder_width, button_height))) {
       OpenFolderInExplorer(folder);
     }
     ImGui::HelpTooltip(std::format("Open \"{}\"", folder.string()));
-    ImGui::Indent();
-    ImGui::Spacing();
-    for (const std::string& name : theme_names_) {
+    ImGui::SetCursorPos(after_header);
+    ImGui::Dummy(ImVec2(0, std::round(font_size * 0.8f)));
+
+    ImGui::BeginChild("ThemeGallery");
+    const float card_width = std::round(font_size * 9.5f);
+    const float preview_height = std::round(font_size * 5.5f);
+    const float label_height = std::round(font_size * 2.0f);
+    const float card_height = preview_height + label_height;
+    const float gap = 12;
+    const float rounding = 10;
+    int columns = std::max(1, (int)((ImGui::GetContentRegionAvail().x + gap) / (card_width + gap)));
+    const std::string current_name = app_.settings_manager().GetCurrentSettings().theme_name();
+
+    ImDrawList* draw_list = ImGui::GetWindowDrawList();
+    const ImVec2 origin = ImGui::GetCursorScreenPos();
+    ImGui::LoopId loop_id;
+    for (int i = 0; i < (int)theme_names_.size(); ++i) {
+      const std::string& name = theme_names_[i];
       auto lid = loop_id.Get();
-      if (ImGui::Button(name)) {
+      ImVec2 pos(origin.x + (i % columns) * (card_width + gap),
+                 origin.y + (i / columns) * (card_height + gap));
+      ImGui::SetCursorScreenPos(pos);
+      bool clicked = ImGui::InvisibleButton("##Card", ImVec2(card_width, card_height));
+      bool hovered = ImGui::IsItemHovered();
+      bool in_use = name == current_name;
+      if (clicked) {
         OpenExistingTheme(name);
       }
       const char* popup_id = "ThemeItemMenu";
       if (ImGui::BeginPopupContextItem(popup_id)) {
-        if (ImGui::Selectable("Copy")) {
-          OpenThemeCopy(name);
-        }
-        if (ImGui::Selectable("Edit")) {
+        if (ImGui::Selectable(std::format("{}  Edit", icons::kEdit).c_str())) {
           OpenExistingTheme(name);
         }
-        if (ImGui::Selectable("Delete")) {
+        if (ImGui::Selectable(std::format("{}  Copy", icons::kContentCopy).c_str())) {
+          OpenThemeCopy(name);
+        }
+        ImGui::Separator();
+        if (ImGui::Selectable(std::format("{}  Delete", icons::kDelete).c_str())) {
           delete_confirmation_dialog_.NotifyOpen(std::format("Delete \"{}\"?", name), name);
         }
         ImGui::EndPopup();
       }
-      ImGui::OpenPopupOnItemClick(popup_id, ImGuiPopupFlags_MouseButtonRight);
-      ImGui::SameLine();
-      if (ImGui::MenuButton()) {
-        ImGui::OpenPopup(popup_id);
+
+      ImVec2 max(pos.x + card_width, pos.y + card_height);
+      ImVec2 preview_max(max.x, pos.y + preview_height);
+      draw_list->AddRectFilled(pos, max, ui::ToU32(ui::color::kSurface), rounding);
+
+      // The same rendered room the Customize page shows for this theme.
+      GetThemeThumbnails().DrawAt(draw_list, name, pos, preview_max, rounding,
+                                  ImDrawFlags_RoundCornersTop);
+      if (in_use) {
+        ui::SelectionOutline(draw_list, pos, max, rounding);
+        ui::SelectedBadge(draw_list, pos, max);
+      } else {
+        draw_list->AddRect(pos, max, ui::ToU32(ui::color::kWhite, hovered ? 0.22f : 0.07f),
+                           rounding);
+      }
+
+      float text_y = preview_max.y + (label_height - font_size) * 0.5f;
+      std::string label = ui::Ellipsize(name, card_width - 20);
+      draw_list->AddText(ImVec2(pos.x + 10, text_y),
+                         ui::ToU32(hovered || in_use ? ui::color::kText : ui::color::kTextMuted),
+                         label.c_str());
+      if (hovered && ImGui::IsItemHovered(ImGuiHoveredFlags_DelayNormal)) {
+        ImGui::SetTooltip("%s%s", name.c_str(), in_use ? " (in use)" : "");
       }
     }
-    ImGui::Unindent();
+    int rows = ((int)theme_names_.size() + columns - 1) / columns;
+    ImGui::SetCursorScreenPos(ImVec2(origin.x, origin.y + rows * (card_height + gap)));
+    ImGui::Dummy(ImVec2(0, gap));
     ImGui::EndChild();
   }
 
@@ -549,10 +627,35 @@ class ThemeEditorScreen : public UiScreen {
   }
 
   void BackToThemeList() {
+    if (opened_directly_) {
+      PopSelf();
+      return;
+    }
     theme_editor_ = {};
   }
 
-  void OnEvent(const SDL_Event& event, bool user_is_typing) override {}
+  bool opened_directly_ = false;
+
+  // Leaves the theme being edited, asking first if there are edits to lose.
+  void RequestBack() {
+    if (theme_editor_ && theme_editor_->HasChanges()) {
+      discard_dialog_.NotifyOpen("Discard your changes to this theme?", true);
+    } else {
+      BackToThemeList();
+    }
+  }
+
+  void OnEvent(const SDL_Event& event, bool user_is_typing) override {
+    if (!IsEscapeKeyDown(event) || user_is_typing ||
+        ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel)) {
+      return;
+    }
+    if (theme_editor_) {
+      RequestBack();
+    } else {
+      PopSelf();
+    }
+  }
 
   void Render() override {
     if (!theme_editor_) {
@@ -579,6 +682,10 @@ class ThemeEditorScreen : public UiScreen {
     std::sort(theme_names_.begin(),
               theme_names_.end(),
               [](const std::string& lhs, const std::string& rhs) { return lhs < rhs; });
+    preview_themes_.clear();
+    for (const std::string& name : theme_names_) {
+      preview_themes_[name] = app_.settings_manager().GetTheme(name);
+    }
   }
 
   Room default_room_;
@@ -587,6 +694,7 @@ class ThemeEditorScreen : public UiScreen {
   LookAtInfo look_at_;
 
   std::vector<std::string> theme_names_;
+  std::unordered_map<std::string, Theme> preview_themes_;
   std::vector<std::string> texture_names_;
 
   float char_x_;
@@ -594,6 +702,7 @@ class ThemeEditorScreen : public UiScreen {
 
   ImGui::NotificationPopup notification_popup_{"Notification"};
   ImGui::ConfirmationDialog<std::string> delete_confirmation_dialog_{"DeleteConfirmationDialog"};
+  ImGui::ConfirmationDialog<bool> discard_dialog_{"DiscardConfirmationDialog"};
 };
 
 }  // namespace

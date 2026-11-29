@@ -1,0 +1,17 @@
+{
+ "layers": [
+  {
+   "alpha": 1,
+   "scale": 1,
+   "plus": {
+    "horizontalSize": 0.8,
+    "verticalSize": 0.8,
+    "thickness": 0.3,
+    "horizontalGapSize": 0.55,
+    "verticalGapSize": 0.55,
+    "outlineThickness": 1
+   },
+   "rotation": 45
+  }
+ ]
+}

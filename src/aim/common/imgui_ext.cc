@@ -1,9 +1,14 @@
 #include "imgui_ext.h"
 
+#include <algorithm>
+#include <cfloat>
+#include <cmath>
+
 #include "aim/common/field.h"
 #include "aim/common/mat_icons.h"
 #include "aim/common/util.h"
 #include "aim/proto/common.pb.h"
+#include "aim/ui/ui_style.h"
 #include "imgui.h"
 #include "imgui/backends/imgui_impl_sdl3.h"
 #include "imgui/backends/imgui_impl_sdlgpu3.h"
@@ -126,10 +131,20 @@ bool SimpleDropdown(const std::string& id,
                     int* selected_index,
                     bool* opened) {
   ImGui::IdGuard cid(id);
-  if (input_width > 0) {
-    ImGui::PushItemWidth(input_width);
-  } else {
-    ImGui::PushItemWidth(GetDefaultDropdownWidth(*value));
+  {
+    // Wide enough for any of the choices (when there are few), so it never cuts its own text off.
+    const std::string* widest = value;
+    if (values.size() <= 64) {
+      float widest_w = ImGui::CalcTextSize(value->c_str()).x;
+      for (const std::string& v : values) {
+        float w = ImGui::CalcTextSize(v.c_str()).x;
+        if (w > widest_w) {
+          widest_w = w;
+          widest = &v;
+        }
+      }
+    }
+    ImGui::PushItemWidth(FitDropdownWidth(input_width, *widest));
   }
   bool item_was_selected = false;
   ImGuiComboFlags combo_flags = ImGuiComboFlags_HeightLarge;
@@ -169,12 +184,16 @@ void NotificationPopup::NotifyOpen(const std::string& text) {
 bool NotificationPopup::Draw() {
   bool confirmed = false;
   if (popup_.BeginModal()) {
-    ImGui::Text(text_);
-
-    float button_width = ImGui::CalcTextSize("OK").x + ImGui::GetStyle().FramePadding.x * 2.0f;
-    ImGui::SetCursorPosX((ImGui::GetWindowSize().x - button_width) * 0.5f);
-
-    if (ImGui::Button("Ok")) {
+    float font = ImGui::GetFontSize();
+    ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + font * 24);
+    ImGui::TextUnformatted(text_.c_str());
+    ImGui::PopTextWrapPos();
+    ImGui::Dummy(ImVec2(font * 12, font * 0.5f));
+    float button_width = ImGui::CalcTextSize("OK").x + ImGui::GetStyle().FramePadding.x * 2.0f +
+                         font * 2;
+    ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - button_width);
+    if (aim::ui::PrimaryButton("OK", ImVec2(button_width, 0)) ||
+        ImGui::IsKeyPressed(ImGuiKey_Enter, false) || ImGui::IsKeyPressed(ImGuiKey_Escape, false)) {
       confirmed = true;
       text_ = "";
       popup_.Close();
@@ -182,6 +201,33 @@ bool NotificationPopup::Draw() {
     popup_.End();
   }
   return confirmed;
+}
+
+bool DrawConfirmationBody(const std::string& text,
+                          const std::string& confirm_text,
+                          bool* confirmed) {
+  float font = ImGui::GetFontSize();
+  const ImGuiStyle& style = ImGui::GetStyle();
+  ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + font * 24);
+  ImGui::TextUnformatted(text.c_str());
+  ImGui::PopTextWrapPos();
+  ImGui::Dummy(ImVec2(font * 14, font * 0.5f));
+  float confirm_width = ImGui::CalcTextSize(confirm_text.c_str()).x + style.FramePadding.x * 2 + font;
+  float cancel_width = ImGui::CalcTextSize("Cancel").x + style.FramePadding.x * 2 + font;
+  ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - confirm_width -
+                       cancel_width - style.ItemSpacing.x);
+  bool done = false;
+  *confirmed = false;
+  if (aim::ui::GhostButton("Cancel", ImVec2(cancel_width, 0)) ||
+      ImGui::IsKeyPressed(ImGuiKey_Escape, false)) {
+    done = true;
+  }
+  ImGui::SameLine();
+  if (aim::ui::PrimaryButton(confirm_text, ImVec2(confirm_width, 0))) {
+    done = true;
+    *confirmed = true;
+  }
+  return done;
 }
 
 void HelpMarker(const std::string& text) {
@@ -275,13 +321,11 @@ float GetWidthWithPadding(const std::string& text) {
 void InputFloat(const InputFloatParams& params, aim::Field<float> field) {
   IdGuard cid(params.id);
   if (params.label.size() > 0) {
-    ImGui::AlignTextToFramePadding();
-    ImGui::Text(params.label);
-    ImGui::SameLine();
+    FormLabel(params.label);
   }
   if (params.is_optional) {
     bool has_field = field.has();
-    ImGui::Checkbox("##HasField", &has_field);
+    aim::ui::Toggle("##HasField", &has_field);
     if (!has_field) {
       field.clear();
       return;
@@ -299,7 +343,8 @@ void InputFloat(const InputFloatParams& params, aim::Field<float> field) {
     value = *params.default_value;
   }
   if (params.width > 0) {
-    ImGui::SetNextItemWidth(params.width);
+    ImGui::SetNextItemWidth(
+        FitInputWidth(params.width, aim::MaybeIntToString((float)value, 3), params.step > 0));
   }
   ImGui::InputDouble("##ValueInput", &value, params.step, params.fast_step, params.format);
 
@@ -350,13 +395,11 @@ void InputJitteredFloat(const InputFloatParams& params, aim::JitteredField<float
 bool InputBool(const InputBoolParams& params, aim::Field<bool> field) {
   IdGuard cid(params.id);
   if (params.label.size() > 0) {
-    ImGui::AlignTextToFramePadding();
-    ImGui::Text(params.label);
-    ImGui::SameLine();
+    FormLabel(params.label);
   }
 
   bool value = field.get();
-  bool changed = ImGui::Checkbox("##Checkbox", &value);
+  bool changed = aim::ui::Toggle("##Checkbox", &value);
   field.set(value);
   return changed;
 }
@@ -368,13 +411,11 @@ bool InputBool(const std::string& label, aim::Field<bool> field) {
 void InputInt(const InputIntParams& params, aim::Field<int> field) {
   IdGuard cid(params.id);
   if (params.label.size() > 0) {
-    ImGui::AlignTextToFramePadding();
-    ImGui::Text(params.label);
-    ImGui::SameLine();
+    FormLabel(params.label);
   }
   if (params.is_optional) {
     bool has_field = field.has();
-    ImGui::Checkbox("##HasField", &has_field);
+    aim::ui::Toggle("##HasField", &has_field);
     if (!has_field) {
       field.clear();
       return;
@@ -387,7 +428,7 @@ void InputInt(const InputIntParams& params, aim::Field<int> field) {
     value = *params.default_value;
   }
   if (params.width > 0) {
-    ImGui::SetNextItemWidth(params.width);
+    ImGui::SetNextItemWidth(FitInputWidth(params.width, std::to_string(value), params.step > 0));
   }
   ImGui::InputInt("##ValueInput", &value, params.step, params.fast_step);
 
@@ -456,12 +497,44 @@ void InputOptionalStoredColor(const std::string& id,
                               float char_x) {
   ImGui::IdGuard cid(id);
   bool has_value = stored_color.has();
-  ImGui::Checkbox("##UseStoredColor", &has_value);
+  aim::ui::Toggle("##UseStoredColor", &has_value);
   if (has_value) {
     ImGui::SameLine();
     InputStoredColor("StoredColorEditor", stored_color.get_mutable(), char_x);
   } else {
     stored_color.clear();
+  }
+}
+
+namespace {
+float g_form_label_width = 0;
+}  // namespace
+
+FormLayout::FormLayout(float label_width) : previous_label_width_(g_form_label_width) {
+  g_form_label_width = label_width;
+}
+
+FormLayout::~FormLayout() {
+  g_form_label_width = previous_label_width_;
+}
+
+void FormLabel(const std::string& label) {
+  float start_x = ImGui::GetCursorPosX();
+  ImGui::AlignTextToFramePadding();
+  if (g_form_label_width <= 0) {
+    ImGui::TextUnformatted(label.c_str());
+    ImGui::SameLine();
+    return;
+  }
+  const ImGuiStyle& style = ImGui::GetStyle();
+  ImVec4 muted = ImLerp(style.Colors[ImGuiCol_Text], style.Colors[ImGuiCol_TextDisabled], 0.3f);
+  ImGui::PushStyleColor(ImGuiCol_Text, muted);
+  ImGui::TextUnformatted(label.c_str());
+  ImGui::PopStyleColor();
+  ImGui::SameLine();
+  float target_x = start_x + g_form_label_width;
+  if (ImGui::GetCursorPosX() < target_x) {
+    ImGui::SetCursorPosX(target_x);
   }
 }
 
@@ -544,8 +617,9 @@ bool Popup::BeginModal() {
 }
 
 bool Popup::BeginInternal(bool is_modal) {
+  // Every frame: the size isn't known on the first one, and it can't be moved anyway.
   ImGui::SetNextWindowPos(
-      ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+      ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
   auto flags = ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoMove |
                ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar;
   bool result = is_modal ? ImGui::BeginPopupModal(id_.c_str(), nullptr, flags)
@@ -569,16 +643,116 @@ void Popup::Open() {
   do_open_ = true;
 }
 
+namespace {
+
+float g_ui_scale = 1;
+// Mouse events from this id on haven't been mapped to UI coordinates yet.
+ImU32 g_first_unscaled_event_id = 0;
+
+// Lays the UI out on a virtual display 1/scale the window's size and draws it scaled to fit
+// (a matching framebuffer scale keeps text crisp), mapping the mouse to match.
+void ApplyUiScale() {
+  ImGuiContext& g = *GImGui;
+  ImGuiIO& io = g.IO;
+  float scale = g_ui_scale;
+  if (scale != 1) {
+    io.DisplaySize = ImVec2(io.DisplaySize.x / scale, io.DisplaySize.y / scale);
+    io.DisplayFramebufferScale =
+        ImVec2(io.DisplayFramebufferScale.x * scale, io.DisplayFramebufferScale.y * scale);
+  }
+  // Events the backend queued since last time (some may wait in the queue for a later frame).
+  for (ImGuiInputEvent& event : g.InputEventsQueue) {
+    if (event.EventId < g_first_unscaled_event_id ||
+        event.Type != ImGuiInputEventType_MousePos || event.MousePos.PosX <= -FLT_MAX) {
+      continue;
+    }
+    event.MousePos.PosX /= scale;
+    event.MousePos.PosY /= scale;
+  }
+  g_first_unscaled_event_id = g.InputEventsNextEventId;
+}
+
+}  // namespace
+
+void SetUiScale(float scale) {
+  g_ui_scale = scale > 0 ? scale : 1;
+}
+
+float GetUiScale() {
+  return g_ui_scale;
+}
+
+void SnapTextToDevicePixels(ImDrawData* draw_data) {
+  if (draw_data == nullptr) {
+    return;
+  }
+  const float scale_x = draw_data->FramebufferScale.x;
+  const float scale_y = draw_data->FramebufferScale.y;
+  // Even at whole scales: glyph advances are fractional, and the glyphs are rendered without
+  // oversampling (see FontManager::LoadFonts), so they need whole pixels to stay sharp.
+  if (scale_x <= 0 || scale_y <= 0) {
+    return;
+  }
+  // Glyphs are the font atlas vertices that aren't the white pixel (shapes) or baked lines.
+  const ImFontAtlas* atlas = ImGui::GetIO().Fonts;
+  const ImVec2 white = atlas->TexUvWhitePixel;
+  ImVec4 lines(FLT_MAX, FLT_MAX, -FLT_MAX, -FLT_MAX);
+  for (const ImVec4& uv : atlas->TexUvLines) {
+    lines = ImVec4(std::min({lines.x, uv.x, uv.z}),
+                   std::min({lines.y, uv.y, uv.w}),
+                   std::max({lines.z, uv.x, uv.z}),
+                   std::max({lines.w, uv.y, uv.w}));
+  }
+  const ImVec2 origin = draw_data->DisplayPos;
+  for (ImDrawList* list : draw_data->CmdLists) {
+    for (const ImDrawCmd& cmd : list->CmdBuffer) {
+      // Only the font atlas: user textures (images) and callbacks are left alone.
+      if (cmd.UserCallback != nullptr || cmd.TexRef._TexData == nullptr) {
+        continue;
+      }
+      for (unsigned int i = 0; i < cmd.ElemCount; ++i) {
+        ImDrawVert& vertex = list->VtxBuffer[cmd.VtxOffset + list->IdxBuffer[cmd.IdxOffset + i]];
+        const ImVec2 uv = vertex.uv;
+        if ((uv.x == white.x && uv.y == white.y) ||
+            (uv.x >= lines.x && uv.x <= lines.z && uv.y >= lines.y && uv.y <= lines.w)) {
+          continue;
+        }
+        // Idempotent, so vertices shared between triangles can be visited twice.
+        vertex.pos.x = origin.x + std::round((vertex.pos.x - origin.x) * scale_x) / scale_x;
+        vertex.pos.y = origin.y + std::round((vertex.pos.y - origin.y) * scale_y) / scale_y;
+      }
+    }
+  }
+}
+
 void NewSdlFrame() {
   ImGui_ImplSDLGPU3_NewFrame();
   ImGui_ImplSDL3_NewFrame();
+  ApplyUiScale();
   ImGui::NewFrame();
 }
 
 float GetDefaultDropdownWidth(const std::string& value) {
+  const ImGuiStyle& style = ImGui::GetStyle();
   float char_x = ImGui::GetDefaultCharSizeX();
   float size = std::max(ImGui::CalcTextSize(value.c_str()).x, char_x * 2);
-  return size + char_x * 3;
+  // The text, its padding, and the arrow button on the right.
+  return std::ceil(size + style.FramePadding.x * 2 + ImGui::GetFrameHeight() + 2);
+}
+
+float FitDropdownWidth(float requested, const std::string& widest_value) {
+  return std::max(requested, GetDefaultDropdownWidth(widest_value));
+}
+
+float FitInputWidth(float requested, const std::string& text, bool has_step_buttons) {
+  const ImGuiStyle& style = ImGui::GetStyle();
+  float char_x = ImGui::GetDefaultCharSizeX();
+  float needed = std::max(ImGui::CalcTextSize(text.c_str()).x, char_x * 2.5f) +
+                 style.FramePadding.x * 2 + char_x * 0.5f;
+  if (has_step_buttons) {
+    needed += 2 * (ImGui::GetFrameHeight() + style.ItemInnerSpacing.x);
+  }
+  return std::max(requested, std::ceil(needed));
 }
 
 }  // namespace ImGui

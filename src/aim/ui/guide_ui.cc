@@ -11,6 +11,7 @@
 #include "aim/common/util.h"
 #include "aim/core/application.h"
 #include "aim/core/bundle_manager.h"
+#include "aim/core/font_manager.h"
 #include "aim/core/guide_manager.h"
 #include "aim/core/history_manager.h"
 #include "aim/core/playlist_manager.h"
@@ -23,6 +24,7 @@
 #include "aim/ui/search_selector.h"
 #include "aim/ui/select_variation_dialog.h"
 #include "aim/ui/ui_app.h"
+#include "aim/ui/ui_style.h"
 #include "imgui.h"
 #include "imgui_internal.h"
 
@@ -65,7 +67,9 @@ class GuideViewer {
 
   void DrawSection(const GuideSection& section, Result* result) {
     if (!section.text().empty()) {
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextMuted);
       ImGui::TextWrapped(section.text());
+      ImGui::PopStyleColor();
     }
     if (section.playlists_size() > 0) {
       DrawPlaylists(section, result);
@@ -76,9 +80,11 @@ class GuideViewer {
   }
 
   void DrawPlaylists(const GuideSection& section, Result* result) {
-    ImGuiTableFlags flags =
-        ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersV | ImGuiTableFlags_Borders;
-    if (!ImGui::BeginTable("Playlists", 2, flags)) {
+    ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH;
+    ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(8, 5));
+    bool table_open = ImGui::BeginTable("Playlists", 2, flags);
+    ImGui::PopStyleVar();
+    if (!table_open) {
       return;
     }
     ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
@@ -106,12 +112,19 @@ class GuideViewer {
       if (is_selected) {
         result->current_playlist_selected = true;
       }
-      if (ImGui::Selectable(std::format("{} {}", icons::kList, playlist), is_selected)) {
+      std::string full_label = std::format("{} {}", icons::kList, playlist);
+      std::string shown = ui::Ellipsize(full_label, ImGui::GetContentRegionAvail().x);
+      if (ImGui::Selectable(std::format("{}###{}", shown, playlist).c_str(),
+                            is_selected,
+                            ImGuiSelectableFlags_SpanAllColumns)) {
         app_.playlist_manager().SetCurrentPlaylist(playlist);
         bool exists = app_.playlist_manager().GetPlaylist(playlist).has_value();
         if (!exists) {
           notification_popup_.NotifyOpen(std::format("Playlist \"{}\" does not exist.", playlist));
         }
+      }
+      if (shown != full_label) {
+        ImGui::HelpTooltip(playlist, 0.4);
       }
 
       std::optional<float> highest_level = highest_level_cache_.Get(playlist);
@@ -119,7 +132,10 @@ class GuideViewer {
         ImGui::TableNextColumn();
         std::string text =
             std::format("L{}{}", MaybeIntToString(*highest_level, 1), icons::kVerified);
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kSuccess);
         ImGui::TextAligned(1.0f, -FLT_MIN, "%s", text.c_str());
+        ImGui::PopStyleColor();
+        ImGui::HelpTooltip("Highest level completed in this playlist");
       }
     }
 
@@ -127,9 +143,11 @@ class GuideViewer {
   }
 
   void DrawGuides(const GuideSection& section, Result* result) {
-    ImGuiTableFlags flags =
-        ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersV | ImGuiTableFlags_Borders;
-    if (!ImGui::BeginTable("Guides", 1, flags)) {
+    ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH;
+    ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(8, 5));
+    bool table_open = ImGui::BeginTable("Guides", 1, flags);
+    ImGui::PopStyleVar();
+    if (!table_open) {
       return;
     }
     ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
@@ -143,7 +161,13 @@ class GuideViewer {
       ImGui::TableNextRow();
       auto lid = loop_id.Get("Guide");
       ImGui::TableNextColumn();
-      if (ImGui::Selectable(std::format("{} {}", icons::kMap, guide))) {
+      std::string full_label = std::format("{} {}", icons::kMap, guide);
+      std::string shown = ui::Ellipsize(full_label, ImGui::GetContentRegionAvail().x);
+      bool clicked = ImGui::Selectable(std::format("{}###{}", shown, guide).c_str());
+      if (shown != full_label) {
+        ImGui::HelpTooltip(guide, 0.4);
+      }
+      if (clicked) {
         result->selected_guide = guide;
         bool exists = app_.guide_manager().GetGuide(guide).has_value();
         if (!exists) {
@@ -220,25 +244,22 @@ class GuidesComponentImpl : public GuidesComponent {
     }
 
     ImGuiTableFlags flags = ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_Resizable;
-    if (ImGui::BeginTable("GuideColumns", 3, flags)) {
-      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
-      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
-      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
+    if (ImGui::BeginTable("GuidePanes", 3, flags)) {
+      ImGui::TableSetupColumn(
+          "", ImGuiTableColumnFlags_WidthFixed, std::round(ImGui::GetFontSize() * 18.5f));
+      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 1.0f);
+      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch, 1.15f);
 
       ImGui::TableNextColumn();
       ImGui::BeginChild("GuideBrowserColumn");
-      ImGui::Spacing();
-      if (ImGui::Button(std::format("{} Guide", icons::kAdd))) {
+      ObjectBrowser::Result result;
+      browser_->Draw(&result);
+      if (result.create_new_clicked) {
         GuideEditorOptions opts;
         opts.name = "";
         opts.is_new_guide = true;
         app_.PushNextScreen(CreateGuideEditorScreen(opts));
       }
-
-      ImGui::SpacedSeparator();
-
-      ObjectBrowser::Result result;
-      browser_->Draw(&result);
       if (result.selected_object_name) {
         app_.guide_manager().SetCurrentGuide(*result.selected_object_name);
         app_.history_manager().UpdateRecentView(ObjectType::GUIDE, *result.selected_object_name);
@@ -300,8 +321,18 @@ class GuidesComponentImpl : public GuidesComponent {
       ImGui::HelpTooltip("Back to last guide");
       ImGui::SameLine();
     }
-    ImGui::AlignTextToFramePadding();
-    ImGui::Text(guide->name);
+    {
+      const ImGuiStyle& style = ImGui::GetStyle();
+      float buttons_width = ImGui::GetFrameHeight() * 2 + style.ItemSpacing.x * 3;
+      auto font = app_.font_manager().UseSemiBold(std::round(ImGui::GetFontSize() * 1.18f));
+      std::string title =
+          ui::Ellipsize(guide->name, ImGui::GetContentRegionAvail().x - buttons_width);
+      ImGui::AlignTextToFramePadding();
+      ImGui::TextUnformatted(title.c_str());
+      if (title != guide->name) {
+        ImGui::HelpTooltip(guide->name, 0.4);
+      }
+    }
 
     const char* menu_id = "GuideMenu";
     if (ImGui::BeginPopupContextItem(menu_id)) {

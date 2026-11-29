@@ -21,9 +21,16 @@ class ObjectBrowser {
     std::optional<std::string> copy_object_name{};
     std::optional<std::string> edit_object_name{};
     std::optional<std::string> create_level_playlist_for_scenario{};
+    // The "New" button in the toolbar was clicked.
+    bool create_new_clicked = false;
   };
 
   virtual void Draw(Result* result) = 0;
+
+  // Scenarios can be shown as a grid of cards with pictures instead of a list.
+  virtual bool IsGridView() const {
+    return false;
+  }
 };
 
 std::unique_ptr<ObjectBrowser> CreateObjectBrowser(ObjectType type, bool is_selector = false);

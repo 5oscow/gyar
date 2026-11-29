@@ -1,0 +1,11 @@
+{
+ "layers": [
+  {
+   "alpha": 1,
+   "scale": 1.6,
+   "circle": {
+    "thickness": 1.5
+   }
+  }
+ ]
+}

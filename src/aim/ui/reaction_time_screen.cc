@@ -1,5 +1,7 @@
 #include "reaction_time_screen.h"
 
+#include <algorithm>
+#include <cmath>
 #include <format>
 
 #include "absl/strings/ascii.h"
@@ -9,6 +11,7 @@
 #include "aim/core/application.h"
 #include "aim/core/settings_manager.h"
 #include "aim/graphics/renderer.h"
+#include "aim/ui/ui_style.h"
 #include "imgui/backends/imgui_impl_sdl3.h"
 
 namespace aim {
@@ -156,58 +159,103 @@ class ReactionTimeScreen : public UiScreen {
   }
 
   void DrawScreenInternal() {
-    ImGui::Text("Reaction times");
-    if (ImGui::Button("Cancel")) {
+    using namespace ui::color;
+    const ImVec2 display = ImGui::GetIO().DisplaySize;
+    float font = ImGui::GetFontSize();
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    ui::DrawBackdrop(dl, ImVec2(0, 0), display);
+
+    ImGui::SetCursorScreenPos(ImVec2(font, font * 0.8f));
+    if (ImGui::Button(std::format("{}  Back", icons::kArrowBack).c_str())) {
       PopSelf();
     }
 
-    const char* audio_label = "Audio";
-    const char* visual_label = "Visual";
-    float char_x = ImGui::GetDefaultCharSizeX();
-
-    std::string selected_type = options_.is_audio ? audio_label : visual_label;
-    ImGui::AlignTextToFramePadding();
-    ImGui::Text("Type");
-    ImGui::SameLine();
-    if (ImGui::SimpleDropdown(
-            "TypeSelector", &selected_type, {visual_label, audio_label}, char_x * 10)) {
-      options_.is_audio = selected_type == audio_label;
-    }
-    ImGui::Text("Use \"restart scenario\" keybind to start");
-
+    float card_w = std::min(display.x - font * 4, font * 30);
+    float x0 = std::round((display.x - card_w) * 0.5f);
+    ImGui::SetCursorScreenPos(ImVec2(x0, std::round(display.y * 0.14f)));
+    ImGui::BeginGroup();
+    ImGui::PushTextWrapPos(x0 + card_w);
+    ui::Caption("Reaction test", kAccentSoft);
     {
-      auto font = app_.font_manager().UseLarge();
-      std::string message = icons::kRefresh;
-      ImVec2 text_size = ImGui::CalcTextSize(message.c_str());
-      ImGui::SetCursorPosX(app_.screen_info().center.x - text_size.x * 0.5);
-      ImGui::SetCursorPosY(app_.screen_info().center.y - text_size.y * 4);
-      if (ImGui::SelectableButton(message)) {
-        StartRun();
-      }
+      auto f = app_.font_manager().UseDisplay(std::round(font * 1.7f));
+      ImGui::TextUnformatted("How fast are you?");
+    }
+    ui::MutedText(options_.is_audio
+                      ? "Wait for the sound, then click or press any key as fast as you can."
+                      : "Wait for the red square to turn green, then click or press any key as "
+                        "fast as you can.");
+    ui::MutedText("Going early doesn't count. Esc leaves.");
+    ImGui::PopTextWrapPos();
+    ImGui::Dummy(ImVec2(0, font * 0.6f));
+
+    int type = options_.is_audio ? 1 : 0;
+    if (ui::SegmentedControl("Type", &type, {"Visual", "Audio"})) {
+      options_.is_audio = type == 1;
+    }
+    ImGui::Dummy(ImVec2(0, font * 0.4f));
+    std::string key = settings_.keybinds().restart_scenario().mapping1();
+    std::string start = reaction_times_.empty() && !too_early_ ? "Start" : "Go again";
+    if (!key.empty()) {
+      start += std::format("   ({})", key);
+    }
+    if (ui::PrimaryButton(std::format("{}  {}", icons::kPlayArrow, start),
+                          ImVec2(card_w, std::round(font * 2.6f)))) {
+      StartRun();
+    }
+    ImGui::Dummy(ImVec2(0, font * 1.2f));
+
+    if (too_early_) {
+      auto f = app_.font_manager().UseSemiBold(std::round(font * 1.3f));
+      ImGui::PushStyleColor(ImGuiCol_Text, kWarning);
+      ImGui::TextUnformatted("Too soon. Wait for the cue.");
+      ImGui::PopStyleColor();
+      ImGui::Dummy(ImVec2(0, font * 0.4f));
     }
 
-    ImGui::Spacing();
-    ImGui::Spacing();
-    if (too_early_) {
-      auto font = app_.font_manager().UseLarge();
-      std::string message = "Too soon";
-      ImVec2 text_size = ImGui::CalcTextSize(message.c_str());
-      ImGui::SetCursorPosX(app_.screen_info().center.x - text_size.x * 0.5);
-      ImGui::Text(message);
-    }
-    int count = 0;
-    for (int i = reaction_times_.size() - 1; i >= 0; --i) {
-      count++;
-      if (count > 10) {
-        break;
+    if (!reaction_times_.empty()) {
+      auto ms = [](i64 micros) { return std::format("{} ms", MaybeIntToString(micros / 1000.0f, 0)); };
+      i64 last = reaction_times_.back();
+      i64 best = *std::min_element(reaction_times_.begin(), reaction_times_.end());
+      int n = std::min<int>(5, reaction_times_.size());
+      i64 sum = 0;
+      for (int i = 0; i < n; ++i) {
+        sum += reaction_times_[reaction_times_.size() - 1 - i];
       }
-      auto font = count == 1 ? app_.font_manager().UseLargeBold() : app_.font_manager().UseMedium();
-      float millis = reaction_times_[i] / 1000.0f;
-      std::string message = std::format("{}ms", MaybeIntToString(millis, 0));
-      ImVec2 text_size = ImGui::CalcTextSize(message.c_str());
-      ImGui::SetCursorPosX(app_.screen_info().center.x - text_size.x * 0.5);
-      ImGui::Text(message);
+      float col = std::floor(card_w / 3);
+      float y = ImGui::GetCursorScreenPos().y;
+      auto stat = [&](int i, const std::string& caption, const std::string& value,
+                      const ImVec4& color) {
+        ImGui::SetCursorScreenPos(ImVec2(x0 + col * i, y));
+        ImGui::BeginGroup();
+        ui::BigStat(caption, value, "", color);
+        ImGui::EndGroup();
+      };
+      stat(0, "Last", ms(last), last == best ? kHighlight : kText);
+      stat(1, "Best", ms(best), kHighlight);
+      stat(2, std::format("Average of {}", n), ms(sum / n), kText);
+      ImGui::SetCursorScreenPos(ImVec2(x0, ImGui::GetItemRectMax().y + font));
+
+      ui::Caption(std::format("Tries  ·  {}", reaction_times_.size()));
+      ImGui::Dummy(ImVec2(0, 2));
+      float spacing = std::round(font * 0.45f);
+      float cx = x0;
+      float cy = ImGui::GetCursorScreenPos().y;
+      int shown = 0;
+      for (int i = (int)reaction_times_.size() - 1; i >= 0 && shown < 12; --i, ++shown) {
+        std::string label = ms(reaction_times_[i]);
+        float w = ImGui::CalcTextSize(label.c_str()).x + ImGui::GetStyle().FramePadding.x * 2.1f;
+        if (cx > x0 && cx + w > x0 + card_w) {
+          cx = x0;
+          cy += font * 1.9f;
+        }
+        ImGui::SetCursorScreenPos(ImVec2(cx, cy));
+        ImGui::PushID(i);
+        ui::Chip(label, reaction_times_[i] == best);
+        ImGui::PopID();
+        cx = ImGui::GetItemRectMax().x + spacing;
+      }
     }
+    ImGui::EndGroup();
   }
 
   void OnAttachUi() override {

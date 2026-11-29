@@ -1,0 +1,46 @@
+{
+ "roofAppearance": {
+  "color": {
+   "hex": "#F7E3E8"
+  }
+ },
+ "sideAppearance": {
+  "color": {
+   "hex": "#E9C8D0"
+  }
+ },
+ "frontAppearance": {
+  "color": {
+   "hex": "#F3D9DF"
+  }
+ },
+ "floorAppearance": {
+  "color": {
+   "hex": "#DBB3BD"
+  }
+ },
+ "crosshair": {
+  "color": {
+   "hex": "#111111"
+  },
+  "outlineColor": {
+   "hex": "#FFFFFF"
+  }
+ },
+ "targetColor": {
+  "hex": "#6B2BD9"
+ },
+ "ghostTargetColor": {
+  "hex": "#B79AA6"
+ },
+ "healthBar": {
+  "healthColor": {
+   "hex": "#6B2BD9"
+  },
+  "backgroundColor": {
+   "hex": "#8C6B78"
+  },
+  "backgroundAlpha": 0.45
+ },
+ "shadowAlpha": 0.3
+}

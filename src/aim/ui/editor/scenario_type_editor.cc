@@ -1,4 +1,5 @@
 #include "scenario_type_editor.h"
+#include "aim/ui/ui_style.h"
 
 #include <format>
 #include <functional>
@@ -40,7 +41,7 @@ void DrawWallArcEditor(WallArcScenarioDef& d) {
   ImGui::Text("Height range");
   ImGui::SameLine();
   bool use_range = d.has_height_jitter();
-  ImGui::Checkbox("##UseRange", &use_range);
+  aim::ui::Toggle("##UseRange", &use_range);
   if (use_range) {
     ImGui::SameLine();
     DrawRegionLengthEditor("Height range", RegionLength::kYPercentValue, d.mutable_height_jitter());
@@ -584,7 +585,7 @@ void DrawShotTypeEditor(ShotType& s) {
     ImGui::AlignTextToFramePadding();
     ImGui::Text("Reload");
     ImGui::SameLine();
-    ImGui::Checkbox("##ReloadCheckbox", &has_reload);
+    aim::ui::Toggle("##ReloadCheckbox", &has_reload);
     ImGui::SameLine();
     ImGui::HelpMarker(
         "There is no accuracy penalty but you will have to reload if you miss too many consecutive "
@@ -726,6 +727,9 @@ void InitializeScenarioType(ScenarioDef& def, ScenarioDef::TypeCase scenario_typ
       def.clear_score_targets();
       def.clear_overrides();
       def.mutable_reference_def();
+      break;
+    case ScenarioDef::kKovaaksDef:
+      // Only created by importing a KovaaK's scenario.
       break;
     case ScenarioDef::TYPE_NOT_SET:
       break;
@@ -915,7 +919,7 @@ void DrawReferenceEditor(ScenarioDef& def,
     ImGui::AlignTextToFramePadding();
     ImGui::Text("Change room");
     ImGui::SameLine();
-    ImGui::Checkbox("##OverrideRoomCheck", &has_room);
+    aim::ui::Toggle("##OverrideRoomCheck", &has_room);
     if (has_room) {
       if (!r.has_room()) {
         // Initialize room
