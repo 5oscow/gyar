@@ -21,6 +21,7 @@ namespace {
 
 constexpr float kMaxPitch = glm::radians(89.0f);
 constexpr float kMinPitch = -1 * kMaxPitch;
+constexpr float kDefaultViewDistance = 2000;
 
 glm::vec3 GetNormalizedRight(const glm::vec3& v, const glm::vec3& up) {
   return glm::normalize(glm::cross(v, up));
@@ -64,13 +65,22 @@ float CmPer360ToRadiansPerDot(float cm_per_360, float dpi) {
   return glm::two_pi<float>() / dots_per_360;
 }
 
+PitchYaw Camera::GetPitchYawLookingAt(const glm::vec3& point) const {
+  return GetPitchYawFromLookAt(glm::normalize(point - GetPosition()), up_, front_, right_);
+}
+
 void Camera::SetPitchYawLookingAtPoint(const glm::vec3& look_at_pos) {
   glm::vec3 initial_look_at = glm::normalize(look_at_pos - GetPosition());
   auto pitch_yaw = GetPitchYawFromLookAt(initial_look_at, up_, front_, right_);
   UpdatePitchYaw(pitch_yaw);
 }
 
-glm::mat4 GetPerspectiveTransformation(const ScreenInfo& screen, float horizontal_fov_degrees) {
+glm::mat4 GetPerspectiveTransformation(const ScreenInfo& screen,
+                                       float horizontal_fov_degrees,
+                                       float view_distance) {
+  if (view_distance <= 0) {
+    view_distance = kDefaultViewDistance;
+  }
   if (horizontal_fov_degrees <= 0) {
     horizontal_fov_degrees = 103.0f;
   }
@@ -79,7 +89,11 @@ glm::mat4 GetPerspectiveTransformation(const ScreenInfo& screen, float horizonta
   float tan_half_horizontal_fov = glm::tan(horizontal_fov / 2.0f);
   float tan_half_vertical_fov = tan_half_horizontal_fov / aspect_ratio;
   float vertical_fov = 2.0f * glm::atan(tan_half_vertical_fov);
-  return glm::perspective(vertical_fov, aspect_ratio, 0.1f, 2000.0f);
+  return glm::perspective(vertical_fov, aspect_ratio, 0.1f, view_distance);
+}
+
+glm::mat4 GetPerspectiveTransformation(const ScreenInfo& screen, const Room& room) {
+  return GetPerspectiveTransformation(screen, room.horizontal_fov(), room.view_distance());
 }
 
 LookAtInfo Camera::GetLookAt() {

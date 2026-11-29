@@ -1,5 +1,8 @@
 #include "crosshair_renderer.h"
 
+#include <algorithm>
+#include <cmath>
+
 #include "aim/common/util.h"
 
 namespace aim {
@@ -13,7 +16,8 @@ void DrawPlusWithLengths(float horizontal_length,
                          float vertical_gap_length,
                          ImU32 color,
                          const ImVec2& center,
-                         ImDrawList* draw_list) {
+                         ImDrawList* draw_list,
+                         bool t_style = false) {
   if (horizontal_length > 0) {
     ImVec2 horizontal_upper_left;
     ImVec2 horizontal_bottom_right;
@@ -53,7 +57,14 @@ void DrawPlusWithLengths(float horizontal_length,
     vertical_upper_left.y = center.y - vertical_length;
     vertical_bottom_right.y = center.y + vertical_length;
 
-    if (vertical_gap_length > 0) {
+    if (t_style) {
+      // Only the bottom arm.
+      ImVec2 bottom_upper_left(vertical_upper_left.x,
+                               center.y + (vertical_gap_length > 0 ? vertical_gap_length : 0));
+      ImVec2 bottom_lower_right(vertical_bottom_right.x,
+                                center.y + vertical_gap_length + vertical_length);
+      draw_list->AddRectFilled(bottom_upper_left, bottom_lower_right, color, rounding);
+    } else if (vertical_gap_length > 0) {
       // Draw top.
       ImVec2 upper_bottom_right;
       upper_bottom_right.x = vertical_bottom_right.x;
@@ -91,7 +102,30 @@ void CrosshairRenderer::Draw(const Crosshair& crosshair,
 void CrosshairRenderer::DrawLayer(const CrosshairLayer& layer,
                                   float crosshair_size,
                                   const Theme& theme,
-                                  const ImVec2& center) {
+                                  const ImVec2& center_in) {
+  float layer_size = layer.scale() > 0 ? crosshair_size * layer.scale() : crosshair_size;
+  ImVec2 center(center_in.x + layer.offset_x() * layer_size,
+                center_in.y + layer.offset_y() * layer_size);
+  ImDrawList* draw_list = ImGui::GetWindowDrawList();
+  int first_vertex = draw_list->VtxBuffer.Size;
+  DrawLayerShape(layer, crosshair_size, theme, center);
+  if (layer.rotation() != 0) {
+    float radians = layer.rotation() * 3.14159265f / 180.0f;
+    float c = std::cos(radians);
+    float s = std::sin(radians);
+    for (int i = first_vertex; i < draw_list->VtxBuffer.Size; ++i) {
+      ImVec2& pos = draw_list->VtxBuffer[i].pos;
+      float x = pos.x - center.x;
+      float y = pos.y - center.y;
+      pos = ImVec2(center.x + x * c - y * s, center.y + x * s + y * c);
+    }
+  }
+}
+
+void CrosshairRenderer::DrawLayerShape(const CrosshairLayer& layer,
+                                       float crosshair_size,
+                                       const Theme& theme,
+                                       const ImVec2& center) {
   StoredRgb main_rgb = ToStoredRgb(theme.crosshair().color());
   if (layer.has_override_color()) {
     main_rgb = ToStoredRgb(layer.override_color());
@@ -103,7 +137,7 @@ void CrosshairRenderer::DrawLayer(const CrosshairLayer& layer,
 
   u8 alpha = 255;
   if (layer.alpha() > 0) {
-    alpha = std::min<u8>(alpha, alpha * layer.alpha());
+    alpha = (u8)std::clamp(255.0f * layer.alpha(), 0.0f, 255.0f);
   }
   ImU32 main_color = ToImCol32(main_rgb, alpha);
   ImU32 outline_color = ToImCol32(outline_rgb, alpha);
@@ -124,6 +158,16 @@ void CrosshairRenderer::DrawLayer(const CrosshairLayer& layer,
 
   if (layer.has_dot()) {
     float radius = crosshair_size / 4.0f;
+    if (layer.dot().square()) {
+      ImVec2 a(center.x - radius, center.y - radius);
+      ImVec2 b(center.x + radius, center.y + radius);
+      float o = layer.dot().outline_thickness();
+      if (o > 0) {
+        draw_list->AddRectFilled(ImVec2(a.x - o, a.y - o), ImVec2(b.x + o, b.y + o), outline_color);
+      }
+      draw_list->AddRectFilled(a, b, main_color);
+      return;
+    }
     draw_list->AddCircleFilled(center, radius, main_color, 0);
     if (layer.dot().outline_thickness() > 0) {
       draw_list->AddCircle(center, radius, outline_color, 0, layer.dot().outline_thickness());
@@ -132,9 +176,27 @@ void CrosshairRenderer::DrawLayer(const CrosshairLayer& layer,
   }
 
   if (layer.has_circle()) {
+    const CircleCrosshair& circle = layer.circle();
     float radius = crosshair_size / 4.0f;
-    float thickness = FirstGreaterThanZero(layer.circle().thickness(), 1.5);
-    draw_list->AddCircle(center, radius, main_color, 0, thickness);
+    float thickness = FirstGreaterThanZero(circle.thickness(), 1.5);
+    int segments = circle.segments();
+    if (segments <= 1) {
+      draw_list->AddCircle(center, radius, main_color, 0, thickness);
+      return;
+    }
+    constexpr float kPi = 3.14159265f;
+    // Unset is 20 degrees between arcs.
+    float gap_degrees = circle.has_segment_gap_degrees() ? circle.segment_gap_degrees() : 20.0f;
+    float gap = std::clamp(gap_degrees, 0.0f, 360.0f / segments - 1.0f);
+    float span = 360.0f / segments - gap;
+    // Degrees clockwise from the top, as ImGui angles (clockwise from +x).
+    float start = circle.segment_offset_degrees() - 90.0f + gap * 0.5f;
+    for (int i = 0; i < segments; ++i) {
+      float a0 = (start + i * (span + gap)) * kPi / 180.0f;
+      float a1 = a0 + span * kPi / 180.0f;
+      draw_list->PathArcTo(center, radius, a0, a1, 0);
+      draw_list->PathStroke(main_color, thickness);
+    }
     return;
   }
 
@@ -163,7 +225,8 @@ void CrosshairRenderer::DrawLayer(const CrosshairLayer& layer,
                           vertical_gap_length,
                           outline_color,
                           center,
-                          draw_list);
+                          draw_list,
+                          plus.t_style());
       float outline_size = plus.outline_thickness();
       horizontal_length -= outline_size;
       vertical_length -= outline_size;
@@ -186,7 +249,8 @@ void CrosshairRenderer::DrawLayer(const CrosshairLayer& layer,
                         vertical_gap_length,
                         main_color,
                         center,
-                        draw_list);
+                        draw_list,
+                        plus.t_style());
     return;
   }
 
@@ -222,15 +286,15 @@ void CrosshairRenderer::DrawLayer(const CrosshairLayer& layer,
       float mult = (crosshair_size / 15.0f);
       float width = texture->width() * mult;
       float height = texture->height() * mult;
-      ImVec2 old_pos = ImGui::GetCursorScreenPos();
-      ImGui::SetCursorScreenPos(ImVec2(center.x - (width / 2.0), center.y - (height / 2.0)));
-      ImGui::ImageWithBg(texture->GetImTextureId(),
-                         ImVec2(width, height),
-                         ImVec2(0.0f, 0.0f),
-                         ImVec2(1.0f, 1.0f),
-                         ImVec4(0, 0, 0, 0),
-                         main_color4);
-      ImGui::SetCursorScreenPos(old_pos);
+      // Straight into the draw list (not ImGui::Image) so drawing a crosshair never moves the
+      // layout cursor, e.g. in a grid of crosshair tiles.
+      ImVec2 min(center.x - width / 2.0f, center.y - height / 2.0f);
+      draw_list->AddImage(texture->GetImTextureId(),
+                          min,
+                          ImVec2(min.x + width, min.y + height),
+                          ImVec2(0.0f, 0.0f),
+                          ImVec2(1.0f, 1.0f),
+                          ImGui::ColorConvertFloat4ToU32(main_color4));
     }
     return;
   }

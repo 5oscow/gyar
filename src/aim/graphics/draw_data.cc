@@ -104,6 +104,49 @@ class DrawDataBuilder {
     if (room.has_barrel_room()) {
       AddDrawBarrelRoom(view_projection, theme, room.barrel_room(), draw_data);
     }
+    if (room.has_mesh_room()) {
+      AddDrawMeshRoom(view_projection, theme, room.mesh_room(), draw_data);
+    }
+  }
+
+  const WallAppearance& GetSurfaceAppearance(const Theme& theme, MapSurface surface) {
+    switch (surface) {
+      case MAP_SURFACE_FRONT_WALL:
+        return theme.front_appearance();
+      case MAP_SURFACE_FLOOR:
+        return theme.floor_appearance();
+      case MAP_SURFACE_CEILING:
+        return theme.roof_appearance();
+      default:
+        return theme.side_appearance();
+    }
+  }
+
+  // Each face is a parallelogram drawn with the unit wall quad, which spans -0.5..0.5 in x and z
+  // and is visible from -y. Its columns map x to u, z to v and -y to the face normal
+  // cross(u, v), which keeps the winding, so backface culling hides the face from behind.
+  void AddDrawMeshRoom(const glm::mat4& view_projection,
+                       const Theme& theme,
+                       const MeshRoom& room,
+                       DrawData* draw_data) {
+    draw_data->solid_quads.reserve(draw_data->solid_quads.size() + room.faces_size());
+    for (const MapFace& face : room.faces()) {
+      glm::vec3 u = ToVec3(face.u());
+      glm::vec3 v = ToVec3(face.v());
+      glm::vec3 normal = glm::cross(u, v);
+      float area = glm::length(normal);
+      if (area <= 1e-6f) {
+        continue;
+      }
+      normal /= area;
+      glm::vec3 center = ToVec3(face.origin()) + 0.5f * (u + v);
+      glm::mat4 model(glm::vec4(u, 0), glm::vec4(-normal, 0), glm::vec4(v, 0), glm::vec4(center, 1));
+      AddDrawWall(view_projection * model,
+                  {glm::length(u), glm::length(v)},
+                  GetSurfaceAppearance(theme, face.surface()),
+                  /*is_cylinder_wall=*/false,
+                  draw_data);
+    }
   }
 
   void AddDrawSimpleRoom(const glm::mat4& view_projection,
@@ -403,6 +446,14 @@ class DrawDataBuilder {
       }
       const glm::vec3& color = target.is_ghost ? ghost_target_color : target_color;
       bool should_draw_center = try_to_draw_center && !target.is_ghost;
+      if (target.head_radius > 0) {
+        AddDrawSphere(
+            view_projection, target.position + target.head_offset, target.head_radius, color, draw_data);
+      }
+      if (target.box_half_extents != glm::vec3(0)) {
+        AddDrawBox(view_projection, target.position, target.box_half_extents, color, draw_data);
+        continue;
+      }
       if (target.is_pill && target.height >= (target.radius * 2.0f)) {
         Cylinder c;
         c.radius = target.radius;
@@ -429,7 +480,13 @@ class DrawDataBuilder {
         continue;
       }
 
-      if (should_draw_center) {
+      if (target.vertical_scale != 1) {
+        AddDrawScaledSphere(view_projection,
+                            target.position,
+                            glm::vec3(target.radius, target.radius, target.radius * target.vertical_scale),
+                            color,
+                            draw_data);
+      } else if (should_draw_center) {
         AddDrawSphereCircle(
             view_projection, target.position, target.radius, color, look_at, draw_data);
         AddDrawSphere(view_projection,
@@ -605,16 +662,57 @@ class DrawDataBuilder {
     }
   }
 
+  // An axis aligned box from six unit wall quads (see AddDrawMeshRoom), each facing outward.
+  void AddDrawBox(const glm::mat4& view_projection,
+                  const glm::vec3& center,
+                  const glm::vec3& half,
+                  const glm::vec3& color,
+                  DrawData* draw_data) {
+    glm::vec3 x(2 * half.x, 0, 0), y(0, 2 * half.y, 0), z(0, 0, 2 * half.z);
+    struct Face {
+      glm::vec3 u, v, offset;
+    };
+    const Face faces[] = {
+        {y, z, glm::vec3(half.x, 0, 0)},
+        {z, y, glm::vec3(-half.x, 0, 0)},
+        {z, x, glm::vec3(0, half.y, 0)},
+        {x, z, glm::vec3(0, -half.y, 0)},
+        {x, y, glm::vec3(0, 0, half.z)},
+        {y, x, glm::vec3(0, 0, -half.z)},
+    };
+    for (const Face& face : faces) {
+      glm::vec3 normal = glm::cross(face.u, face.v);
+      float area = glm::length(normal);
+      if (area <= 1e-9f) {
+        continue;
+      }
+      normal /= area;
+      glm::mat4 model(glm::vec4(face.u, 0),
+                      glm::vec4(-normal, 0),
+                      glm::vec4(face.v, 0),
+                      glm::vec4(center + face.offset, 1));
+      AddDrawWallSolidColor(view_projection * model, color, /*is_cylinder_wall=*/false, draw_data);
+    }
+  }
+
   void AddDrawSphere(const glm::mat4& view_projection,
                      const glm::vec3& position,
                      float radius,
                      const glm::vec3& color,
                      DrawData* draw_data) {
+    AddDrawScaledSphere(view_projection, position, glm::vec3(radius), color, draw_data);
+  }
+
+  void AddDrawScaledSphere(const glm::mat4& view_projection,
+                           const glm::vec3& position,
+                           const glm::vec3& radii,
+                           const glm::vec3& color,
+                           DrawData* draw_data) {
     draw_data->solid_spheres.emplace_back();
     SolidColorInstanceData& data = draw_data->solid_spheres.back();
     glm::mat4 transform(1.0f);
     transform = glm::translate(transform, position);
-    transform = glm::scale(transform, glm::vec3(radius));
+    transform = glm::scale(transform, radii);
     data.transform = view_projection * transform;
     data.color = glm::vec4(color, 1.0f);
   }

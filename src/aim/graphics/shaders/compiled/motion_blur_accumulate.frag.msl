@@ -1,0 +1,90 @@
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct type_UniformBlock
+{
+    float4 Axial0;
+    float4 Axial1;
+    float4 Axial2;
+    float4 Tangential0;
+    float4 Tangential1;
+    float4 Tangential2;
+    float4 Params;
+    float4 Step;
+    float4 Size;
+    float4 Options;
+};
+
+struct main0_out
+{
+    float4 out_var_SV_Target0 [[color(0)]];
+};
+
+static inline float3 SrgbToLinear(float3 c)
+{
+    float3 lo = c * (1.0 / 12.92);
+    float3 hi = pow((c + 0.055) * (1.0 / 1.055), float3(2.4));
+    return select(hi, lo, c <= float3(0.04045));
+}
+
+static inline float InterleavedGradientNoise(float2 pixel, float frame)
+{
+    pixel += frame * 5.588238;
+    return fract(52.9829189 * fract(dot(pixel, float2(0.06711056, 0.00583715))));
+}
+
+fragment main0_out main0(constant type_UniformBlock& UniformBlock [[buffer(0)]], texture2d<float> SceneTexture [[texture(0)]], sampler SceneSampler [[sampler(0)]], float4 gl_FragCoord [[position]])
+{
+    main0_out out = {};
+    float2 uv = gl_FragCoord.xy * UniformBlock.Size.xy;
+    float3 q = float3(uv, 1.0);
+    int taps = int(UniformBlock.Params.y);
+
+    float3 sum = float3(0.0);
+    float count = 0.0;
+    // No rotation (step 0): the sub-frame as rendered, texel exact.
+    if (UniformBlock.Params.w > 0.0)
+    {
+        float3 a = float3(dot(UniformBlock.Axial0.xyz, q), dot(UniformBlock.Axial1.xyz, q), dot(UniformBlock.Axial2.xyz, q));
+        float3 r = q - a;
+        float3 t = float3(dot(UniformBlock.Tangential0.xyz, q), dot(UniformBlock.Tangential1.xyz, q), dot(UniformBlock.Tangential2.xyz, q));
+        // First tap at phi = angle - x with x = step * jitter, by the angle difference identity.
+        // x < step <= 0.53 radians, where these series are accurate to 2e-7.
+        float x = UniformBlock.Params.w * InterleavedGradientNoise(gl_FragCoord.xy, UniformBlock.Params.z);
+        float x2 = x * x;
+        float cx = 1.0 - x2 * (0.5 - x2 * ((1.0 / 24.0) - x2 * (1.0 / 720.0)));
+        float sx = x * (1.0 - x2 * ((1.0 / 6.0) - x2 * ((1.0 / 120.0) - x2 * (1.0 / 5040.0))));
+        float c = UniformBlock.Step.z * cx + UniformBlock.Step.w * sx;
+        float s = UniformBlock.Step.w * cx - UniformBlock.Step.z * sx;
+        for (int i = 0; i < taps; ++i)
+        {
+            float3 h = a + c * r + s * t;
+            if (h.z > 1e-6)
+            {
+                float2 tap = h.xy / h.z;
+                if (all(tap >= float2(0.0)) && all(tap <= float2(1.0)))
+                {
+                    sum += SrgbToLinear(SceneTexture.sample(SceneSampler, tap, level(0.0)).rgb);
+                    count += 1.0;
+                }
+            }
+            float c_next = c * UniformBlock.Step.x + s * UniformBlock.Step.y;
+            s = s * UniformBlock.Step.x - c * UniformBlock.Step.y;
+            c = c_next;
+        }
+    }
+    float weight = UniformBlock.Params.x;
+    if (UniformBlock.Params.w > 0.0 && (count > 0.0 || UniformBlock.Options.x == 0.0))
+    {
+        // Every tap carries an equal share of the piece. Directions the sub-frame never saw carry
+        // nothing; the composite normalizes by the alpha that was actually seen.
+        float share = weight / float(taps);
+        out.out_var_SV_Target0 = float4(sum * share, count * share);
+        return out;
+    }
+    // No rotation, or nothing of the newest piece was seen: the sub-frame as rendered.
+    out.out_var_SV_Target0 = float4(SrgbToLinear(SceneTexture.sample(SceneSampler, uv, level(0.0)).rgb) * weight, weight);
+    return out;
+}

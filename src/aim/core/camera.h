@@ -22,7 +22,12 @@ struct LookAtInfo {
   glm::mat4 transform;
 };
 
-glm::mat4 GetPerspectiveTransformation(const ScreenInfo& screen, float horizontal_fov_degrees = 0);
+glm::mat4 GetPerspectiveTransformation(const ScreenInfo& screen,
+                                       float horizontal_fov_degrees = 0,
+                                       float view_distance = 0);
+
+// Perspective for viewing the room, using its field of view and view distance.
+glm::mat4 GetPerspectiveTransformation(const ScreenInfo& screen, const Room& room);
 
 struct CameraParams {
   CameraParams() {}
@@ -57,6 +62,8 @@ class Camera {
   }
 
   void SetPitchYawLookingAtPoint(const glm::vec3& look_at_pos);
+  // The pitch and yaw that would look at point (in the same terms as GetPitch() / GetYaw()).
+  PitchYaw GetPitchYawLookingAt(const glm::vec3& point) const;
 
   void Update(int xrel, int yrel, float radians_per_dot);
   void UpdatePitch(float pitch);

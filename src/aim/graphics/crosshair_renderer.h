@@ -27,6 +27,11 @@ class CrosshairRenderer {
                  const ImVec2& center);
 
  private:
+  void DrawLayerShape(const CrosshairLayer& layer,
+                      float crosshair_size,
+                      const Theme& theme,
+                      const ImVec2& center);
+
   TextureManager texture_manager_;
 };
 
