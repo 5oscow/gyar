@@ -172,6 +172,24 @@ WHERE ScenarioId = ?
 ORDER BY StatsId ASC;
 )AIMS";
 
+const char* kGetAllStatsSql = R"AIMS(
+SELECT
+  ScenarioId,
+  StatsId,
+  TimestampSeconds,
+  Score,
+  MmPer360,
+  Info
+FROM Stats
+ORDER BY StatsId ASC;
+)AIMS";
+
+const char* kGetPlayTimeEntriesSql = R"AIMS(
+SELECT TimestampMinutes, DurationSeconds, ScenarioId
+FROM PlayTime
+ORDER BY PlayTimeId ASC;
+)AIMS";
+
 const char* kGetMostRecentStatsRunIdSql = R"AIMS(
 SELECT StatsId
 FROM Stats
@@ -716,6 +734,32 @@ class AimDbImpl : public AimDb {
     return all_stats;
   }
 
+  std::vector<ScenarioStatsRow> GetAllStats() override {
+    sqlite3_stmt* stmt;
+    int rc = sqlite3_prepare_v2(db_, kGetAllStatsSql, -1, &stmt, nullptr);
+    if (rc != SQLITE_OK) {
+      Logger::get()->warn("Failed to fetch data: {}", sqlite3_errmsg(db_));
+      return {};
+    }
+    std::vector<ScenarioStatsRow> rows;
+    while (sqlite3_step(stmt) == SQLITE_ROW) {
+      ScenarioStatsRow& row = rows.emplace_back();
+      row.scenario_id = sqlite3_column_int64(stmt, 0);
+      StatsDbRow& stats = row.stats;
+      stats.stats_id = sqlite3_column_int64(stmt, 1);
+      stats.epoch_seconds = sqlite3_column_int64(stmt, 2);
+      stats.score = sqlite3_column_double(stmt, 3);
+      stats.mm_per_360 = sqlite3_column_int(stmt, 4);
+      if (!IsColumnNull(stmt, 5)) {
+        const void* blob_data = sqlite3_column_blob(stmt, 5);
+        int blob_size = sqlite3_column_bytes(stmt, 5);
+        stats.info.ParseFromArray(blob_data, blob_size);
+      }
+    }
+    sqlite3_finalize(stmt);
+    return rows;
+  }
+
   i64 GetLatestStatsId(i64 scenario_id) override {
     sqlite3_stmt* stmt;
 
@@ -874,6 +918,24 @@ class AimDbImpl : public AimDb {
       result.total.partial_run_time_seconds += entry.second.partial_run_time_seconds;
     }
     return result;
+  }
+
+  std::vector<PlayTimeEntry> GetPlayTimeEntries() override {
+    sqlite3_stmt* stmt;
+    int rc = sqlite3_prepare_v2(db_, kGetPlayTimeEntriesSql, -1, &stmt, nullptr);
+    if (rc != SQLITE_OK) {
+      Logger::get()->warn("Failed to fetch data: {}", sqlite3_errmsg(db_));
+      return {};
+    }
+    std::vector<PlayTimeEntry> entries;
+    while (sqlite3_step(stmt) == SQLITE_ROW) {
+      PlayTimeEntry& entry = entries.emplace_back();
+      entry.epoch_seconds = sqlite3_column_int64(stmt, 0) * 60;
+      entry.duration_seconds = sqlite3_column_int(stmt, 1);
+      entry.scenario_id = sqlite3_column_int64(stmt, 2);
+    }
+    sqlite3_finalize(stmt);
+    return entries;
   }
 
   std::unordered_map<ShotType::TypeCase, PlayTimes> GetPlayTimeByShotType() {

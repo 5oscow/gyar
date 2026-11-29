@@ -17,6 +17,19 @@ struct AggregateScenarioStats {
   int total_runs = 0;
 };
 
+// A run of any scenario.
+struct HistoryRun {
+  std::string scenario_name;
+  StatsDbRow stats;
+};
+
+// Play time spent on a scenario at a time.
+struct HistoryPlayTime {
+  std::string scenario_name;
+  i64 epoch_seconds = 0;
+  int duration_seconds = 0;
+};
+
 struct LatestStatsRun {
   std::string scenario_name;
   i64 run_id;
@@ -62,6 +75,11 @@ class StatsManager {
 
   virtual std::optional<float> GetHighestCompleteScenarioLevel(const std::string& base_name,
                                                                float target_score) = 0;
+
+  // Every run of every scenario, oldest first.
+  virtual std::vector<HistoryRun> GetAllRuns() = 0;
+  // Every play time entry, oldest first.
+  virtual std::vector<HistoryPlayTime> GetAllPlayTime() = 0;
 };
 
 std::unique_ptr<StatsManager> CreateStatsManager(AimDb* db);

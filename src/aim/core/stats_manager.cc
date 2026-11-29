@@ -164,7 +164,39 @@ class StatsManagerImpl : public StatsManager {
     return highest_level;
   }
 
+  std::vector<HistoryRun> GetAllRuns() override {
+    std::unordered_map<i64, std::string> names = GetScenarioNames();
+    std::vector<HistoryRun> runs;
+    for (ScenarioStatsRow& row : db_->GetAllStats()) {
+      auto it = names.find(row.scenario_id);
+      if (it != names.end()) {
+        runs.push_back({it->second, std::move(row.stats)});
+      }
+    }
+    return runs;
+  }
+
+  std::vector<HistoryPlayTime> GetAllPlayTime() override {
+    std::unordered_map<i64, std::string> names = GetScenarioNames();
+    std::vector<HistoryPlayTime> result;
+    for (const PlayTimeEntry& entry : db_->GetPlayTimeEntries()) {
+      auto it = names.find(entry.scenario_id);
+      result.push_back({it != names.end() ? it->second : "",
+                        entry.epoch_seconds,
+                        entry.duration_seconds});
+    }
+    return result;
+  }
+
  private:
+  std::unordered_map<i64, std::string> GetScenarioNames() {
+    std::unordered_map<i64, std::string> names;
+    for (const auto& [name, id] : db_->GetScenarioIdMap()) {
+      names[id] = name;
+    }
+    return names;
+  }
+
   std::vector<StatsDbRow> GetStats(i64 scenario_id) {
     // TODO: Cache at this layer?
     return db_->GetStats(scenario_id);

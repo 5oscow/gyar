@@ -9,6 +9,7 @@ namespace aim {
 void DrawHistoryPlot(const std::string& id,
                      const StatsDetails& details,
                      int max_to_show,
-                     double score_target);
+                     double score_target,
+                     float height = 0);
 
 }  // namespace aim

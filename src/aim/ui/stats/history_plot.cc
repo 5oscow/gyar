@@ -9,6 +9,7 @@
 #include "aim/common/implot_ext.h"
 #include "aim/common/times.h"
 #include "aim/common/util.h"
+#include "aim/ui/ui_style.h"
 #include "imgui.h"
 #include "implot.h"
 
@@ -21,14 +22,14 @@ const ImVec4 kMidThresholdColor(0.4, 0.4, 0.5, 0.7);
 void DrawHistoryPlot(const std::string& id,
                      const StatsDetails& details,
                      int max_to_show,
-                     double score_target) {
+                     double score_target,
+                     float height) {
   ImGui::IdGuard cid(id);
   if (details.scores.size() < 2) {
     return;
   }
 
-  auto crust = HexToImColor("#181926");
-  ImPlot::PushStyleColor(ImPlotCol_PlotBg, crust.Value);
+  ImPlot::PushStyleColor(ImPlotCol_PlotBg, ui::color::kSurface);
   ImPlot::PushStyleVar(ImPlotStyleVar_PlotPadding, ImVec2(0, 0));
   auto style_cleanup = absl::MakeCleanup([]() {
     ImPlot::PopStyleColor(1);
@@ -36,7 +37,7 @@ void DrawHistoryPlot(const std::string& id,
   });
   ImPlotFlags plot_flags = ImPlotFlags_NoTitle | ImPlotFlags_NoLegend | ImPlotFlags_NoMenus |
                            ImPlotFlags_NoBoxSelect | ImPlotFlags_NoMouseText;
-  if (!ImPlot::BeginPlot("##ScoreHistory", ImVec2(-1, 0), plot_flags)) {
+  if (!ImPlot::BeginPlot("##ScoreHistory", ImVec2(-1, height), plot_flags)) {
     return;
   }
 
@@ -61,9 +62,14 @@ void DrawHistoryPlot(const std::string& id,
 
   ImPlot::SetupAxisLimits(ImAxis_X1, 0.5, stats.size() + 0.5, ImPlotCond_Always);
 
-  double top_score = std::max(score_target, high_score);
+  // The target score is part of the picture only when it is within reach. Far above the scores it
+  // would flatten them into a line along the bottom.
+  double top_score = high_score;
+  if (score_target > high_score && score_target <= high_score * 1.35) {
+    top_score = score_target;
+  }
   float score_range = abs(top_score - min_score);
-  float vertical_padding = score_range * 0.05;
+  float vertical_padding = std::max<float>(score_range * 0.12f, (float)high_score * 0.02f);
   ImPlot::SetupAxisLimits(
       ImAxis_Y1, min_score - vertical_padding, top_score + vertical_padding, ImPlotCond_Always);
 
@@ -84,12 +90,16 @@ void DrawHistoryPlot(const std::string& id,
   }
 
   // ImPlot::PlotShaded("Score History", times.data(), scores.data(), scores.size(), 0);
-  ImPlot::PlotLineG("Scores", point_getter, &plot_data, stats.size());
+  ImPlotSpec line_spec;
+  line_spec.LineColor = ui::color::kAccent;
+  line_spec.LineWeight = 1.5f;
+  ImPlot::PlotLineG("Scores", point_getter, &plot_data, stats.size(), line_spec);
   ImPlotSpec spec;
   spec.Marker = ImPlotMarker_Circle;
   spec.MarkerSize = 3.0f;
-  spec.MarkerFillColor = IMPLOT_AUTO_COL;
-  spec.MarkerLineColor = IMPLOT_AUTO_COL;
+  spec.MarkerFillColor = ui::color::kAccent;
+  spec.MarkerLineColor = ui::color::kAccent;
+  spec.LineColor = ui::color::kAccent;
   spec.LineWeight = IMPLOT_AUTO;
   ImPlot::PlotScatterG("ScorePoint", point_getter, &plot_data, stats.size(), spec);
 

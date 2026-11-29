@@ -27,6 +27,19 @@ struct StatsDbRow {
   StatsInfo info{};
 };
 
+// A stats row with the scenario it belongs to.
+struct ScenarioStatsRow {
+  i64 scenario_id = -1;
+  StatsDbRow stats;
+};
+
+// Time spent in one run, complete or restarted.
+struct PlayTimeEntry {
+  i64 epoch_seconds = 0;
+  int duration_seconds = 0;
+  i64 scenario_id = -1;
+};
+
 struct PlayTimeDetails {
   bool is_complete_run = false;
   float cm_per_360 = 0;
@@ -96,6 +109,8 @@ class AimDb {
   virtual void CopyAllStats(i64 from_scenario_id, i64 to_scenario_id) = 0;
   virtual void DeleteStats(i64 scenario_id, i64 stats_run_id) = 0;
   virtual void DeleteAllStats(i64 scenario_id) = 0;
+  // Every scenario's stats, oldest first.
+  virtual std::vector<ScenarioStatsRow> GetAllStats() = 0;
 
   //
   // PlayTime
@@ -105,6 +120,8 @@ class AimDb {
                            float duration_seconds,
                            const PlayTimeDetails& details) = 0;
   virtual TotalPlaytime GetTotalPlaytime() = 0;
+  // Every play time entry, oldest first.
+  virtual std::vector<PlayTimeEntry> GetPlayTimeEntries() = 0;
 
   //
   // RecentViews

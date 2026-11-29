@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <format>
 #include <optional>
 
 #include "absl/algorithm/container.h"
@@ -21,12 +22,17 @@
 #include "aim/core/stats_manager.h"
 #include "aim/proto/stats.pb.h"
 #include "aim/scenario/replay.h"
+#include "aim/scenario/scenario_details.h"
+#include "aim/scenario/scenario_overrides.h"
 #include "aim/scenario/replay_viewer.h"
 #include "aim/ui/playlist_ui.h"
 #include "aim/ui/quick_settings_screen.h"
 #include "aim/ui/stats/history_plot.h"
 #include "aim/ui/stats/perf_ui.h"
-#include "aim/ui/top_bar.h"
+#include "aim/ui/stats/run_analysis_ui.h"
+#include "aim/ui/stats/run_insights.h"
+#include "aim/ui/app_shell.h"
+#include "aim/ui/ui_style.h"
 #include "imgui.h"
 #include "implot.h"
 
@@ -93,7 +99,7 @@ class ClearHistoryDialog {
     ImGui::AlignTextToFramePadding();
     ImGui::TextFmt("Delete history for all variations ({})", variation_names_.size());
     ImGui::SameLine();
-    ImGui::Checkbox("##VariationsCheckbox", &all_variations_);
+    aim::ui::Toggle("##VariationsCheckbox", &all_variations_);
 
     ImGui::SpacedSeparator();
 
@@ -154,8 +160,7 @@ void DrawScoresOverTimePlot(const std::string& scenario_name,
   double threshold = scores.back();
   double double_score_target = score_target;
 
-  auto crust = HexToImColor("#181926");
-  ImPlot::PushStyleColor(ImPlotCol_PlotBg, crust.Value);
+  ImPlot::PushStyleColor(ImPlotCol_PlotBg, ui::color::kSurface);
   ImPlot::PushStyleVar(ImPlotStyleVar_PlotPadding, ImVec2(0, 0));
   auto style_cleanup = absl::MakeCleanup([]() {
     ImPlot::PopStyleColor(1);
@@ -164,7 +169,9 @@ void DrawScoresOverTimePlot(const std::string& scenario_name,
   std::string id = std::format("Scores Over Time##{}_{}", scenario_name, run_id);
   ImPlotFlags plot_flags = ImPlotFlags_NoTitle | ImPlotFlags_NoLegend | ImPlotFlags_NoMenus |
                            ImPlotFlags_NoBoxSelect | ImPlotFlags_NoMouseText;
-  if (!ImPlot::BeginPlot(id.c_str(), ImVec2(-1, 0), plot_flags)) {
+  // As tall as the room left under the tables, within reason, so it is seen without scrolling.
+  float plot_height = std::clamp(ImGui::GetContentRegionAvail().y - 8, 150.0f, 280.0f);
+  if (!ImPlot::BeginPlot(id.c_str(), ImVec2(-1, plot_height), plot_flags)) {
     return;
   }
 
@@ -178,7 +185,10 @@ void DrawScoresOverTimePlot(const std::string& scenario_name,
       ImAxis_Y1, scores_over_time.min_score * 0.95, scores_over_time.max_score * 1.05);
 
   // ImPlot::PlotShaded("Score History", times.data(), scores.data(), scores.size(), 0);
-  ImPlot::PlotLine("Score History", times.data(), scores.data(), scores.size());
+  ImPlotSpec line_spec;
+  line_spec.LineColor = ui::color::kAccent;
+  line_spec.LineWeight = 1.5f;
+  ImPlot::PlotLine("Score History", times.data(), scores.data(), scores.size(), line_spec);
 
   ImPlot::DragLineY(0, &threshold, kTopThresholdColor, 1.0f, ImPlotDragToolFlags_NoInputs);
   if (double_score_target > 0) {
@@ -218,6 +228,7 @@ enum class SelectedScreen : int {
   STATS = 1,
   HISTORY = 2,
   PERF = 3,
+  ANALYSIS = 4,
 };
 
 struct HistoryRow {
@@ -240,12 +251,13 @@ StatsComparison GetStatsComparison(const StatsDbRow& current_stats,
                                    const StatsDbRow& comparison_stats) {
   StatsComparison r;
   r.score_diff = current_stats.score - comparison_stats.score;
-  r.score_diff_percent = r.score_diff / comparison_stats.score;
-
-  std::string percent_diff_str = MaybeIntToString(abs(r.score_diff_percent) * 100, 1);
-  std::string plus_minus = r.score_diff_percent < 0 ? "-" : "+";
-
-  r.score_diff_percent_string = std::format("{}{}%", plus_minus, percent_diff_str);
+  std::string plus_minus = r.score_diff < 0 ? "-" : "+";
+  // A percentage of a zero score is meaningless (it would print as inf), so leave it empty.
+  if (comparison_stats.score != 0) {
+    r.score_diff_percent = r.score_diff / comparison_stats.score;
+    std::string percent_diff_str = MaybeIntToString(abs(r.score_diff_percent) * 100, 1);
+    r.score_diff_percent_string = std::format("{}{}%", plus_minus, percent_diff_str);
+  }
   std::string abs_diff_str = MaybeIntToString(abs(r.score_diff), 2);
   r.score_diff_string = std::format("{}{}", plus_minus, abs_diff_str);
   return r;
@@ -277,6 +289,10 @@ class StatsScreen : public UiScreen {
     if (replay_ && replay_->scores.size() > 0) {
       scores_over_time_ = ScoresOverTime(replay_->scores);
     }
+    if (replay_) {
+      run_analysis_ = AnalyzeRun(*replay_);
+    }
+    ComputeInsights();
   }
 
  protected:
@@ -326,6 +342,7 @@ class StatsScreen : public UiScreen {
       history_rows_ = {};
       details_ = {};
       is_valid_ = app_.stats_manager().GetStatsDetails(scenario_name_, run_id_, &details_);
+      ComputeInsights();
     }
 
     if (!is_valid_) {
@@ -338,7 +355,10 @@ class StatsScreen : public UiScreen {
       return;
     }
 
-    if (app_.BeginFullscreenWindow()) {
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
+    bool visible = app_.BeginFullscreenWindow();
+    ImGui::PopStyleVar();
+    if (visible) {
       DrawScreenInternal();
     }
     ImGui::End();
@@ -349,67 +369,56 @@ class StatsScreen : public UiScreen {
       score_target_ = GetTargetScore(scenario_name_, *evaluated_scenario_def_, playlist_run_);
     }
 
-    top_bar_->Draw();
-    ImGui::Spacing();
-    ImGui::Spacing();
-
-    ImGuiTableFlags main_column_flags = ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersV;
-    if (ImGui::BeginTable("MainColumns", 2, main_column_flags)) {
-      ImGui::TableSetupColumn(
-          "", ImGuiTableColumnFlags_WidthFixed, ImGui::GetDefaultCharSizeX() * 8);
-      ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthStretch);
-      ImGui::TableNextRow();
-
-      ImGui::TableNextColumn();
-      DrawLeftNav();
-
-      ImGui::TableNextColumn();
-
-      if (ImGui::BeginChild("PrimaryContent")) {
-        if (selected_screen_ == SelectedScreen::STATS) {
-          DrawStatsPanel();
-        }
-        if (selected_screen_ == SelectedScreen::PERF) {
-          if (performance_stats_) {
-            DrawPerformanceStats(*performance_stats_);
-          }
-        }
-        if (selected_screen_ == SelectedScreen::HISTORY) {
-          DrawHistoryPanel();
-        }
-      }
-      ImGui::EndChild();
-
-      ImGui::EndTable();
-    }
+    AppShell::Options shell_options;
+    shell_options.page = ShellPage::RESULTS;
+    shell_options.subtitle_override = scenario_name_;
+    AppShell::Result shell_result;
+    app_shell_->Draw(shell_options, &shell_result, [&]() { DrawResultsContent(); });
   }
 
-  void DrawLeftNav() {
-    if (ImGui::Selectable(std::format("{} Home", icons::kHome).c_str(), false)) {
-      ReturnHome();
-    }
-    if (ImGui::Selectable(std::format("{} Stats", icons::kAssignment).c_str(),
-                          selected_screen_ == SelectedScreen::STATS)) {
-      selected_screen_ = SelectedScreen::STATS;
-    }
-    if (ImGui::Selectable(std::format("{} History", icons::kBarChart).c_str(),
-                          selected_screen_ == SelectedScreen::HISTORY)) {
-      selected_screen_ = SelectedScreen::HISTORY;
-    }
-    if (replay_ && ImGui::Selectable(std::format("{} Replay", icons::kLiveTv).c_str(), false)) {
-      PushNextScreen(CreateReplayViewerScreen(replay_, &app_));
+  void DrawResultsContent() {
+    std::vector<std::pair<SelectedScreen, std::string>> tabs = {
+        {SelectedScreen::STATS, "Summary"},
+        {SelectedScreen::HISTORY, "History"},
+    };
+    if (run_analysis_) {
+      tabs.insert(tabs.begin() + 1, {SelectedScreen::ANALYSIS, "Analysis"});
     }
     if (performance_stats_) {
-      std::string label = std::format("{} Perf", icons::kSmartToy);
+      std::string label = "Performance";
       if (kIsDebugBuild) {
         auto& worst_times = performance_stats_->worst_times;
         float total_ms = (worst_times.end - worst_times.start) / 1000.0;
-        label += "-" + MaybeIntToString(1000 / total_ms, 0);
+        label += " " + MaybeIntToString(1000 / total_ms, 0);
       }
-      if (ImGui::Selectable(label.c_str(), selected_screen_ == SelectedScreen::PERF)) {
-        selected_screen_ = SelectedScreen::PERF;
+      tabs.push_back({SelectedScreen::PERF, label});
+    }
+    ui::SegmentedControl("ResultsTabs", &selected_screen_, tabs);
+    if (replay_) {
+      ImGui::SameLine(0, 12);
+      if (ui::GhostButton(std::format("{}  Watch replay", icons::kLiveTv))) {
+        PushNextScreen(CreateReplayViewerScreen(replay_, &app_));
       }
     }
+    ImGui::Dummy(ImVec2(0, 4));
+
+    if (ImGui::BeginChild("PrimaryContent")) {
+      if (selected_screen_ == SelectedScreen::STATS) {
+        DrawStatsPanel();
+      }
+      if (selected_screen_ == SelectedScreen::PERF) {
+        if (performance_stats_) {
+          DrawPerformanceStats(*performance_stats_);
+        }
+      }
+      if (selected_screen_ == SelectedScreen::HISTORY) {
+        DrawHistoryPanel();
+      }
+      if (selected_screen_ == SelectedScreen::ANALYSIS && run_analysis_) {
+        DrawRunAnalysis(*run_analysis_, GetRunAnalysisHeader());
+      }
+    }
+    ImGui::EndChild();
   }
 
   void DrawHistoryPanel() {
@@ -421,14 +430,22 @@ class StatsScreen : public UiScreen {
 
   void DrawStatsTable(bool is_comparisons = false) {
     ImGuiTableFlags flags = ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_RowBg |
-                            ImGuiTableFlags_BordersV | ImGuiTableFlags_ScrollY;
+                            ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_ScrollY;
     int num_cols = 6;
     if (HasAccuracyPenalty()) {
       num_cols++;
     }
     ImVec2 table_size = ImVec2(0, 0);
     if (!is_comparisons) {
-      table_size.y = ImGui::GetFrameHeight() * 5;
+      // Just tall enough for its rows: the header, this run, and up to three to compare with.
+      int rows = 2;
+      if (details_.all_stats.size() > 1) {
+        rows += 2;
+      }
+      if (details_.all_stats.size() > 2) {
+        rows += 1;
+      }
+      table_size.y = (ImGui::GetTextLineHeight() + ImGui::GetStyle().CellPadding.y * 2) * rows + 4;
     } else {
       table_size.y = ImGui::GetFrameHeight() * 100;
     }
@@ -440,7 +457,7 @@ class StatsScreen : public UiScreen {
       if (HasAccuracyPenalty()) {
         ImGui::TableSetupColumn("Penalty", ImGuiTableColumnFlags_WidthStretch);
       }
-      ImGui::TableSetupColumn("CM", ImGuiTableColumnFlags_WidthStretch);
+      ImGui::TableSetupColumn("cm/360", ImGuiTableColumnFlags_WidthStretch);
       ImGui::TableSetupColumn("Time", ImGuiTableColumnFlags_WidthStretch);
 
       // Always pin current at top for scrolling.
@@ -451,7 +468,7 @@ class StatsScreen : public UiScreen {
       DrawStatsTableRow("Current", details_.stats, details_.stats);
       if (!is_comparisons) {
         if (details_.all_stats.size() > 1) {
-          DrawStatsTableRow("High score", details_.stats, details_.previous_high_score_stats);
+          DrawStatsTableRow("Best", details_.stats, details_.previous_high_score_stats);
         }
         if (details_.all_stats.size() > 2) {
           DrawStatsTableRow("Average", details_.stats, details_.average_stats);
@@ -570,145 +587,364 @@ class StatsScreen : public UiScreen {
       percent_diff = comparison.score_diff_percent;
       percent_diff_string = comparison.score_diff_percent_string;
     }
-    ImGui::Spacing();
-    ImGui::Spacing();
-    if (percent_diff > 0) {
-      auto font = app_.font_manager().UseDefault();
-      ImGui::Button("NEW HIGH SCORE");
-    }
-    {
-      auto font = app_.font_manager().UseLarge();
-      ImGui::AlignTextToFramePadding();
-      ImGui::Text("Score:");
-      ImGui::SameLine();
-      ImGui::Text(MaybeIntToString(stats.score, 2));
-    }
+    const bool is_new_high = percent_diff > 0;
+    std::string high_score_time;
     if (has_previous_high_score) {
-      auto font = app_.font_manager().UseLarge();
-      ImGui::SameLine();
-      ImGui::Button(std::format("{}###pervious_high_diff", percent_diff_string));
-
-      font.Pop();
-
-      std::string high_score_time = GetHowLongAgoStringFromEpochSeconds(
+      high_score_time = GetHowLongAgoStringFromEpochSeconds(
           details_.previous_high_score_stats.epoch_seconds, GetNowEpochSeconds());
-      bool is_new_high = percent_diff > 0;
+    }
+    ImDrawList* draw_list = ImGui::GetWindowDrawList();
+
+    ImGui::Dummy(ImVec2(0, 6));
+    if (is_new_high) {
+      auto font = app_.font_manager().UseSemiBold((float)app_.font_manager().small_font_size());
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kStar);
+      ImGui::TextUnformatted(std::format("{}  NEW HIGH SCORE", icons::kStar).c_str());
+      ImGui::PopStyleColor();
+    } else {
+      ui::SectionLabel("Score");
+    }
+
+    // The score, large, with how it compares and the level it reached next to it.
+    const float start_x = ImGui::GetCursorPosX();
+    const float score_top = ImGui::GetCursorPosY();
+    {
+      auto font = app_.font_manager().UseSemiBold(std::round(ImGui::GetFontSize() * 2.6f));
+      ImGui::TextUnformatted(MaybeIntToString(stats.score, 2).c_str());
+    }
+    const float score_height = ImGui::GetItemRectSize().y;
+    auto pill = [&](const std::string& text, const ImVec4& color, const std::string& tooltip) {
+      ImGui::SameLine(0, 14);
+      ImVec2 text_size = ImGui::CalcTextSize(text.c_str());
+      ImVec2 pad(11, 4);
+      ImVec2 size(std::round(text_size.x + pad.x * 2), std::round(text_size.y + pad.y * 2));
+      ImGui::SetCursorPosY(score_top + std::round((score_height - size.y) * 0.5f) + 2);
+      ImVec2 pos = ImGui::GetCursorScreenPos();
+      ImGui::Dummy(size);
+      draw_list->AddRectFilled(
+          pos, ImVec2(pos.x + size.x, pos.y + size.y), ui::ToU32(color, 0.15f), size.y * 0.5f);
+      draw_list->AddText(ImVec2(pos.x + pad.x, pos.y + pad.y), ui::ToU32(color), text.c_str());
+      if (!tooltip.empty() && ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+        ImGui::SetTooltip("%s", tooltip.c_str());
+      }
+    };
+    if (has_previous_high_score) {
+      const ImVec4& color = percent_diff > 0   ? ui::color::kSuccess
+                            : percent_diff < 0 ? ui::color::kDanger
+                                               : ui::color::kTextMuted;
       std::string prefix = is_new_high ? "Previous high score" : "Current high score";
-      ImGui::HelpTooltip(std::format(
-          "{}: {} ({})", prefix, MaybeIntToString(previous_high_score, 2), high_score_time));
+      pill(percent_diff_string,
+           color,
+           std::format(
+               "{}: {} ({})", prefix, MaybeIntToString(previous_high_score, 2), high_score_time));
     }
     if (evaluated_scenario_def_) {
       float score_level = GetScenarioScoreLevel(stats.score, score_target_);
       if (score_level > 0) {
-        auto font1 = app_.font_manager().UseLarge();
-        ImGui::SameLine();
-        if (score_level < 5) {
-          ImGui::Button(std::format("{}{}", MaybeIntToString(score_level, 2), icons::kBolt));
-        } else {
-          ImGui::Button(std::format("5 {}", icons::kVerified));
-        }
-        auto font2 = app_.font_manager().UseDefault();
-        ImGui::HelpTooltip(std::format("Target score: {}", MaybeIntToString(score_target_, 1)));
+        std::string text = score_level < 5
+                               ? std::format("Level {} {}", MaybeIntToString(score_level, 2), icons::kBolt)
+                               : std::format("Level 5 {}", icons::kVerified);
+        pill(text,
+             score_level < 5 ? ui::color::kAccentSoft : ui::color::kStar,
+             std::format("Target score: {}", MaybeIntToString(score_target_, 1)));
       }
     }
+    ImGui::SetCursorPos(ImVec2(start_x, score_top + score_height + 8));
+    ImGui::Dummy(ImVec2(0, 0));
+    if (!verdict_.empty()) {
+      ui::MutedText(verdict_);
+      ImGui::Dummy(ImVec2(0, 6));
+    }
 
-    {
-      auto font = app_.font_manager().UseMedium();
-      if (stats.info.has_proximity_percentiles()) {
-        float num_shots = stats.info.num_shots();
-        float num_hits = stats.info.num_hits();
-        if (num_shots > 0) {
-          const auto& p = stats.info.proximity_percentiles();
-          float hit_percent = (100 * num_hits) / num_shots;
-          ImGui::TextFmt("{:.0f}%, {}%, {}%", hit_percent, p.p50(), p.p20());
+    // Supporting numbers as tiles.
+    bool first_tile = true;
+    auto next_tile = [&]() {
+      if (!first_tile) {
+        ImGui::SameLine(0, 8);
+      }
+      first_tile = false;
+    };
 
-          std::string prox_string;
-          auto add_percentile = [&](const std::string& percentile,
-                                    u32 percent_value,
-                                    std::optional<u32> old_percent_value) {
-            i32 diff = 0;
-            if (old_percent_value) {
-              diff = percent_value - *old_percent_value;
-            }
-            std::string diff_str;
-            if (diff == 0) {
-              // No string
-            } else if (diff < 0) {
-              diff_str = std::format(" ({})", diff);
-            } else {
-              diff_str = std::format(" (+{})", diff);
-            }
-            prox_string += std::format("{}th: {}%{}\n", percentile, percent_value, diff_str);
-          };
+    float num_shots = stats.info.num_shots();
+    float num_hits = stats.info.num_hits();
+    if (stats.info.has_proximity_percentiles() && num_shots > 0) {
+      const auto& p = stats.info.proximity_percentiles();
+      float hit_percent = (100 * num_hits) / num_shots;
 
-          ProximityPercentiles prev_p =
-              details_.previous_high_score_stats.info.proximity_percentiles();
-          bool has_prev = !IsDefaultInstance(prev_p);
-
-          float prev_hits = details_.previous_high_score_stats.info.num_hits();
-          float prev_shots = details_.previous_high_score_stats.info.num_shots();
-
-          std::optional<u32> none;
-          add_percentile("100",
-                         hit_percent,
-                         prev_shots > 0 ? static_cast<u32>(100 * (prev_hits / prev_shots)) : none);
-          add_percentile(" 90", p.p90(), has_prev ? prev_p.p90() : none);
-          add_percentile(" 80", p.p80(), has_prev ? prev_p.p80() : none);
-          add_percentile(" 70", p.p70(), has_prev ? prev_p.p70() : none);
-          add_percentile(" 60", p.p60(), has_prev ? prev_p.p60() : none);
-          add_percentile(" 50", p.p50(), has_prev ? prev_p.p50() : none);
-          add_percentile(" 40", p.p40(), has_prev ? prev_p.p40() : none);
-          add_percentile(" 30", p.p30(), has_prev ? prev_p.p30() : none);
-          add_percentile(" 20", p.p20(), has_prev ? prev_p.p20() : none);
-          add_percentile(" 10", p.p10(), has_prev ? prev_p.p10() : none);
-          ImGui::SameLine();
-
-          float large_height = ImGui::GetTextLineHeight();
-
-          ImGui::SameLine();
-
-          // Center the info icon vertically and make smaller
-          auto smaller_font = app_.font_manager().UseDefault();
-          float small_height = ImGui::GetFontSize();
-          float offset = (large_height - small_height) * 0.5f;
-          ImGui::SetCursorPosY(ImGui::GetCursorPosY() + offset);
-          ImGui::InfoMarker(prox_string);
-
-          ImGui::SameLine();
-          ImGui::SetCursorPosY(ImGui::GetCursorPosY() + offset);
-          ImGui::HelpMarker(
-              "Displays percentage of time within the specified middle % of the target. The 3 "
-              "values displayed are 100% (anywhere on target), 50%, 20%. 50% "
-              "means time in the center half of the target.");
+      std::string prox_string;
+      auto add_percentile = [&](const std::string& percentile,
+                                u32 percent_value,
+                                std::optional<u32> old_percent_value) {
+        i32 diff = 0;
+        if (old_percent_value) {
+          diff = percent_value - *old_percent_value;
         }
-      } else {
-        std::string hit_percent = GetHitPercentageString(stats);
-        if (hit_percent.size() > 0) {
-          ImGui::Text(hit_percent);
+        std::string diff_str;
+        if (diff < 0) {
+          diff_str = std::format(" ({})", diff);
+        } else if (diff > 0) {
+          diff_str = std::format(" (+{})", diff);
+        }
+        prox_string += std::format("{}th: {}%{}\n", percentile, percent_value, diff_str);
+      };
+      ProximityPercentiles prev_p = details_.previous_high_score_stats.info.proximity_percentiles();
+      bool has_prev = !IsDefaultInstance(prev_p);
+      float prev_hits = details_.previous_high_score_stats.info.num_hits();
+      float prev_shots = details_.previous_high_score_stats.info.num_shots();
+      std::optional<u32> none;
+      add_percentile("100",
+                     hit_percent,
+                     prev_shots > 0 ? static_cast<u32>(100 * (prev_hits / prev_shots)) : none);
+      add_percentile(" 90", p.p90(), has_prev ? prev_p.p90() : none);
+      add_percentile(" 80", p.p80(), has_prev ? prev_p.p80() : none);
+      add_percentile(" 70", p.p70(), has_prev ? prev_p.p70() : none);
+      add_percentile(" 60", p.p60(), has_prev ? prev_p.p60() : none);
+      add_percentile(" 50", p.p50(), has_prev ? prev_p.p50() : none);
+      add_percentile(" 40", p.p40(), has_prev ? prev_p.p40() : none);
+      add_percentile(" 30", p.p30(), has_prev ? prev_p.p30() : none);
+      add_percentile(" 20", p.p20(), has_prev ? prev_p.p20() : none);
+      add_percentile(" 10", p.p10(), has_prev ? prev_p.p10() : none);
+
+      next_tile();
+      ui::StatTile("OnTarget",
+                   "On target",
+                   std::format("{:.0f}%", hit_percent),
+                   std::format("50%: {}%   20%: {}%", p.p50(), p.p20()));
+      if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+        ImGui::SetTooltip(
+            "%s\nTime spent within the middle part of the target. 100%% is anywhere on the "
+            "target, 50%% the center half, 20%% the center fifth.",
+            prox_string.c_str());
+      }
+    } else if (num_shots > 0) {
+      next_tile();
+      bool tracking = false;
+      if (evaluated_scenario_def_) {
+        switch (GetEffectiveShotType(ApplyScenarioOverrides(*evaluated_scenario_def_))) {
+          case ShotType::kTrackingInvincible:
+          case ShotType::kTrackingKill:
+          case ShotType::kTrackingProximity:
+            tracking = true;
+            break;
+          default:
+            break;
         }
       }
+      ui::StatTile("Accuracy",
+                   tracking ? "On target" : "Accuracy",
+                   std::format("{:.1f}%", 100 * num_hits / num_shots),
+                   tracking ? std::format("{}s of {}s",
+                                          MaybeIntToString(num_hits, 1),
+                                          MaybeIntToString(num_shots, 1))
+                            : std::format("{} / {} hits",
+                                          MaybeIntToString(num_hits, 1),
+                                          MaybeIntToString(num_shots, 1)));
     }
     if (has_previous_high_score) {
-      std::string high_score_time = GetHowLongAgoStringFromEpochSeconds(
-          details_.previous_high_score_stats.epoch_seconds, GetNowEpochSeconds());
-      bool is_new_high = percent_diff > 0;
-      std::string prefix = is_new_high ? "Previous high" : "Current high";
-      ImGui::TextFmt(
-          "{}: {} ({})", prefix, MaybeIntToString(previous_high_score, 2), high_score_time);
+      next_tile();
+      ui::StatTile("HighScore",
+                   is_new_high ? "Previous best" : "Best",
+                   MaybeIntToString(previous_high_score, 2),
+                   high_score_time);
     }
-    if (all_stats.size() > 2) {
+    if (all_stats.size() > 2 && details_.average_stats.score > 0) {
       auto avg_comparison = GetStatsComparison(details_.stats, details_.average_stats);
-      ImGui::AlignTextToFramePadding();
-      ImGui::Text("Average");
-      ImGui::BeginDisabled();
-      ImGui::SameLine();
-      ImGui::Button(std::format("{}###avg_diff_button", avg_comparison.score_diff_percent_string));
-      ImGui::EndDisabled();
+      next_tile();
+      ui::StatTile("Average",
+                   "Vs average",
+                   avg_comparison.score_diff_percent_string,
+                   std::format("Average {}", MaybeIntToString(details_.average_stats.score, 1)));
+    }
+    if (all_stats.size() > 1) {
+      next_tile();
+      ui::StatTile("Runs", "Runs", std::to_string(all_stats.size()));
+    }
+    ImGui::Dummy(ImVec2(0, 4));
+  }
+
+  void ComputeInsights() {
+    std::vector<double> scores;
+    std::vector<i64> times;
+    scores.reserve(details_.all_stats.size());
+    times.reserve(details_.all_stats.size());
+    for (const StatsDbRow& row : details_.all_stats) {
+      scores.push_back(row.score);
+      times.push_back(row.epoch_seconds);
+    }
+    verdict_ = GetScoreVerdict(scores);
+    trend_ = ComputeTrend(scores);
+    consistency_ = ComputeConsistency(scores);
+    session_ = ComputeSession(times, scores);
+    pace_ = {};
+    if (replay_ && !replay_->scores.empty()) {
+      pace_ = ComputePace(replay_->scores, kRecordScoresPerSecond);
+    }
+  }
+
+  static std::string FormatPercent(double fraction) {
+    double percent = std::abs(fraction) * 100;
+    return percent < 10 ? std::format("{:.1f}%", percent) : std::format("{:.0f}%", percent);
+  }
+
+  // An icon, a title and a muted line of detail.
+  void InsightRow(const char* icon,
+                  const ImVec4& icon_color,
+                  const std::string& title,
+                  const std::string& detail,
+                  const std::string& tooltip = "") {
+    ImVec2 pos = ImGui::GetCursorScreenPos();
+    const float icon_width = std::round(ImGui::GetFontSize() * 1.75f);
+    ImGui::GetWindowDrawList()->AddText(pos, ui::ToU32(icon_color), icon);
+    ImGui::SetCursorScreenPos(ImVec2(pos.x + icon_width, pos.y));
+    ImGui::BeginGroup();
+    {
+      auto font = app_.font_manager().UseSemiBold();
+      ImGui::TextUnformatted(title.c_str());
+    }
+    if (!detail.empty()) {
+      auto font = app_.font_manager().UseSize((float)app_.font_manager().small_font_size());
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextMuted);
+      ImGui::PushTextWrapPos(0);
+      ImGui::TextUnformatted(detail.c_str());
+      ImGui::PopTextWrapPos();
+      ImGui::PopStyleColor();
+    }
+    ImGui::EndGroup();
+    if (!tooltip.empty() && ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+      ImGui::SetTooltip("%s", tooltip.c_str());
+    }
+    ImGui::Dummy(ImVec2(0, 12));
+  }
+
+  void DrawPaceBars(const PaceInsight& pace) {
+    const float values[3] = {pace.first, pace.middle, pace.last};
+    const char* labels[3] = {"Start", "Middle", "End"};
+    const float max_value = std::max({pace.first, pace.middle, pace.last, 0.0001f});
+    const float indent = std::round(ImGui::GetFontSize() * 1.75f);
+    const float label_width = std::round(ImGui::GetFontSize() * 4.2f);
+    const float value_width = std::round(ImGui::GetFontSize() * 4.0f);
+    const float bar_height = std::round(ImGui::GetFontSize() * 0.5f);
+    const float row_height = std::round(ImGui::GetFontSize() * 1.35f);
+    const ImVec4 end_color = pace.change >= 0.05f    ? ui::color::kSuccess
+                             : pace.change <= -0.05f ? ui::color::kDanger
+                                                     : ui::color::kAccent;
+    ImDrawList* draw_list = ImGui::GetWindowDrawList();
+    auto font = app_.font_manager().UseSize((float)app_.font_manager().small_font_size());
+    for (int i = 0; i < 3; ++i) {
+      ImVec2 pos = ImGui::GetCursorScreenPos();
+      pos.x += indent;
+      const float bar_space =
+          std::max(40.0f, ImGui::GetContentRegionAvail().x - indent - label_width - value_width);
+      const float text_y = pos.y + std::round((row_height - ImGui::GetFontSize()) * 0.5f);
+      draw_list->AddText(ImVec2(pos.x, text_y), ui::ToU32(ui::color::kTextMuted), labels[i]);
+      ImVec2 bar_min(pos.x + label_width, pos.y + std::round((row_height - bar_height) * 0.5f));
+      ImVec2 bar_max(bar_min.x + bar_space, bar_min.y + bar_height);
+      draw_list->AddRectFilled(bar_min, bar_max, ui::ToU32(ui::color::kWhite, 0.05f), bar_height);
+      float fill = std::clamp(values[i] / max_value, 0.0f, 1.0f) * bar_space;
+      if (fill >= 1) {
+        const ImVec4& color = i == 2 ? end_color : ui::color::kAccent;
+        draw_list->AddRectFilled(bar_min,
+                                 ImVec2(bar_min.x + std::max(fill, bar_height), bar_max.y),
+                                 ui::ToU32(color, i == 2 ? 0.95f : 0.55f),
+                                 bar_height);
+      }
+      std::string value = MaybeIntToString(values[i], 1);
+      draw_list->AddText(ImVec2(bar_max.x + 12, text_y), ui::ToU32(ui::color::kText), value.c_str());
+      ImGui::Dummy(ImVec2(indent + label_width + bar_space + value_width, row_height));
+      if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+        ImGui::SetTooltip(
+            "The score you were on pace for during the %s third of the run.",
+            i == 0 ? "first" : (i == 1 ? "middle" : "last"));
+      }
+    }
+    ImGui::Dummy(ImVec2(0, 12));
+  }
+
+  void DrawInsightsPanel() {
+    ImGui::Indent(20);
+    ImGui::Dummy(ImVec2(0, 6));
+    ui::SectionLabel("Insights");
+    ImGui::Dummy(ImVec2(0, 8));
+
+    bool any = false;
+    if (pace_) {
+      any = true;
+      const float change = pace_->change;
+      if (change >= 0.05f) {
+        InsightRow(icons::kTimeline,
+                   ui::color::kSuccess,
+                   "Strong finish",
+                   std::format("Last third {} above the first.", FormatPercent(change)));
+      } else if (change <= -0.05f) {
+        InsightRow(icons::kTimeline,
+                   ui::color::kDanger,
+                   "Faded late",
+                   std::format("Last third {} below the first.", FormatPercent(change)));
+      } else {
+        InsightRow(icons::kTimeline,
+                   ui::color::kAccentSoft,
+                   "Steady pace",
+                   std::format("Within {} from start to finish.", FormatPercent(change)));
+      }
+      ImGui::SetCursorPosY(ImGui::GetCursorPosY() - 6);
+      DrawPaceBars(*pace_);
     }
 
-    if (all_stats.size() > 1) {
-      ImGui::TextFmt("{} total runs", all_stats.size());
+    if (trend_) {
+      any = true;
+      const double change = trend_->change;
+      std::string detail = std::format("Last {} runs average {}, the {} before {}.",
+                                       trend_->window,
+                                       MaybeIntToString(trend_->recent_average, 1),
+                                       trend_->window,
+                                       MaybeIntToString(trend_->previous_average, 1));
+      if (change >= 0.01) {
+        InsightRow(icons::kTrendingUp,
+                   ui::color::kSuccess,
+                   std::format("Trending up {}", FormatPercent(change)),
+                   detail);
+      } else if (change <= -0.01) {
+        InsightRow(icons::kTrendingDown,
+                   ui::color::kDanger,
+                   std::format("Trending down {}", FormatPercent(change)),
+                   detail);
+      } else {
+        InsightRow(icons::kTrendingFlat, ui::color::kTextMuted, "Holding steady", detail);
+      }
     }
+
+    if (consistency_) {
+      any = true;
+      const double spread = consistency_->spread;
+      std::string label = spread <= 0.03   ? "Very consistent"
+                          : spread <= 0.07 ? "Consistent"
+                                           : "Up and down";
+      InsightRow(icons::kEqualizer,
+                 spread <= 0.07 ? ui::color::kAccentSoft : ui::color::kWarning,
+                 std::format("{}  ±{}", label, FormatPercent(spread)),
+                 std::format("How much your last {} scores vary.", consistency_->window),
+                 "Standard deviation of the scores as a percent of their average.");
+    }
+
+    if (session_.runs >= 2) {
+      any = true;
+      if (session_.current_is_session_best) {
+        InsightRow(icons::kStar,
+                   ui::color::kStar,
+                   "Best of this session",
+                   std::format("Run {} of this sitting.", session_.runs));
+      } else {
+        InsightRow(icons::kSchedule,
+                   ui::color::kTextMuted,
+                   std::format("Run {} this session", session_.runs),
+                   std::format("Session best {}.", MaybeIntToString(session_.best, 1)));
+      }
+    }
+
+    if (!any) {
+      ui::MutedText("Play a few more runs to see your trend and consistency here.");
+    }
+    ImGui::Unindent(20);
   }
 
   void DrawStatsPanel() {
@@ -723,16 +959,31 @@ class StatsScreen : public UiScreen {
       ImGui::TableNextColumn();
       DrawCurrentStatsPanel();
 
-      ImGui::SpacedSeparator();
+      ImGui::Dummy(ImVec2(0, 6));
       DrawStatsTable();
 
-      DrawHistoryPlot(std::format("##ScoreHistory_{}_{}", scenario_name_, run_id_),
-                      details_,
-                      250,
-                      score_target_);
+      if (details_.scores.size() >= 2) {
+        ImGui::Dummy(ImVec2(0, 14));
+        ui::SectionLabel("Score history");
+        ImGui::Dummy(ImVec2(0, 4));
+        DrawHistoryPlot(std::format("##ScoreHistory_{}_{}", scenario_name_, run_id_),
+                        details_,
+                        250,
+                        score_target_,
+                        scores_over_time_
+                            ? 170.0f
+                            : std::clamp(ImGui::GetContentRegionAvail().y - 8, 150.0f, 260.0f));
+      }
 
       if (scores_over_time_) {
-        ImGui::SpacedSeparator();
+        ImGui::Dummy(ImVec2(0, 14));
+        ui::SectionLabel("Pace during this run");
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+          ImGui::SetTooltip(
+              "The score you were on track to finish with at each moment of the run.\nThe red "
+              "line is where you ended up.");
+        }
+        ImGui::Dummy(ImVec2(0, 4));
         DrawScoresOverTimePlot(scenario_name_, run_id_, *scores_over_time_, score_target_);
       }
 
@@ -746,7 +997,9 @@ class StatsScreen : public UiScreen {
       // }
 
       ImGui::TableNextColumn();
+      DrawInsightsPanel();
       if (playlist_run_) {
+        ImGui::Dummy(ImVec2(0, 4));
         PlaylistRunComponent("PlaylistRun", playlist_run_);
       }
 
@@ -783,7 +1036,7 @@ class StatsScreen : public UiScreen {
     ImGui::AlignTextToFramePadding();
     ImGui::Text("Sort by score");
     ImGui::SameLine();
-    if (ImGui::Checkbox("##HistorySortByScore", &sort_by_score_)) {
+    if (aim::ui::Toggle("##HistorySortByScore", &sort_by_score_)) {
       history_rows_ = {};
     }
 
@@ -827,7 +1080,7 @@ class StatsScreen : public UiScreen {
     if (ImGui::BeginTable("HistoryTable", 5, flags, ImVec2(0, remaining_height))) {
       ImGui::TableSetupColumn("Run", ImGuiTableColumnFlags_WidthFixed, char_x_ * 4);
       ImGui::TableSetupColumn("Score", ImGuiTableColumnFlags_WidthFixed, char_x_ * 8);
-      ImGui::TableSetupColumn("CM", ImGuiTableColumnFlags_WidthFixed, char_x_ * 5);
+      ImGui::TableSetupColumn("cm/360", ImGuiTableColumnFlags_WidthFixed, char_x_ * 7);
       ImGui::TableSetupColumn("Time", ImGuiTableColumnFlags_WidthFixed, char_x_ * 12);
       ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, char_x_ * 10);
       ImGui::TableHeadersRow();
@@ -882,6 +1135,20 @@ class StatsScreen : public UiScreen {
   }
 
  private:
+  RunAnalysisHeader GetRunAnalysisHeader() {
+    RunAnalysisHeader header;
+    const StatsInfo& info = details_.stats.info;
+    header.hits = static_cast<int>(std::lround(info.num_hits()));
+    header.shots = static_cast<int>(std::lround(info.num_shots()));
+    if (info.num_shots() > 0) {
+      header.accuracy = info.num_hits() / info.num_shots();
+    }
+    header.cm_per_360 = details_.stats.mm_per_360 / 10.0f;
+    header.fov = replay_ && replay_->room.horizontal_fov() > 0 ? replay_->room.horizontal_fov()
+                                                                : 103;
+    return header;
+  }
+
   std::vector<std::string> GetCompareToList() {
     NameInfo name_info = GetNameInfo(scenario_name_);
     std::vector<NameInfo> candidate_scenarios;
@@ -936,9 +1203,15 @@ class StatsScreen : public UiScreen {
   SelectedScreen selected_screen_ = SelectedScreen::STATS;
   std::shared_ptr<Replay> replay_;
   std::optional<ScoresOverTime> scores_over_time_;
+  std::optional<RunAnalysis> run_analysis_;
+  std::string verdict_;
+  std::optional<PaceInsight> pace_;
+  std::optional<TrendInsight> trend_;
+  std::optional<ConsistencyInsight> consistency_;
+  SessionInsight session_;
   float score_target_ = 0;
   bool delay_display_;
-  std::unique_ptr<TopBar> top_bar_ = CreateTopBar();
+  std::unique_ptr<AppShell> app_shell_ = CreateAppShell();
 };
 
 }  // namespace
