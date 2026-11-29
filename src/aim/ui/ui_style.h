@@ -10,7 +10,7 @@ namespace aim {
 class InterfaceSettings;
 }
 
-// The FpsAimForge design system: color tokens, the ImGui theme and a small set of widgets that
+// The gyar design system: color tokens, the ImGui theme and a small set of widgets that
 // every screen shares so the app reads as one product.
 namespace aim::ui {
 
@@ -20,19 +20,19 @@ namespace color {
 // them at draw time rather than copying them into statics.
 
 // Surfaces, darkest to lightest.
-inline ImVec4 kAppBg = ImVec4(0.059f, 0.067f, 0.075f, 1.0f);        // #0F1113
-inline ImVec4 kChrome = ImVec4(0.071f, 0.078f, 0.090f, 1.0f);       // #121417
+inline ImVec4 kAppBg = ImVec4(0.039f, 0.027f, 0.063f, 1.0f);        // #0A0710
+inline ImVec4 kChrome = ImVec4(0.059f, 0.039f, 0.102f, 1.0f);       // #0F0A1A
 inline ImVec4 kSidebarBg = kChrome;
-inline ImVec4 kSurface = ImVec4(0.090f, 0.102f, 0.114f, 1.0f);      // #171A1D
-inline ImVec4 kSurfaceHigh = ImVec4(0.118f, 0.133f, 0.149f, 1.0f);  // #1E2226
+inline ImVec4 kSurface = ImVec4(0.086f, 0.063f, 0.145f, 1.0f);      // #161025
+inline ImVec4 kSurfaceHigh = ImVec4(0.129f, 0.094f, 0.220f, 1.0f);  // #211838
 
 // Text.
-inline ImVec4 kText = ImVec4(0.902f, 0.910f, 0.918f, 1.0f);       // #E6E8EA
-inline ImVec4 kTextMuted = ImVec4(0.604f, 0.631f, 0.659f, 1.0f);  // #9AA1A8
-inline ImVec4 kTextFaint = ImVec4(0.420f, 0.447f, 0.475f, 1.0f);  // #6B7279
+inline ImVec4 kText = ImVec4(0.949f, 0.941f, 0.969f, 1.0f);       // #F2F0F7
+inline ImVec4 kTextMuted = ImVec4(0.655f, 0.635f, 0.722f, 1.0f);  // #A7A2B8
+inline ImVec4 kTextFaint = ImVec4(0.447f, 0.424f, 0.525f, 1.0f);  // #726C86
 
 // Accent: what you can act on, selection and charts.
-inline ImVec4 kAccent = ImVec4(0.235f, 0.812f, 0.749f, 1.0f);        // #3CCFBF
+inline ImVec4 kAccent = ImVec4(0.776f, 1.0f, 0.0f, 1.0f);            // #C6FF00
 inline ImVec4 kAccentSoft = ImVec4(0.494f, 0.882f, 0.839f, 1.0f);    // lighter accent, for text
 inline ImVec4 kPrimary = kAccent;                                    // accent filled buttons
 inline ImVec4 kPrimaryHover = kAccentSoft;
@@ -40,15 +40,23 @@ inline ImVec4 kPrimaryActive = kAccent;
 inline ImVec4 kOnPrimary = ImVec4(0.024f, 0.125f, 0.114f, 1.0f);     // text on kPrimary
 
 // Personal bests, stars and other highlights.
-inline ImVec4 kHighlight = ImVec4(0.949f, 0.706f, 0.353f, 1.0f);  // #F2B45A
+inline ImVec4 kHighlight = ImVec4(1.0f, 0.180f, 0.576f, 1.0f);    // #FF2E93
 inline ImVec4 kStar = kHighlight;
 
 // Status.
-inline ImVec4 kSuccess = ImVec4(0.290f, 0.851f, 0.580f, 1.0f);  // #4AD994
-inline ImVec4 kWarning = ImVec4(1.0f, 0.690f, 0.250f, 1.0f);    // #FFB040
-inline ImVec4 kDanger = ImVec4(1.0f, 0.420f, 0.420f, 1.0f);     // #FF6B6B
+inline ImVec4 kSuccess = ImVec4(0.239f, 1.0f, 0.690f, 1.0f);    // #3DFFB0
+inline ImVec4 kWarning = ImVec4(1.0f, 0.902f, 0.0f, 1.0f);      // #FFE600
+inline ImVec4 kDanger = ImVec4(1.0f, 0.290f, 0.380f, 1.0f);     // #FF4A61
 
 inline constexpr ImVec4 kWhite = ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+
+// The gyar logo's colours, for brand touches that do not follow the user's accent.
+inline constexpr ImVec4 kBrandPink = ImVec4(1.0f, 0.180f, 0.576f, 1.0f);    // #FF2E93
+inline constexpr ImVec4 kBrandPurple = ImVec4(0.420f, 0.169f, 1.0f, 1.0f);  // #6B2BFF
+inline constexpr ImVec4 kBrandCyan = ImVec4(0.0f, 0.941f, 1.0f, 1.0f);      // #00F0FF
+inline constexpr ImVec4 kBrandLime = ImVec4(0.776f, 1.0f, 0.0f, 1.0f);      // #C6FF00
+inline constexpr ImVec4 kBrandYellow = ImVec4(1.0f, 0.902f, 0.0f, 1.0f);    // #FFE600
+inline constexpr ImVec4 kBrandInk = ImVec4(0.039f, 0.027f, 0.063f, 1.0f);   // #0A0710
 
 }  // namespace color
 
@@ -59,7 +67,7 @@ float PageGutter();
 ImU32 ToU32(const ImVec4& color, float alpha = 1.0f);
 ImVec4 WithAlpha(const ImVec4& color, float alpha);
 
-// Installs the FpsAimForge ImGui theme with the default look.
+// Installs the gyar ImGui theme with the default look.
 void ApplyStyle();
 
 // Sets the colour tokens and the ImGui style from the user's interface settings. Cheap to call
@@ -92,6 +100,8 @@ const std::vector<std::pair<const char*, const char*>>& AccentPresets();
 
 // Filled accent button for the one primary action on a surface.
 bool PrimaryButton(const std::string& label, const ImVec2& size = ImVec2(0, 0));
+// A horizontal strip in the logo's colours (pink, purple, cyan, lime).
+void BrandStrip(ImDrawList* dl, const ImVec2& min, const ImVec2& max, float alpha = 1.0f);
 // Transparent button that only shows a background on hover.
 bool GhostButton(const std::string& label, const ImVec2& size = ImVec2(0, 0));
 // Square icon button with a hover background. Uses the current font.

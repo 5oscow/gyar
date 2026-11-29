@@ -88,9 +88,9 @@ TonePalette GetTonePalette(InterfaceTone tone) {
       return {0x13110F, 0x171412, 0x1D1916, 0x26211C};
     case INTERFACE_TONE_FOREST:
       return {0x0C110E, 0x0F1511, 0x141C17, 0x1B251F};
-    case INTERFACE_TONE_CHARCOAL:
+    case INTERFACE_TONE_CHARCOAL:  // Shown as "Ink": the logo's near-black purple.
     default:
-      return {0x0F1113, 0x121417, 0x171A1D, 0x1E2226};
+      return {0x0A0710, 0x0F0A1A, 0x161025, 0x211838};
   }
 }
 
@@ -113,6 +113,11 @@ ImVec4 Lighten(const ImVec4& c, float amount) {
 
 const std::vector<std::pair<const char*, const char*>>& AccentPresets() {
   static const std::vector<std::pair<const char*, const char*>> presets = {
+      {"Lime", "#C6FF00"},
+      {"Hot pink", "#FF2E93"},
+      {"Cyan", "#00F0FF"},
+      {"Purple", "#8A5CFF"},
+      {"Yellow", "#FFE600"},
       {"Teal", "#3CCFBF"},
       {"Sky", "#4BA3FF"},
       {"Indigo", "#7C8CFF"},
@@ -120,7 +125,6 @@ const std::vector<std::pair<const char*, const char*>>& AccentPresets() {
       {"Rose", "#FF6F9C"},
       {"Coral", "#FF7A5C"},
       {"Amber", "#F5B545"},
-      {"Lime", "#A6E35A"},
       {"Mint", "#5CE0A0"},
       {"Ice", "#9FD8F0"},
       {"Silver", "#C4CAD2"},
@@ -291,7 +295,7 @@ void ApplyInterfaceSettings(const InterfaceSettings& settings) {
   kSurface = Hex(tone.surface);
   kSurfaceHigh = Hex(tone.surface_high);
 
-  ImVec4 accent = Hex(0x3CCFBF);
+  ImVec4 accent = Hex(0xC6FF00);
   if (settings.has_accent_color()) {
     glm::vec3 c = ToVec3(settings.accent_color());
     accent = ImVec4(c.x, c.y, c.z, 1.0f);
@@ -303,7 +307,7 @@ void ApplyInterfaceSettings(const InterfaceSettings& settings) {
   kPrimaryActive = Mix(accent, ImVec4(0, 0, 0, 1), 0.14f);
   kOnPrimary = Luminance(accent) > 0.42f ? Mix(accent, ImVec4(0, 0, 0, 1), 0.86f) : kWhite;
 
-  ImVec4 highlight = Hex(0xF2B45A);
+  ImVec4 highlight = Hex(0xFF2E93);
   if (settings.has_highlight_color()) {
     glm::vec3 c = ToVec3(settings.highlight_color());
     highlight = ImVec4(c.x, c.y, c.z, 1.0f);
@@ -470,7 +474,30 @@ void ApplyStyleInternal() {
 
 }  // namespace
 
+void BrandStrip(ImDrawList* dl, const ImVec2& min, const ImVec2& max, float alpha) {
+  const ImVec4 stops[] = {kBrandPink, kBrandPurple, kBrandCyan, kBrandLime};
+  float w = (max.x - min.x) / 3.0f;
+  for (int i = 0; i < 3; ++i) {
+    ImU32 a = ToU32(stops[i], alpha);
+    ImU32 b = ToU32(stops[i + 1], alpha);
+    dl->AddRectFilledMultiColor(ImVec2(std::round(min.x + w * i), min.y),
+                                ImVec2(std::round(min.x + w * (i + 1)), max.y), a, b, b, a);
+  }
+}
+
 bool PrimaryButton(const std::string& label, const ImVec2& size) {
+  // A hard offset edge in the highlight colour, like a sticker's shadow.
+  {
+    const ImGuiStyle& style = ImGui::GetStyle();
+    ImVec2 label_size = ImGui::CalcTextSize(label.c_str(), nullptr, true);
+    ImVec2 item = ImGui::CalcItemSize(size, label_size.x + style.FramePadding.x * 2,
+                                      label_size.y + style.FramePadding.y * 2);
+    ImVec2 pos = ImGui::GetCursorScreenPos();
+    float edge = std::max(2.0f, std::round(ImGui::GetFontSize() * 0.16f));
+    ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(pos.x + edge, pos.y + edge),
+                                              ImVec2(pos.x + item.x + edge, pos.y + item.y + edge),
+                                              ToU32(kHighlight, style.Alpha), style.FrameRounding);
+  }
   ImGui::PushStyleColor(ImGuiCol_Button, kPrimary);
   ImGui::PushStyleColor(ImGuiCol_ButtonHovered, kPrimaryHover);
   ImGui::PushStyleColor(ImGuiCol_ButtonActive, kPrimaryActive);
@@ -920,7 +947,7 @@ void MutedText(const std::string& text) {
 
 bool BeginCard(const char* id, const ImVec2& size) {
   ImGui::PushStyleColor(ImGuiCol_ChildBg, kSurface);
-  ImGui::PushStyleColor(ImGuiCol_Border, WithAlpha(kWhite, 0.06f));
+  ImGui::PushStyleColor(ImGuiCol_Border, WithAlpha(Mix(kWhite, kBrandPurple, 0.6f), 0.16f));
   ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(18, 16));
   bool open = ImGui::BeginChild(id,
                                 size,
@@ -1106,13 +1133,14 @@ bool TopNavTab(const char* icon, const std::string& label, bool selected, float 
     dl->AddRectFilled(pill_min, pill_max, ToU32(kWhite, 0.05f * h), FrameRounding());
   }
   if (t > 0.01f) {
-    dl->AddRectFilled(pill_min, pill_max, ToU32(kAccent, 0.10f * t), FrameRounding());
+    dl->AddRectFilled(pill_min, pill_max, ToU32(kBrandPurple, 0.30f * t), FrameRounding());
+    dl->AddRect(pill_min, pill_max, ToU32(kBrandPurple, 0.55f * t), FrameRounding());
     float line_w = (width - pad * 1.2f) * t;
     float cx = pos.x + width * 0.5f;
-    dl->AddRectFilled(ImVec2(std::round(cx - line_w * 0.5f), pos.y + height - 2),
+    dl->AddRectFilled(ImVec2(std::round(cx - line_w * 0.5f), pos.y + height - 3),
                       ImVec2(std::round(cx + line_w * 0.5f), pos.y + height),
                       ToU32(kAccent),
-                      1.0f);
+                      1.5f);
   }
   ImVec4 text = Mix(Mix(kTextMuted, kText, h), kText, t);
   float x = pos.x + pad;
@@ -1345,6 +1373,19 @@ void BigStat(const std::string& caption,
 void DrawBackdrop(ImDrawList* dl, const ImVec2& min, const ImVec2& max) {
   dl->AddRectFilled(min, max, ToU32(kAppBg));
   InterfacePattern pattern = CurrentInterface().pattern();
+  if (pattern != INTERFACE_PATTERN_NONE) {
+    // The logo's acid wash, kept faint: pink from the top left, purple across the top, a little
+    // of the accent from the bottom right.
+    float w = max.x - min.x;
+    float h = max.y - min.y;
+    dl->AddRectFilledMultiColor(min, ImVec2(max.x, min.y + h * 0.55f),
+                                ToU32(kBrandPink, 0.11f), ToU32(kBrandCyan, 0.07f),
+                                ToU32(kBrandCyan, 0.0f), ToU32(kBrandPink, 0.0f));
+    dl->AddRectFilledMultiColor(ImVec2(min.x, min.y + h * 0.5f), max,
+                                ToU32(kBrandPurple, 0.0f), ToU32(kAccent, 0.0f),
+                                ToU32(kAccent, 0.07f), ToU32(kBrandPurple, 0.06f));
+    (void)w;
+  }
   if (pattern == INTERFACE_PATTERN_GLOW) {
     // A soft wash of the accent from the top, fading out by a third of the way down.
     float h = (max.y - min.y) * 0.45f;
@@ -1360,13 +1401,17 @@ void DrawBackdrop(ImDrawList* dl, const ImVec2& min, const ImVec2& max) {
   auto snap_y = [&](float v) { return std::round(v * fb.y) / fb.y; };
   if (pattern == INTERFACE_PATTERN_DOTS || pattern == INTERFACE_PATTERN_GLOW) {
     float spacing = std::round(ImGui::GetFontSize() * 1.6f);
-    float dot = 1.0f / std::max(0.5f, fb.x) * std::max(1.0f, std::round(fb.x * 1.2f));
-    ImU32 color = ToU32(kWhite, 0.045f);
+    // Halftone: dots grow toward the bottom right, like the logo's.
+    float px = 1.0f / std::max(0.5f, fb.x);
+    ImU32 color = ToU32(kWhite, 0.05f);
+    float span = (max.x - min.x) + (max.y - min.y);
     for (float y = min.y + spacing * 0.5f; y < max.y; y += spacing) {
       for (float x = min.x + spacing * 0.5f; x < max.x; x += spacing) {
-        float sx = snap_x(x);
-        float sy = snap_y(y);
-        dl->AddRectFilled(ImVec2(sx, sy), ImVec2(sx + dot, sy + dot), color);
+        float t = ((x - min.x) + (y - min.y)) / span;
+        float dot = px * std::max(1.0f, std::round(fb.x * (1.0f + 2.6f * t * t)));
+        float sx = snap_x(x - dot * 0.5f);
+        float sy = snap_y(y - dot * 0.5f);
+        dl->AddRectFilled(ImVec2(sx, sy), ImVec2(sx + dot, sy + dot), color, dot * 0.5f);
       }
     }
   } else if (pattern == INTERFACE_PATTERN_GRID) {
@@ -1411,6 +1456,9 @@ bool PlayButton(const char* id, const std::string& label, const ImVec2& size_in)
                 2.0f);
   }
   ImVec4 fill = held ? kPrimaryActive : Mix(kPrimary, kPrimaryHover, h);
+  float edge = held ? 1.0f : std::round(ImGui::GetFontSize() * (0.2f + 0.08f * h));
+  dl->AddRectFilled(ImVec2(pos.x + edge, pos.y + edge), ImVec2(max.x + edge, max.y + edge),
+                    ToU32(kHighlight), rounding);
   dl->AddRectFilled(pos, max, ToU32(fill), rounding);
   // Faint top sheen.
   dl->AddRectFilledMultiColor(ImVec2(pos.x + rounding * 0.5f, pos.y + 1),

@@ -130,7 +130,7 @@ enum InterfaceDensity {
 }
 
 message InterfaceSettings {
-  // Buttons, selection and charts. Unset is the default teal.
+  // Buttons, selection and charts. Unset is the default lime.
   StoredColor accent_color = 1;
   InterfaceTone tone = 2;
   InterfacePattern pattern = 3;
@@ -141,7 +141,7 @@ message InterfaceSettings {
   InterfaceDensity density = 6;
   // Turns off hover animations and the moving backdrop.
   bool reduce_motion = 7;
-  // Personal bests and stars. Unset is the default amber.
+  // Personal bests and stars. Unset is the default hot pink.
   StoredColor highlight_color = 8;
   // Live previews of scenarios in lists and cards.
   bool disable_previews = 9;

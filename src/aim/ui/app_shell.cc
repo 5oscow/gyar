@@ -283,9 +283,8 @@ class AppShellImpl : public AppShell {
     ImVec2 origin = ImGui::GetCursorScreenPos();
     ImDrawList* dl = ImGui::GetWindowDrawList();
     dl->AddRectFilled(origin, ImVec2(origin.x + width, origin.y + height), ui::ToU32(kChrome, 0.92f));
-    dl->AddRectFilled(ImVec2(origin.x, origin.y + height - 1),
-                      ImVec2(origin.x + width, origin.y + height),
-                      ui::ToU32(kWhite, 0.06f));
+    ui::BrandStrip(dl, ImVec2(origin.x, origin.y + height - 2),
+                   ImVec2(origin.x + width, origin.y + height), 0.9f);
 
     float font = ImGui::GetFontSize();
     float pad = std::round(font * 1.2f);
@@ -307,7 +306,7 @@ class AppShellImpl : public AppShell {
     float brand_width = 0;
     {
       auto f = app_.font_manager().UseSemiBold(std::round(font * 1.05f));
-      const char* brand = "FpsAimForge";
+      const char* brand = "gyar";
       brand_width = ImGui::CalcTextSize(brand).x;
       dl->AddText(ImVec2(x, std::round(origin.y + (height - ImGui::GetFontSize()) * 0.5f)),
                   ui::ToU32(kText),
@@ -476,7 +475,7 @@ class AppShellImpl : public AppShell {
       if (MenuRow(icons::kRefresh, "Restart")) {
         app_.RequestRestart();
       }
-      if (MenuRow(icons::kLogout, "Exit FpsAimForge")) {
+      if (MenuRow(icons::kLogout, "Exit gyar")) {
         app_.RequestExit();
       }
       ImGui::EndPopup();
@@ -783,8 +782,8 @@ class AppShellImpl : public AppShell {
         {icons::kHourglassEmpty,
          "Play time",
          [this]() { app_.PushNextScreen(CreatePlayTimeScreen()); }},
-        {icons::kRefresh, "Restart FpsAimForge", [this]() { app_.RequestRestart(); }},
-        {icons::kLogout, "Exit FpsAimForge", [this]() { app_.RequestExit(); }},
+        {icons::kRefresh, "Restart gyar", [this]() { app_.RequestRestart(); }},
+        {icons::kLogout, "Exit gyar", [this]() { app_.RequestExit(); }},
     };
     for (Action& action : actions) {
       PaletteItem item;

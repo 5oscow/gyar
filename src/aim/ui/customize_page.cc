@@ -52,7 +52,7 @@ const std::vector<const char*>& VividColors() {
 
 const std::vector<const char*>& HighlightColors() {
   static const std::vector<const char*> colors = {
-      "#F2B45A", "#FFD25A", "#FF9F45", "#FF7A7A", "#FF7AD9", "#B9A1FF", "#7AD7FF", "#8CEB7A",
+      "#FF2E93", "#F2B45A", "#FFE600", "#FF9F45", "#FF7A7A", "#FF7AD9", "#B9A1FF", "#7AD7FF", "#8CEB7A",
   };
   return colors;
 }
@@ -585,7 +585,7 @@ class CustomizePageImpl : public CustomizePage {
     const InterfaceSettings& ui_settings = s.appearance();
     std::string accent_name = "Custom";
     if (!ui_settings.has_accent_color()) {
-      accent_name = "Teal";
+      accent_name = "Lime";
     } else {
       for (const auto& [name, hex] : ui::AccentPresets()) {
         if (SameColor(HexToVec4(hex), StoredToVec4(ui_settings.accent_color()))) {
@@ -593,7 +593,7 @@ class CustomizePageImpl : public CustomizePage {
         }
       }
     }
-    static const char* kTones[] = {"Charcoal", "Midnight", "Graphite", "OLED", "Warm", "Forest"};
+    static const char* kTones[] = {"Ink", "Midnight", "Graphite", "OLED", "Warm", "Forest"};
     int tone = std::clamp((int)ui_settings.tone(), 0, 5);
     static const char* kPositions[] = {"Top", "Top left", "Top right", "Bottom"};
     int position = std::clamp((int)s.hud().position(), 0, 3);
@@ -938,7 +938,7 @@ class CustomizePageImpl : public CustomizePage {
     ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x);
     ui::MutedText(
         "Paste a crosshair code from Valorant (0;P;...), CS2 (CS... or CSGO-...) or another "
-        "FpsAimForge player (FAF1-...).");
+        "gyar player (GYAR1-...).");
     ImGui::PopTextWrapPos();
     float button_w = font * 7;
     float field_w = ImGui::GetContentRegionAvail().x - button_w * 2 - ImGui::GetStyle().ItemSpacing.x * 2;
@@ -1437,12 +1437,12 @@ class CustomizePageImpl : public CustomizePage {
       }
       std::vector<const char*> presets;
       for (const auto& [name, hex] : ui::AccentPresets()) {
-        if (std::string(name) != "Teal") {
+        if (std::string(name) != "Lime") {
           presets.push_back(hex);
         }
       }
-      SwatchChange change = ColorSwatches("Accent", accent, presets, "Teal (default)",
-                                          HexToVec4("#3CCFBF"));
+      SwatchChange change = ColorSwatches("Accent", accent, presets, "Lime (default)",
+                                          HexToVec4("#C6FF00"));
       if (change.changed) {
         if (change.reset) {
           s.clear_accent_color();
@@ -1457,7 +1457,7 @@ class CustomizePageImpl : public CustomizePage {
         highlight = StoredToVec4(s.highlight_color());
       }
       std::vector<const char*> hl(HighlightColors().begin() + 1, HighlightColors().end());
-      change = ColorSwatches("Highlight", highlight, hl, "Amber (default)", HexToVec4("#F2B45A"));
+      change = ColorSwatches("Highlight", highlight, hl, "Hot pink (default)", HexToVec4("#FF2E93"));
       if (change.changed) {
         if (change.reset) {
           s.clear_highlight_color();
@@ -1471,7 +1471,7 @@ class CustomizePageImpl : public CustomizePage {
 
     GroupHeader("Background");
     {
-      static const char* kToneNames[] = {"Charcoal", "Midnight", "Graphite", "OLED", "Warm", "Forest"};
+      static const char* kToneNames[] = {"Ink", "Midnight", "Graphite", "OLED", "Warm", "Forest"};
       static const unsigned int kTonePalettes[][4] = {
           {0x0F1113, 0x121417, 0x171A1D, 0x1E2226}, {0x0B0E16, 0x0E121B, 0x131826, 0x1A2032},
           {0x141414, 0x181818, 0x1D1D1D, 0x262626}, {0x000000, 0x060606, 0x0D0E0F, 0x16181A},
