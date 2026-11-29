@@ -1,7 +1,14 @@
 #include "application.h"
 
+#include <algorithm>
+#include <cmath>
+#include <format>
 #include <filesystem>
+#include <set>
+#include <fstream>
 #include <functional>
+#include <list>
+#include <typeinfo>
 #include <memory>
 
 #include "SDL3/SDL.h"  // IWYU pragma: keep
@@ -21,9 +28,12 @@
 #include "aim/common/backup.h"
 #include "aim/common/files.h"
 #include "aim/common/http.h"
+#include "aim/common/imgui_ext.h"
 #include "aim/common/log.h"
 #include "aim/common/times.h"
+#include "aim/common/ui_scale.h"
 #include "aim/core/bundle_manager.h"
+#include "aim/kovaaks/kovaaks_importer.h"
 #include "aim/core/bundle_pack_update_manager.h"
 #include "aim/core/displays.h"
 #include "aim/core/guide_manager.h"
@@ -42,6 +52,21 @@
 #include "aim/graphics/image.h"
 #include "aim/graphics/renderer.h"
 #include "aim/proto/settings.pb.h"
+#include "aim/scenario/scenario.h"
+#include "aim/scenario/scenario_details.h"
+#include "aim/ui/app_shell.h"
+#include "aim/ui/crosshair_editor_screen.h"
+#include "aim/ui/customize_page.h"
+#include "aim/ui/editor/scenario_editor_screen.h"
+#include "aim/ui/settings_screen.h"
+#include "aim/ui/test_hooks.h"
+#include "aim/ui/stats/benchmarks_screen.h"
+#include "aim/ui/stats/insights_screen.h"
+#include "aim/ui/stats/stats_screen.h"
+#include "aim/ui/theme_editor_screen.h"
+#include "aim/ui/ui_style.h"
+#include "absl/flags/flag.h"
+#include "absl/strings/str_split.h"
 #include "glm/common.hpp"  // IWYU pragma: keep
 #include "imgui.h"
 #include "imgui/backends/imgui_impl_sdl3.h"
@@ -50,150 +75,70 @@
 #include "spdlog/sinks/rotating_file_sink.h"
 #include "spdlog/spdlog.h"
 
+ABSL_FLAG(std::string,
+          af_capture_dir,
+          "",
+          "Headless screenshots: run with a hidden window, save a PNG of each capture step here "
+          "and exit.");
+ABSL_FLAG(std::string,
+          af_capture_steps,
+          "home,scenarios,playlists,guides,create,customize,bundles,benchmarks,insights,results,"
+          "palette,settings,crosshair,theme,editor",
+          "Comma separated pages to capture.");
+ABSL_FLAG(int, af_capture_width, 1280, "Window width for captures.");
+ABSL_FLAG(int, af_capture_height, 720, "Window height for captures.");
+ABSL_FLAG(int, af_capture_frames, 100, "Frames to run each capture step before saving it.");
+ABSL_FLAG(std::string,
+          af_capture_script,
+          "",
+          "With --af_capture_dir: a file of UI actions to play (goto, click, rclick, dclick, move, "
+          "drag, scroll, key, type, wait, shot, dump, log, scenario, sounds, sweep, autoplay), one "
+          "per line, for headless end to end tests. Coordinates are in window points.");
+
 namespace aim {
 namespace {
 
 #ifdef __APPLE__
-void SetMetalLayerOpaque(SDL_Window* window, bool opaque) {
+// Returns the CAMetalLayer of the window's Metal view, or nil.
+id GetMetalLayer(SDL_Window* window) {
   SDL_PropertiesID props = SDL_GetWindowProperties(window);
   id nswindow = static_cast<id>(
       SDL_GetPointerProperty(props, SDL_PROP_WINDOW_COCOA_WINDOW_POINTER, nullptr));
   NSInteger tag = static_cast<NSInteger>(
       SDL_GetNumberProperty(props, SDL_PROP_WINDOW_COCOA_METAL_VIEW_TAG_NUMBER, 0));
   if (nswindow == nullptr || tag == 0) {
-    return;
+    return nullptr;
   }
 
   auto content_view_msg = reinterpret_cast<id (*)(id, SEL)>(objc_msgSend);
   id content_view = content_view_msg(nswindow, sel_registerName("contentView"));
   if (content_view == nullptr) {
-    return;
+    return nullptr;
   }
 
   auto view_with_tag_msg = reinterpret_cast<id (*)(id, SEL, NSInteger)>(objc_msgSend);
   id view = view_with_tag_msg(content_view, sel_registerName("viewWithTag:"), tag);
   if (view == nullptr) {
+    return nullptr;
+  }
+  return content_view_msg(view, sel_registerName("layer"));
+}
+
+// Sets an opaque flag through `setOpaque:` only if `isOpaque` differs. Writing a window or layer
+// property, even to the value it already has, can make AppKit/Core Animation commit a
+// transaction to WindowServer, which can cost a frame.
+void SetOpaqueIfChanged(id object, bool opaque) {
+  if (object == nullptr) {
     return;
   }
-
-  id layer = content_view_msg(view, sel_registerName("layer"));
-  if (layer == nullptr) {
+  auto is_opaque_msg = reinterpret_cast<BOOL (*)(id, SEL)>(objc_msgSend);
+  if ((bool)is_opaque_msg(object, sel_registerName("isOpaque")) == opaque) {
     return;
   }
-
   auto set_opaque_msg = reinterpret_cast<void (*)(id, SEL, BOOL)>(objc_msgSend);
-  set_opaque_msg(layer, sel_registerName("setOpaque:"), opaque ? YES : NO);
+  set_opaque_msg(object, sel_registerName("setOpaque:"), opaque ? YES : NO);
 }
 #endif
-
-ImVec4 WithAlpha(ImVec4 color, float alpha) {
-  return ImVec4(color.x, color.y, color.z, alpha);
-}
-
-// Modern, minimal dark UI. Neutral near-black surfaces, white-alpha overlays
-// for hierarchy, and the logo blue as the single accent color.
-void SetupModernStyle() {
-  ImGuiStyle& style = ImGui::GetStyle();
-  ImGui::StyleColorsDark();
-
-  style.Alpha = 1.0f;
-  style.DisabledAlpha = 0.45f;
-  style.WindowPadding = ImVec2(14, 12);
-  style.WindowRounding = 10.0f;
-  style.WindowBorderSize = 1.0f;
-  style.ChildRounding = 6.0f;
-  style.ChildBorderSize = 1.0f;
-  style.PopupRounding = 8.0f;
-  style.PopupBorderSize = 1.0f;
-  style.FramePadding = ImVec2(10, 6);
-  style.FrameRounding = 6.0f;
-  style.FrameBorderSize = 0.0f;
-  style.ItemSpacing = ImVec2(10, 7);
-  style.ItemInnerSpacing = ImVec2(8, 6);
-  style.CellPadding = ImVec2(8, 4);
-  style.IndentSpacing = 18.0f;
-  style.ScrollbarSize = 13.0f;
-  style.ScrollbarRounding = 8.0f;
-  style.ScrollbarPadding = 3.0f;
-  style.GrabMinSize = 11.0f;
-  style.GrabRounding = 6.0f;
-  style.ImageRounding = 4.0f;
-  style.TabRounding = 6.0f;
-  style.TabBorderSize = 0.0f;
-  style.TabBarOverlineSize = 2.0f;
-  style.TreeLinesSize = 1.0f;
-  style.TreeLinesRounding = 4.0f;
-  style.MenuItemRounding = 5.0f;
-  style.SelectableRounding = 5.0f;
-  style.SeparatorSize = 1.0f;
-  style.AntiAliasedLines = true;
-  style.AntiAliasedFill = true;
-
-  const ImVec4 accent = ImVec4(0.36f, 0.65f, 0.92f, 1.00f);
-  const ImVec4 accent_bright = ImVec4(0.52f, 0.76f, 0.98f, 1.00f);
-
-  ImVec4* colors = style.Colors;
-  colors[ImGuiCol_Text] = ImVec4(0.92f, 0.93f, 0.96f, 1.00f);
-  colors[ImGuiCol_TextDisabled] = ImVec4(0.45f, 0.47f, 0.52f, 1.00f);
-  colors[ImGuiCol_WindowBg] = ImVec4(0.066f, 0.073f, 0.090f, 1.00f);
-  colors[ImGuiCol_ChildBg] = ImVec4(0.00f, 0.00f, 0.00f, 0.00f);
-  colors[ImGuiCol_PopupBg] = ImVec4(0.095f, 0.105f, 0.130f, 0.99f);
-  colors[ImGuiCol_Border] = ImVec4(1.00f, 1.00f, 1.00f, 0.08f);
-  colors[ImGuiCol_BorderShadow] = ImVec4(0.00f, 0.00f, 0.00f, 0.00f);
-  colors[ImGuiCol_FrameBg] = ImVec4(1.00f, 1.00f, 1.00f, 0.055f);
-  colors[ImGuiCol_FrameBgHovered] = ImVec4(1.00f, 1.00f, 1.00f, 0.10f);
-  colors[ImGuiCol_FrameBgActive] = ImVec4(1.00f, 1.00f, 1.00f, 0.15f);
-  colors[ImGuiCol_TitleBg] = ImVec4(0.050f, 0.055f, 0.070f, 1.00f);
-  colors[ImGuiCol_TitleBgActive] = ImVec4(0.070f, 0.080f, 0.100f, 1.00f);
-  colors[ImGuiCol_TitleBgCollapsed] = ImVec4(0.050f, 0.055f, 0.070f, 1.00f);
-  colors[ImGuiCol_MenuBarBg] = ImVec4(0.080f, 0.085f, 0.105f, 1.00f);
-  colors[ImGuiCol_ScrollbarBg] = ImVec4(0.00f, 0.00f, 0.00f, 0.00f);
-  colors[ImGuiCol_ScrollbarGrab] = ImVec4(1.00f, 1.00f, 1.00f, 0.15f);
-  colors[ImGuiCol_ScrollbarGrabHovered] = ImVec4(1.00f, 1.00f, 1.00f, 0.25f);
-  colors[ImGuiCol_ScrollbarGrabActive] = ImVec4(1.00f, 1.00f, 1.00f, 0.35f);
-  colors[ImGuiCol_CheckMark] = accent;
-  colors[ImGuiCol_CheckboxSelectedBg] = WithAlpha(accent, 0.25f);
-  colors[ImGuiCol_SliderGrab] = WithAlpha(accent, 0.80f);
-  colors[ImGuiCol_SliderGrabActive] = accent;
-  colors[ImGuiCol_Button] = ImVec4(1.00f, 1.00f, 1.00f, 0.09f);
-  colors[ImGuiCol_ButtonHovered] = ImVec4(1.00f, 1.00f, 1.00f, 0.16f);
-  colors[ImGuiCol_ButtonActive] = ImVec4(1.00f, 1.00f, 1.00f, 0.22f);
-  colors[ImGuiCol_Header] = WithAlpha(accent, 0.28f);
-  colors[ImGuiCol_HeaderHovered] = ImVec4(1.00f, 1.00f, 1.00f, 0.10f);
-  colors[ImGuiCol_HeaderActive] = WithAlpha(accent, 0.40f);
-  colors[ImGuiCol_Separator] = ImVec4(1.00f, 1.00f, 1.00f, 0.10f);
-  colors[ImGuiCol_SeparatorHovered] = WithAlpha(accent, 0.60f);
-  colors[ImGuiCol_SeparatorActive] = accent;
-  colors[ImGuiCol_ResizeGrip] = ImVec4(1.00f, 1.00f, 1.00f, 0.10f);
-  colors[ImGuiCol_ResizeGripHovered] = ImVec4(1.00f, 1.00f, 1.00f, 0.20f);
-  colors[ImGuiCol_ResizeGripActive] = ImVec4(1.00f, 1.00f, 1.00f, 0.30f);
-  colors[ImGuiCol_InputTextCursor] = accent;
-  colors[ImGuiCol_Tab] = ImVec4(1.00f, 1.00f, 1.00f, 0.05f);
-  colors[ImGuiCol_TabHovered] = WithAlpha(accent, 0.50f);
-  colors[ImGuiCol_TabSelected] = WithAlpha(accent, 0.30f);
-  colors[ImGuiCol_TabSelectedOverline] = accent;
-  colors[ImGuiCol_TabDimmed] = ImVec4(1.00f, 1.00f, 1.00f, 0.03f);
-  colors[ImGuiCol_TabDimmedSelected] = WithAlpha(accent, 0.20f);
-  colors[ImGuiCol_TabDimmedSelectedOverline] = WithAlpha(accent, 0.60f);
-  colors[ImGuiCol_PlotLines] = accent;
-  colors[ImGuiCol_PlotLinesHovered] = accent_bright;
-  colors[ImGuiCol_PlotHistogram] = accent;
-  colors[ImGuiCol_PlotHistogramHovered] = accent_bright;
-  colors[ImGuiCol_TableHeaderBg] = ImVec4(1.00f, 1.00f, 1.00f, 0.05f);
-  colors[ImGuiCol_TableBorderStrong] = ImVec4(1.00f, 1.00f, 1.00f, 0.12f);
-  colors[ImGuiCol_TableBorderLight] = ImVec4(1.00f, 1.00f, 1.00f, 0.06f);
-  colors[ImGuiCol_TableRowBg] = ImVec4(0.00f, 0.00f, 0.00f, 0.00f);
-  colors[ImGuiCol_TableRowBgAlt] = ImVec4(1.00f, 1.00f, 1.00f, 0.025f);
-  colors[ImGuiCol_TextLink] = accent;
-  colors[ImGuiCol_TextSelectedBg] = WithAlpha(accent, 0.35f);
-  colors[ImGuiCol_TreeLines] = ImVec4(1.00f, 1.00f, 1.00f, 0.20f);
-  colors[ImGuiCol_DragDropTarget] = accent;
-  colors[ImGuiCol_DragDropTargetBg] = WithAlpha(accent, 0.20f);
-  colors[ImGuiCol_NavCursor] = accent;
-  colors[ImGuiCol_NavWindowingHighlight] = WithAlpha(accent, 0.70f);
-  colors[ImGuiCol_NavWindowingDimBg] = ImVec4(0.00f, 0.00f, 0.00f, 0.40f);
-  colors[ImGuiCol_ModalWindowDimBg] = ImVec4(0.00f, 0.00f, 0.00f, 0.55f);
-}
 
 void InitializeImGui(const std::string& imgui_ini_filename,
                      SDL_Window* sdl_window,
@@ -206,11 +151,13 @@ void InitializeImGui(const std::string& imgui_ini_filename,
   (void)io;
   io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;  // Enable Keyboard Controls
   io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;   // Enable Gamepad Controls
+  // Keys like Esc and Space drive the app, so don't let them pop up ImGui's focus frame.
+  io.ConfigNavCursorVisibleAuto = false;
 
   io.IniFilename = imgui_ini_filename.c_str();
   // io.IniFilename = nullptr;
 
-  SetupModernStyle();
+  ui::ApplyStyle();
 
   // Setup Platform/Renderer backends
   ImGui_ImplSDL3_InitForSDLGPU(sdl_window);
@@ -258,6 +205,58 @@ void CopyInitialDirIfNotExists(const std::string& dir_name,
   }
 }
 
+// Gives existing users presets added in later versions: copies each built-in file that hasn't
+// been offered to this user before, then remembers it (in a hidden list in the folder) so a preset
+// the user deleted doesn't come back. Files from before the list existed count as offered.
+void InstallNewPresets(const std::string& dir_name,
+                       const std::string& dest_dir,
+                       const std::vector<std::string>& legacy_files,
+                       bool fresh_install,
+                       FileSystem* fs) {
+  auto user_path = fs->GetUserDataPath(dest_dir);
+  auto base_path = fs->GetBasePath("resources/" + dir_name);
+  std::error_code ec;
+  if (!std::filesystem::exists(user_path, ec) || !std::filesystem::exists(base_path, ec)) {
+    return;
+  }
+  auto list_path = user_path / ".offered_presets";
+  std::set<std::string> offered;
+  bool had_list = std::filesystem::exists(list_path, ec);
+  if (had_list) {
+    std::ifstream in(list_path);
+    std::string line;
+    while (std::getline(in, line)) {
+      if (!line.empty()) {
+        offered.insert(line);
+      }
+    }
+  } else if (!fresh_install) {
+    offered.insert(legacy_files.begin(), legacy_files.end());
+  }
+  bool changed = !had_list;
+  for (const auto& entry : std::filesystem::directory_iterator(base_path, ec)) {
+    if (!entry.is_regular_file()) {
+      continue;
+    }
+    std::string name = entry.path().filename().string();
+    if (name.empty() || name[0] == '.' || offered.contains(name)) {
+      continue;
+    }
+    auto dest = user_path / name;
+    if (!std::filesystem::exists(dest, ec)) {
+      std::filesystem::copy_file(entry.path(), dest, ec);
+    }
+    offered.insert(name);
+    changed = true;
+  }
+  if (changed) {
+    std::ofstream out(list_path, std::ios::trunc);
+    for (const std::string& name : offered) {
+      out << name << "\n";
+    }
+  }
+}
+
 std::optional<std::string> InitializeAimForgeFolder(FileSystem* fs) {
   auto resources_path = fs->GetUserDataPath("resources");
   if (!CreateDirectories(resources_path)) {
@@ -282,10 +281,23 @@ std::optional<std::string> InitializeAimForgeFolder(FileSystem* fs) {
   // Copy Default.pack.bin to bundles folder if it does not exist.
   CopyBundleFileIfNotExists(kDefaultBundlePackFilename, fs);
 
+  bool fresh_themes = !std::filesystem::exists(fs->GetUserDataPath("resources/themes"));
+  bool fresh_crosshairs = !std::filesystem::exists(fs->GetUserDataPath("resources/crosshairs"));
   CopyInitialDirIfNotExists("themes", "resources/themes", fs);
   CopyInitialDirIfNotExists("textures", "resources/textures", fs);
   CopyInitialDirIfNotExists("sounds", "resources/sounds", fs);
   CopyInitialDirIfNotExists("crosshairs", "resources/crosshairs", fs);
+  InstallNewPresets("themes", "resources/themes",
+                    {"Brick.json", "Concrete Dark.json", "Concrete.json", "Dark Grid.json",
+                     "Dust.json", "Marble Dark.json", "Marble.json", "Solarized Grid.json",
+                     "Solarized.json", "Static.json", "Stone.json"},
+                    fresh_themes, fs);
+  InstallNewPresets("crosshairs", "resources/crosshairs",
+                    {"AlphaDot.json", "Ascended.json", "AscendedColor.json", "Circle.json",
+                     "Dot.json", "Plus.json", "SoftCross.json", "SolidDot.json", "ascended.png",
+                     "ascended_inner.png", "ascended_outline.png", "ascended_solid.png",
+                     "snowi_softcross.png"},
+                    fresh_crosshairs, fs);
 
   return {};
 }
@@ -375,6 +387,8 @@ class ApplicationImpl : public Application {
       SDL_DestroySurface(icon_);
     }
 
+    // Detaches the audio engine from the mixer, so it must go before the mixer does.
+    sound_manager_ = {};
     MIX_Quit();
     SDL_Quit();
 
@@ -401,6 +415,9 @@ class ApplicationImpl : public Application {
   }
 
   bool HasInputFocus() override {
+    if (IsCapturing()) {
+      return true;
+    }
     return SDL_GetWindowFlags(sdl_window()) & SDL_WINDOW_INPUT_FOCUS;
   }
 
@@ -511,6 +528,9 @@ class ApplicationImpl : public Application {
 
   void EnableVsync() override {
     ApplyPresentMode(SDL_GPU_PRESENTMODE_VSYNC, false);
+    if (renderer_) {
+      renderer_->SetPacedPresentation(false);
+    }
   }
 
   void SetPresentMode(PresentMode present_mode) override {
@@ -533,12 +553,19 @@ class ApplicationImpl : public Application {
 #endif
         break;
       case PRESENT_MODE_VSYNC:
+      case PRESENT_MODE_PACED_VSYNC:
+        // Paced vsync is plain vsync (the display swaps whole frames between refreshes, whether
+        // it scans the window out directly or composites it) with the renderer deciding when
+        // frames are made.
         gpu_present_mode = SDL_GPU_PRESENTMODE_VSYNC;
         break;
       default:
         break;
     }
     ApplyPresentMode(gpu_present_mode, force_composited);
+    if (renderer_) {
+      renderer_->SetPacedPresentation(present_mode == PRESENT_MODE_PACED_VSYNC);
+    }
   }
 
   void RequestExit() override {
@@ -593,6 +620,9 @@ class ApplicationImpl : public Application {
       }
 
       UpdateWindowSize();
+      if (settings_manager_) {
+        ui::ApplyInterfaceSettings(settings_manager_->GetCurrentSettings().appearance());
+      }
 
 #ifdef __APPLE__
       // WindowServer can re-evaluate scanout eligibility asynchronously, so
@@ -615,9 +645,669 @@ class ApplicationImpl : public Application {
       }
 
       current_screen->UpdateScreenStack();
+      TickCapture();
     }
 
     return true;
+  }
+
+  static bool IsCapturing() {
+    return !absl::GetFlag(FLAGS_af_capture_dir).empty();
+  }
+
+  void TickCapture() {
+    if (!IsCapturing()) {
+      return;
+    }
+    if (!absl::GetFlag(FLAGS_af_capture_script).empty()) {
+      TickScript();
+      return;
+    }
+    if (capture_steps_.empty() && capture_step_ == 0) {
+      for (std::string_view step :
+           absl::StrSplit(absl::GetFlag(FLAGS_af_capture_steps), ',', absl::SkipEmpty())) {
+        capture_steps_.emplace_back(step);
+      }
+    }
+    if (capture_step_ >= (int)capture_steps_.size()) {
+      should_exit_ = true;
+      return;
+    }
+    std::string step = capture_steps_[capture_step_];
+    ++capture_frame_;
+    int frames = std::max(10, absl::GetFlag(FLAGS_af_capture_frames));
+    // "step#N" captures after N frames instead.
+    if (size_t hash = step.find('#'); hash != std::string::npos) {
+      frames = std::max(10, std::atoi(step.c_str() + hash + 1));
+      step = step.substr(0, hash);
+    }
+    if (step == "run" && (capture_frame_ == 40 || capture_frame_ == 41)) {
+      // Click to start the run.
+      SDL_Event event{};
+      event.type = capture_frame_ == 40 ? SDL_EVENT_MOUSE_BUTTON_DOWN : SDL_EVENT_MOUSE_BUTTON_UP;
+      event.button.button = SDL_BUTTON_LEFT;
+      event.button.down = capture_frame_ == 40;
+      event.button.timestamp = SDL_GetTicksNS();
+      SDL_PushEvent(&event);
+    }
+    if (capture_frame_ == 1) {
+      ReturnToHomeScreen();
+    }
+    if (capture_frame_ == 3) {
+      ApplyCaptureStep(step);
+    }
+    if (capture_frame_ == frames) {
+      std::filesystem::path path =
+          std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) / (step + ".png");
+      renderer_->RequestUiCapture(path.string());
+    }
+    if (capture_frame_ > frames && !renderer_->HasPendingUiCapture()) {
+      Logger::get()->info("Captured {}", step);
+      ++capture_step_;
+      capture_frame_ = 0;
+    }
+  }
+
+  // --- Scripted UI tests ------------------------------------------------------------------------
+
+  void PushScriptMouse(SDL_EventType type, float x, float y, int button = 0, float wheel = 0) {
+    SDL_Event event{};
+    event.type = type;
+    Uint32 window_id = SDL_GetWindowID(sdl_window_);
+    Uint64 now = SDL_GetTicksNS();
+    if (type == SDL_EVENT_MOUSE_MOTION) {
+      event.motion.windowID = window_id;
+      event.motion.timestamp = now;
+      event.motion.xrel = x - script_mouse_.x;
+      event.motion.yrel = y - script_mouse_.y;
+      event.motion.x = x;
+      event.motion.y = y;
+      event.motion.state = script_buttons_;
+      script_mouse_ = ImVec2(x, y);
+    } else if (type == SDL_EVENT_MOUSE_WHEEL) {
+      event.wheel.windowID = window_id;
+      event.wheel.timestamp = now;
+      event.wheel.y = wheel;
+      event.wheel.mouse_x = x;
+      event.wheel.mouse_y = y;
+    } else {
+      bool down = type == SDL_EVENT_MOUSE_BUTTON_DOWN;
+      event.button.windowID = window_id;
+      event.button.timestamp = now;
+      event.button.button = (Uint8)button;
+      event.button.down = down;
+      event.button.clicks = 1;
+      event.button.x = x;
+      event.button.y = y;
+      Uint32 mask = SDL_BUTTON_MASK(button);
+      script_buttons_ = down ? (script_buttons_ | mask) : (script_buttons_ & ~mask);
+    }
+    SDL_PushEvent(&event);
+  }
+
+  void PushScriptKey(const std::string& spec, bool down) {
+    SDL_Keymod mod = SDL_KMOD_NONE;
+    std::string name = spec;
+    while (true) {
+      size_t plus = name.find('+');
+      if (plus == std::string::npos || plus + 1 >= name.size()) {
+        break;
+      }
+      std::string m = name.substr(0, plus);
+      name = name.substr(plus + 1);
+      if (m == "cmd" || m == "gui") {
+        mod |= SDL_KMOD_LGUI;
+      } else if (m == "ctrl") {
+        mod |= SDL_KMOD_LCTRL;
+      } else if (m == "shift") {
+        mod |= SDL_KMOD_LSHIFT;
+      } else if (m == "alt") {
+        mod |= SDL_KMOD_LALT;
+      }
+    }
+    SDL_Keycode key = SDL_GetKeyFromName(name.c_str());
+    if (key == SDLK_UNKNOWN) {
+      Logger::get()->warn("Script: unknown key \"{}\"", name);
+      return;
+    }
+    SDL_Event event{};
+    event.type = down ? SDL_EVENT_KEY_DOWN : SDL_EVENT_KEY_UP;
+    event.key.windowID = SDL_GetWindowID(sdl_window_);
+    event.key.timestamp = SDL_GetTicksNS();
+    event.key.key = key;
+    event.key.scancode = SDL_GetScancodeFromKey(key, nullptr);
+    // Modifiers are let go with the key, so they never stay held.
+    event.key.mod = down ? mod : SDL_KMOD_NONE;
+    event.key.down = down;
+    SDL_PushEvent(&event);
+  }
+
+  void PushScriptText(const std::string& text) {
+    script_text_storage_.push_back(text);
+    SDL_Event event{};
+    event.type = SDL_EVENT_TEXT_INPUT;
+    event.text.windowID = SDL_GetWindowID(sdl_window_);
+    event.text.timestamp = SDL_GetTicksNS();
+    event.text.text = script_text_storage_.back().c_str();
+    SDL_PushEvent(&event);
+  }
+
+  void WriteScriptDump(const std::string& name) {
+    std::filesystem::path dir(absl::GetFlag(FLAGS_af_capture_dir));
+    WriteJsonMessageToFile(dir / (name + ".settings.json"), settings_manager_->GetCurrentSettings());
+    std::ofstream out(dir / (name + ".state.txt"));
+    auto current = scenario_manager_->GetCurrentScenario();
+    out << "current_scenario: " << (current ? current->name : "") << "\n";
+    out << "running_scenario: " << (scenario_manager_->has_running_scenario() ? "yes" : "no")
+        << "\n";
+    out << "screen_stack: " << screen_stack_.size() << "\n";
+    for (auto& screen : screen_stack_) {
+      Screen* raw = screen.get();
+      out << "  screen: " << typeid(*raw).name() << "\n";
+    }
+    out << "crosshair: " << settings_manager_->GetCurrentSettings().current_crosshair_name()
+        << " size " << settings_manager_->GetCurrentSettings().crosshair_size() << "\n";
+    out << "theme: " << settings_manager_->GetCurrentSettings().theme_name() << "\n";
+    out << "user_scenarios:";
+    for (const std::string& bundle : bundle_manager_->GetWritableBundleNames()) {
+      for (const std::string& rel : scenario_manager_->GetAllRelativeNamesInBundle(bundle)) {
+        out << " [" << bundle << " " << rel << "]";
+      }
+    }
+    out << "\n";
+    out << "crosshairs:";
+    for (const std::string& c : settings_manager_->ListCrosshairs()) {
+      out << " [" << c << "]";
+    }
+    out << "\n";
+    out << "themes:";
+    for (const std::string& t : settings_manager_->ListThemes()) {
+      out << " [" << t << "]";
+    }
+    out << "\n";
+    out << "clipboard: " << (SDL_HasClipboardText() ? "set" : "empty") << "\n";
+    out << "imgui_want_text_input: " << ImGui::GetIO().WantTextInput << "\n";
+  }
+
+  // UI layout coordinates (the UI may be laid out scaled) to window points.
+  float ScriptUiToWindow() {
+    int w = 0, h = 0;
+    SDL_GetWindowSize(sdl_window_, &w, &h);
+    float ui_w = ImGui::GetIO().DisplaySize.x;
+    return ui_w > 0 && w > 0 ? w / ui_w : 1.0f;
+  }
+
+  // The centre of the visible widget whose label matches text (see TickScript).
+  std::optional<ImVec2> FindScriptItem(std::string text) {
+    int wanted = 1;
+    if (size_t at = text.rfind(" @"); at != std::string::npos) {
+      wanted = std::max(1, std::atoi(text.c_str() + at + 2));
+      text = text.substr(0, at);
+    }
+    auto lower = [](std::string v) {
+      std::transform(v.begin(), v.end(), v.begin(), ::tolower);
+      return v;
+    };
+    std::string needle = lower(text);
+    for (int pass = 0; pass < 2; ++pass) {
+      int seen = 0;
+      for (const auto& item : testing::LastFrameItems()) {
+        if (!item.visible || item.max.x - item.min.x < 1 || item.max.y - item.min.y < 1) {
+          continue;
+        }
+        std::string label = lower(item.label);
+        std::string shown = label.substr(0, label.find("##"));
+        // Drop leading icon glyphs and spaces.
+        size_t start = 0;
+        while (start < shown.size() && ((unsigned char)shown[start] >= 0x80 || shown[start] == ' ')) {
+          ++start;
+        }
+        shown = shown.substr(start);
+        bool match = pass == 0 ? (shown == needle || label == needle)
+                               : label.find(needle) != std::string::npos;
+        if (match && ++seen == wanted) {
+          float k = ScriptUiToWindow();
+          return ImVec2(std::round((item.min.x + item.max.x) * 0.5f * k),
+                        std::round((item.min.y + item.max.y) * 0.5f * k));
+        }
+      }
+    }
+    return std::nullopt;
+  }
+
+  // Plays one script action over as many frames as it needs.
+  void TickScript() {
+    if (script_.empty() && script_index_ == 0) {
+      std::ifstream in(absl::GetFlag(FLAGS_af_capture_script));
+      std::string line;
+      while (std::getline(in, line)) {
+        if (!line.empty() && line.back() == '\r') {
+          line.pop_back();
+        }
+        size_t first = line.find_first_not_of(" \t");
+        if (first == std::string::npos || line[first] == '#') {
+          continue;
+        }
+        script_.push_back(line.substr(first));
+      }
+      int w = 0, h = 0, pw = 0, ph = 0;
+      SDL_GetWindowSize(sdl_window_, &w, &h);
+      SDL_GetWindowSizeInPixels(sdl_window_, &pw, &ph);
+      Logger::get()->info("Script: {} actions, window {}x{} points, {}x{} pixels", script_.size(),
+                          w, h, pw, ph);
+      script_frame_ = 0;
+      testing::EnableItemRecording();
+    }
+    if (script_index_ >= (int)script_.size()) {
+      should_exit_ = true;
+      return;
+    }
+    const std::string& line = script_[script_index_];
+    std::vector<std::string> args = absl::StrSplit(line, ' ', absl::SkipEmpty());
+    const std::string& op = args[0];
+    auto num = [&](int i) { return i < (int)args.size() ? (float)std::atof(args[i].c_str()) : 0.0f; };
+    int f = script_frame_++;
+    bool done = false;
+    // "clickon TEXT", "rclickon", "dclickon", "hoveron", "dragon TEXT dx dy": act on the widget
+    // whose label matches TEXT (exactly, else containing it, ignoring case; "TEXT @2" for the
+    // second match) instead of a position.
+    if (op == "clickon" || op == "rclickon" || op == "dclickon" || op == "hoveron" ||
+        op == "dragon") {
+      if (f == 0) {
+        std::string text = line.size() > op.size() + 1 ? line.substr(op.size() + 1) : "";
+        float dx = 0, dy = 0;
+        if (op == "dragon") {
+          std::vector<std::string> parts = absl::StrSplit(text, ' ');
+          if (parts.size() >= 3) {
+            dx = std::atof(parts[parts.size() - 2].c_str());
+            dy = std::atof(parts[parts.size() - 1].c_str());
+            text = text.substr(0, text.rfind(' '));
+            text = text.substr(0, text.rfind(' '));
+          }
+        }
+        std::optional<ImVec2> center = FindScriptItem(text);
+        if (!center) {
+          Logger::get()->warn("Script: no widget matches \"{}\"", text);
+          std::ofstream fail(std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) /
+                                 "failures.txt",
+                             std::ios::app);
+          fail << "line " << script_index_ + 1 << ": no widget matches \"" << text << "\"\n";
+          ++script_index_;
+          script_frame_ = 0;
+          return;
+        }
+        std::string verb = op == "clickon"    ? "click"
+                           : op == "rclickon" ? "rclick"
+                           : op == "dclickon" ? "dclick"
+                           : op == "hoveron"  ? "move"
+                                              : "drag";
+        std::string resolved = std::format("{} {} {}", verb, center->x, center->y);
+        if (op == "dragon") {
+          resolved += std::format(" {} {}", center->x + dx, center->y + dy);
+        }
+        script_[script_index_] = resolved;
+        script_frame_ = 0;
+      }
+      return;
+    }
+    if (op == "items") {
+      std::ofstream out(std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) /
+                        ((args.size() > 1 ? args[1] : std::string("items")) + ".items.txt"));
+      float k = ScriptUiToWindow();
+      for (const auto& item : testing::LastFrameItems()) {
+        if (!item.visible) {
+          continue;
+        }
+        out << std::format("{:6.0f} {:6.0f} {:6.0f} {:6.0f}  {}\n", item.min.x * k, item.min.y * k,
+                           item.max.x * k, item.max.y * k, item.label);
+      }
+      ++script_index_;
+      script_frame_ = 0;
+      return;
+    }
+    if (op == "goto") {
+      if (f == 0) {
+        ReturnToHomeScreen();
+      } else if (f == 2) {
+        ApplyCaptureStep(args.size() > 1 ? args[1] : "home");
+      }
+      done = f >= 30;
+    } else if (op == "wait") {
+      done = f >= (int)num(1);
+    } else if (op == "waitsec") {
+      if (f == 0) {
+        script_wait_start_ns_ = SDL_GetTicksNS();
+      }
+      done = (SDL_GetTicksNS() - script_wait_start_ns_) / 1e9 >= num(1);
+    } else if (op == "waitfor") {
+      // "waitfor TEXT": until a widget matching TEXT shows (gives up after 120 seconds).
+      if (f == 0) {
+        script_wait_start_ns_ = SDL_GetTicksNS();
+      }
+      std::string text = line.size() > 8 ? line.substr(8) : "";
+      bool found = f > 2 && FindScriptItem(text).has_value();
+      bool timed_out = (SDL_GetTicksNS() - script_wait_start_ns_) / 1e9 >= 120;
+      if (timed_out && !found) {
+        std::ofstream fail(std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) /
+                               "failures.txt",
+                           std::ios::app);
+        fail << "line " << script_index_ + 1 << ": timed out waiting for \"" << text << "\"\n";
+      }
+      done = found || timed_out;
+    } else if (op == "move") {
+      if (f == 0) {
+        PushScriptMouse(SDL_EVENT_MOUSE_MOTION, num(1), num(2));
+      }
+      done = f >= 4;
+    } else if (op == "click" || op == "rclick" || op == "dclick") {
+      int button = op == "rclick" ? SDL_BUTTON_RIGHT : SDL_BUTTON_LEFT;
+      if (f == 0) {
+        PushScriptMouse(SDL_EVENT_MOUSE_MOTION, num(1), num(2));
+      } else if (f == 3 || (op == "dclick" && f == 7)) {
+        PushScriptMouse(SDL_EVENT_MOUSE_BUTTON_DOWN, num(1), num(2), button);
+      } else if (f == 5 || (op == "dclick" && f == 9)) {
+        PushScriptMouse(SDL_EVENT_MOUSE_BUTTON_UP, num(1), num(2), button);
+      }
+      done = f >= (op == "dclick" ? 20 : 16);
+    } else if (op == "drag") {
+      // drag x1 y1 x2 y2
+      float x1 = num(1), y1 = num(2), x2 = num(3), y2 = num(4);
+      constexpr int kSteps = 12;
+      if (f == 0) {
+        PushScriptMouse(SDL_EVENT_MOUSE_MOTION, x1, y1);
+      } else if (f == 3) {
+        PushScriptMouse(SDL_EVENT_MOUSE_BUTTON_DOWN, x1, y1, SDL_BUTTON_LEFT);
+      } else if (f > 4 && f <= 4 + kSteps) {
+        float t = (f - 4) / (float)kSteps;
+        PushScriptMouse(SDL_EVENT_MOUSE_MOTION, x1 + (x2 - x1) * t, y1 + (y2 - y1) * t);
+      } else if (f == 6 + kSteps) {
+        PushScriptMouse(SDL_EVENT_MOUSE_BUTTON_UP, x2, y2, SDL_BUTTON_LEFT);
+      }
+      done = f >= 20 + kSteps;
+    } else if (op == "scroll") {
+      // scroll x y ticks (negative scrolls down)
+      if (f == 0) {
+        PushScriptMouse(SDL_EVENT_MOUSE_MOTION, num(1), num(2));
+      } else if (f >= 2 && f < 2 + std::abs((int)num(3))) {
+        PushScriptMouse(SDL_EVENT_MOUSE_WHEEL, num(1), num(2), 0, num(3) > 0 ? 1.0f : -1.0f);
+      }
+      done = f >= 10 + std::abs((int)num(3));
+    } else if (op == "key") {
+      if (f == 0) {
+        PushScriptKey(args.size() > 1 ? args[1] : "", true);
+      } else if (f == 2) {
+        PushScriptKey(args.size() > 1 ? args[1] : "", false);
+      }
+      done = f >= 12;
+    } else if (op == "keydown" || op == "keyup") {
+      if (f == 0) {
+        PushScriptKey(args.size() > 1 ? args[1] : "", op == "keydown");
+      }
+      done = f >= 4;
+    } else if (op == "type") {
+      if (f == 0) {
+        PushScriptText(line.size() > 5 ? line.substr(5) : "");
+      }
+      done = f >= 6;
+    } else if (op == "shot") {
+      if (f == 0) {
+        std::filesystem::path path =
+            std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) / (args[1] + ".png");
+        renderer_->RequestUiCapture(path.string());
+      }
+      done = f >= 2 && !renderer_->HasPendingUiCapture();
+    } else if (op == "scenario") {
+      // "scenario NAME": selects the scenario.
+      std::string name = line.size() > 9 ? line.substr(9) : "";
+      if (!scenario_manager_->SetCurrentScenario(name)) {
+        std::ofstream fail(std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) /
+                               "failures.txt",
+                           std::ios::app);
+        fail << "line " << script_index_ + 1 << ": no scenario \"" << name << "\"\n";
+      }
+      done = true;
+    } else if (op == "sounds") {
+      // "sounds reset", or "sounds NAME": writes what the sound system did since the last reset
+      // to NAME.sounds.txt.
+      if (args.size() > 1 && args[1] == "reset") {
+        sound_manager_->ResetStats();
+        sweep_engine_base_ = SweepEngineStats();
+      } else {
+        std::ofstream out(std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) /
+                          ((args.size() > 1 ? args[1] : "sounds") + ".sounds.txt"));
+        out << SweepHeader() << "\n" << SweepLine("DUMP", scenario_manager_->GetCurrentScenarioName(), 0)
+            << "\n";
+      }
+      done = true;
+    } else if (op == "sweep") {
+      // "sweep SECONDS [SHARD SHARDS [FILTER]]": the bot plays every scenario (or every
+      // SHARDS-th one starting at SHARD, whose name contains FILTER) for SECONDS, and what the
+      // sound system did in each is written to sweep.tsv.
+      std::string filter;
+      for (size_t i = 4; i < args.size(); ++i) {
+        filter += (i > 4 ? " " : "") + args[i];
+      }
+      done = TickSoundSweep(num(1), (int)num(2), std::max(1, (int)num(3)), filter);
+    } else if (op == "autoplay") {
+      // "autoplay on|off": a bot aims and shoots in runs.
+      testing::SetAutoplay(args.size() < 2 || args[1] != "off");
+      done = true;
+    } else if (op == "dump") {
+      WriteScriptDump(args.size() > 1 ? args[1] : "dump");
+      done = true;
+    } else if (op == "log") {
+      Logger::get()->info("Script: {}", line);
+      done = true;
+    } else {
+      Logger::get()->warn("Script: unknown action \"{}\"", line);
+      done = true;
+    }
+    if (done) {
+      ++script_index_;
+      script_frame_ = 0;
+    }
+  }
+
+  AudioEngineStats SweepEngineStats() {
+    AudioEngine* engine = sound_manager_->engine();
+    return engine != nullptr ? engine->GetStats() : AudioEngineStats();
+  }
+
+  std::string SweepHeader() {
+    std::string header =
+        "status\tname\ttype\tshot_type\tkovaaks\tfull_auto\tprojectile\tscore\tkills";
+    for (int i = 1; i < kNumSoundTypes; ++i) {
+      header += std::format("\t{}", SoundTypeName((SoundType)i));
+    }
+    header += "\tvoices\taudible_frames\tpeak\tdropped\tlate\tvoices_after_exit";
+    return header;
+  }
+
+  // One row of sound results. Each sound type is requested/played/missing/muted/cadence ticks.
+  std::string SweepLine(const std::string& status, const std::string& name, u64 voices_after_exit) {
+    std::optional<ScenarioDef> def = scenario_manager_->GetEvaluatedScenarioDef(name);
+    int type = 0, shot_type = 0, kovaaks = 0, full_auto = 0, projectile = 0;
+    if (def) {
+      type = (int)def->type_case();
+      shot_type = (int)GetEffectiveShotType(*def);
+      kovaaks = def->has_kovaaks_def();
+      full_auto = def->kovaaks_def().weapon().full_auto();
+      projectile = def->kovaaks_def().weapon().has_projectile();
+    }
+    std::string line = std::format("{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}", status, name, type,
+                                   shot_type, kovaaks, full_auto, projectile,
+                                   sweep_score_ ? std::format("{:.2f}", *sweep_score_) : "-",
+                                   sweep_kills_);
+    const auto& stats = sound_manager_->stats();
+    for (int i = 1; i < kNumSoundTypes; ++i) {
+      const SoundTypeStats& t = stats[i];
+      line += std::format("\t{}/{}/{}/{}/{}", t.requested, t.played, t.missing, t.muted,
+                          t.cadence_ticks);
+    }
+    AudioEngineStats now = SweepEngineStats();
+    line += std::format("\t{}\t{}\t{:.3f}\t{}\t{}\t{}",
+                        now.voices_started - sweep_engine_base_.voices_started,
+                        now.audible_frames - sweep_engine_base_.audible_frames, now.peak,
+                        now.dropped - sweep_engine_base_.dropped,
+                        now.late_starts - sweep_engine_base_.late_starts, voices_after_exit);
+    return line;
+  }
+
+  bool TickSoundSweep(float seconds, int shard, int shards, const std::string& filter) {
+    std::filesystem::path path =
+        std::filesystem::path(absl::GetFlag(FLAGS_af_capture_dir)) / "sweep.tsv";
+    if (!sweep_started_) {
+      sweep_started_ = true;
+      std::vector<std::string> names = *scenario_manager_->scenario_names();
+      std::sort(names.begin(), names.end());
+      for (size_t i = 0; i < names.size(); ++i) {
+        if ((int)(i % shards) == shard &&
+            (filter.empty() || names[i].find(filter) != std::string::npos)) {
+          sweep_names_.push_back(names[i]);
+        }
+      }
+      sweep_index_ = 0;
+      sweep_phase_ = 0;
+      testing::SetAutoplay(true);
+      std::ofstream out(path);
+      out << SweepHeader() << "\n";
+      Logger::get()->info("Sweep: {} scenarios", sweep_names_.size());
+    }
+    Uint64 now = SDL_GetTicksNS();
+    double elapsed = (now - sweep_phase_start_ns_) / 1e9;
+    auto next_phase = [&](int phase) {
+      sweep_phase_ = phase;
+      sweep_phase_start_ns_ = now;
+      sweep_frame_ = 0;
+    };
+    auto scenario =
+        std::dynamic_pointer_cast<Scenario>(scenario_manager_->GetCurrentRunningScenario());
+    if (sweep_phase_ == 0) {
+      if (sweep_index_ >= (int)sweep_names_.size()) {
+        sweep_started_ = false;
+        sweep_names_.clear();
+        return true;
+      }
+      const std::string& name = sweep_names_[sweep_index_];
+      Logger::get()->info("Sweep {}/{}: {}", sweep_index_ + 1, sweep_names_.size(), name);
+      sweep_score_ = {};
+      sweep_kills_ = 0;
+      sound_manager_->ResetStats();
+      sweep_engine_base_ = SweepEngineStats();
+      if (!scenario_manager_->SetCurrentScenario(name)) {
+        std::ofstream(path, std::ios::app) << SweepLine("NOSELECT", name, 0) << "\n";
+        ++sweep_index_;
+        return false;
+      }
+      state_->scenario_run_option = ScenarioRunOption::START_CURRENT;
+      next_phase(1);
+      return false;
+    }
+    const std::string& name = sweep_names_[sweep_index_];
+    if (sweep_phase_ == 1) {
+      // Waiting for the run to start.
+      if (scenario && scenario->is_running()) {
+        next_phase(2);
+        return false;
+      }
+      if (scenario && scenario->is_waiting_for_click_to_start()) {
+        int w = 0, h = 0;
+        SDL_GetWindowSize(sdl_window_, &w, &h);
+        int f = sweep_frame_++ % 30;
+        if (f == 10) {
+          PushScriptMouse(SDL_EVENT_MOUSE_BUTTON_DOWN, w * 0.5f, h * 0.5f, SDL_BUTTON_LEFT);
+        } else if (f == 12) {
+          PushScriptMouse(SDL_EVENT_MOUSE_BUTTON_UP, w * 0.5f, h * 0.5f, SDL_BUTTON_LEFT);
+        }
+      }
+      if (elapsed > 15) {
+        std::ofstream(path, std::ios::app) << SweepLine("NOSTART", name, 0) << "\n";
+        ReturnToHomeScreen();
+        next_phase(3);
+      }
+      return false;
+    }
+    if (sweep_phase_ == 2) {
+      if (scenario) {
+        sweep_score_ = scenario->CurrentScoreForTesting();
+        sweep_kills_ = scenario->hud_kills();
+      }
+      bool over = !scenario || scenario->is_done();
+      if (over || elapsed >= seconds) {
+        sweep_status_ = over ? "ENDED" : "OK";
+        sweep_exit_stats_ = {};
+        ReturnToHomeScreen();
+        next_phase(3);
+      }
+      return false;
+    }
+    // Back on the home screen. Nothing may still be making sound after a moment.
+    if (elapsed >= 0.35 && sweep_frame_ == 0) {
+      sweep_frame_ = 1;
+      sweep_exit_stats_ = SweepEngineStats();
+    }
+    if (elapsed >= 0.8) {
+      u64 after = sweep_frame_ == 1
+                      ? SweepEngineStats().voices_started - sweep_exit_stats_.voices_started
+                      : 0;
+      if (!sweep_status_.empty()) {
+        std::ofstream(path, std::ios::app) << SweepLine(sweep_status_, name, after) << "\n";
+        sweep_status_.clear();
+      }
+      ++sweep_index_;
+      next_phase(0);
+    }
+    return false;
+  }
+
+  void ApplyCaptureStep(const std::string& step) {
+    const std::pair<const char*, AppScreen> home_pages[] = {
+        {"home", AppScreen::HOME},
+        {"scenarios", AppScreen::SCENARIOS},
+        {"playlists", AppScreen::PLAYLISTS},
+        {"guides", AppScreen::GUIDES},
+        {"create", AppScreen::CREATE},
+        {"customize", AppScreen::CUSTOMIZE},
+        {"bundles", AppScreen::BUNDLES},
+        {"palette", AppScreen::HOME},
+    };
+    for (const auto& [name, screen] : home_pages) {
+      if (step == name) {
+        state_->go_to_app_screen = screen;
+      }
+    }
+    if (step == "palette") {
+      RequestOpenCommandPalette();
+    }
+    if (step == "start" || step == "run") {
+      state_->scenario_run_option = ScenarioRunOption::START_CURRENT;
+    }
+    if (step.starts_with("customize-")) {
+      state_->go_to_app_screen = AppScreen::CUSTOMIZE;
+      RequestCustomizeSection(step.substr(std::string("customize-").size()));
+    }
+    auto current = scenario_manager_->GetCurrentScenario();
+    std::string current_name = current ? current->name : "";
+    if (step == "benchmarks") {
+      PushNextScreen(CreateBenchmarksScreen());
+    } else if (step == "insights") {
+      PushNextScreen(CreateInsightsScreen());
+    } else if (step == "results") {
+      auto latest = stats_manager_->GetLatestRun();
+      if (latest) {
+        PushNextScreen(CreateStatsScreen(latest->scenario_name, latest->run_id, false));
+      }
+    } else if (step == "settings") {
+      PushNextScreen(CreateSettingsScreen(current_name));
+    } else if (step == "crosshair") {
+      PushNextScreen(CreateCrosshairEditorScreen());
+    } else if (step == "theme") {
+      PushNextScreen(CreateThemeEditorScreen());
+    } else if (step == "editor") {
+      ScenarioEditorOptions options;
+      options.scenario_name = current_name;
+      PushNextScreen(CreateScenarioEditorScreen(options));
+    }
   }
 
   std::shared_ptr<Screen> PopScreenInternal() override {
@@ -675,6 +1365,14 @@ class ApplicationImpl : public Application {
     state_->initialization_times.sdl.start = stopwatch.GetElapsedMicros();
 
     trace.Add("SDL_Init");
+    // Small device buffers keep the audio latency low. SDL queues enough of them on its own to
+    // keep playback glitch free, and the audio engine schedules every sound sample accurately
+    // regardless of the buffer size.
+    SDL_SetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES, "128");
+    if (IsCapturing()) {
+      // Never take focus or show in the Dock while taking headless screenshots.
+      SDL_SetHint(SDL_HINT_MAC_BACKGROUND_APP, "1");
+    }
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMEPAD)) {
       return std::format("SDL initialization failed: {}", SDL_GetError());
     }
@@ -706,6 +1404,10 @@ class ApplicationImpl : public Application {
       SDL_GetDisplayUsableBounds(display_.display_id, &usable_bounds);
       int width = 1280;
       int height = 720;
+      if (IsCapturing()) {
+        width = absl::GetFlag(FLAGS_af_capture_width);
+        height = absl::GetFlag(FLAGS_af_capture_height);
+      }
       if (usable_bounds.w > 0 && usable_bounds.w < width) {
         width = usable_bounds.w;
       }
@@ -725,6 +1427,9 @@ class ApplicationImpl : public Application {
       SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, height);
       SDL_WindowFlags window_flags =
           (SDL_WindowFlags)(SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
+      if (IsCapturing()) {
+        window_flags |= SDL_WINDOW_HIDDEN;
+      }
       SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER, window_flags);
 
       sdl_window_ = SDL_CreateWindowWithProperties(props);
@@ -856,6 +1561,7 @@ class ApplicationImpl : public Application {
     if (!renderer_) {
       return "Failed to initialize renderer.";
     }
+    renderer_->SetHeadless(IsCapturing());
 
     crosshair_renderer_ = std::make_unique<CrosshairRenderer>(
         file_system_->GetUserDataPath("resources/crosshairs"), gpu_device_);
@@ -923,15 +1629,14 @@ class ApplicationImpl : public Application {
       auto updater = settings_manager_->CreateUpdater();
       float fps = std::round(display_.refresh_rate * 2);
       updater.settings.set_max_render_fps(fps);
-      if (fps < 230) {
-        updater.settings.set_present_mode(PresentMode::PRESENT_MODE_MAILBOX);
-      }
+      updater.settings.set_present_mode(PresentMode::PRESENT_MODE_PACED_VSYNC);
       updater.SaveIfChangesMade("");
     }
 
     sound_manager_->LoadSounds(settings_manager_->GetCurrentSettings());
 
     state_->initialization_times.load_bundles.start = stopwatch.GetElapsedMicros();
+    ImportKovaaksScenarios();
     // TODO: Show error messages in dialog.
     bundle_manager_->LoadBundlesFromDisk();
     state_->initialization_times.load_bundles.end = stopwatch.GetElapsedMicros();
@@ -1028,14 +1733,55 @@ class ApplicationImpl : public Application {
   }
 
  private:
+  // Converts the KovaaK's scenarios placed in <user data>/kovaaks-import into the KovaaKs bundle.
+  void ImportKovaaksScenarios() {
+    std::filesystem::path import_dir = file_system_->GetUserDataPath("kovaaks-import");
+    std::error_code ec;
+    if (!std::filesystem::is_directory(import_dir, ec)) {
+      return;
+    }
+    Stopwatch import_stopwatch;
+    import_stopwatch.Start();
+    auto error = kovaaks::ImportKovaaksFolder(
+        import_dir,
+        file_system_->GetUserDataPath(
+            std::format("bundles/{}.bundle.json", kovaaks::kKovaaksBundleName)),
+        import_dir / "import_report.txt");
+    if (error) {
+      logger_->warn("KovaaK's import failed: {}", *error);
+    }
+    logger_->info("KovaaK's import took {:.0f}ms", import_stopwatch.GetElapsedSeconds() * 1000);
+  }
+
+  // Runs every loop iteration, so the display is only looked at when the window changes size
+  // (and now and then, in case it moved to another display).
   void UpdateWindowSize() {
     int width = 0;
     int height = 0;
     SDL_GetWindowSize(sdl_window_, &width, &height);
-    if (width > 0 && height > 0) {
-      window_width_ = width;
-      window_height_ = height;
+    if (width <= 0 || height <= 0) {
+      return;
     }
+    i64 now_micros = GetNowEpochMicros();
+    if (width == raw_window_width_ && height == raw_window_height_ &&
+        now_micros - last_ui_scale_check_micros_ < 1000000) {
+      return;
+    }
+    raw_window_width_ = width;
+    raw_window_height_ = height;
+    last_ui_scale_check_micros_ = now_micros;
+
+    // Laid out for a window filling the display's usable area, shrunk to fit smaller windows.
+    SDL_Rect usable{};
+    SDL_DisplayID display = SDL_GetDisplayForWindow(sdl_window_);
+    if (display == 0 || !SDL_GetDisplayUsableBounds(display, &usable)) {
+      usable = {};
+    }
+    float scale = ComputeUiScale(width, height, usable.w, usable.h);
+    ImGui::SetUiScale(scale);
+    // Everything positioned in UI coordinates (screen_info()) uses the laid out size.
+    window_width_ = static_cast<int>(std::round(width / scale));
+    window_height_ = static_cast<int>(std::round(height / scale));
   }
 
   void ApplyPresentMode(SDL_GPUPresentMode mode, bool force_composited) {
@@ -1058,7 +1804,8 @@ class ApplicationImpl : public Application {
     if (!is_metal_ || sdl_window_ == nullptr) {
       return;
     }
-    SetMetalLayerOpaque(sdl_window_, !force_composited_);
+    // Only writes what differs, so re-asserting this periodically mid-run is free.
+    SetOpaqueIfChanged(GetMetalLayer(sdl_window_), !force_composited_);
 #ifdef __APPLE__
     // The layer property alone is not enough to keep macOS from scanning the
     // window out directly in fullscreen. Direct scanout of a vsync-unsynced
@@ -1069,20 +1816,17 @@ class ApplicationImpl : public Application {
     SDL_PropertiesID props = SDL_GetWindowProperties(sdl_window_);
     id nswindow = static_cast<id>(
         SDL_GetPointerProperty(props, SDL_PROP_WINDOW_COCOA_WINDOW_POINTER, nullptr));
+    SetOpaqueIfChanged(nswindow, !force_composited_);
+    float opacity = force_composited_ ? 0.999f : 1.0f;
+    double current_opacity = opacity;
     if (nswindow != nullptr) {
-      auto msg_bool = reinterpret_cast<void (*)(id, SEL, BOOL)>(objc_msgSend);
-      msg_bool(nswindow, sel_registerName("setOpaque:"), force_composited_ ? NO : YES);
+      auto alpha_msg = reinterpret_cast<double (*)(id, SEL)>(objc_msgSend);
+      current_opacity = alpha_msg(nswindow, sel_registerName("alphaValue"));
+    }
+    if (nswindow == nullptr || std::abs(current_opacity - opacity) > 0.0001) {
+      SDL_SetWindowOpacity(sdl_window_, opacity);
     }
 #endif
-    float opacity = force_composited_ ? 0.999f : 1.0f;
-    static const char* debug_alpha = getenv("AIM_DEBUG_ALPHA");
-    if (debug_alpha != nullptr) {
-      float v = atof(debug_alpha);
-      if (v > 0.0f && v <= 1.0f) {
-        opacity = v;
-      }
-    }
-    SDL_SetWindowOpacity(sdl_window_, opacity);
   }
 
   static bool IsScanoutAffectingEvent(const SDL_Event& event) {
@@ -1108,8 +1852,12 @@ class ApplicationImpl : public Application {
   SDL_GPUSampleCount msaa_sample_count_;
   DisplayInfo display_;
 
+  // In UI coordinates: the window's size divided by the UI scale.
   int window_width_ = -1;
   int window_height_ = -1;
+  int raw_window_width_ = -1;
+  int raw_window_height_ = -1;
+  i64 last_ui_scale_check_micros_ = 0;
 
   Random rand_;
 
@@ -1140,6 +1888,27 @@ class ApplicationImpl : public Application {
   std::unique_ptr<ApplicationState> state_;
 
   bool should_exit_ = false;
+  std::vector<std::string> capture_steps_;
+  std::vector<std::string> script_;
+  int script_index_ = 0;
+  Uint64 script_wait_start_ns_ = 0;
+  bool sweep_started_ = false;
+  std::vector<std::string> sweep_names_;
+  int sweep_index_ = 0;
+  int sweep_phase_ = 0;
+  int sweep_frame_ = 0;
+  Uint64 sweep_phase_start_ns_ = 0;
+  std::optional<float> sweep_score_;
+  int sweep_kills_ = 0;
+  std::string sweep_status_;
+  AudioEngineStats sweep_engine_base_;
+  AudioEngineStats sweep_exit_stats_;
+  int script_frame_ = 0;
+  ImVec2 script_mouse_{0, 0};
+  Uint32 script_buttons_ = 0;
+  std::list<std::string> script_text_storage_;
+  int capture_step_ = 0;
+  int capture_frame_ = 0;
   bool should_restart_ = false;
   i64 application_start_time_micros_ = 0;
   bool imgui_initialized_ = false;

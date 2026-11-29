@@ -65,7 +65,12 @@ class SettingsManager {
 
   virtual float GetDpi() = 0;
   virtual Settings GetCurrentSettings() = 0;
+  // Makes the scenario's saved settings (crosshair, theme, sensitivity, ...) the current ones and
+  // returns them. Only for actually switching to the scenario (starting it, its settings screen).
   virtual Settings GetCurrentSettingsForScenario(const std::string& scenario_name) = 0;
+  // The settings the scenario would play with, without changing the current settings. For
+  // previews, replays and lookups.
+  virtual Settings PeekSettingsForScenario(const std::string& scenario_name) = 0;
   virtual Settings* GetMutableCurrentSettings() = 0;
 
   virtual Theme GetTheme(const std::string& theme_name) = 0;
@@ -106,5 +111,29 @@ std::unique_ptr<SettingsManager> CreateSettingsManager(const std::filesystem::pa
                                                        const std::filesystem::path& crosshair_dir,
                                                        AimDb* db,
                                                        HistoryManager* history_manager);
+
+// Which settings a scenario keeps for itself (the rest are the same everywhere). Unless the user
+// says otherwise in Settings, only the metronome is per scenario: sensitivity, crosshair and theme
+// stay what the user last picked, whichever scenario is played.
+struct PerScenarioFields {
+  bool cm_per_360 = false;
+  bool theme_name = false;
+  bool metronome_bpm = false;
+  bool enable_metronome = false;
+  bool crosshair_size = false;
+  bool crosshair_name = false;
+  bool auto_hold_tracking = false;
+  bool health_bar = false;
+  bool tracking_shots_per_second = false;
+  bool movement = false;
+};
+PerScenarioFields GetPerScenarioFields(const Settings& settings);
+// Whether a field with this stored choice is kept per scenario (unset takes the default).
+bool IsStoredPerScenario(ScenarioSettingsStoreType type, bool default_per_scenario);
+
+// An updater over the settings for scenario_name (loading them first, so edits made from the
+// menus apply to the selected scenario rather than the last one played).
+SettingsUpdater UpdaterForScenario(SettingsManager& settings_manager,
+                                   const std::string& scenario_name);
 
 }  // namespace aim

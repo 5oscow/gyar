@@ -1,3 +1,4 @@
+#include <unordered_set>
 #include "settings_manager.h"
 
 #include "SDL3/SDL.h"  // IWYU pragma: keep
@@ -30,6 +31,9 @@ std::string GetBaseNameForScenarioSettings(const std::string& full_name) {
   return name_info.GetFullName();
 }
 
+// See Settings.settings_version.
+constexpr int kSettingsVersion = 1;
+
 SoundSettings GetDefaultSoundSettings() {
   SoundSettings sounds;
   sounds.mutable_click_miss()->set_name("miss.ogg");
@@ -51,6 +55,7 @@ SoundSettings GetDefaultSoundSettings() {
 Settings GetDefaultSettings() {
   Settings settings;
   settings.set_cm_per_360(45);
+  settings.set_settings_version(kSettingsVersion);
   settings.set_current_crosshair_name("Dot");
   settings.set_crosshair_size(15);
   settings.mutable_health_bar()->set_show(true);
@@ -121,6 +126,19 @@ class SettingsManagerImpl : public SettingsManager {
             settings_.mutable_sounds()->MergeFrom(GetDefaultSoundSettings());
           }
         }
+        if (settings_.settings_version() < kSettingsVersion) {
+          // Version 1: sensitivity, crosshair and theme used to be remembered per scenario unless
+          // turned off (and just opening that Settings tab stored the choice), so a crosshair
+          // picked in one scenario was missing in the next. They are now the same everywhere
+          // unless the user asks for per scenario.
+          ScenarioSettingsConfig* config = settings_.mutable_scenario_settings_config();
+          config->clear_cm_per_360();
+          config->clear_theme_name();
+          config->clear_crosshair_size();
+          config->clear_crosshair_name();
+          settings_.set_settings_version(kSettingsVersion);
+          WriteJsonMessageToFile(settings_path_, settings_);
+        }
       }
 
       return status;
@@ -169,6 +187,8 @@ class SettingsManagerImpl : public SettingsManager {
 
   void RenameScenario(const std::string& old_name, const std::string& new_name) override {
     scenario_settings_cache_.erase(old_name);
+    scenarios_without_settings_.erase(old_name);
+    scenarios_without_settings_.erase(new_name);
   }
 
   std::vector<std::string> ListThemes() override {
@@ -249,13 +269,25 @@ class SettingsManagerImpl : public SettingsManager {
   }
 
   bool DeleteCrosshair(const std::string& name) override {
-    return std::filesystem::remove(GetCrosshairPath(name));
+    crosshair_cache_.erase(name);
+    std::error_code error;
+    return std::filesystem::remove(GetCrosshairPath(name), error);
   }
 
   void RenameCrosshair(const std::string& old_name, const std::string& new_name) override {
-    std::filesystem::rename(GetCrosshairPath(old_name), GetCrosshairPath(new_name));
+    std::error_code error;
+    std::filesystem::rename(GetCrosshairPath(old_name), GetCrosshairPath(new_name), error);
+    if (error) {
+      Logger::get()->warn("Unable to rename crosshair {}: {}", old_name, error.message());
+      return;
+    }
     crosshair_cache_.erase(old_name);
     crosshair_cache_.erase(new_name);
+    // Keep using it under its new name.
+    if (settings_.current_crosshair_name() == old_name) {
+      settings_.set_current_crosshair_name(new_name);
+      FlushToDisk("");
+    }
   }
 
   Theme GetTheme(const std::string& theme_name) override {
@@ -316,13 +348,25 @@ class SettingsManagerImpl : public SettingsManager {
   }
 
   bool DeleteTheme(const std::string& name) override {
-    return std::filesystem::remove(GetThemePath(name));
+    theme_cache_.erase(name);
+    std::error_code error;
+    return std::filesystem::remove(GetThemePath(name), error);
   }
 
   void RenameTheme(const std::string& old_name, const std::string& new_name) override {
-    std::filesystem::rename(GetThemePath(old_name), GetThemePath(new_name));
+    std::error_code error;
+    std::filesystem::rename(GetThemePath(old_name), GetThemePath(new_name), error);
+    if (error) {
+      Logger::get()->warn("Unable to rename theme {}: {}", old_name, error.message());
+      return;
+    }
     theme_cache_.erase(old_name);
     theme_cache_.erase(new_name);
+    // Keep using it under its new name.
+    if (settings_.theme_name() == old_name) {
+      settings_.set_theme_name(new_name);
+      FlushToDisk("");
+    }
   }
 
   void MaybeInvalidateThemeCache() override {
@@ -351,71 +395,20 @@ class SettingsManagerImpl : public SettingsManager {
     if (settings_.disable_per_scenario_settings() || scenario_name_raw.size() == 0) {
       return settings_;
     }
-    // Only store scenario settings for the base name and share for all levels / cm suffixes.
-    // TODO: Add an option in settings to configure this behavior
-    const std::string& scenario_name = GetBaseNameForScenarioSettings(scenario_name_raw);
-
-    auto it = scenario_settings_cache_.find(scenario_name);
-    ScenarioSettings scenario_settings;
-    bool missing_scenario_settings = false;
-    if (it != scenario_settings_cache_.end()) {
-      scenario_settings = it->second;
-    } else {
-      i64 scenario_id = db_->GetScenarioId(scenario_name);
-      scenario_settings = db_->GetScenarioSettings(scenario_id);
-      if (!IsDefaultInstance(scenario_settings)) {
-        scenario_settings_cache_[scenario_name] = scenario_settings;
-      } else {
-        missing_scenario_settings = true;
-      }
+    bool missing = MergeScenarioSettings(scenario_name_raw, &settings_);
+    if (missing) {
+      WriteScenarioSettings(GetBaseNameForScenarioSettings(scenario_name_raw));
     }
-
-    auto config = settings_.scenario_settings_config();
-    auto should_set = [](ScenarioSettingsStoreType type) {
-      return type == ScenarioSettingsStoreType::SCENARIO_SETTINGS_STORE_TYPE_UNKNOWN ||
-             type == ScenarioSettingsStoreType::STORE_PER_SCENARIO;
-    };
-    auto should_set_default_global = [](ScenarioSettingsStoreType type) {
-      return type == ScenarioSettingsStoreType::STORE_PER_SCENARIO;
-    };
-
-    if (scenario_settings.has_cm_per_360() && should_set(config.cm_per_360())) {
-      settings_.set_cm_per_360(scenario_settings.cm_per_360());
-    }
-    if (scenario_settings.has_theme_name() && should_set(config.theme_name())) {
-      settings_.set_theme_name(scenario_settings.theme_name());
-    }
-    if (scenario_settings.has_metronome_bpm() && should_set(config.metronome_bpm())) {
-      settings_.set_metronome_bpm(scenario_settings.metronome_bpm());
-    }
-    if (should_set(config.enable_metronome())) {
-      settings_.set_enable_metronome(scenario_settings.enable_metronome());
-    }
-    if (scenario_settings.has_crosshair_size() && should_set(config.crosshair_size())) {
-      settings_.set_crosshair_size(scenario_settings.crosshair_size());
-    }
-    if (scenario_settings.has_crosshair_name() && should_set(config.crosshair_name())) {
-      settings_.set_current_crosshair_name(scenario_settings.crosshair_name());
-    }
-    if (scenario_settings.has_tracking_shots_per_second() &&
-        should_set_default_global(config.tracking_shots_per_second())) {
-      settings_.set_tracking_shots_per_second(scenario_settings.tracking_shots_per_second());
-    }
-    if (should_set_default_global(config.auto_hold_tracking())) {
-      settings_.set_auto_hold_tracking(scenario_settings.auto_hold_tracking());
-    }
-    if (scenario_settings.has_health_bar() && should_set_default_global(config.health_bar())) {
-      *settings_.mutable_health_bar() = scenario_settings.health_bar();
-    }
-    if (scenario_settings.has_movement() && should_set_default_global(config.movement())) {
-      *settings_.mutable_movement() = scenario_settings.movement();
-    }
-
-    if (missing_scenario_settings) {
-      WriteScenarioSettings(scenario_name);
-    }
-
     return settings_;
+  }
+
+  Settings PeekSettingsForScenario(const std::string& scenario_name_raw) override {
+    Settings settings = settings_;
+    if (settings_.disable_per_scenario_settings() || scenario_name_raw.size() == 0) {
+      return settings;
+    }
+    MergeScenarioSettings(scenario_name_raw, &settings);
+    return settings;
   }
 
   Settings GetCurrentSettings() override {
@@ -451,6 +444,68 @@ class SettingsManagerImpl : public SettingsManager {
   }
 
  private:
+  // Applies the scenario's saved settings to *settings. Returns true when the scenario has none
+  // saved yet.
+  bool MergeScenarioSettings(const std::string& scenario_name_raw, Settings* settings) {
+    // Only store scenario settings for the base name and share for all levels / cm suffixes.
+    // TODO: Add an option in settings to configure this behavior
+    const std::string& scenario_name = GetBaseNameForScenarioSettings(scenario_name_raw);
+
+    auto it = scenario_settings_cache_.find(scenario_name);
+    ScenarioSettings scenario_settings;
+    bool missing_scenario_settings = false;
+    if (it != scenario_settings_cache_.end()) {
+      scenario_settings = it->second;
+    } else if (scenarios_without_settings_.contains(scenario_name)) {
+      // Known to have none (peeks are frequent, so don't ask the database every time).
+      missing_scenario_settings = true;
+    } else {
+      i64 scenario_id = db_->GetScenarioId(scenario_name);
+      scenario_settings = db_->GetScenarioSettings(scenario_id);
+      if (!IsDefaultInstance(scenario_settings)) {
+        scenario_settings_cache_[scenario_name] = scenario_settings;
+      } else {
+        missing_scenario_settings = true;
+        scenarios_without_settings_.insert(scenario_name);
+      }
+    }
+
+    PerScenarioFields per = GetPerScenarioFields(settings_);
+    if (scenario_settings.has_cm_per_360() && per.cm_per_360) {
+      settings->set_cm_per_360(scenario_settings.cm_per_360());
+    }
+    if (scenario_settings.has_theme_name() && per.theme_name) {
+      settings->set_theme_name(scenario_settings.theme_name());
+    }
+    if (scenario_settings.has_metronome_bpm() && per.metronome_bpm) {
+      settings->set_metronome_bpm(scenario_settings.metronome_bpm());
+    }
+    if (per.enable_metronome) {
+      settings->set_enable_metronome(scenario_settings.enable_metronome());
+    }
+    if (scenario_settings.has_crosshair_size() && per.crosshair_size) {
+      settings->set_crosshair_size(scenario_settings.crosshair_size());
+    }
+    if (scenario_settings.has_crosshair_name() && per.crosshair_name) {
+      settings->set_current_crosshair_name(scenario_settings.crosshair_name());
+    }
+    if (scenario_settings.has_tracking_shots_per_second() && per.tracking_shots_per_second) {
+      settings->set_tracking_shots_per_second(scenario_settings.tracking_shots_per_second());
+    }
+    if (per.auto_hold_tracking) {
+      settings->set_auto_hold_tracking(scenario_settings.auto_hold_tracking());
+    }
+    if (scenario_settings.has_health_bar() && per.health_bar) {
+      *settings->mutable_health_bar() = scenario_settings.health_bar();
+    }
+    if (scenario_settings.has_movement() && per.movement) {
+      *settings->mutable_movement() = scenario_settings.movement();
+    }
+
+    return missing_scenario_settings;
+  }
+
+
   void WriteScenarioSettings(const std::string& scenario_name_raw) {
     if (scenario_name_raw.size() > 0) {
       const std::string& scenario_name = GetBaseNameForScenarioSettings(scenario_name_raw);
@@ -495,6 +550,7 @@ class SettingsManagerImpl : public SettingsManager {
   std::filesystem::path crosshair_dir_;
   std::unordered_map<std::string, ThemeCacheEntry> theme_cache_;
   std::unordered_map<std::string, ScenarioSettings> scenario_settings_cache_;
+  std::unordered_set<std::string> scenarios_without_settings_;
   std::unordered_map<std::string, Crosshair> crosshair_cache_;
   AimDb* db_;
   HistoryManager* history_manager_;
@@ -608,6 +664,44 @@ void SettingsUpdater::SaveIfChangesMade(const std::string& scenario_name) {
   settings_manager_->MarkDirty();
   settings_manager_->MaybeFlushToDisk(scenario_name);
   settings_manager_->MaybeInvalidateThemeCache();
+}
+
+bool IsStoredPerScenario(ScenarioSettingsStoreType type, bool default_per_scenario) {
+  if (type == ScenarioSettingsStoreType::STORE_PER_SCENARIO) {
+    return true;
+  }
+  if (type == ScenarioSettingsStoreType::STORE_GLOBALLY) {
+    return false;
+  }
+  return default_per_scenario;
+}
+
+PerScenarioFields GetPerScenarioFields(const Settings& settings) {
+  PerScenarioFields per;
+  if (settings.disable_per_scenario_settings()) {
+    return per;
+  }
+  const ScenarioSettingsConfig& config = settings.scenario_settings_config();
+  per.cm_per_360 = IsStoredPerScenario(config.cm_per_360(), false);
+  per.theme_name = IsStoredPerScenario(config.theme_name(), false);
+  per.crosshair_size = IsStoredPerScenario(config.crosshair_size(), false);
+  per.crosshair_name = IsStoredPerScenario(config.crosshair_name(), false);
+  per.auto_hold_tracking = IsStoredPerScenario(config.auto_hold_tracking(), false);
+  per.health_bar = IsStoredPerScenario(config.health_bar(), false);
+  per.tracking_shots_per_second = IsStoredPerScenario(config.tracking_shots_per_second(), false);
+  per.movement = IsStoredPerScenario(config.movement(), false);
+  // A tempo belongs to the scenario it was set for.
+  per.metronome_bpm = IsStoredPerScenario(config.metronome_bpm(), true);
+  per.enable_metronome = IsStoredPerScenario(config.enable_metronome(), true);
+  return per;
+}
+
+SettingsUpdater UpdaterForScenario(SettingsManager& settings_manager,
+                                   const std::string& scenario_name) {
+  if (!scenario_name.empty()) {
+    settings_manager.GetCurrentSettingsForScenario(scenario_name);
+  }
+  return settings_manager.CreateUpdater();
 }
 
 Theme GetDefaultTheme() {

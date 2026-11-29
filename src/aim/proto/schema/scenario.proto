@@ -31,6 +31,29 @@ message BarrelRoom {
   float radius = 1;
 }
 
+// Which theme appearance a map face is drawn with.
+enum MapSurface {
+  MAP_SURFACE_SIDE_WALL = 0;
+  // A wall facing the player's starting view.
+  MAP_SURFACE_FRONT_WALL = 1;
+  MAP_SURFACE_FLOOR = 2;
+  MAP_SURFACE_CEILING = 3;
+}
+
+// A flat face of an arbitrary map: the parallelogram origin + s*u + t*v for s, t in [0, 1]. It is
+// visible from the side cross(u, v) points to.
+message MapFace {
+  StoredVec3 origin = 1;
+  StoredVec3 u = 2;
+  StoredVec3 v = 3;
+  MapSurface surface = 4;
+}
+
+// A room made of explicit faces, e.g. a converted KovaaK's map.
+message MeshRoom {
+  repeated MapFace faces = 1;
+}
+
 message Room {
   StoredVec3 camera_position = 1;
   // Default to (0,0,1)
@@ -50,10 +73,14 @@ message Room {
   bool draw_floor_shadows = 8 [features.field_presence = IMPLICIT];
   bool draw_roof_shadows = 9 [features.field_presence = IMPLICIT];
 
+  // How far the camera can see. Defaults to 2000.
+  float view_distance = 10;
+
   oneof type {
     SimpleRoom simple_room = 21;
     CylinderRoom cylinder_room = 22;
     BarrelRoom barrel_room = 23;
+    MeshRoom mesh_room = 24;
   }
 }
 
@@ -254,7 +281,456 @@ message ScenarioDef {
     WaypointScenarioDef waypoint_def = 40;
     StrafeScenarioDef strafe_def = 41;
     BounceScenarioDef bounce_def = 42;
+    KovaaksScenarioDef kovaaks_def = 43;
   }
+}
+
+// A scenario converted from a KovaaK's .sce file. Positions and lengths are in world units
+// (converted from Unreal units), with x right, y forward and z up.
+message KovaaksSpawnPoint {
+  StoredVec3 position = 1;
+  // Rotation around z, applied to the character's spawn offset.
+  float yaw_degrees = 2;
+  // Bit (team - 1) is set for each team allowed to spawn here.
+  int32 team_mask = 3;
+  float weight = 4;
+  // When set, only characters with these names (lower case) spawn here.
+  repeated string characters = 5;
+}
+
+message KovaaksCharacter {
+  string name = 1;
+  float max_health = 2;
+  float min_respawn_delay_seconds = 3;
+  float max_respawn_delay_seconds = 4;
+  float radius = 5;
+  // Full height of the hitbox. A sphere when height == 2 * radius.
+  float height = 6;
+  // A capsule (radius, total height) instead of a spheroid.
+  bool is_cylinder = 7 [features.field_presence = IMPLICIT];
+  // Random offset from the spawn point, in the spawn point's frame (x right, y forward, z up).
+  StoredVec3 spawn_offset_min = 8;
+  StoredVec3 spawn_offset_max = 9;
+  // A spawn is blocked when another bot is within this distance.
+  float blocked_spawn_radius = 10;
+  // Health gained per second (lost when negative) once health_regen_delay_seconds have passed
+  // since the bot was last hit. A bot that runs out of health this way respawns without counting
+  // as a kill.
+  float health_regen_per_second = 11;
+  float health_regen_delay_seconds = 12;
+  // Hitbox height while crouched, as a fraction of height (0 means 1). The feet stay put.
+  float crouch_height_fraction = 13;
+  // A head sphere: headshots deal the weapon's head_multiplier.
+  bool has_head = 14 [features.field_presence = IMPLICIT];
+  float head_radius = 15;
+  // Height of the head's center above the hitbox's center.
+  float head_height = 16;
+  // A box hitbox (half extents radius, radius, height / 2) instead of a sphere or capsule.
+  bool is_box = 17 [features.field_presence = IMPLICIT];
+}
+
+// How a moving bot decides where to go. Times are seconds; distances world units.
+message KovaaksDodgeProfile {
+  string name = 1;
+  // Left/right strafes, relative to the direction to the player: each lasts a random time in
+  // [min_lr_seconds, max_lr_seconds] times the direction's multiplier, with a random pause between.
+  float min_lr_seconds = 2;
+  float max_lr_seconds = 3;
+  float left_time_mult = 4;
+  float right_time_mult = 5;
+  // Strafes alternate direction; otherwise each strafe picks a random direction.
+  bool toggle_left_right = 6 [features.field_presence = IMPLICIT];
+  float min_strafe_pause_seconds = 7;
+  float max_strafe_pause_seconds = 8;
+  // Direction of the first strafe: 1 right, -1 left, 0 random.
+  int32 initial_right = 9 [features.field_presence = IMPLICIT];
+  // Restart from initial_right on every spawn instead of only the first.
+  bool reset_lr_on_spawn = 10 [features.field_presence = IMPLICIT];
+
+  // Forward/back. Outside [min_target_distance, max_target_distance] from the player the bot
+  // moves back into range; inside it, it toggles like the strafes when toggle_forward_back.
+  float min_fb_seconds = 11;
+  float max_fb_seconds = 12;
+  float forward_time_mult = 13;
+  float back_time_mult = 14;
+  bool toggle_forward_back = 15 [features.field_presence = IMPLICIT];
+  // 1 forward, -1 back, 0 random.
+  int32 initial_forward = 16 [features.field_presence = IMPLICIT];
+  bool reset_fb_on_spawn = 17 [features.field_presence = IMPLICIT];
+  float min_target_distance = 18;
+  float max_target_distance = 19;
+
+  // Every random [min_jump_seconds, max_jump_seconds] on the ground, jumps with this chance.
+  float jump_chance = 20;
+  float min_jump_seconds = 21;
+  float max_jump_seconds = 22;
+
+  // Flying and jetpack bots alternate up and down (holding jump, then crouch) like the strafes.
+  float min_up_down_seconds = 23;
+  float max_up_down_seconds = 24;
+  float min_up_down_pause_seconds = 25;
+  float max_up_down_pause_seconds = 26;
+
+  // Running into a wall reverses the strafe with this chance, after a random reaction time.
+  float blocked_reverse_chance = 27;
+  float min_blocked_reaction_seconds = 28;
+  float max_blocked_reaction_seconds = 29;
+
+  // Taking at least damage_reaction_threshold damage within damage_reaction_reset_seconds makes
+  // the bot react after a random delay, unless ignored by chance or still cooling down.
+  float damage_reaction_threshold = 30;
+  float damage_reaction_ignore_chance = 31;
+  float min_damage_reaction_delay_seconds = 32;
+  float max_damage_reaction_delay_seconds = 33;
+  float damage_reaction_cooldown_seconds = 34;
+  float damage_reaction_reset_seconds = 35;
+  bool damage_reaction_changes_direction = 36 [features.field_presence = IMPLICIT];
+  bool damage_reaction_changes_profile = 37 [features.field_presence = IMPLICIT];
+  // Every min..max_crouch_seconds the bot crouches on the ground with crouch_chance (else stands).
+  float crouch_chance = 38;
+  float min_crouch_seconds = 39;
+  float max_crouch_seconds = 40;
+
+  // Strafing that follows the target's (the player's) strafing: 1 moves the same way the player
+  // moves, -1 the opposite way, 0 ignores it. The bot reacts after a random delay.
+  int32 target_strafe = 41;
+  float min_target_strafe_delay_seconds = 42;
+  float max_target_strafe_delay_seconds = 43;
+  // A jetpack bot that doesn't alternate jump and crouch: every min..max_jump_seconds it decides
+  // with jump_chance whether to hold jump (and thrust) until the next decision.
+  bool jetpack_jump_from_timer = 44 [features.field_presence = IMPLICIT];
+}
+
+// Unreal style character movement. Speeds in world units per second.
+message KovaaksMovement {
+  float max_speed = 1;
+  // 0 means the bot reaches its target velocity instantly.
+  float acceleration = 2;
+  float friction = 3;
+  float braking_deceleration = 4;
+  float braking_friction_factor = 5;
+  // Downward acceleration; 0 for none.
+  float gravity = 6;
+  float air_control = 7;
+  float aerial_friction = 8;
+  // Maximum falling speed; 0 for no limit.
+  float terminal_velocity = 9;
+  float jump_velocity_min = 10;
+  float jump_velocity_max = 11;
+  float strafe_speed_mult = 12;
+  float back_speed_mult = 13;
+  bool is_flyer = 14 [features.field_presence = IMPLICIT];
+  float flight_velocity_up = 15;
+  float flight_velocity_down = 16;
+  float flight_accel_up = 17;
+  float flight_accel_down = 18;
+  bool bounce_off_walls = 19 [features.field_presence = IMPLICIT];
+  // False for bots that never move on their own (they can still fall).
+  bool dodges = 20 [features.field_presence = IMPLICIT];
+  repeated KovaaksDodgeProfile dodge_profiles = 21;
+  repeated float dodge_profile_weights = 22;
+  float min_profile_change_seconds = 23;
+  float max_profile_change_seconds = 24;
+  bool randomize_profiles = 25 [features.field_presence = IMPLICIT];
+  bool repeat_profiles = 26 [features.field_presence = IMPLICIT];
+  // Set for bots with a jetpack.
+  KovaaksJetpack jetpack = 27;
+  // Every ability_check_seconds the bot uses its first usable ability with ability_use_chance.
+  repeated KovaaksMovementAbility abilities = 28;
+  float ability_check_seconds = 29;
+  float ability_use_chance = 30;
+  // Speed and acceleration while crouched on the ground.
+  float crouch_max_speed = 31;
+  float crouch_acceleration = 32;
+  bool can_jump_from_crouch = 33 [features.field_presence = IMPLICIT];
+  // Knockbacks a helper bot (one on the player's team) deals to the other teams' bots.
+  repeated KovaaksKnock knocks = 34;
+  // Flies straight at its target as far as the map allows, e.g. a helper that follows a bot along
+  // the outside of a wall. Dodge profiles are ignored.
+  bool seeks_target = 35 [features.field_presence = IMPLICIT];
+  // The bot aims at its target (pitch included), so abilities that need the target in front of
+  // its view always have it there. Otherwise it only faces the target horizontally.
+  bool aims_at_target = 36 [features.field_presence = IMPLICIT];
+}
+
+// A KovaaK's melee ability with flat knockback, used by helper bots to push bots around. Every
+// interval_seconds (with chance) it pushes each other-team bot within radius of the helper,
+// unless a solid that blocks sight is in between and the helper can't see through walls.
+message KovaaksKnock {
+  string name = 1;
+  float radius = 2;
+  // Speed added horizontally away from the helper, and upward. Each push picks a random value in
+  // the range.
+  float min_horizontal_speed = 3;
+  float max_horizontal_speed = 4;
+  float min_up_speed = 5;
+  float max_up_speed = 6;
+  float interval_seconds = 7;
+  float chance = 8;
+  bool see_through_walls = 9 [features.field_presence = IMPLICIT];
+}
+
+// Thrust while the jump input is held in the air ("up" of the up/down timer).
+message KovaaksJetpack {
+  // Upward acceleration, on top of gravity.
+  float thrust = 1;
+  // Thrust stops adding speed above this upward speed; 0 for no limit.
+  float max_up_speed = 2;
+  // Jump must be held this long in the air before thrust starts.
+  float activation_delay_seconds = 3;
+  // Seconds of thrust from a full tank, and seconds of thrust regained per second.
+  float full_fuel_seconds = 4;
+  float fuel_regen_per_second = 5;
+  bool fuel_regens_in_air = 6 [features.field_presence = IMPLICIT];
+  // Air control while thrusting.
+  float air_control = 7;
+}
+
+// A dash or blink: for duration_seconds the bot moves at a set velocity.
+message KovaaksMovementAbility {
+  string name = 1;
+  int32 max_charges = 2;
+  int32 charges_on_spawn = 3;
+  // One charge comes back every recharge_seconds.
+  float recharge_seconds = 4;
+  // After a use, no ability use until the dash ends plus this long.
+  float delay_after_use_seconds = 5;
+  // The AI waits at least this long between uses of this ability.
+  float ai_reuse_seconds = 6;
+  bool use_on_ground = 7 [features.field_presence = IMPLICIT];
+  bool use_in_air = 8 [features.field_presence = IMPLICIT];
+  // Only used while the player is within this distance range and angle of the bot's facing.
+  float min_target_distance = 9;
+  float max_target_distance = 10;
+  float max_target_angle_degrees = 11;
+  // Only used while the bot's health is within this fraction of its maximum.
+  float min_health_fraction = 12;
+  float max_health_fraction = 13;
+
+  float duration_seconds = 14;
+  // Speed along the movement direction (or towards the player), plus an upward speed.
+  float speed = 15;
+  float up_speed = 16;
+  // Dash along the movement input instead of towards the player.
+  bool along_movement = 17 [features.field_presence = IMPLICIT];
+  // The dash may go up or down; otherwise it is horizontal.
+  bool can_go_vertical = 18 [features.field_presence = IMPLICIT];
+  // Keep the dash velocity for the whole duration, or just start with it.
+  bool lock_direction = 19 [features.field_presence = IMPLICIT];
+  bool negate_gravity = 20 [features.field_presence = IMPLICIT];
+  // Movement input is ignored during the dash.
+  bool blocks_movement = 21 [features.field_presence = IMPLICIT];
+  // Velocity is multiplied by this when the dash ends.
+  float end_velocity_factor = 22;
+  // Added to the bot's health each time the ability is used (negative costs health).
+  float health_change = 23;
+  // A weapon ability: an explosion at the bot instead of a dash. It moves nothing, locks out no
+  // other ability and is used whenever its conditions allow, whatever the bot's ability chance.
+  bool is_weapon = 24 [features.field_presence = IMPLICIT];
+  // Damage the explosion deals the player within player_damage_radius (world units), from
+  // player_damage_center at the bot to player_damage_edge at the radius. It counts as damage taken.
+  float player_damage_center = 25;
+  float player_damage_edge = 26;
+  float player_damage_radius = 27;
+}
+
+message KovaaksBotProfile {
+  string name = 1;
+  KovaaksCharacter character = 2;
+  KovaaksMovement movement = 3;
+  // Damage the bot deals itself (e.g. a weapon ability that makes a target expire).
+  KovaaksSelfDamage self_damage = 4;
+}
+
+// Damage a bot deals itself: first_seconds after spawning, then every interval_seconds.
+message KovaaksSelfDamage {
+  float damage = 1;
+  float first_seconds = 2;
+  float interval_seconds = 3;
+}
+
+// A spawn slot. Each spawn uses one of the profiles: in order, or picked by weight when
+// randomized.
+message KovaaksBot {
+  string name = 1;
+  int32 team = 2;
+  repeated KovaaksBotProfile profiles = 3;
+  repeated float weights = 4;
+  bool randomized = 5 [features.field_presence = IMPLICIT];
+  bool allow_repeat_entries = 6 [features.field_presence = IMPLICIT];
+  // On the player's team: never drawn, shot or scored. It only follows and knocks other bots.
+  bool helper = 7 [features.field_presence = IMPLICIT];
+  // Spawns this slot has (0 means unlimited). Every death uses one, kills and expiries alike.
+  int32 max_lives = 8;
+}
+
+// A half space: points p with dot(normal, p) <= distance are inside.
+message KovaaksPlane {
+  StoredVec3 normal = 1;
+  float distance = 2;
+}
+
+// A convex piece of the map that bots collide with.
+message KovaaksSolid {
+  repeated KovaaksPlane planes = 1;
+  // Blocks movement but not sight (KovaaK's Clip brushes).
+  bool see_through = 2 [features.field_presence = IMPLICIT];
+}
+
+message KovaaksWeapon {
+  string name = 1;
+  bool full_auto = 2 [features.field_presence = IMPLICIT];
+  float time_between_shots_seconds = 3;
+  float damage_per_shot = 4;
+  int32 shots_per_click = 5;
+  // 0 means unlimited ammo.
+  int32 magazine_size = 6;
+  float reload_seconds = 7;
+  float max_range = 8;
+  bool pierces = 9 [features.field_presence = IMPLICIT];
+  // Damage multiplier for hits on a bot's head.
+  float head_multiplier = 10;
+  // Damage changes linearly from damage_per_shot at falloff_start to damage_at_max_range at
+  // falloff_end (world units). falloff_end <= 0 means no falloff.
+  float falloff_start = 11;
+  float falloff_end = 12;
+  float damage_at_max_range = 13;
+  // Spread while standing still and while moving faster than spread_stationary_speed.
+  KovaaksSpread spread_still = 14;
+  KovaaksSpread spread_moving = 15;
+  float spread_stationary_speed = 16;
+  // Spread inside a square instead of a circle.
+  bool square_spread = 17 [features.field_presence = IMPLICIT];
+  // Fires a projectile instead of a hitscan bullet.
+  KovaaksProjectile projectile = 18;
+  // Each shot kicks the view up (and sideways) by a random amount in degrees.
+  float min_recoil_up = 19;
+  float max_recoil_up = 20;
+  float min_recoil_horizontal = 21;
+  float max_recoil_horizontal = 22;
+  // When set, the kick returns over recoil_reset_seconds.
+  bool recoil_auto_reset = 23 [features.field_presence = IMPLICIT];
+  float recoil_reset_seconds = 24;
+}
+
+// Cone of fire in degrees (full angle): starts at min, grows by increase_per_shot up to max and
+// shrinks back by recovery_per_second.
+message KovaaksSpread {
+  float min_degrees = 1;
+  float max_degrees = 2;
+  float increase_per_shot = 3;
+  float recovery_per_second = 4;
+}
+
+message KovaaksProjectile {
+  float speed = 1;
+  float gravity = 2;
+  // Extra radius for hitting bots.
+  float hit_radius = 3;
+  float lifetime_seconds = 4;
+  // Explosive projectiles (explosion_radius > 0) explode on contact with a bot (and the world
+  // when explodes_on_world), damaging every bot within the radius: explosion_damage_center at
+  // the center down to explosion_damage_edge at the radius. Bots are pushed away from the center
+  // at knockback_per_damage (world units per second) per point of damage.
+  float explosion_radius = 5;
+  float explosion_damage_center = 6;
+  float explosion_damage_edge = 7;
+  float knockback_per_damage = 8;
+  bool explodes_on_world = 9 [features.field_presence = IMPLICIT];
+  // Flies through the map instead of stopping at it.
+  bool passes_through_world = 10 [features.field_presence = IMPLICIT];
+}
+
+// The player's melee ability, used with the ability key: it pushes the bots within the knock's
+// radius. Charges come back every recharge_seconds, and kills refund some.
+message KovaaksPlayerKnock {
+  string name = 1;
+  KovaaksKnock knock = 2;
+  int32 max_charges = 3;
+  float recharge_seconds = 4;
+  int32 charges_refunded_on_kill = 5;
+  float delay_after_use_seconds = 6;
+}
+
+message KovaaksScoring {
+  float per_kill = 1;
+  float per_hit = 2;
+  float per_damage = 3;
+  float per_second = 4;
+  float loss_per_miss = 5;
+  bool multiply_by_accuracy = 6 [features.field_presence = IMPLICIT];
+  // With multiply_by_accuracy, multiply by sqrt(accuracy) instead of accuracy.
+  bool sqrt_accuracy = 7 [features.field_presence = IMPLICIT];
+  // Damage past a bot's remaining health counts for score.
+  bool count_over_damage = 8 [features.field_presence = IMPLICIT];
+  // Multiplies the score by damage dealt / damage fired.
+  bool multiply_by_damage_efficiency = 9 [features.field_presence = IMPLICIT];
+  float loss_per_damage_taken = 10;
+  // Movement based scoring: points each time the player switches strafe direction.
+  KovaaksMovementScoring movement = 11;
+  // Points per unreal unit the player travels, up to max_distance_score (0 means no cap).
+  float per_distance = 12;
+  float max_distance_score = 13;
+  // 0 counts all travel; 1 (mirror) only while strafing the way the aimed bot moves on screen;
+  // 2 (anti mirror) only while strafing against it; 3 is anti mirror that also counts while the
+  // bot doesn't strafe.
+  int32 distance_condition = 14;
+  // How long a bot's strafe direction still counts after it stops or turns.
+  float distance_accept_seconds = 15;
+  // Points per direct hit on a bot in the air.
+  float per_midair_direct = 16;
+}
+
+// Each switch of strafe direction scores the points of the highest threshold the previous
+// direction was held for.
+message KovaaksMovementScoring {
+  repeated float hold_seconds = 1;
+  repeated float points = 2;
+  // Forward/back instead of left/right.
+  bool forward_back = 3 [features.field_presence = IMPLICIT];
+  // Only while a bot is alive.
+  bool require_bot_alive = 4 [features.field_presence = IMPLICIT];
+  // 0 means no cap.
+  float max_score = 5;
+}
+
+message KovaaksScenarioDef {
+  // The scenario's name in KovaaK's.
+  string source_name = 1;
+  float duration_seconds = 2;
+  StoredVec3 player_position = 3;
+  float player_yaw_degrees = 4;
+  // Used only by bots. The player's spawn is player_position.
+  repeated KovaaksSpawnPoint spawn_points = 5;
+  // One per bot in the scenario.
+  repeated KovaaksBot bots = 6;
+  KovaaksWeapon weapon = 7;
+  KovaaksScoring scoring = 8;
+  repeated KovaaksSolid solids = 9;
+  // The map's extent, spawn points included.
+  StoredVec3 bounds_min = 10;
+  StoredVec3 bounds_max = 11;
+  // Bots take hits and damage (for score and dodge reactions) but never lose health.
+  bool invincible_bots = 12 [features.field_presence = IMPLICIT];
+  // Game speed: bots, weapons and timers run at this fraction of real time (0 means 1).
+  // duration_seconds is in real time.
+  float timescale = 13;
+  // The run ends early after this many kills, or this much damage (0 means never).
+  int32 end_after_kills = 14;
+  float end_after_damage = 15;
+  // Set when the player can move.
+  KovaaksPlayerMovement player_movement = 16;
+  KovaaksPlayerKnock player_knock = 17;
+}
+
+// How the player moves (world units), with the same physics as the bots.
+message KovaaksPlayerMovement {
+  KovaaksMovement movement = 1;
+  float radius = 2;
+  // Full height of the player's capsule.
+  float height = 3;
+  // Camera position relative to the capsule's center.
+  StoredVec3 eye_offset = 4;
 }
 
 // This scenario extends the specified scenario optionally specifying overrides to tweak settings.

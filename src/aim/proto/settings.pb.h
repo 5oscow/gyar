@@ -55,6 +55,14 @@ extern "C" {
 extern const ::google::protobuf::internal::DescriptorTable descriptor_table_settings_2eproto;
 }  // extern "C"
 namespace aim {
+enum HudPosition : int;
+extern const uint32_t HudPosition_internal_data_[];
+enum InterfaceDensity : int;
+extern const uint32_t InterfaceDensity_internal_data_[];
+enum InterfacePattern : int;
+extern const uint32_t InterfacePattern_internal_data_[];
+enum InterfaceTone : int;
+extern const uint32_t InterfaceTone_internal_data_[];
 enum MsaaLevel : int;
 extern const uint32_t MsaaLevel_internal_data_[];
 enum ScenarioSettingsStoreType : int;
@@ -67,6 +75,18 @@ class HealthBarSettings;
 struct HealthBarSettingsDefaultTypeInternal;
 extern HealthBarSettingsDefaultTypeInternal _HealthBarSettings_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull HealthBarSettings_class_data_;
+class HitFeedbackSettings;
+struct HitFeedbackSettingsDefaultTypeInternal;
+extern HitFeedbackSettingsDefaultTypeInternal _HitFeedbackSettings_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull HitFeedbackSettings_class_data_;
+class HudSettings;
+struct HudSettingsDefaultTypeInternal;
+extern HudSettingsDefaultTypeInternal _HudSettings_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull HudSettings_class_data_;
+class InterfaceSettings;
+struct InterfaceSettingsDefaultTypeInternal;
+extern InterfaceSettingsDefaultTypeInternal _InterfaceSettings_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull InterfaceSettings_class_data_;
 class KeyMapping;
 struct KeyMappingDefaultTypeInternal;
 extern KeyMappingDefaultTypeInternal _KeyMapping_default_instance_;
@@ -102,6 +122,18 @@ extern const ::google::protobuf::internal::ClassDataFull SoundSettings_class_dat
 }  // namespace aim
 namespace google {
 namespace protobuf {
+template <>
+internal::EnumTraitsT<::aim::HudPosition_internal_data_>
+    internal::EnumTraitsImpl::value<::aim::HudPosition>;
+template <>
+internal::EnumTraitsT<::aim::InterfaceDensity_internal_data_>
+    internal::EnumTraitsImpl::value<::aim::InterfaceDensity>;
+template <>
+internal::EnumTraitsT<::aim::InterfacePattern_internal_data_>
+    internal::EnumTraitsImpl::value<::aim::InterfacePattern>;
+template <>
+internal::EnumTraitsT<::aim::InterfaceTone_internal_data_>
+    internal::EnumTraitsImpl::value<::aim::InterfaceTone>;
 template <>
 internal::EnumTraitsT<::aim::MsaaLevel_internal_data_>
     internal::EnumTraitsImpl::value<::aim::MsaaLevel>;
@@ -149,6 +181,159 @@ inline const ::std::string& MsaaLevel_Name(MsaaLevel value) {
 inline bool MsaaLevel_Parse(
     ::absl::string_view name, MsaaLevel* PROTOBUF_NONNULL value) {
   return ::google::protobuf::internal::ParseNamedEnum<MsaaLevel>(MsaaLevel_descriptor(), name,
+                                           value);
+}
+enum InterfaceTone : int {
+  INTERFACE_TONE_CHARCOAL = 0,
+  INTERFACE_TONE_MIDNIGHT = 1,
+  INTERFACE_TONE_GRAPHITE = 2,
+  INTERFACE_TONE_OLED = 3,
+  INTERFACE_TONE_WARM = 4,
+  INTERFACE_TONE_FOREST = 5,
+  InterfaceTone_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::min(),
+  InterfaceTone_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::max(),
+};
+
+extern const uint32_t InterfaceTone_internal_data_[];
+inline constexpr InterfaceTone InterfaceTone_MIN =
+    static_cast<InterfaceTone>(0);
+inline constexpr InterfaceTone InterfaceTone_MAX =
+    static_cast<InterfaceTone>(5);
+inline bool InterfaceTone_IsValid(int value) {
+  return 0 <= value && value <= 5;
+}
+inline constexpr int InterfaceTone_ARRAYSIZE = 5 + 1;
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL InterfaceTone_descriptor();
+template <typename T>
+const ::std::string& InterfaceTone_Name(T value) {
+  static_assert(::std::is_same<T, InterfaceTone>::value ||
+                    ::std::is_integral<T>::value,
+                "Incorrect type passed to InterfaceTone_Name().");
+  return InterfaceTone_Name(static_cast<InterfaceTone>(value));
+}
+template <>
+inline const ::std::string& InterfaceTone_Name(InterfaceTone value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<InterfaceTone_descriptor, 0, 5>(
+      static_cast<int>(value));
+}
+inline bool InterfaceTone_Parse(
+    ::absl::string_view name, InterfaceTone* PROTOBUF_NONNULL value) {
+  return ::google::protobuf::internal::ParseNamedEnum<InterfaceTone>(InterfaceTone_descriptor(), name,
+                                           value);
+}
+enum InterfacePattern : int {
+  INTERFACE_PATTERN_DOTS = 0,
+  INTERFACE_PATTERN_GRID = 1,
+  INTERFACE_PATTERN_NONE = 2,
+  INTERFACE_PATTERN_GLOW = 3,
+  InterfacePattern_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::min(),
+  InterfacePattern_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::max(),
+};
+
+extern const uint32_t InterfacePattern_internal_data_[];
+inline constexpr InterfacePattern InterfacePattern_MIN =
+    static_cast<InterfacePattern>(0);
+inline constexpr InterfacePattern InterfacePattern_MAX =
+    static_cast<InterfacePattern>(3);
+inline bool InterfacePattern_IsValid(int value) {
+  return 0 <= value && value <= 3;
+}
+inline constexpr int InterfacePattern_ARRAYSIZE = 3 + 1;
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL InterfacePattern_descriptor();
+template <typename T>
+const ::std::string& InterfacePattern_Name(T value) {
+  static_assert(::std::is_same<T, InterfacePattern>::value ||
+                    ::std::is_integral<T>::value,
+                "Incorrect type passed to InterfacePattern_Name().");
+  return InterfacePattern_Name(static_cast<InterfacePattern>(value));
+}
+template <>
+inline const ::std::string& InterfacePattern_Name(InterfacePattern value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<InterfacePattern_descriptor, 0, 3>(
+      static_cast<int>(value));
+}
+inline bool InterfacePattern_Parse(
+    ::absl::string_view name, InterfacePattern* PROTOBUF_NONNULL value) {
+  return ::google::protobuf::internal::ParseNamedEnum<InterfacePattern>(InterfacePattern_descriptor(), name,
+                                           value);
+}
+enum InterfaceDensity : int {
+  INTERFACE_DENSITY_COMFORTABLE = 0,
+  INTERFACE_DENSITY_COMPACT = 1,
+  INTERFACE_DENSITY_SPACIOUS = 2,
+  InterfaceDensity_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::min(),
+  InterfaceDensity_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::max(),
+};
+
+extern const uint32_t InterfaceDensity_internal_data_[];
+inline constexpr InterfaceDensity InterfaceDensity_MIN =
+    static_cast<InterfaceDensity>(0);
+inline constexpr InterfaceDensity InterfaceDensity_MAX =
+    static_cast<InterfaceDensity>(2);
+inline bool InterfaceDensity_IsValid(int value) {
+  return 0 <= value && value <= 2;
+}
+inline constexpr int InterfaceDensity_ARRAYSIZE = 2 + 1;
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL InterfaceDensity_descriptor();
+template <typename T>
+const ::std::string& InterfaceDensity_Name(T value) {
+  static_assert(::std::is_same<T, InterfaceDensity>::value ||
+                    ::std::is_integral<T>::value,
+                "Incorrect type passed to InterfaceDensity_Name().");
+  return InterfaceDensity_Name(static_cast<InterfaceDensity>(value));
+}
+template <>
+inline const ::std::string& InterfaceDensity_Name(InterfaceDensity value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<InterfaceDensity_descriptor, 0, 2>(
+      static_cast<int>(value));
+}
+inline bool InterfaceDensity_Parse(
+    ::absl::string_view name, InterfaceDensity* PROTOBUF_NONNULL value) {
+  return ::google::protobuf::internal::ParseNamedEnum<InterfaceDensity>(InterfaceDensity_descriptor(), name,
+                                           value);
+}
+enum HudPosition : int {
+  HUD_POSITION_TOP_CENTER = 0,
+  HUD_POSITION_TOP_LEFT = 1,
+  HUD_POSITION_TOP_RIGHT = 2,
+  HUD_POSITION_BOTTOM_CENTER = 3,
+  HudPosition_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::min(),
+  HudPosition_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::max(),
+};
+
+extern const uint32_t HudPosition_internal_data_[];
+inline constexpr HudPosition HudPosition_MIN =
+    static_cast<HudPosition>(0);
+inline constexpr HudPosition HudPosition_MAX =
+    static_cast<HudPosition>(3);
+inline bool HudPosition_IsValid(int value) {
+  return 0 <= value && value <= 3;
+}
+inline constexpr int HudPosition_ARRAYSIZE = 3 + 1;
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL HudPosition_descriptor();
+template <typename T>
+const ::std::string& HudPosition_Name(T value) {
+  static_assert(::std::is_same<T, HudPosition>::value ||
+                    ::std::is_integral<T>::value,
+                "Incorrect type passed to HudPosition_Name().");
+  return HudPosition_Name(static_cast<HudPosition>(value));
+}
+template <>
+inline const ::std::string& HudPosition_Name(HudPosition value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<HudPosition_descriptor, 0, 3>(
+      static_cast<int>(value));
+}
+inline bool HudPosition_Parse(
+    ::absl::string_view name, HudPosition* PROTOBUF_NONNULL value) {
+  return ::google::protobuf::internal::ParseNamedEnum<HudPosition>(HudPosition_descriptor(), name,
                                            value);
 }
 enum ScenarioSettingsStoreType : int {
@@ -249,7 +434,7 @@ class SoundItem final : public ::google::protobuf::Message
     return *reinterpret_cast<const SoundItem*>(
         &_SoundItem_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 4;
+  static constexpr int kIndexInFileMessages = 7;
   friend void swap(SoundItem& a, SoundItem& b) { a.Swap(&b); }
   inline void Swap(SoundItem* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -471,7 +656,7 @@ class ScenarioSettingsConfig final : public ::google::protobuf::Message
     return *reinterpret_cast<const ScenarioSettingsConfig*>(
         &_ScenarioSettingsConfig_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 7;
+  static constexpr int kIndexInFileMessages = 10;
   friend void swap(ScenarioSettingsConfig& a, ScenarioSettingsConfig& b) { a.Swap(&b); }
   inline void Swap(ScenarioSettingsConfig* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -779,7 +964,7 @@ class MovementSettings final : public ::google::protobuf::Message
     return *reinterpret_cast<const MovementSettings*>(
         &_MovementSettings_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 3;
+  static constexpr int kIndexInFileMessages = 6;
   friend void swap(MovementSettings& a, MovementSettings& b) { a.Swap(&b); }
   inline void Swap(MovementSettings* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -983,7 +1168,7 @@ class KeyMapping final : public ::google::protobuf::Message
     return *reinterpret_cast<const KeyMapping*>(
         &_KeyMapping_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 8;
+  static constexpr int kIndexInFileMessages = 11;
   friend void swap(KeyMapping& a, KeyMapping& b) { a.Swap(&b); }
   inline void Swap(KeyMapping* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1176,6 +1361,314 @@ class KeyMapping final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull KeyMapping_class_data_;
+// -------------------------------------------------------------------
+
+class HudSettings final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.HudSettings) */ {
+ public:
+  inline HudSettings() : HudSettings(nullptr) {}
+  ~HudSettings() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(HudSettings* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(HudSettings));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR HudSettings(::google::protobuf::internal::ConstantInitialized);
+
+  inline HudSettings(const HudSettings& from) : HudSettings(nullptr, from) {}
+  inline HudSettings(HudSettings&& from) noexcept
+      : HudSettings(nullptr, ::std::move(from)) {}
+  inline HudSettings& operator=(const HudSettings& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline HudSettings& operator=(HudSettings&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const HudSettings& default_instance() {
+    return *reinterpret_cast<const HudSettings*>(
+        &_HudSettings_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 4;
+  friend void swap(HudSettings& a, HudSettings& b) { a.Swap(&b); }
+  inline void Swap(HudSettings* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(HudSettings* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  HudSettings* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<HudSettings>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const HudSettings& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const HudSettings& from) { HudSettings::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(HudSettings* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.HudSettings"; }
+
+  explicit HudSettings(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  HudSettings(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const HudSettings& from);
+  HudSettings(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, HudSettings&& from) noexcept
+      : HudSettings(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kHideTimerFieldNumber = 1,
+    kHideScoreFieldNumber = 2,
+    kHideAccuracyFieldNumber = 3,
+    kShowKillsFieldNumber = 4,
+    kPositionFieldNumber = 6,
+    kScaleFieldNumber = 7,
+    kOpacityFieldNumber = 8,
+    kShowDebugStatsFieldNumber = 5,
+    kShowBestFieldNumber = 9,
+    kShowTimeBarFieldNumber = 10,
+  };
+  // bool hide_timer = 1;
+  bool has_hide_timer() const;
+  void clear_hide_timer() ;
+  bool hide_timer() const;
+  void set_hide_timer(bool value);
+
+  private:
+  bool _internal_hide_timer() const;
+  void _internal_set_hide_timer(bool value);
+
+  public:
+  // bool hide_score = 2;
+  bool has_hide_score() const;
+  void clear_hide_score() ;
+  bool hide_score() const;
+  void set_hide_score(bool value);
+
+  private:
+  bool _internal_hide_score() const;
+  void _internal_set_hide_score(bool value);
+
+  public:
+  // bool hide_accuracy = 3;
+  bool has_hide_accuracy() const;
+  void clear_hide_accuracy() ;
+  bool hide_accuracy() const;
+  void set_hide_accuracy(bool value);
+
+  private:
+  bool _internal_hide_accuracy() const;
+  void _internal_set_hide_accuracy(bool value);
+
+  public:
+  // bool show_kills = 4;
+  bool has_show_kills() const;
+  void clear_show_kills() ;
+  bool show_kills() const;
+  void set_show_kills(bool value);
+
+  private:
+  bool _internal_show_kills() const;
+  void _internal_set_show_kills(bool value);
+
+  public:
+  // .aim.HudPosition position = 6;
+  bool has_position() const;
+  void clear_position() ;
+  ::aim::HudPosition position() const;
+  void set_position(::aim::HudPosition value);
+
+  private:
+  ::aim::HudPosition _internal_position() const;
+  void _internal_set_position(::aim::HudPosition value);
+
+  public:
+  // float scale = 7;
+  bool has_scale() const;
+  void clear_scale() ;
+  float scale() const;
+  void set_scale(float value);
+
+  private:
+  float _internal_scale() const;
+  void _internal_set_scale(float value);
+
+  public:
+  // float opacity = 8;
+  bool has_opacity() const;
+  void clear_opacity() ;
+  float opacity() const;
+  void set_opacity(float value);
+
+  private:
+  float _internal_opacity() const;
+  void _internal_set_opacity(float value);
+
+  public:
+  // bool show_debug_stats = 5;
+  bool has_show_debug_stats() const;
+  void clear_show_debug_stats() ;
+  bool show_debug_stats() const;
+  void set_show_debug_stats(bool value);
+
+  private:
+  bool _internal_show_debug_stats() const;
+  void _internal_set_show_debug_stats(bool value);
+
+  public:
+  // bool show_best = 9;
+  bool has_show_best() const;
+  void clear_show_best() ;
+  bool show_best() const;
+  void set_show_best(bool value);
+
+  private:
+  bool _internal_show_best() const;
+  void _internal_set_show_best(bool value);
+
+  public:
+  // bool show_time_bar = 10;
+  bool has_show_time_bar() const;
+  void clear_show_time_bar() ;
+  bool show_time_bar() const;
+  void set_show_time_bar(bool value);
+
+  private:
+  bool _internal_show_time_bar() const;
+  void _internal_set_show_time_bar(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.HudSettings)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<4, 10,
+                                   0, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const HudSettings& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    bool hide_timer_;
+    bool hide_score_;
+    bool hide_accuracy_;
+    bool show_kills_;
+    int position_;
+    float scale_;
+    float opacity_;
+    bool show_debug_stats_;
+    bool show_best_;
+    bool show_time_bar_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_settings_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull HudSettings_class_data_;
 // -------------------------------------------------------------------
 
 class HealthBarSettings final : public ::google::protobuf::Message
@@ -1664,7 +2157,7 @@ class SoundSettings final : public ::google::protobuf::Message
     return *reinterpret_cast<const SoundSettings*>(
         &_SoundSettings_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 5;
+  static constexpr int kIndexInFileMessages = 8;
   friend void swap(SoundSettings& a, SoundSettings& b) { a.Swap(&b); }
   inline void Swap(SoundSettings* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2008,7 +2501,7 @@ class ScenarioSettings final : public ::google::protobuf::Message
     return *reinterpret_cast<const ScenarioSettings*>(
         &_ScenarioSettings_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 6;
+  static constexpr int kIndexInFileMessages = 9;
   friend void swap(ScenarioSettings& a, ScenarioSettings& b) { a.Swap(&b); }
   inline void Swap(ScenarioSettings* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2332,7 +2825,7 @@ class Keybinds final : public ::google::protobuf::Message
     return *reinterpret_cast<const Keybinds*>(
         &_Keybinds_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 9;
+  static constexpr int kIndexInFileMessages = 12;
   friend void swap(Keybinds& a, Keybinds& b) { a.Swap(&b); }
   inline void Swap(Keybinds* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2431,6 +2924,7 @@ class Keybinds final : public ::google::protobuf::Message
     kRightFieldNumber = 10,
     kForwardFieldNumber = 11,
     kBackFieldNumber = 12,
+    kAbilityFieldNumber = 13,
   };
   // .aim.KeyMapping fire = 1;
   bool has_fire() const;
@@ -2612,12 +3106,27 @@ class Keybinds final : public ::google::protobuf::Message
   ::aim::KeyMapping* PROTOBUF_NONNULL _internal_mutable_back();
 
   public:
+  // .aim.KeyMapping ability = 13;
+  bool has_ability() const;
+  void clear_ability() ;
+  const ::aim::KeyMapping& ability() const;
+  [[nodiscard]] ::aim::KeyMapping* PROTOBUF_NULLABLE release_ability();
+  ::aim::KeyMapping* PROTOBUF_NONNULL mutable_ability();
+  void set_allocated_ability(::aim::KeyMapping* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_ability(::aim::KeyMapping* PROTOBUF_NULLABLE value);
+  ::aim::KeyMapping* PROTOBUF_NULLABLE unsafe_arena_release_ability();
+
+  private:
+  const ::aim::KeyMapping& _internal_ability() const;
+  ::aim::KeyMapping* PROTOBUF_NONNULL _internal_mutable_ability();
+
+  public:
   // @@protoc_insertion_point(class_scope:aim.Keybinds)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 12,
-                                   12, 0,
+  static const ::google::protobuf::internal::TcParseTable<4, 13,
+                                   13, 0,
                                    2>
       _table_;
 
@@ -2650,6 +3159,7 @@ class Keybinds final : public ::google::protobuf::Message
     ::aim::KeyMapping* PROTOBUF_NULLABLE right_;
     ::aim::KeyMapping* PROTOBUF_NULLABLE forward_;
     ::aim::KeyMapping* PROTOBUF_NULLABLE back_;
+    ::aim::KeyMapping* PROTOBUF_NULLABLE ability_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -2657,6 +3167,603 @@ class Keybinds final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull Keybinds_class_data_;
+// -------------------------------------------------------------------
+
+class InterfaceSettings final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.InterfaceSettings) */ {
+ public:
+  inline InterfaceSettings() : InterfaceSettings(nullptr) {}
+  ~InterfaceSettings() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(InterfaceSettings* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(InterfaceSettings));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR InterfaceSettings(::google::protobuf::internal::ConstantInitialized);
+
+  inline InterfaceSettings(const InterfaceSettings& from) : InterfaceSettings(nullptr, from) {}
+  inline InterfaceSettings(InterfaceSettings&& from) noexcept
+      : InterfaceSettings(nullptr, ::std::move(from)) {}
+  inline InterfaceSettings& operator=(const InterfaceSettings& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline InterfaceSettings& operator=(InterfaceSettings&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const InterfaceSettings& default_instance() {
+    return *reinterpret_cast<const InterfaceSettings*>(
+        &_InterfaceSettings_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 3;
+  friend void swap(InterfaceSettings& a, InterfaceSettings& b) { a.Swap(&b); }
+  inline void Swap(InterfaceSettings* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(InterfaceSettings* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  InterfaceSettings* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<InterfaceSettings>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const InterfaceSettings& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const InterfaceSettings& from) { InterfaceSettings::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(InterfaceSettings* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.InterfaceSettings"; }
+
+  explicit InterfaceSettings(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  InterfaceSettings(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const InterfaceSettings& from);
+  InterfaceSettings(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, InterfaceSettings&& from) noexcept
+      : InterfaceSettings(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kAccentColorFieldNumber = 1,
+    kHighlightColorFieldNumber = 8,
+    kToneFieldNumber = 2,
+    kPatternFieldNumber = 3,
+    kRoundingFieldNumber = 4,
+    kTextScaleFieldNumber = 5,
+    kDensityFieldNumber = 6,
+    kReduceMotionFieldNumber = 7,
+    kDisablePreviewsFieldNumber = 9,
+  };
+  // .aim.StoredColor accent_color = 1;
+  bool has_accent_color() const;
+  void clear_accent_color() ;
+  const ::aim::StoredColor& accent_color() const;
+  [[nodiscard]] ::aim::StoredColor* PROTOBUF_NULLABLE release_accent_color();
+  ::aim::StoredColor* PROTOBUF_NONNULL mutable_accent_color();
+  void set_allocated_accent_color(::aim::StoredColor* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_accent_color(::aim::StoredColor* PROTOBUF_NULLABLE value);
+  ::aim::StoredColor* PROTOBUF_NULLABLE unsafe_arena_release_accent_color();
+
+  private:
+  const ::aim::StoredColor& _internal_accent_color() const;
+  ::aim::StoredColor* PROTOBUF_NONNULL _internal_mutable_accent_color();
+
+  public:
+  // .aim.StoredColor highlight_color = 8;
+  bool has_highlight_color() const;
+  void clear_highlight_color() ;
+  const ::aim::StoredColor& highlight_color() const;
+  [[nodiscard]] ::aim::StoredColor* PROTOBUF_NULLABLE release_highlight_color();
+  ::aim::StoredColor* PROTOBUF_NONNULL mutable_highlight_color();
+  void set_allocated_highlight_color(::aim::StoredColor* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_highlight_color(::aim::StoredColor* PROTOBUF_NULLABLE value);
+  ::aim::StoredColor* PROTOBUF_NULLABLE unsafe_arena_release_highlight_color();
+
+  private:
+  const ::aim::StoredColor& _internal_highlight_color() const;
+  ::aim::StoredColor* PROTOBUF_NONNULL _internal_mutable_highlight_color();
+
+  public:
+  // .aim.InterfaceTone tone = 2;
+  bool has_tone() const;
+  void clear_tone() ;
+  ::aim::InterfaceTone tone() const;
+  void set_tone(::aim::InterfaceTone value);
+
+  private:
+  ::aim::InterfaceTone _internal_tone() const;
+  void _internal_set_tone(::aim::InterfaceTone value);
+
+  public:
+  // .aim.InterfacePattern pattern = 3;
+  bool has_pattern() const;
+  void clear_pattern() ;
+  ::aim::InterfacePattern pattern() const;
+  void set_pattern(::aim::InterfacePattern value);
+
+  private:
+  ::aim::InterfacePattern _internal_pattern() const;
+  void _internal_set_pattern(::aim::InterfacePattern value);
+
+  public:
+  // float rounding = 4;
+  bool has_rounding() const;
+  void clear_rounding() ;
+  float rounding() const;
+  void set_rounding(float value);
+
+  private:
+  float _internal_rounding() const;
+  void _internal_set_rounding(float value);
+
+  public:
+  // float text_scale = 5;
+  bool has_text_scale() const;
+  void clear_text_scale() ;
+  float text_scale() const;
+  void set_text_scale(float value);
+
+  private:
+  float _internal_text_scale() const;
+  void _internal_set_text_scale(float value);
+
+  public:
+  // .aim.InterfaceDensity density = 6;
+  bool has_density() const;
+  void clear_density() ;
+  ::aim::InterfaceDensity density() const;
+  void set_density(::aim::InterfaceDensity value);
+
+  private:
+  ::aim::InterfaceDensity _internal_density() const;
+  void _internal_set_density(::aim::InterfaceDensity value);
+
+  public:
+  // bool reduce_motion = 7;
+  bool has_reduce_motion() const;
+  void clear_reduce_motion() ;
+  bool reduce_motion() const;
+  void set_reduce_motion(bool value);
+
+  private:
+  bool _internal_reduce_motion() const;
+  void _internal_set_reduce_motion(bool value);
+
+  public:
+  // bool disable_previews = 9;
+  bool has_disable_previews() const;
+  void clear_disable_previews() ;
+  bool disable_previews() const;
+  void set_disable_previews(bool value);
+
+  private:
+  bool _internal_disable_previews() const;
+  void _internal_set_disable_previews(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.InterfaceSettings)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<4, 9,
+                                   2, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const InterfaceSettings& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::aim::StoredColor* PROTOBUF_NULLABLE accent_color_;
+    ::aim::StoredColor* PROTOBUF_NULLABLE highlight_color_;
+    int tone_;
+    int pattern_;
+    float rounding_;
+    float text_scale_;
+    int density_;
+    bool reduce_motion_;
+    bool disable_previews_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_settings_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull InterfaceSettings_class_data_;
+// -------------------------------------------------------------------
+
+class HitFeedbackSettings final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.HitFeedbackSettings) */ {
+ public:
+  inline HitFeedbackSettings() : HitFeedbackSettings(nullptr) {}
+  ~HitFeedbackSettings() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(HitFeedbackSettings* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(HitFeedbackSettings));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR HitFeedbackSettings(::google::protobuf::internal::ConstantInitialized);
+
+  inline HitFeedbackSettings(const HitFeedbackSettings& from) : HitFeedbackSettings(nullptr, from) {}
+  inline HitFeedbackSettings(HitFeedbackSettings&& from) noexcept
+      : HitFeedbackSettings(nullptr, ::std::move(from)) {}
+  inline HitFeedbackSettings& operator=(const HitFeedbackSettings& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline HitFeedbackSettings& operator=(HitFeedbackSettings&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const HitFeedbackSettings& default_instance() {
+    return *reinterpret_cast<const HitFeedbackSettings*>(
+        &_HitFeedbackSettings_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 5;
+  friend void swap(HitFeedbackSettings& a, HitFeedbackSettings& b) { a.Swap(&b); }
+  inline void Swap(HitFeedbackSettings* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(HitFeedbackSettings* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  HitFeedbackSettings* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<HitFeedbackSettings>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const HitFeedbackSettings& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const HitFeedbackSettings& from) { HitFeedbackSettings::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(HitFeedbackSettings* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.HitFeedbackSettings"; }
+
+  explicit HitFeedbackSettings(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  HitFeedbackSettings(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const HitFeedbackSettings& from);
+  HitFeedbackSettings(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, HitFeedbackSettings&& from) noexcept
+      : HitFeedbackSettings(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kHitMarkerColorFieldNumber = 2,
+    kKillMarkerColorFieldNumber = 5,
+    kOnTargetColorFieldNumber = 7,
+    kHitMarkerSizeFieldNumber = 3,
+    kShowHitMarkerFieldNumber = 1,
+    kColorOnTargetFieldNumber = 6,
+    kHitMarkerDurationFieldNumber = 4,
+    kHitMarkerThicknessFieldNumber = 8,
+  };
+  // .aim.StoredColor hit_marker_color = 2;
+  bool has_hit_marker_color() const;
+  void clear_hit_marker_color() ;
+  const ::aim::StoredColor& hit_marker_color() const;
+  [[nodiscard]] ::aim::StoredColor* PROTOBUF_NULLABLE release_hit_marker_color();
+  ::aim::StoredColor* PROTOBUF_NONNULL mutable_hit_marker_color();
+  void set_allocated_hit_marker_color(::aim::StoredColor* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_hit_marker_color(::aim::StoredColor* PROTOBUF_NULLABLE value);
+  ::aim::StoredColor* PROTOBUF_NULLABLE unsafe_arena_release_hit_marker_color();
+
+  private:
+  const ::aim::StoredColor& _internal_hit_marker_color() const;
+  ::aim::StoredColor* PROTOBUF_NONNULL _internal_mutable_hit_marker_color();
+
+  public:
+  // .aim.StoredColor kill_marker_color = 5;
+  bool has_kill_marker_color() const;
+  void clear_kill_marker_color() ;
+  const ::aim::StoredColor& kill_marker_color() const;
+  [[nodiscard]] ::aim::StoredColor* PROTOBUF_NULLABLE release_kill_marker_color();
+  ::aim::StoredColor* PROTOBUF_NONNULL mutable_kill_marker_color();
+  void set_allocated_kill_marker_color(::aim::StoredColor* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_kill_marker_color(::aim::StoredColor* PROTOBUF_NULLABLE value);
+  ::aim::StoredColor* PROTOBUF_NULLABLE unsafe_arena_release_kill_marker_color();
+
+  private:
+  const ::aim::StoredColor& _internal_kill_marker_color() const;
+  ::aim::StoredColor* PROTOBUF_NONNULL _internal_mutable_kill_marker_color();
+
+  public:
+  // .aim.StoredColor on_target_color = 7;
+  bool has_on_target_color() const;
+  void clear_on_target_color() ;
+  const ::aim::StoredColor& on_target_color() const;
+  [[nodiscard]] ::aim::StoredColor* PROTOBUF_NULLABLE release_on_target_color();
+  ::aim::StoredColor* PROTOBUF_NONNULL mutable_on_target_color();
+  void set_allocated_on_target_color(::aim::StoredColor* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_on_target_color(::aim::StoredColor* PROTOBUF_NULLABLE value);
+  ::aim::StoredColor* PROTOBUF_NULLABLE unsafe_arena_release_on_target_color();
+
+  private:
+  const ::aim::StoredColor& _internal_on_target_color() const;
+  ::aim::StoredColor* PROTOBUF_NONNULL _internal_mutable_on_target_color();
+
+  public:
+  // float hit_marker_size = 3;
+  bool has_hit_marker_size() const;
+  void clear_hit_marker_size() ;
+  float hit_marker_size() const;
+  void set_hit_marker_size(float value);
+
+  private:
+  float _internal_hit_marker_size() const;
+  void _internal_set_hit_marker_size(float value);
+
+  public:
+  // bool show_hit_marker = 1;
+  bool has_show_hit_marker() const;
+  void clear_show_hit_marker() ;
+  bool show_hit_marker() const;
+  void set_show_hit_marker(bool value);
+
+  private:
+  bool _internal_show_hit_marker() const;
+  void _internal_set_show_hit_marker(bool value);
+
+  public:
+  // bool color_on_target = 6;
+  bool has_color_on_target() const;
+  void clear_color_on_target() ;
+  bool color_on_target() const;
+  void set_color_on_target(bool value);
+
+  private:
+  bool _internal_color_on_target() const;
+  void _internal_set_color_on_target(bool value);
+
+  public:
+  // float hit_marker_duration = 4;
+  bool has_hit_marker_duration() const;
+  void clear_hit_marker_duration() ;
+  float hit_marker_duration() const;
+  void set_hit_marker_duration(float value);
+
+  private:
+  float _internal_hit_marker_duration() const;
+  void _internal_set_hit_marker_duration(float value);
+
+  public:
+  // float hit_marker_thickness = 8;
+  bool has_hit_marker_thickness() const;
+  void clear_hit_marker_thickness() ;
+  float hit_marker_thickness() const;
+  void set_hit_marker_thickness(float value);
+
+  private:
+  float _internal_hit_marker_thickness() const;
+  void _internal_set_hit_marker_thickness(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.HitFeedbackSettings)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 8,
+                                   3, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const HitFeedbackSettings& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::aim::StoredColor* PROTOBUF_NULLABLE hit_marker_color_;
+    ::aim::StoredColor* PROTOBUF_NULLABLE kill_marker_color_;
+    ::aim::StoredColor* PROTOBUF_NULLABLE on_target_color_;
+    float hit_marker_size_;
+    bool show_hit_marker_;
+    bool color_on_target_;
+    float hit_marker_duration_;
+    float hit_marker_thickness_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_settings_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull HitFeedbackSettings_class_data_;
 // -------------------------------------------------------------------
 
 class Settings final : public ::google::protobuf::Message
@@ -2811,6 +3918,9 @@ class Settings final : public ::google::protobuf::Message
     kScenarioSettingsConfigFieldNumber = 18,
     kDbBackupsFieldNumber = 25,
     kMovementFieldNumber = 27,
+    kAppearanceFieldNumber = 29,
+    kHudFieldNumber = 30,
+    kHitFeedbackFieldNumber = 31,
     kDpiFieldNumber = 1,
     kCmPer360FieldNumber = 2,
     kMetronomeBpmFieldNumber = 5,
@@ -2828,6 +3938,7 @@ class Settings final : public ::google::protobuf::Message
     kDisableReplaysFieldNumber = 22,
     kMsaaLevelFieldNumber = 23,
     kMotionBlurFieldNumber = 28,
+    kSettingsVersionFieldNumber = 32,
   };
   // repeated float default_cm_per_360s = 26;
   int default_cm_per_360s_size() const;
@@ -2983,6 +4094,51 @@ class Settings final : public ::google::protobuf::Message
   private:
   const ::aim::MovementSettings& _internal_movement() const;
   ::aim::MovementSettings* PROTOBUF_NONNULL _internal_mutable_movement();
+
+  public:
+  // .aim.InterfaceSettings appearance = 29;
+  bool has_appearance() const;
+  void clear_appearance() ;
+  const ::aim::InterfaceSettings& appearance() const;
+  [[nodiscard]] ::aim::InterfaceSettings* PROTOBUF_NULLABLE release_appearance();
+  ::aim::InterfaceSettings* PROTOBUF_NONNULL mutable_appearance();
+  void set_allocated_appearance(::aim::InterfaceSettings* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_appearance(::aim::InterfaceSettings* PROTOBUF_NULLABLE value);
+  ::aim::InterfaceSettings* PROTOBUF_NULLABLE unsafe_arena_release_appearance();
+
+  private:
+  const ::aim::InterfaceSettings& _internal_appearance() const;
+  ::aim::InterfaceSettings* PROTOBUF_NONNULL _internal_mutable_appearance();
+
+  public:
+  // .aim.HudSettings hud = 30;
+  bool has_hud() const;
+  void clear_hud() ;
+  const ::aim::HudSettings& hud() const;
+  [[nodiscard]] ::aim::HudSettings* PROTOBUF_NULLABLE release_hud();
+  ::aim::HudSettings* PROTOBUF_NONNULL mutable_hud();
+  void set_allocated_hud(::aim::HudSettings* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_hud(::aim::HudSettings* PROTOBUF_NULLABLE value);
+  ::aim::HudSettings* PROTOBUF_NULLABLE unsafe_arena_release_hud();
+
+  private:
+  const ::aim::HudSettings& _internal_hud() const;
+  ::aim::HudSettings* PROTOBUF_NONNULL _internal_mutable_hud();
+
+  public:
+  // .aim.HitFeedbackSettings hit_feedback = 31;
+  bool has_hit_feedback() const;
+  void clear_hit_feedback() ;
+  const ::aim::HitFeedbackSettings& hit_feedback() const;
+  [[nodiscard]] ::aim::HitFeedbackSettings* PROTOBUF_NULLABLE release_hit_feedback();
+  ::aim::HitFeedbackSettings* PROTOBUF_NONNULL mutable_hit_feedback();
+  void set_allocated_hit_feedback(::aim::HitFeedbackSettings* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_hit_feedback(::aim::HitFeedbackSettings* PROTOBUF_NULLABLE value);
+  ::aim::HitFeedbackSettings* PROTOBUF_NULLABLE unsafe_arena_release_hit_feedback();
+
+  private:
+  const ::aim::HitFeedbackSettings& _internal_hit_feedback() const;
+  ::aim::HitFeedbackSettings* PROTOBUF_NONNULL _internal_mutable_hit_feedback();
 
   public:
   // float dpi = 1;
@@ -3168,12 +4324,22 @@ class Settings final : public ::google::protobuf::Message
   void _internal_set_motion_blur(float value);
 
   public:
+  // int32 settings_version = 32 [features = {
+  void clear_settings_version() ;
+  ::int32_t settings_version() const;
+  void set_settings_version(::int32_t value);
+
+  private:
+  ::int32_t _internal_settings_version() const;
+  void _internal_set_settings_version(::int32_t value);
+
+  public:
   // @@protoc_insertion_point(class_scope:aim.Settings)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<5, 27,
-                                   6, 98,
+  static const ::google::protobuf::internal::TcParseTable<5, 31,
+                                   9, 98,
                                    2>
       _table_;
 
@@ -3204,6 +4370,9 @@ class Settings final : public ::google::protobuf::Message
     ::aim::ScenarioSettingsConfig* PROTOBUF_NULLABLE scenario_settings_config_;
     ::aim::BackupSettings* PROTOBUF_NULLABLE db_backups_;
     ::aim::MovementSettings* PROTOBUF_NULLABLE movement_;
+    ::aim::InterfaceSettings* PROTOBUF_NULLABLE appearance_;
+    ::aim::HudSettings* PROTOBUF_NULLABLE hud_;
+    ::aim::HitFeedbackSettings* PROTOBUF_NULLABLE hit_feedback_;
     float dpi_;
     float cm_per_360_;
     float metronome_bpm_;
@@ -3221,6 +4390,7 @@ class Settings final : public ::google::protobuf::Message
     bool disable_replays_;
     int msaa_level_;
     float motion_blur_;
+    ::int32_t settings_version_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -3417,14 +4587,14 @@ inline void BackupSettings::_internal_set_max_backups_to_keep(::int32_t value) {
 
 // float dpi = 1;
 inline bool Settings::has_dpi() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00002000U);
   return value;
 }
 inline void Settings::clear_dpi() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.dpi_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000400U);
+                  0x00002000U);
 }
 inline float Settings::dpi() const {
   // @@protoc_insertion_point(field_get:aim.Settings.dpi)
@@ -3432,7 +4602,7 @@ inline float Settings::dpi() const {
 }
 inline void Settings::set_dpi(float value) {
   _internal_set_dpi(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
   // @@protoc_insertion_point(field_set:aim.Settings.dpi)
 }
 inline float Settings::_internal_dpi() const {
@@ -3446,14 +4616,14 @@ inline void Settings::_internal_set_dpi(float value) {
 
 // float cm_per_360 = 2;
 inline bool Settings::has_cm_per_360() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000800U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00004000U);
   return value;
 }
 inline void Settings::clear_cm_per_360() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.cm_per_360_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000800U);
+                  0x00004000U);
 }
 inline float Settings::cm_per_360() const {
   // @@protoc_insertion_point(field_get:aim.Settings.cm_per_360)
@@ -3461,7 +4631,7 @@ inline float Settings::cm_per_360() const {
 }
 inline void Settings::set_cm_per_360(float value) {
   _internal_set_cm_per_360(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
   // @@protoc_insertion_point(field_set:aim.Settings.cm_per_360)
 }
 inline float Settings::_internal_cm_per_360() const {
@@ -3547,7 +4717,7 @@ inline void Settings::clear_enable_metronome() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.enable_metronome_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00004000U);
+                  0x00020000U);
 }
 inline bool Settings::enable_metronome() const {
   // @@protoc_insertion_point(field_get:aim.Settings.enable_metronome)
@@ -3555,7 +4725,7 @@ inline bool Settings::enable_metronome() const {
 }
 inline void Settings::set_enable_metronome(bool value) {
   _internal_set_enable_metronome(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00020000U);
   // @@protoc_insertion_point(field_set:aim.Settings.enable_metronome)
 }
 inline bool Settings::_internal_enable_metronome() const {
@@ -3569,14 +4739,14 @@ inline void Settings::_internal_set_enable_metronome(bool value) {
 
 // float metronome_bpm = 5;
 inline bool Settings::has_metronome_bpm() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00001000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00008000U);
   return value;
 }
 inline void Settings::clear_metronome_bpm() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.metronome_bpm_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00001000U);
+                  0x00008000U);
 }
 inline float Settings::metronome_bpm() const {
   // @@protoc_insertion_point(field_get:aim.Settings.metronome_bpm)
@@ -3584,7 +4754,7 @@ inline float Settings::metronome_bpm() const {
 }
 inline void Settings::set_metronome_bpm(float value) {
   _internal_set_metronome_bpm(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
   // @@protoc_insertion_point(field_set:aim.Settings.metronome_bpm)
 }
 inline float Settings::_internal_metronome_bpm() const {
@@ -3598,14 +4768,14 @@ inline void Settings::_internal_set_metronome_bpm(float value) {
 
 // float crosshair_size = 6;
 inline bool Settings::has_crosshair_size() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00002000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00010000U);
   return value;
 }
 inline void Settings::clear_crosshair_size() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.crosshair_size_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00002000U);
+                  0x00010000U);
 }
 inline float Settings::crosshair_size() const {
   // @@protoc_insertion_point(field_get:aim.Settings.crosshair_size)
@@ -3613,7 +4783,7 @@ inline float Settings::crosshair_size() const {
 }
 inline void Settings::set_crosshair_size(float value) {
   _internal_set_crosshair_size(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
   // @@protoc_insertion_point(field_set:aim.Settings.crosshair_size)
 }
 inline float Settings::_internal_crosshair_size() const {
@@ -3699,7 +4869,7 @@ inline void Settings::clear_disable_click_to_start() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.disable_click_to_start_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00008000U);
+                  0x00040000U);
 }
 inline bool Settings::disable_click_to_start() const {
   // @@protoc_insertion_point(field_get:aim.Settings.disable_click_to_start)
@@ -3707,7 +4877,7 @@ inline bool Settings::disable_click_to_start() const {
 }
 inline void Settings::set_disable_click_to_start(bool value) {
   _internal_set_disable_click_to_start(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00040000U);
   // @@protoc_insertion_point(field_set:aim.Settings.disable_click_to_start)
 }
 inline bool Settings::_internal_disable_click_to_start() const {
@@ -3823,7 +4993,7 @@ inline void Settings::clear_auto_hold_tracking() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.auto_hold_tracking_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00010000U);
+                  0x00080000U);
 }
 inline bool Settings::auto_hold_tracking() const {
   // @@protoc_insertion_point(field_get:aim.Settings.auto_hold_tracking)
@@ -3831,7 +5001,7 @@ inline bool Settings::auto_hold_tracking() const {
 }
 inline void Settings::set_auto_hold_tracking(bool value) {
   _internal_set_auto_hold_tracking(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00080000U);
   // @@protoc_insertion_point(field_set:aim.Settings.auto_hold_tracking)
 }
 inline bool Settings::_internal_auto_hold_tracking() const {
@@ -3947,7 +5117,7 @@ inline void Settings::clear_disable_per_scenario_settings() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.disable_per_scenario_settings_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00020000U);
+                  0x00100000U);
 }
 inline bool Settings::disable_per_scenario_settings() const {
   // @@protoc_insertion_point(field_get:aim.Settings.disable_per_scenario_settings)
@@ -3955,7 +5125,7 @@ inline bool Settings::disable_per_scenario_settings() const {
 }
 inline void Settings::set_disable_per_scenario_settings(bool value) {
   _internal_set_disable_per_scenario_settings(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00020000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00100000U);
   // @@protoc_insertion_point(field_set:aim.Settings.disable_per_scenario_settings)
 }
 inline bool Settings::_internal_disable_per_scenario_settings() const {
@@ -3969,14 +5139,14 @@ inline void Settings::_internal_set_disable_per_scenario_settings(bool value) {
 
 // float max_render_fps = 14;
 inline bool Settings::has_max_render_fps() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00040000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00200000U);
   return value;
 }
 inline void Settings::clear_max_render_fps() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.max_render_fps_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00040000U);
+                  0x00200000U);
 }
 inline float Settings::max_render_fps() const {
   // @@protoc_insertion_point(field_get:aim.Settings.max_render_fps)
@@ -3984,7 +5154,7 @@ inline float Settings::max_render_fps() const {
 }
 inline void Settings::set_max_render_fps(float value) {
   _internal_set_max_render_fps(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00040000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00200000U);
   // @@protoc_insertion_point(field_set:aim.Settings.max_render_fps)
 }
 inline float Settings::_internal_max_render_fps() const {
@@ -3998,14 +5168,14 @@ inline void Settings::_internal_set_max_render_fps(float value) {
 
 // .aim.PresentMode present_mode = 15;
 inline bool Settings::has_present_mode() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00080000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00400000U);
   return value;
 }
 inline void Settings::clear_present_mode() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.present_mode_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00080000U);
+                  0x00400000U);
 }
 inline ::aim::PresentMode Settings::present_mode() const {
   // @@protoc_insertion_point(field_get:aim.Settings.present_mode)
@@ -4013,7 +5183,7 @@ inline ::aim::PresentMode Settings::present_mode() const {
 }
 inline void Settings::set_present_mode(::aim::PresentMode value) {
   _internal_set_present_mode(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00080000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00400000U);
   // @@protoc_insertion_point(field_set:aim.Settings.present_mode)
 }
 inline ::aim::PresentMode Settings::_internal_present_mode() const {
@@ -4126,14 +5296,14 @@ inline void Settings::set_allocated_sounds(::aim::SoundSettings* PROTOBUF_NULLAB
 
 // float start_countdown_time = 17;
 inline bool Settings::has_start_countdown_time() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00100000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00800000U);
   return value;
 }
 inline void Settings::clear_start_countdown_time() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.start_countdown_time_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00100000U);
+                  0x00800000U);
 }
 inline float Settings::start_countdown_time() const {
   // @@protoc_insertion_point(field_get:aim.Settings.start_countdown_time)
@@ -4141,7 +5311,7 @@ inline float Settings::start_countdown_time() const {
 }
 inline void Settings::set_start_countdown_time(float value) {
   _internal_set_start_countdown_time(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00100000U);
+  SetHasBit(_impl_._has_bits_[0], 0x00800000U);
   // @@protoc_insertion_point(field_set:aim.Settings.start_countdown_time)
 }
 inline float Settings::_internal_start_countdown_time() const {
@@ -4254,14 +5424,14 @@ inline void Settings::set_allocated_scenario_settings_config(::aim::ScenarioSett
 
 // float tracking_shots_per_second = 19;
 inline bool Settings::has_tracking_shots_per_second() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00200000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x01000000U);
   return value;
 }
 inline void Settings::clear_tracking_shots_per_second() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.tracking_shots_per_second_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00200000U);
+                  0x01000000U);
 }
 inline float Settings::tracking_shots_per_second() const {
   // @@protoc_insertion_point(field_get:aim.Settings.tracking_shots_per_second)
@@ -4269,7 +5439,7 @@ inline float Settings::tracking_shots_per_second() const {
 }
 inline void Settings::set_tracking_shots_per_second(float value) {
   _internal_set_tracking_shots_per_second(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00200000U);
+  SetHasBit(_impl_._has_bits_[0], 0x01000000U);
   // @@protoc_insertion_point(field_set:aim.Settings.tracking_shots_per_second)
 }
 inline float Settings::_internal_tracking_shots_per_second() const {
@@ -4283,14 +5453,14 @@ inline void Settings::_internal_set_tracking_shots_per_second(float value) {
 
 // float proximity_min_shots_per_second = 20;
 inline bool Settings::has_proximity_min_shots_per_second() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00400000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x02000000U);
   return value;
 }
 inline void Settings::clear_proximity_min_shots_per_second() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.proximity_min_shots_per_second_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00400000U);
+                  0x02000000U);
 }
 inline float Settings::proximity_min_shots_per_second() const {
   // @@protoc_insertion_point(field_get:aim.Settings.proximity_min_shots_per_second)
@@ -4298,7 +5468,7 @@ inline float Settings::proximity_min_shots_per_second() const {
 }
 inline void Settings::set_proximity_min_shots_per_second(float value) {
   _internal_set_proximity_min_shots_per_second(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00400000U);
+  SetHasBit(_impl_._has_bits_[0], 0x02000000U);
   // @@protoc_insertion_point(field_set:aim.Settings.proximity_min_shots_per_second)
 }
 inline float Settings::_internal_proximity_min_shots_per_second() const {
@@ -4312,14 +5482,14 @@ inline void Settings::_internal_set_proximity_min_shots_per_second(float value) 
 
 // float proximity_max_shots_per_second = 21;
 inline bool Settings::has_proximity_max_shots_per_second() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00800000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x04000000U);
   return value;
 }
 inline void Settings::clear_proximity_max_shots_per_second() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.proximity_max_shots_per_second_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00800000U);
+                  0x04000000U);
 }
 inline float Settings::proximity_max_shots_per_second() const {
   // @@protoc_insertion_point(field_get:aim.Settings.proximity_max_shots_per_second)
@@ -4327,7 +5497,7 @@ inline float Settings::proximity_max_shots_per_second() const {
 }
 inline void Settings::set_proximity_max_shots_per_second(float value) {
   _internal_set_proximity_max_shots_per_second(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00800000U);
+  SetHasBit(_impl_._has_bits_[0], 0x04000000U);
   // @@protoc_insertion_point(field_set:aim.Settings.proximity_max_shots_per_second)
 }
 inline float Settings::_internal_proximity_max_shots_per_second() const {
@@ -4341,14 +5511,14 @@ inline void Settings::_internal_set_proximity_max_shots_per_second(float value) 
 
 // bool disable_replays = 22;
 inline bool Settings::has_disable_replays() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x01000000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x08000000U);
   return value;
 }
 inline void Settings::clear_disable_replays() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.disable_replays_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x01000000U);
+                  0x08000000U);
 }
 inline bool Settings::disable_replays() const {
   // @@protoc_insertion_point(field_get:aim.Settings.disable_replays)
@@ -4356,7 +5526,7 @@ inline bool Settings::disable_replays() const {
 }
 inline void Settings::set_disable_replays(bool value) {
   _internal_set_disable_replays(value);
-  SetHasBit(_impl_._has_bits_[0], 0x01000000U);
+  SetHasBit(_impl_._has_bits_[0], 0x08000000U);
   // @@protoc_insertion_point(field_set:aim.Settings.disable_replays)
 }
 inline bool Settings::_internal_disable_replays() const {
@@ -4370,14 +5540,14 @@ inline void Settings::_internal_set_disable_replays(bool value) {
 
 // .aim.MsaaLevel msaa_level = 23;
 inline bool Settings::has_msaa_level() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x02000000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x10000000U);
   return value;
 }
 inline void Settings::clear_msaa_level() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.msaa_level_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x02000000U);
+                  0x10000000U);
 }
 inline ::aim::MsaaLevel Settings::msaa_level() const {
   // @@protoc_insertion_point(field_get:aim.Settings.msaa_level)
@@ -4385,7 +5555,7 @@ inline ::aim::MsaaLevel Settings::msaa_level() const {
 }
 inline void Settings::set_msaa_level(::aim::MsaaLevel value) {
   _internal_set_msaa_level(value);
-  SetHasBit(_impl_._has_bits_[0], 0x02000000U);
+  SetHasBit(_impl_._has_bits_[0], 0x10000000U);
   // @@protoc_insertion_point(field_set:aim.Settings.msaa_level)
 }
 inline ::aim::MsaaLevel Settings::_internal_msaa_level() const {
@@ -4716,14 +5886,14 @@ inline void Settings::set_allocated_movement(::aim::MovementSettings* PROTOBUF_N
 
 // float motion_blur = 28;
 inline bool Settings::has_motion_blur() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x04000000U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x20000000U);
   return value;
 }
 inline void Settings::clear_motion_blur() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.motion_blur_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x04000000U);
+                  0x20000000U);
 }
 inline float Settings::motion_blur() const {
   // @@protoc_insertion_point(field_get:aim.Settings.motion_blur)
@@ -4731,7 +5901,7 @@ inline float Settings::motion_blur() const {
 }
 inline void Settings::set_motion_blur(float value) {
   _internal_set_motion_blur(value);
-  SetHasBit(_impl_._has_bits_[0], 0x04000000U);
+  SetHasBit(_impl_._has_bits_[0], 0x20000000U);
   // @@protoc_insertion_point(field_set:aim.Settings.motion_blur)
 }
 inline float Settings::_internal_motion_blur() const {
@@ -4741,6 +5911,1443 @@ inline float Settings::_internal_motion_blur() const {
 inline void Settings::_internal_set_motion_blur(float value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.motion_blur_ = value;
+}
+
+// .aim.InterfaceSettings appearance = 29;
+inline bool Settings::has_appearance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
+  PROTOBUF_ASSUME(!value || _impl_.appearance_ != nullptr);
+  return value;
+}
+inline void Settings::clear_appearance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.appearance_ != nullptr) _impl_.appearance_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline const ::aim::InterfaceSettings& Settings::_internal_appearance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::InterfaceSettings* p = _impl_.appearance_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::InterfaceSettings&>(::aim::_InterfaceSettings_default_instance_);
+}
+inline const ::aim::InterfaceSettings& Settings::appearance() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.Settings.appearance)
+  return _internal_appearance();
+}
+inline void Settings::unsafe_arena_set_allocated_appearance(
+    ::aim::InterfaceSettings* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.appearance_);
+  }
+  _impl_.appearance_ = reinterpret_cast<::aim::InterfaceSettings*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.Settings.appearance)
+}
+inline ::aim::InterfaceSettings* PROTOBUF_NULLABLE Settings::release_appearance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ::aim::InterfaceSettings* released = _impl_.appearance_;
+  _impl_.appearance_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::InterfaceSettings* PROTOBUF_NULLABLE Settings::unsafe_arena_release_appearance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.Settings.appearance)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ::aim::InterfaceSettings* temp = _impl_.appearance_;
+  _impl_.appearance_ = nullptr;
+  return temp;
+}
+inline ::aim::InterfaceSettings* PROTOBUF_NONNULL Settings::_internal_mutable_appearance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.appearance_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::InterfaceSettings>(GetArena());
+    _impl_.appearance_ = reinterpret_cast<::aim::InterfaceSettings*>(p);
+  }
+  return _impl_.appearance_;
+}
+inline ::aim::InterfaceSettings* PROTOBUF_NONNULL Settings::mutable_appearance()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ::aim::InterfaceSettings* _msg = _internal_mutable_appearance();
+  // @@protoc_insertion_point(field_mutable:aim.Settings.appearance)
+  return _msg;
+}
+inline void Settings::set_allocated_appearance(::aim::InterfaceSettings* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.appearance_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  }
+
+  _impl_.appearance_ = reinterpret_cast<::aim::InterfaceSettings*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.Settings.appearance)
+}
+
+// .aim.HudSettings hud = 30;
+inline bool Settings::has_hud() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000800U);
+  PROTOBUF_ASSUME(!value || _impl_.hud_ != nullptr);
+  return value;
+}
+inline void Settings::clear_hud() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.hud_ != nullptr) _impl_.hud_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000800U);
+}
+inline const ::aim::HudSettings& Settings::_internal_hud() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::HudSettings* p = _impl_.hud_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::HudSettings&>(::aim::_HudSettings_default_instance_);
+}
+inline const ::aim::HudSettings& Settings::hud() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.Settings.hud)
+  return _internal_hud();
+}
+inline void Settings::unsafe_arena_set_allocated_hud(
+    ::aim::HudSettings* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.hud_);
+  }
+  _impl_.hud_ = reinterpret_cast<::aim::HudSettings*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.Settings.hud)
+}
+inline ::aim::HudSettings* PROTOBUF_NULLABLE Settings::release_hud() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
+  ::aim::HudSettings* released = _impl_.hud_;
+  _impl_.hud_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::HudSettings* PROTOBUF_NULLABLE Settings::unsafe_arena_release_hud() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.Settings.hud)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
+  ::aim::HudSettings* temp = _impl_.hud_;
+  _impl_.hud_ = nullptr;
+  return temp;
+}
+inline ::aim::HudSettings* PROTOBUF_NONNULL Settings::_internal_mutable_hud() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.hud_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::HudSettings>(GetArena());
+    _impl_.hud_ = reinterpret_cast<::aim::HudSettings*>(p);
+  }
+  return _impl_.hud_;
+}
+inline ::aim::HudSettings* PROTOBUF_NONNULL Settings::mutable_hud()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  ::aim::HudSettings* _msg = _internal_mutable_hud();
+  // @@protoc_insertion_point(field_mutable:aim.Settings.hud)
+  return _msg;
+}
+inline void Settings::set_allocated_hud(::aim::HudSettings* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.hud_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000800U);
+  }
+
+  _impl_.hud_ = reinterpret_cast<::aim::HudSettings*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.Settings.hud)
+}
+
+// .aim.HitFeedbackSettings hit_feedback = 31;
+inline bool Settings::has_hit_feedback() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00001000U);
+  PROTOBUF_ASSUME(!value || _impl_.hit_feedback_ != nullptr);
+  return value;
+}
+inline void Settings::clear_hit_feedback() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.hit_feedback_ != nullptr) _impl_.hit_feedback_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00001000U);
+}
+inline const ::aim::HitFeedbackSettings& Settings::_internal_hit_feedback() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::HitFeedbackSettings* p = _impl_.hit_feedback_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::HitFeedbackSettings&>(::aim::_HitFeedbackSettings_default_instance_);
+}
+inline const ::aim::HitFeedbackSettings& Settings::hit_feedback() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.Settings.hit_feedback)
+  return _internal_hit_feedback();
+}
+inline void Settings::unsafe_arena_set_allocated_hit_feedback(
+    ::aim::HitFeedbackSettings* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.hit_feedback_);
+  }
+  _impl_.hit_feedback_ = reinterpret_cast<::aim::HitFeedbackSettings*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.Settings.hit_feedback)
+}
+inline ::aim::HitFeedbackSettings* PROTOBUF_NULLABLE Settings::release_hit_feedback() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  ::aim::HitFeedbackSettings* released = _impl_.hit_feedback_;
+  _impl_.hit_feedback_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::HitFeedbackSettings* PROTOBUF_NULLABLE Settings::unsafe_arena_release_hit_feedback() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.Settings.hit_feedback)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  ::aim::HitFeedbackSettings* temp = _impl_.hit_feedback_;
+  _impl_.hit_feedback_ = nullptr;
+  return temp;
+}
+inline ::aim::HitFeedbackSettings* PROTOBUF_NONNULL Settings::_internal_mutable_hit_feedback() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.hit_feedback_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::HitFeedbackSettings>(GetArena());
+    _impl_.hit_feedback_ = reinterpret_cast<::aim::HitFeedbackSettings*>(p);
+  }
+  return _impl_.hit_feedback_;
+}
+inline ::aim::HitFeedbackSettings* PROTOBUF_NONNULL Settings::mutable_hit_feedback()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  ::aim::HitFeedbackSettings* _msg = _internal_mutable_hit_feedback();
+  // @@protoc_insertion_point(field_mutable:aim.Settings.hit_feedback)
+  return _msg;
+}
+inline void Settings::set_allocated_hit_feedback(::aim::HitFeedbackSettings* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.hit_feedback_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  }
+
+  _impl_.hit_feedback_ = reinterpret_cast<::aim::HitFeedbackSettings*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.Settings.hit_feedback)
+}
+
+// int32 settings_version = 32 [features = {
+inline void Settings::clear_settings_version() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.settings_version_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x40000000U);
+}
+inline ::int32_t Settings::settings_version() const {
+  // @@protoc_insertion_point(field_get:aim.Settings.settings_version)
+  return _internal_settings_version();
+}
+inline void Settings::set_settings_version(::int32_t value) {
+  _internal_set_settings_version(value);
+  SetHasBit(_impl_._has_bits_[0], 0x40000000U);
+  // @@protoc_insertion_point(field_set:aim.Settings.settings_version)
+}
+inline ::int32_t Settings::_internal_settings_version() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.settings_version_;
+}
+inline void Settings::_internal_set_settings_version(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.settings_version_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// InterfaceSettings
+
+// .aim.StoredColor accent_color = 1;
+inline bool InterfaceSettings::has_accent_color() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  PROTOBUF_ASSUME(!value || _impl_.accent_color_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredColor& InterfaceSettings::_internal_accent_color() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredColor* p = _impl_.accent_color_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredColor&>(::aim::_StoredColor_default_instance_);
+}
+inline const ::aim::StoredColor& InterfaceSettings::accent_color() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.InterfaceSettings.accent_color)
+  return _internal_accent_color();
+}
+inline void InterfaceSettings::unsafe_arena_set_allocated_accent_color(
+    ::aim::StoredColor* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.accent_color_);
+  }
+  _impl_.accent_color_ = reinterpret_cast<::aim::StoredColor*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.InterfaceSettings.accent_color)
+}
+inline ::aim::StoredColor* PROTOBUF_NULLABLE InterfaceSettings::release_accent_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::StoredColor* released = _impl_.accent_color_;
+  _impl_.accent_color_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredColor* PROTOBUF_NULLABLE InterfaceSettings::unsafe_arena_release_accent_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.InterfaceSettings.accent_color)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::StoredColor* temp = _impl_.accent_color_;
+  _impl_.accent_color_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredColor* PROTOBUF_NONNULL InterfaceSettings::_internal_mutable_accent_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.accent_color_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredColor>(GetArena());
+    _impl_.accent_color_ = reinterpret_cast<::aim::StoredColor*>(p);
+  }
+  return _impl_.accent_color_;
+}
+inline ::aim::StoredColor* PROTOBUF_NONNULL InterfaceSettings::mutable_accent_color()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::StoredColor* _msg = _internal_mutable_accent_color();
+  // @@protoc_insertion_point(field_mutable:aim.InterfaceSettings.accent_color)
+  return _msg;
+}
+inline void InterfaceSettings::set_allocated_accent_color(::aim::StoredColor* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.accent_color_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+
+  _impl_.accent_color_ = reinterpret_cast<::aim::StoredColor*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.InterfaceSettings.accent_color)
+}
+
+// .aim.InterfaceTone tone = 2;
+inline bool InterfaceSettings::has_tone() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void InterfaceSettings::clear_tone() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.tone_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline ::aim::InterfaceTone InterfaceSettings::tone() const {
+  // @@protoc_insertion_point(field_get:aim.InterfaceSettings.tone)
+  return _internal_tone();
+}
+inline void InterfaceSettings::set_tone(::aim::InterfaceTone value) {
+  _internal_set_tone(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.InterfaceSettings.tone)
+}
+inline ::aim::InterfaceTone InterfaceSettings::_internal_tone() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::aim::InterfaceTone>(_impl_.tone_);
+}
+inline void InterfaceSettings::_internal_set_tone(::aim::InterfaceTone value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.tone_ = value;
+}
+
+// .aim.InterfacePattern pattern = 3;
+inline bool InterfaceSettings::has_pattern() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void InterfaceSettings::clear_pattern() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.pattern_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline ::aim::InterfacePattern InterfaceSettings::pattern() const {
+  // @@protoc_insertion_point(field_get:aim.InterfaceSettings.pattern)
+  return _internal_pattern();
+}
+inline void InterfaceSettings::set_pattern(::aim::InterfacePattern value) {
+  _internal_set_pattern(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.InterfaceSettings.pattern)
+}
+inline ::aim::InterfacePattern InterfaceSettings::_internal_pattern() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::aim::InterfacePattern>(_impl_.pattern_);
+}
+inline void InterfaceSettings::_internal_set_pattern(::aim::InterfacePattern value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.pattern_ = value;
+}
+
+// float rounding = 4;
+inline bool InterfaceSettings::has_rounding() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void InterfaceSettings::clear_rounding() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.rounding_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float InterfaceSettings::rounding() const {
+  // @@protoc_insertion_point(field_get:aim.InterfaceSettings.rounding)
+  return _internal_rounding();
+}
+inline void InterfaceSettings::set_rounding(float value) {
+  _internal_set_rounding(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.InterfaceSettings.rounding)
+}
+inline float InterfaceSettings::_internal_rounding() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.rounding_;
+}
+inline void InterfaceSettings::_internal_set_rounding(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.rounding_ = value;
+}
+
+// float text_scale = 5;
+inline bool InterfaceSettings::has_text_scale() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void InterfaceSettings::clear_text_scale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.text_scale_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float InterfaceSettings::text_scale() const {
+  // @@protoc_insertion_point(field_get:aim.InterfaceSettings.text_scale)
+  return _internal_text_scale();
+}
+inline void InterfaceSettings::set_text_scale(float value) {
+  _internal_set_text_scale(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.InterfaceSettings.text_scale)
+}
+inline float InterfaceSettings::_internal_text_scale() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.text_scale_;
+}
+inline void InterfaceSettings::_internal_set_text_scale(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.text_scale_ = value;
+}
+
+// .aim.InterfaceDensity density = 6;
+inline bool InterfaceSettings::has_density() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void InterfaceSettings::clear_density() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.density_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline ::aim::InterfaceDensity InterfaceSettings::density() const {
+  // @@protoc_insertion_point(field_get:aim.InterfaceSettings.density)
+  return _internal_density();
+}
+inline void InterfaceSettings::set_density(::aim::InterfaceDensity value) {
+  _internal_set_density(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.InterfaceSettings.density)
+}
+inline ::aim::InterfaceDensity InterfaceSettings::_internal_density() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::aim::InterfaceDensity>(_impl_.density_);
+}
+inline void InterfaceSettings::_internal_set_density(::aim::InterfaceDensity value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.density_ = value;
+}
+
+// bool reduce_motion = 7;
+inline bool InterfaceSettings::has_reduce_motion() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void InterfaceSettings::clear_reduce_motion() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.reduce_motion_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline bool InterfaceSettings::reduce_motion() const {
+  // @@protoc_insertion_point(field_get:aim.InterfaceSettings.reduce_motion)
+  return _internal_reduce_motion();
+}
+inline void InterfaceSettings::set_reduce_motion(bool value) {
+  _internal_set_reduce_motion(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.InterfaceSettings.reduce_motion)
+}
+inline bool InterfaceSettings::_internal_reduce_motion() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.reduce_motion_;
+}
+inline void InterfaceSettings::_internal_set_reduce_motion(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.reduce_motion_ = value;
+}
+
+// .aim.StoredColor highlight_color = 8;
+inline bool InterfaceSettings::has_highlight_color() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.highlight_color_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredColor& InterfaceSettings::_internal_highlight_color() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredColor* p = _impl_.highlight_color_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredColor&>(::aim::_StoredColor_default_instance_);
+}
+inline const ::aim::StoredColor& InterfaceSettings::highlight_color() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.InterfaceSettings.highlight_color)
+  return _internal_highlight_color();
+}
+inline void InterfaceSettings::unsafe_arena_set_allocated_highlight_color(
+    ::aim::StoredColor* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.highlight_color_);
+  }
+  _impl_.highlight_color_ = reinterpret_cast<::aim::StoredColor*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.InterfaceSettings.highlight_color)
+}
+inline ::aim::StoredColor* PROTOBUF_NULLABLE InterfaceSettings::release_highlight_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredColor* released = _impl_.highlight_color_;
+  _impl_.highlight_color_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredColor* PROTOBUF_NULLABLE InterfaceSettings::unsafe_arena_release_highlight_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.InterfaceSettings.highlight_color)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredColor* temp = _impl_.highlight_color_;
+  _impl_.highlight_color_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredColor* PROTOBUF_NONNULL InterfaceSettings::_internal_mutable_highlight_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.highlight_color_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredColor>(GetArena());
+    _impl_.highlight_color_ = reinterpret_cast<::aim::StoredColor*>(p);
+  }
+  return _impl_.highlight_color_;
+}
+inline ::aim::StoredColor* PROTOBUF_NONNULL InterfaceSettings::mutable_highlight_color()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredColor* _msg = _internal_mutable_highlight_color();
+  // @@protoc_insertion_point(field_mutable:aim.InterfaceSettings.highlight_color)
+  return _msg;
+}
+inline void InterfaceSettings::set_allocated_highlight_color(::aim::StoredColor* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.highlight_color_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.highlight_color_ = reinterpret_cast<::aim::StoredColor*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.InterfaceSettings.highlight_color)
+}
+
+// bool disable_previews = 9;
+inline bool InterfaceSettings::has_disable_previews() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
+  return value;
+}
+inline void InterfaceSettings::clear_disable_previews() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.disable_previews_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline bool InterfaceSettings::disable_previews() const {
+  // @@protoc_insertion_point(field_get:aim.InterfaceSettings.disable_previews)
+  return _internal_disable_previews();
+}
+inline void InterfaceSettings::set_disable_previews(bool value) {
+  _internal_set_disable_previews(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:aim.InterfaceSettings.disable_previews)
+}
+inline bool InterfaceSettings::_internal_disable_previews() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.disable_previews_;
+}
+inline void InterfaceSettings::_internal_set_disable_previews(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.disable_previews_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// HudSettings
+
+// bool hide_timer = 1;
+inline bool HudSettings::has_hide_timer() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void HudSettings::clear_hide_timer() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hide_timer_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline bool HudSettings::hide_timer() const {
+  // @@protoc_insertion_point(field_get:aim.HudSettings.hide_timer)
+  return _internal_hide_timer();
+}
+inline void HudSettings::set_hide_timer(bool value) {
+  _internal_set_hide_timer(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_set:aim.HudSettings.hide_timer)
+}
+inline bool HudSettings::_internal_hide_timer() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.hide_timer_;
+}
+inline void HudSettings::_internal_set_hide_timer(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hide_timer_ = value;
+}
+
+// bool hide_score = 2;
+inline bool HudSettings::has_hide_score() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void HudSettings::clear_hide_score() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hide_score_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline bool HudSettings::hide_score() const {
+  // @@protoc_insertion_point(field_get:aim.HudSettings.hide_score)
+  return _internal_hide_score();
+}
+inline void HudSettings::set_hide_score(bool value) {
+  _internal_set_hide_score(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.HudSettings.hide_score)
+}
+inline bool HudSettings::_internal_hide_score() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.hide_score_;
+}
+inline void HudSettings::_internal_set_hide_score(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hide_score_ = value;
+}
+
+// bool hide_accuracy = 3;
+inline bool HudSettings::has_hide_accuracy() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void HudSettings::clear_hide_accuracy() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hide_accuracy_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline bool HudSettings::hide_accuracy() const {
+  // @@protoc_insertion_point(field_get:aim.HudSettings.hide_accuracy)
+  return _internal_hide_accuracy();
+}
+inline void HudSettings::set_hide_accuracy(bool value) {
+  _internal_set_hide_accuracy(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.HudSettings.hide_accuracy)
+}
+inline bool HudSettings::_internal_hide_accuracy() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.hide_accuracy_;
+}
+inline void HudSettings::_internal_set_hide_accuracy(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hide_accuracy_ = value;
+}
+
+// bool show_kills = 4;
+inline bool HudSettings::has_show_kills() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void HudSettings::clear_show_kills() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.show_kills_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline bool HudSettings::show_kills() const {
+  // @@protoc_insertion_point(field_get:aim.HudSettings.show_kills)
+  return _internal_show_kills();
+}
+inline void HudSettings::set_show_kills(bool value) {
+  _internal_set_show_kills(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.HudSettings.show_kills)
+}
+inline bool HudSettings::_internal_show_kills() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.show_kills_;
+}
+inline void HudSettings::_internal_set_show_kills(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.show_kills_ = value;
+}
+
+// bool show_debug_stats = 5;
+inline bool HudSettings::has_show_debug_stats() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void HudSettings::clear_show_debug_stats() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.show_debug_stats_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline bool HudSettings::show_debug_stats() const {
+  // @@protoc_insertion_point(field_get:aim.HudSettings.show_debug_stats)
+  return _internal_show_debug_stats();
+}
+inline void HudSettings::set_show_debug_stats(bool value) {
+  _internal_set_show_debug_stats(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.HudSettings.show_debug_stats)
+}
+inline bool HudSettings::_internal_show_debug_stats() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.show_debug_stats_;
+}
+inline void HudSettings::_internal_set_show_debug_stats(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.show_debug_stats_ = value;
+}
+
+// .aim.HudPosition position = 6;
+inline bool HudSettings::has_position() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void HudSettings::clear_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.position_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline ::aim::HudPosition HudSettings::position() const {
+  // @@protoc_insertion_point(field_get:aim.HudSettings.position)
+  return _internal_position();
+}
+inline void HudSettings::set_position(::aim::HudPosition value) {
+  _internal_set_position(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.HudSettings.position)
+}
+inline ::aim::HudPosition HudSettings::_internal_position() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::aim::HudPosition>(_impl_.position_);
+}
+inline void HudSettings::_internal_set_position(::aim::HudPosition value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.position_ = value;
+}
+
+// float scale = 7;
+inline bool HudSettings::has_scale() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void HudSettings::clear_scale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.scale_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float HudSettings::scale() const {
+  // @@protoc_insertion_point(field_get:aim.HudSettings.scale)
+  return _internal_scale();
+}
+inline void HudSettings::set_scale(float value) {
+  _internal_set_scale(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.HudSettings.scale)
+}
+inline float HudSettings::_internal_scale() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.scale_;
+}
+inline void HudSettings::_internal_set_scale(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.scale_ = value;
+}
+
+// float opacity = 8;
+inline bool HudSettings::has_opacity() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void HudSettings::clear_opacity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.opacity_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline float HudSettings::opacity() const {
+  // @@protoc_insertion_point(field_get:aim.HudSettings.opacity)
+  return _internal_opacity();
+}
+inline void HudSettings::set_opacity(float value) {
+  _internal_set_opacity(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.HudSettings.opacity)
+}
+inline float HudSettings::_internal_opacity() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.opacity_;
+}
+inline void HudSettings::_internal_set_opacity(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.opacity_ = value;
+}
+
+// bool show_best = 9;
+inline bool HudSettings::has_show_best() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
+  return value;
+}
+inline void HudSettings::clear_show_best() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.show_best_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline bool HudSettings::show_best() const {
+  // @@protoc_insertion_point(field_get:aim.HudSettings.show_best)
+  return _internal_show_best();
+}
+inline void HudSettings::set_show_best(bool value) {
+  _internal_set_show_best(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:aim.HudSettings.show_best)
+}
+inline bool HudSettings::_internal_show_best() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.show_best_;
+}
+inline void HudSettings::_internal_set_show_best(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.show_best_ = value;
+}
+
+// bool show_time_bar = 10;
+inline bool HudSettings::has_show_time_bar() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  return value;
+}
+inline void HudSettings::clear_show_time_bar() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.show_time_bar_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline bool HudSettings::show_time_bar() const {
+  // @@protoc_insertion_point(field_get:aim.HudSettings.show_time_bar)
+  return _internal_show_time_bar();
+}
+inline void HudSettings::set_show_time_bar(bool value) {
+  _internal_set_show_time_bar(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:aim.HudSettings.show_time_bar)
+}
+inline bool HudSettings::_internal_show_time_bar() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.show_time_bar_;
+}
+inline void HudSettings::_internal_set_show_time_bar(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.show_time_bar_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// HitFeedbackSettings
+
+// bool show_hit_marker = 1;
+inline bool HitFeedbackSettings::has_show_hit_marker() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void HitFeedbackSettings::clear_show_hit_marker() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.show_hit_marker_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline bool HitFeedbackSettings::show_hit_marker() const {
+  // @@protoc_insertion_point(field_get:aim.HitFeedbackSettings.show_hit_marker)
+  return _internal_show_hit_marker();
+}
+inline void HitFeedbackSettings::set_show_hit_marker(bool value) {
+  _internal_set_show_hit_marker(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.HitFeedbackSettings.show_hit_marker)
+}
+inline bool HitFeedbackSettings::_internal_show_hit_marker() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.show_hit_marker_;
+}
+inline void HitFeedbackSettings::_internal_set_show_hit_marker(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.show_hit_marker_ = value;
+}
+
+// .aim.StoredColor hit_marker_color = 2;
+inline bool HitFeedbackSettings::has_hit_marker_color() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  PROTOBUF_ASSUME(!value || _impl_.hit_marker_color_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredColor& HitFeedbackSettings::_internal_hit_marker_color() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredColor* p = _impl_.hit_marker_color_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredColor&>(::aim::_StoredColor_default_instance_);
+}
+inline const ::aim::StoredColor& HitFeedbackSettings::hit_marker_color() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.HitFeedbackSettings.hit_marker_color)
+  return _internal_hit_marker_color();
+}
+inline void HitFeedbackSettings::unsafe_arena_set_allocated_hit_marker_color(
+    ::aim::StoredColor* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.hit_marker_color_);
+  }
+  _impl_.hit_marker_color_ = reinterpret_cast<::aim::StoredColor*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.HitFeedbackSettings.hit_marker_color)
+}
+inline ::aim::StoredColor* PROTOBUF_NULLABLE HitFeedbackSettings::release_hit_marker_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::StoredColor* released = _impl_.hit_marker_color_;
+  _impl_.hit_marker_color_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredColor* PROTOBUF_NULLABLE HitFeedbackSettings::unsafe_arena_release_hit_marker_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.HitFeedbackSettings.hit_marker_color)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::StoredColor* temp = _impl_.hit_marker_color_;
+  _impl_.hit_marker_color_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredColor* PROTOBUF_NONNULL HitFeedbackSettings::_internal_mutable_hit_marker_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.hit_marker_color_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredColor>(GetArena());
+    _impl_.hit_marker_color_ = reinterpret_cast<::aim::StoredColor*>(p);
+  }
+  return _impl_.hit_marker_color_;
+}
+inline ::aim::StoredColor* PROTOBUF_NONNULL HitFeedbackSettings::mutable_hit_marker_color()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::StoredColor* _msg = _internal_mutable_hit_marker_color();
+  // @@protoc_insertion_point(field_mutable:aim.HitFeedbackSettings.hit_marker_color)
+  return _msg;
+}
+inline void HitFeedbackSettings::set_allocated_hit_marker_color(::aim::StoredColor* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.hit_marker_color_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+
+  _impl_.hit_marker_color_ = reinterpret_cast<::aim::StoredColor*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.HitFeedbackSettings.hit_marker_color)
+}
+
+// float hit_marker_size = 3;
+inline bool HitFeedbackSettings::has_hit_marker_size() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void HitFeedbackSettings::clear_hit_marker_size() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hit_marker_size_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float HitFeedbackSettings::hit_marker_size() const {
+  // @@protoc_insertion_point(field_get:aim.HitFeedbackSettings.hit_marker_size)
+  return _internal_hit_marker_size();
+}
+inline void HitFeedbackSettings::set_hit_marker_size(float value) {
+  _internal_set_hit_marker_size(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.HitFeedbackSettings.hit_marker_size)
+}
+inline float HitFeedbackSettings::_internal_hit_marker_size() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.hit_marker_size_;
+}
+inline void HitFeedbackSettings::_internal_set_hit_marker_size(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hit_marker_size_ = value;
+}
+
+// float hit_marker_duration = 4;
+inline bool HitFeedbackSettings::has_hit_marker_duration() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void HitFeedbackSettings::clear_hit_marker_duration() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hit_marker_duration_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline float HitFeedbackSettings::hit_marker_duration() const {
+  // @@protoc_insertion_point(field_get:aim.HitFeedbackSettings.hit_marker_duration)
+  return _internal_hit_marker_duration();
+}
+inline void HitFeedbackSettings::set_hit_marker_duration(float value) {
+  _internal_set_hit_marker_duration(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.HitFeedbackSettings.hit_marker_duration)
+}
+inline float HitFeedbackSettings::_internal_hit_marker_duration() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.hit_marker_duration_;
+}
+inline void HitFeedbackSettings::_internal_set_hit_marker_duration(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hit_marker_duration_ = value;
+}
+
+// .aim.StoredColor kill_marker_color = 5;
+inline bool HitFeedbackSettings::has_kill_marker_color() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.kill_marker_color_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredColor& HitFeedbackSettings::_internal_kill_marker_color() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredColor* p = _impl_.kill_marker_color_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredColor&>(::aim::_StoredColor_default_instance_);
+}
+inline const ::aim::StoredColor& HitFeedbackSettings::kill_marker_color() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.HitFeedbackSettings.kill_marker_color)
+  return _internal_kill_marker_color();
+}
+inline void HitFeedbackSettings::unsafe_arena_set_allocated_kill_marker_color(
+    ::aim::StoredColor* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.kill_marker_color_);
+  }
+  _impl_.kill_marker_color_ = reinterpret_cast<::aim::StoredColor*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.HitFeedbackSettings.kill_marker_color)
+}
+inline ::aim::StoredColor* PROTOBUF_NULLABLE HitFeedbackSettings::release_kill_marker_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredColor* released = _impl_.kill_marker_color_;
+  _impl_.kill_marker_color_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredColor* PROTOBUF_NULLABLE HitFeedbackSettings::unsafe_arena_release_kill_marker_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.HitFeedbackSettings.kill_marker_color)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredColor* temp = _impl_.kill_marker_color_;
+  _impl_.kill_marker_color_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredColor* PROTOBUF_NONNULL HitFeedbackSettings::_internal_mutable_kill_marker_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.kill_marker_color_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredColor>(GetArena());
+    _impl_.kill_marker_color_ = reinterpret_cast<::aim::StoredColor*>(p);
+  }
+  return _impl_.kill_marker_color_;
+}
+inline ::aim::StoredColor* PROTOBUF_NONNULL HitFeedbackSettings::mutable_kill_marker_color()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredColor* _msg = _internal_mutable_kill_marker_color();
+  // @@protoc_insertion_point(field_mutable:aim.HitFeedbackSettings.kill_marker_color)
+  return _msg;
+}
+inline void HitFeedbackSettings::set_allocated_kill_marker_color(::aim::StoredColor* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.kill_marker_color_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.kill_marker_color_ = reinterpret_cast<::aim::StoredColor*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.HitFeedbackSettings.kill_marker_color)
+}
+
+// bool color_on_target = 6;
+inline bool HitFeedbackSettings::has_color_on_target() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void HitFeedbackSettings::clear_color_on_target() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.color_on_target_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline bool HitFeedbackSettings::color_on_target() const {
+  // @@protoc_insertion_point(field_get:aim.HitFeedbackSettings.color_on_target)
+  return _internal_color_on_target();
+}
+inline void HitFeedbackSettings::set_color_on_target(bool value) {
+  _internal_set_color_on_target(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.HitFeedbackSettings.color_on_target)
+}
+inline bool HitFeedbackSettings::_internal_color_on_target() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.color_on_target_;
+}
+inline void HitFeedbackSettings::_internal_set_color_on_target(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.color_on_target_ = value;
+}
+
+// .aim.StoredColor on_target_color = 7;
+inline bool HitFeedbackSettings::has_on_target_color() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  PROTOBUF_ASSUME(!value || _impl_.on_target_color_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredColor& HitFeedbackSettings::_internal_on_target_color() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredColor* p = _impl_.on_target_color_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredColor&>(::aim::_StoredColor_default_instance_);
+}
+inline const ::aim::StoredColor& HitFeedbackSettings::on_target_color() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.HitFeedbackSettings.on_target_color)
+  return _internal_on_target_color();
+}
+inline void HitFeedbackSettings::unsafe_arena_set_allocated_on_target_color(
+    ::aim::StoredColor* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.on_target_color_);
+  }
+  _impl_.on_target_color_ = reinterpret_cast<::aim::StoredColor*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.HitFeedbackSettings.on_target_color)
+}
+inline ::aim::StoredColor* PROTOBUF_NULLABLE HitFeedbackSettings::release_on_target_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::StoredColor* released = _impl_.on_target_color_;
+  _impl_.on_target_color_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredColor* PROTOBUF_NULLABLE HitFeedbackSettings::unsafe_arena_release_on_target_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.HitFeedbackSettings.on_target_color)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::StoredColor* temp = _impl_.on_target_color_;
+  _impl_.on_target_color_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredColor* PROTOBUF_NONNULL HitFeedbackSettings::_internal_mutable_on_target_color() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.on_target_color_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredColor>(GetArena());
+    _impl_.on_target_color_ = reinterpret_cast<::aim::StoredColor*>(p);
+  }
+  return _impl_.on_target_color_;
+}
+inline ::aim::StoredColor* PROTOBUF_NONNULL HitFeedbackSettings::mutable_on_target_color()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::StoredColor* _msg = _internal_mutable_on_target_color();
+  // @@protoc_insertion_point(field_mutable:aim.HitFeedbackSettings.on_target_color)
+  return _msg;
+}
+inline void HitFeedbackSettings::set_allocated_on_target_color(::aim::StoredColor* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.on_target_color_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+
+  _impl_.on_target_color_ = reinterpret_cast<::aim::StoredColor*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.HitFeedbackSettings.on_target_color)
+}
+
+// float hit_marker_thickness = 8;
+inline bool HitFeedbackSettings::has_hit_marker_thickness() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void HitFeedbackSettings::clear_hit_marker_thickness() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hit_marker_thickness_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline float HitFeedbackSettings::hit_marker_thickness() const {
+  // @@protoc_insertion_point(field_get:aim.HitFeedbackSettings.hit_marker_thickness)
+  return _internal_hit_marker_thickness();
+}
+inline void HitFeedbackSettings::set_hit_marker_thickness(float value) {
+  _internal_set_hit_marker_thickness(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.HitFeedbackSettings.hit_marker_thickness)
+}
+inline float HitFeedbackSettings::_internal_hit_marker_thickness() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.hit_marker_thickness_;
+}
+inline void HitFeedbackSettings::_internal_set_hit_marker_thickness(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hit_marker_thickness_ = value;
 }
 
 // -------------------------------------------------------------------
@@ -8132,6 +10739,105 @@ inline void Keybinds::set_allocated_back(::aim::KeyMapping* PROTOBUF_NULLABLE va
   // @@protoc_insertion_point(field_set_allocated:aim.Keybinds.back)
 }
 
+// .aim.KeyMapping ability = 13;
+inline bool Keybinds::has_ability() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00001000U);
+  PROTOBUF_ASSUME(!value || _impl_.ability_ != nullptr);
+  return value;
+}
+inline void Keybinds::clear_ability() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.ability_ != nullptr) _impl_.ability_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00001000U);
+}
+inline const ::aim::KeyMapping& Keybinds::_internal_ability() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KeyMapping* p = _impl_.ability_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KeyMapping&>(::aim::_KeyMapping_default_instance_);
+}
+inline const ::aim::KeyMapping& Keybinds::ability() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.Keybinds.ability)
+  return _internal_ability();
+}
+inline void Keybinds::unsafe_arena_set_allocated_ability(
+    ::aim::KeyMapping* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.ability_);
+  }
+  _impl_.ability_ = reinterpret_cast<::aim::KeyMapping*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.Keybinds.ability)
+}
+inline ::aim::KeyMapping* PROTOBUF_NULLABLE Keybinds::release_ability() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  ::aim::KeyMapping* released = _impl_.ability_;
+  _impl_.ability_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KeyMapping* PROTOBUF_NULLABLE Keybinds::unsafe_arena_release_ability() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.Keybinds.ability)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  ::aim::KeyMapping* temp = _impl_.ability_;
+  _impl_.ability_ = nullptr;
+  return temp;
+}
+inline ::aim::KeyMapping* PROTOBUF_NONNULL Keybinds::_internal_mutable_ability() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.ability_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KeyMapping>(GetArena());
+    _impl_.ability_ = reinterpret_cast<::aim::KeyMapping*>(p);
+  }
+  return _impl_.ability_;
+}
+inline ::aim::KeyMapping* PROTOBUF_NONNULL Keybinds::mutable_ability()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  ::aim::KeyMapping* _msg = _internal_mutable_ability();
+  // @@protoc_insertion_point(field_mutable:aim.Keybinds.ability)
+  return _msg;
+}
+inline void Keybinds::set_allocated_ability(::aim::KeyMapping* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.ability_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00001000U);
+  }
+
+  _impl_.ability_ = reinterpret_cast<::aim::KeyMapping*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.Keybinds.ability)
+}
+
 #ifdef __GNUC__
 #pragma GCC diagnostic pop
 #endif  // __GNUC__
@@ -8148,6 +10854,30 @@ struct is_proto_enum<::aim::MsaaLevel> : std::true_type {};
 template <>
 inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::aim::MsaaLevel>() {
   return ::aim::MsaaLevel_descriptor();
+}
+template <>
+struct is_proto_enum<::aim::InterfaceTone> : std::true_type {};
+template <>
+inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::aim::InterfaceTone>() {
+  return ::aim::InterfaceTone_descriptor();
+}
+template <>
+struct is_proto_enum<::aim::InterfacePattern> : std::true_type {};
+template <>
+inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::aim::InterfacePattern>() {
+  return ::aim::InterfacePattern_descriptor();
+}
+template <>
+struct is_proto_enum<::aim::InterfaceDensity> : std::true_type {};
+template <>
+inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::aim::InterfaceDensity>() {
+  return ::aim::InterfaceDensity_descriptor();
+}
+template <>
+struct is_proto_enum<::aim::HudPosition> : std::true_type {};
+template <>
+inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::aim::HudPosition>() {
+  return ::aim::HudPosition_descriptor();
 }
 template <>
 struct is_proto_enum<::aim::ScenarioSettingsStoreType> : std::true_type {};

@@ -86,6 +86,7 @@ enum PresentMode : int {
   PRESENT_MODE_IMMEDIATE = 0,
   PRESENT_MODE_MAILBOX = 1,
   PRESENT_MODE_VSYNC = 2,
+  PRESENT_MODE_PACED_VSYNC = 3,
   PresentMode_INT_MIN_SENTINEL_DO_NOT_USE_ =
       ::std::numeric_limits<::int32_t>::min(),
   PresentMode_INT_MAX_SENTINEL_DO_NOT_USE_ =
@@ -96,11 +97,11 @@ extern const uint32_t PresentMode_internal_data_[];
 inline constexpr PresentMode PresentMode_MIN =
     static_cast<PresentMode>(0);
 inline constexpr PresentMode PresentMode_MAX =
-    static_cast<PresentMode>(2);
+    static_cast<PresentMode>(3);
 inline bool PresentMode_IsValid(int value) {
-  return 0 <= value && value <= 2;
+  return 0 <= value && value <= 3;
 }
-inline constexpr int PresentMode_ARRAYSIZE = 2 + 1;
+inline constexpr int PresentMode_ARRAYSIZE = 3 + 1;
 const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL PresentMode_descriptor();
 template <typename T>
 const ::std::string& PresentMode_Name(T value) {
@@ -111,7 +112,7 @@ const ::std::string& PresentMode_Name(T value) {
 }
 template <>
 inline const ::std::string& PresentMode_Name(PresentMode value) {
-  return ::google::protobuf::internal::NameOfDenseEnum<PresentMode_descriptor, 0, 2>(
+  return ::google::protobuf::internal::NameOfDenseEnum<PresentMode_descriptor, 0, 3>(
       static_cast<int>(value));
 }
 inline bool PresentMode_Parse(

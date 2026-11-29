@@ -13,7 +13,11 @@ namespace aim {
 enum ScenarioRunOption {
   START_CURRENT,
   RESUME_CURRENT,
+  // Move on to the playlist's next item (the playlist's own Start / Continue buttons).
   PLAYLIST_NEXT,
+  // The "Next scenario" key: the playlist's next item while the selected scenario is part of the
+  // playlist, otherwise just the selected scenario.
+  NEXT_KEY,
 };
 
 enum class AppScreen : int {
@@ -21,6 +25,9 @@ enum class AppScreen : int {
   PLAYLISTS = 2,
   BUNDLES = 3,
   GUIDES = 4,
+  HOME = 5,
+  CREATE = 6,
+  CUSTOMIZE = 7,
 };
 
 class ApplicationState {

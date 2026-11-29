@@ -252,6 +252,313 @@ struct PillTargetDefDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 PillTargetDefDefaultTypeInternal _PillTargetDef_default_instance_;
 
+inline constexpr KovaaksSpread::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        min_degrees_{0},
+        max_degrees_{0},
+        increase_per_shot_{0},
+        recovery_per_second_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksSpread::KovaaksSpread(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksSpread_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksSpreadDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksSpreadDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksSpreadDefaultTypeInternal() {}
+  union {
+    KovaaksSpread _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksSpreadDefaultTypeInternal _KovaaksSpread_default_instance_;
+
+inline constexpr KovaaksSelfDamage::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        damage_{0},
+        first_seconds_{0},
+        interval_seconds_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksSelfDamage::KovaaksSelfDamage(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksSelfDamage_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksSelfDamageDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksSelfDamageDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksSelfDamageDefaultTypeInternal() {}
+  union {
+    KovaaksSelfDamage _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksSelfDamageDefaultTypeInternal _KovaaksSelfDamage_default_instance_;
+
+inline constexpr KovaaksProjectile::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        speed_{0},
+        gravity_{0},
+        hit_radius_{0},
+        lifetime_seconds_{0},
+        explosion_radius_{0},
+        explosion_damage_center_{0},
+        explosion_damage_edge_{0},
+        knockback_per_damage_{0},
+        explodes_on_world_{false},
+        passes_through_world_{false} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksProjectile::KovaaksProjectile(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksProjectile_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksProjectileDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksProjectileDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksProjectileDefaultTypeInternal() {}
+  union {
+    KovaaksProjectile _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksProjectileDefaultTypeInternal _KovaaksProjectile_default_instance_;
+
+inline constexpr KovaaksMovementScoring::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        hold_seconds_{},
+        points_{},
+        forward_back_{false},
+        require_bot_alive_{false},
+        max_score_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksMovementScoring::KovaaksMovementScoring(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksMovementScoring_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksMovementScoringDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksMovementScoringDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksMovementScoringDefaultTypeInternal() {}
+  union {
+    KovaaksMovementScoring _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksMovementScoringDefaultTypeInternal _KovaaksMovementScoring_default_instance_;
+
+inline constexpr KovaaksMovementAbility::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        max_charges_{0},
+        charges_on_spawn_{0},
+        recharge_seconds_{0},
+        delay_after_use_seconds_{0},
+        ai_reuse_seconds_{0},
+        min_target_distance_{0},
+        max_target_distance_{0},
+        max_target_angle_degrees_{0},
+        min_health_fraction_{0},
+        use_on_ground_{false},
+        use_in_air_{false},
+        along_movement_{false},
+        can_go_vertical_{false},
+        max_health_fraction_{0},
+        duration_seconds_{0},
+        speed_{0},
+        up_speed_{0},
+        lock_direction_{false},
+        negate_gravity_{false},
+        blocks_movement_{false},
+        is_weapon_{false},
+        end_velocity_factor_{0},
+        health_change_{0},
+        player_damage_center_{0},
+        player_damage_edge_{0},
+        player_damage_radius_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksMovementAbility::KovaaksMovementAbility(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksMovementAbility_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksMovementAbilityDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksMovementAbilityDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksMovementAbilityDefaultTypeInternal() {}
+  union {
+    KovaaksMovementAbility _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksMovementAbilityDefaultTypeInternal _KovaaksMovementAbility_default_instance_;
+
+inline constexpr KovaaksKnock::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        radius_{0},
+        min_horizontal_speed_{0},
+        max_horizontal_speed_{0},
+        min_up_speed_{0},
+        max_up_speed_{0},
+        interval_seconds_{0},
+        chance_{0},
+        see_through_walls_{false} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksKnock::KovaaksKnock(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksKnock_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksKnockDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksKnockDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksKnockDefaultTypeInternal() {}
+  union {
+    KovaaksKnock _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksKnockDefaultTypeInternal _KovaaksKnock_default_instance_;
+
+inline constexpr KovaaksJetpack::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        thrust_{0},
+        max_up_speed_{0},
+        activation_delay_seconds_{0},
+        full_fuel_seconds_{0},
+        fuel_regen_per_second_{0},
+        fuel_regens_in_air_{false},
+        air_control_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksJetpack::KovaaksJetpack(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksJetpack_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksJetpackDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksJetpackDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksJetpackDefaultTypeInternal() {}
+  union {
+    KovaaksJetpack _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksJetpackDefaultTypeInternal _KovaaksJetpack_default_instance_;
+
+inline constexpr KovaaksDodgeProfile::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        min_lr_seconds_{0},
+        max_lr_seconds_{0},
+        left_time_mult_{0},
+        right_time_mult_{0},
+        min_strafe_pause_seconds_{0},
+        max_strafe_pause_seconds_{0},
+        initial_right_{0},
+        min_fb_seconds_{0},
+        max_fb_seconds_{0},
+        toggle_left_right_{false},
+        reset_lr_on_spawn_{false},
+        toggle_forward_back_{false},
+        reset_fb_on_spawn_{false},
+        forward_time_mult_{0},
+        back_time_mult_{0},
+        initial_forward_{0},
+        min_target_distance_{0},
+        max_target_distance_{0},
+        jump_chance_{0},
+        min_jump_seconds_{0},
+        max_jump_seconds_{0},
+        min_up_down_seconds_{0},
+        max_up_down_seconds_{0},
+        min_up_down_pause_seconds_{0},
+        max_up_down_pause_seconds_{0},
+        blocked_reverse_chance_{0},
+        min_blocked_reaction_seconds_{0},
+        max_blocked_reaction_seconds_{0},
+        damage_reaction_threshold_{0},
+        damage_reaction_ignore_chance_{0},
+        max_target_strafe_delay_seconds_{0},
+        min_damage_reaction_delay_seconds_{0},
+        max_damage_reaction_delay_seconds_{0},
+        damage_reaction_cooldown_seconds_{0},
+        damage_reaction_reset_seconds_{0},
+        crouch_chance_{0},
+        min_crouch_seconds_{0},
+        damage_reaction_changes_direction_{false},
+        damage_reaction_changes_profile_{false},
+        jetpack_jump_from_timer_{false},
+        max_crouch_seconds_{0},
+        target_strafe_{0},
+        min_target_strafe_delay_seconds_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksDodgeProfile::KovaaksDodgeProfile(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksDodgeProfile_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksDodgeProfileDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksDodgeProfileDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksDodgeProfileDefaultTypeInternal() {}
+  union {
+    KovaaksDodgeProfile _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksDodgeProfileDefaultTypeInternal _KovaaksDodgeProfile_default_instance_;
+
 inline constexpr CylinderRoom::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -564,6 +871,314 @@ struct RectangleTargetRegionDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 RectangleTargetRegionDefaultTypeInternal _RectangleTargetRegion_default_instance_;
 
+inline constexpr MapFace::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        origin_{nullptr},
+        u_{nullptr},
+        v_{nullptr},
+        surface_{static_cast< ::aim::MapSurface >(0)} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR MapFace::MapFace(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(MapFace_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct MapFaceDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR MapFaceDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~MapFaceDefaultTypeInternal() {}
+  union {
+    MapFace _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 MapFaceDefaultTypeInternal _MapFace_default_instance_;
+
+inline constexpr KovaaksWeapon::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        spread_still_{nullptr},
+        spread_moving_{nullptr},
+        projectile_{nullptr},
+        time_between_shots_seconds_{0},
+        damage_per_shot_{0},
+        shots_per_click_{0},
+        magazine_size_{0},
+        reload_seconds_{0},
+        max_range_{0},
+        head_multiplier_{0},
+        falloff_start_{0},
+        falloff_end_{0},
+        full_auto_{false},
+        pierces_{false},
+        square_spread_{false},
+        recoil_auto_reset_{false},
+        damage_at_max_range_{0},
+        spread_stationary_speed_{0},
+        min_recoil_up_{0},
+        max_recoil_up_{0},
+        min_recoil_horizontal_{0},
+        max_recoil_horizontal_{0},
+        recoil_reset_seconds_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksWeapon::KovaaksWeapon(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksWeapon_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksWeaponDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksWeaponDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksWeaponDefaultTypeInternal() {}
+  union {
+    KovaaksWeapon _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksWeaponDefaultTypeInternal _KovaaksWeapon_default_instance_;
+
+inline constexpr KovaaksSpawnPoint::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        characters_{},
+        position_{nullptr},
+        yaw_degrees_{0},
+        team_mask_{0},
+        weight_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksSpawnPoint::KovaaksSpawnPoint(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksSpawnPoint_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksSpawnPointDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksSpawnPointDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksSpawnPointDefaultTypeInternal() {}
+  union {
+    KovaaksSpawnPoint _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksSpawnPointDefaultTypeInternal _KovaaksSpawnPoint_default_instance_;
+
+inline constexpr KovaaksScoring::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        movement_{nullptr},
+        per_kill_{0},
+        per_hit_{0},
+        per_damage_{0},
+        per_second_{0},
+        loss_per_miss_{0},
+        multiply_by_accuracy_{false},
+        sqrt_accuracy_{false},
+        count_over_damage_{false},
+        multiply_by_damage_efficiency_{false},
+        loss_per_damage_taken_{0},
+        per_distance_{0},
+        max_distance_score_{0},
+        distance_condition_{0},
+        distance_accept_seconds_{0},
+        per_midair_direct_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksScoring::KovaaksScoring(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksScoring_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksScoringDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksScoringDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksScoringDefaultTypeInternal() {}
+  union {
+    KovaaksScoring _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksScoringDefaultTypeInternal _KovaaksScoring_default_instance_;
+
+inline constexpr KovaaksPlayerKnock::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        knock_{nullptr},
+        max_charges_{0},
+        recharge_seconds_{0},
+        charges_refunded_on_kill_{0},
+        delay_after_use_seconds_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksPlayerKnock::KovaaksPlayerKnock(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksPlayerKnock_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksPlayerKnockDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksPlayerKnockDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksPlayerKnockDefaultTypeInternal() {}
+  union {
+    KovaaksPlayerKnock _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksPlayerKnockDefaultTypeInternal _KovaaksPlayerKnock_default_instance_;
+
+inline constexpr KovaaksPlane::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        normal_{nullptr},
+        distance_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksPlane::KovaaksPlane(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksPlane_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksPlaneDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksPlaneDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksPlaneDefaultTypeInternal() {}
+  union {
+    KovaaksPlane _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksPlaneDefaultTypeInternal _KovaaksPlane_default_instance_;
+
+inline constexpr KovaaksMovement::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        dodge_profiles_{},
+        dodge_profile_weights_{},
+        abilities_{},
+        jetpack_{nullptr},
+        max_speed_{0},
+        acceleration_{0},
+        friction_{0},
+        braking_deceleration_{0},
+        braking_friction_factor_{0},
+        gravity_{0},
+        air_control_{0},
+        aerial_friction_{0},
+        terminal_velocity_{0},
+        jump_velocity_min_{0},
+        jump_velocity_max_{0},
+        strafe_speed_mult_{0},
+        back_speed_mult_{0},
+        flight_velocity_up_{0},
+        flight_velocity_down_{0},
+        flight_accel_up_{0},
+        flight_accel_down_{0},
+        is_flyer_{false},
+        bounce_off_walls_{false},
+        dodges_{false},
+        randomize_profiles_{false},
+        min_profile_change_seconds_{0},
+        max_profile_change_seconds_{0},
+        repeat_profiles_{false},
+        ability_check_seconds_{0},
+        ability_use_chance_{0},
+        crouch_max_speed_{0},
+        knocks_{},
+        crouch_acceleration_{0},
+        can_jump_from_crouch_{false},
+        seeks_target_{false},
+        aims_at_target_{false} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksMovement::KovaaksMovement(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksMovement_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksMovementDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksMovementDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksMovementDefaultTypeInternal() {}
+  union {
+    KovaaksMovement _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksMovementDefaultTypeInternal _KovaaksMovement_default_instance_;
+
+inline constexpr KovaaksCharacter::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        spawn_offset_min_{nullptr},
+        spawn_offset_max_{nullptr},
+        max_health_{0},
+        min_respawn_delay_seconds_{0},
+        max_respawn_delay_seconds_{0},
+        radius_{0},
+        height_{0},
+        blocked_spawn_radius_{0},
+        health_regen_per_second_{0},
+        health_regen_delay_seconds_{0},
+        is_cylinder_{false},
+        has_head_{false},
+        is_box_{false},
+        crouch_height_fraction_{0},
+        head_radius_{0},
+        head_height_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksCharacter::KovaaksCharacter(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksCharacter_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksCharacterDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksCharacterDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksCharacterDefaultTypeInternal() {}
+  union {
+    KovaaksCharacter _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksCharacterDefaultTypeInternal _KovaaksCharacter_default_instance_;
+
 inline constexpr EllipseTargetRegion::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -816,40 +1431,114 @@ struct TargetDefDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 TargetDefDefaultTypeInternal _TargetDef_default_instance_;
 
-inline constexpr Room::Impl_::Impl_(
+inline constexpr MeshRoom::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
-        camera_position_{nullptr},
-        camera_up_{nullptr},
-        camera_front_{nullptr},
-        look_at_point_{nullptr},
-        start_pitch_{0},
-        start_yaw_{0},
-        horizontal_fov_{0},
-        draw_floor_shadows_{false},
-        draw_roof_shadows_{false},
-        type_{},
-        _oneof_case_{} {}
+        faces_{} {}
 
 template <typename>
-PROTOBUF_CONSTEXPR Room::Room(::_pbi::ConstantInitialized)
+PROTOBUF_CONSTEXPR MeshRoom::MeshRoom(::_pbi::ConstantInitialized)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(Room_class_data_.base()),
+    : ::google::protobuf::Message(MeshRoom_class_data_.base()),
 #else   // PROTOBUF_CUSTOM_VTABLE
     : ::google::protobuf::Message(),
 #endif  // PROTOBUF_CUSTOM_VTABLE
       _impl_(::_pbi::ConstantInitialized()) {
 }
-struct RoomDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR RoomDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~RoomDefaultTypeInternal() {}
+struct MeshRoomDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR MeshRoomDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~MeshRoomDefaultTypeInternal() {}
   union {
-    Room _instance;
+    MeshRoom _instance;
   };
 };
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 RoomDefaultTypeInternal _Room_default_instance_;
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 MeshRoomDefaultTypeInternal _MeshRoom_default_instance_;
+
+inline constexpr KovaaksSolid::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        planes_{},
+        see_through_{false} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksSolid::KovaaksSolid(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksSolid_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksSolidDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksSolidDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksSolidDefaultTypeInternal() {}
+  union {
+    KovaaksSolid _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksSolidDefaultTypeInternal _KovaaksSolid_default_instance_;
+
+inline constexpr KovaaksPlayerMovement::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        movement_{nullptr},
+        eye_offset_{nullptr},
+        radius_{0},
+        height_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksPlayerMovement::KovaaksPlayerMovement(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksPlayerMovement_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksPlayerMovementDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksPlayerMovementDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksPlayerMovementDefaultTypeInternal() {}
+  union {
+    KovaaksPlayerMovement _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksPlayerMovementDefaultTypeInternal _KovaaksPlayerMovement_default_instance_;
+
+inline constexpr KovaaksBotProfile::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        character_{nullptr},
+        movement_{nullptr},
+        self_damage_{nullptr} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksBotProfile::KovaaksBotProfile(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksBotProfile_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksBotProfileDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksBotProfileDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksBotProfileDefaultTypeInternal() {}
+  union {
+    KovaaksBotProfile _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksBotProfileDefaultTypeInternal _KovaaksBotProfile_default_instance_;
 
 inline constexpr CenteringScenarioDef::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -909,41 +1598,75 @@ struct TargetPlacementStrategyDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 TargetPlacementStrategyDefaultTypeInternal _TargetPlacementStrategy_default_instance_;
 
-inline constexpr ReferenceScenarioDef::Impl_::Impl_(
+inline constexpr Room::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
-        scenario_name_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        description_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        shot_type_{nullptr},
-        room_{nullptr},
-        duration_seconds_{0},
-        num_targets_{0},
-        explicit_target_radius_{0},
-        horizontal_fov_{0} {}
+        camera_position_{nullptr},
+        camera_up_{nullptr},
+        camera_front_{nullptr},
+        look_at_point_{nullptr},
+        start_pitch_{0},
+        start_yaw_{0},
+        horizontal_fov_{0},
+        draw_floor_shadows_{false},
+        draw_roof_shadows_{false},
+        view_distance_{0},
+        type_{},
+        _oneof_case_{} {}
 
 template <typename>
-PROTOBUF_CONSTEXPR ReferenceScenarioDef::ReferenceScenarioDef(::_pbi::ConstantInitialized)
+PROTOBUF_CONSTEXPR Room::Room(::_pbi::ConstantInitialized)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(ReferenceScenarioDef_class_data_.base()),
+    : ::google::protobuf::Message(Room_class_data_.base()),
 #else   // PROTOBUF_CUSTOM_VTABLE
     : ::google::protobuf::Message(),
 #endif  // PROTOBUF_CUSTOM_VTABLE
       _impl_(::_pbi::ConstantInitialized()) {
 }
-struct ReferenceScenarioDefDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR ReferenceScenarioDefDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~ReferenceScenarioDefDefaultTypeInternal() {}
+struct RoomDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR RoomDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~RoomDefaultTypeInternal() {}
   union {
-    ReferenceScenarioDef _instance;
+    Room _instance;
   };
 };
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ReferenceScenarioDefDefaultTypeInternal _ReferenceScenarioDef_default_instance_;
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 RoomDefaultTypeInternal _Room_default_instance_;
+
+inline constexpr KovaaksBot::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        profiles_{},
+        weights_{},
+        name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        team_{0},
+        randomized_{false},
+        allow_repeat_entries_{false},
+        helper_{false},
+        max_lives_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksBot::KovaaksBot(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksBot_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksBotDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksBotDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksBotDefaultTypeInternal() {}
+  union {
+    KovaaksBot _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksBotDefaultTypeInternal _KovaaksBot_default_instance_;
 
 inline constexpr WaypointScenarioDef::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -1059,6 +1782,42 @@ struct StaticScenarioDefDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 StaticScenarioDefDefaultTypeInternal _StaticScenarioDef_default_instance_;
 
+inline constexpr ReferenceScenarioDef::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        scenario_name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        description_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        shot_type_{nullptr},
+        room_{nullptr},
+        duration_seconds_{0},
+        num_targets_{0},
+        explicit_target_radius_{0},
+        horizontal_fov_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR ReferenceScenarioDef::ReferenceScenarioDef(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(ReferenceScenarioDef_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct ReferenceScenarioDefDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ReferenceScenarioDefDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ReferenceScenarioDefDefaultTypeInternal() {}
+  union {
+    ReferenceScenarioDef _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ReferenceScenarioDefDefaultTypeInternal _ReferenceScenarioDef_default_instance_;
+
 inline constexpr LinearScenarioDef::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -1087,6 +1846,49 @@ struct LinearScenarioDefDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 LinearScenarioDefDefaultTypeInternal _LinearScenarioDef_default_instance_;
+
+inline constexpr KovaaksScenarioDef::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        spawn_points_{},
+        bots_{},
+        solids_{},
+        source_name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        player_position_{nullptr},
+        weapon_{nullptr},
+        scoring_{nullptr},
+        bounds_min_{nullptr},
+        bounds_max_{nullptr},
+        player_movement_{nullptr},
+        player_knock_{nullptr},
+        duration_seconds_{0},
+        player_yaw_degrees_{0},
+        invincible_bots_{false},
+        timescale_{0},
+        end_after_kills_{0},
+        end_after_damage_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR KovaaksScenarioDef::KovaaksScenarioDef(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(KovaaksScenarioDef_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct KovaaksScenarioDefDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR KovaaksScenarioDefDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~KovaaksScenarioDefDefaultTypeInternal() {}
+  union {
+    KovaaksScenarioDef _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksScenarioDefDefaultTypeInternal _KovaaksScenarioDef_default_instance_;
 
 inline constexpr BounceScenarioDef::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -1219,7 +2021,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ScenarioDefDefaultTypeInternal _ScenarioDef_default_instance_;
 }  // namespace aim
 static const ::_pb::EnumDescriptor* PROTOBUF_NONNULL
-    file_level_enum_descriptors_scenario_2eproto[2];
+    file_level_enum_descriptors_scenario_2eproto[3];
 static constexpr const ::_pb::ServiceDescriptor* PROTOBUF_NONNULL* PROTOBUF_NULLABLE
     file_level_service_descriptors_scenario_2eproto = nullptr;
 const ::uint32_t
@@ -1254,10 +2056,26 @@ const ::uint32_t
         4, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::aim::BarrelRoom, _impl_.radius_),
         0,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::MapFace, _impl_._has_bits_),
+        7, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::MapFace, _impl_.origin_),
+        PROTOBUF_FIELD_OFFSET(::aim::MapFace, _impl_.u_),
+        PROTOBUF_FIELD_OFFSET(::aim::MapFace, _impl_.v_),
+        PROTOBUF_FIELD_OFFSET(::aim::MapFace, _impl_.surface_),
+        0,
+        1,
+        2,
+        3,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::MeshRoom, _impl_._has_bits_),
+        4, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::MeshRoom, _impl_.faces_),
+        0,
         0x085, // bitmap
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_._has_bits_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_._oneof_case_[0]),
-        17, // hasbit index offset
+        19, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.camera_position_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.camera_up_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.camera_front_),
@@ -1267,6 +2085,8 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.horizontal_fov_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.draw_floor_shadows_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.draw_roof_shadows_),
+        PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.view_distance_),
+        PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.type_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.type_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.type_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.type_),
@@ -1280,6 +2100,8 @@ const ::uint32_t
         6,
         7,
         8,
+        9,
+        ~0u,
         ~0u,
         ~0u,
         ~0u,
@@ -1451,7 +2273,7 @@ const ::uint32_t
         0x085, // bitmap
         PROTOBUF_FIELD_OFFSET(::aim::ScenarioDef, _impl_._has_bits_),
         PROTOBUF_FIELD_OFFSET(::aim::ScenarioDef, _impl_._oneof_case_[0]),
-        26, // hasbit index offset
+        27, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::aim::ScenarioDef, _impl_.description_),
         PROTOBUF_FIELD_OFFSET(::aim::ScenarioDef, _impl_.duration_seconds_),
         PROTOBUF_FIELD_OFFSET(::aim::ScenarioDef, _impl_.shot_type_),
@@ -1460,6 +2282,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::aim::ScenarioDef, _impl_.overrides_),
         PROTOBUF_FIELD_OFFSET(::aim::ScenarioDef, _impl_.level_overrides_),
         PROTOBUF_FIELD_OFFSET(::aim::ScenarioDef, _impl_.score_targets_),
+        PROTOBUF_FIELD_OFFSET(::aim::ScenarioDef, _impl_.type_),
         PROTOBUF_FIELD_OFFSET(::aim::ScenarioDef, _impl_.type_),
         PROTOBUF_FIELD_OFFSET(::aim::ScenarioDef, _impl_.type_),
         PROTOBUF_FIELD_OFFSET(::aim::ScenarioDef, _impl_.type_),
@@ -1495,6 +2318,567 @@ const ::uint32_t
         ~0u,
         ~0u,
         ~0u,
+        ~0u,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSpawnPoint, _impl_._has_bits_),
+        8, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSpawnPoint, _impl_.position_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSpawnPoint, _impl_.yaw_degrees_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSpawnPoint, _impl_.team_mask_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSpawnPoint, _impl_.weight_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSpawnPoint, _impl_.characters_),
+        1,
+        2,
+        3,
+        4,
+        0,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_._has_bits_),
+        20, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.name_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.max_health_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.min_respawn_delay_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.max_respawn_delay_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.radius_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.height_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.is_cylinder_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.spawn_offset_min_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.spawn_offset_max_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.blocked_spawn_radius_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.health_regen_per_second_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.health_regen_delay_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.crouch_height_fraction_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.has_head_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.head_radius_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.head_height_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksCharacter, _impl_.is_box_),
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        1,
+        2,
+        8,
+        9,
+        10,
+        14,
+        12,
+        15,
+        16,
+        13,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_._has_bits_),
+        47, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.name_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.min_lr_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.max_lr_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.left_time_mult_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.right_time_mult_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.toggle_left_right_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.min_strafe_pause_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.max_strafe_pause_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.initial_right_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.reset_lr_on_spawn_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.min_fb_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.max_fb_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.forward_time_mult_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.back_time_mult_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.toggle_forward_back_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.initial_forward_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.reset_fb_on_spawn_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.min_target_distance_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.max_target_distance_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.jump_chance_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.min_jump_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.max_jump_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.min_up_down_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.max_up_down_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.min_up_down_pause_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.max_up_down_pause_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.blocked_reverse_chance_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.min_blocked_reaction_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.max_blocked_reaction_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.damage_reaction_threshold_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.damage_reaction_ignore_chance_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.min_damage_reaction_delay_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.max_damage_reaction_delay_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.damage_reaction_cooldown_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.damage_reaction_reset_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.damage_reaction_changes_direction_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.damage_reaction_changes_profile_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.crouch_chance_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.min_crouch_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.max_crouch_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.target_strafe_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.min_target_strafe_delay_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.max_target_strafe_delay_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksDodgeProfile, _impl_.jetpack_jump_from_timer_),
+        0,
+        1,
+        2,
+        3,
+        4,
+        10,
+        5,
+        6,
+        7,
+        11,
+        8,
+        9,
+        14,
+        15,
+        12,
+        16,
+        13,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        35,
+        38,
+        39,
+        36,
+        37,
+        41,
+        42,
+        43,
+        31,
+        40,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_._has_bits_),
+        39, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.max_speed_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.acceleration_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.friction_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.braking_deceleration_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.braking_friction_factor_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.gravity_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.air_control_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.aerial_friction_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.terminal_velocity_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.jump_velocity_min_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.jump_velocity_max_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.strafe_speed_mult_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.back_speed_mult_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.is_flyer_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.flight_velocity_up_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.flight_velocity_down_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.flight_accel_up_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.flight_accel_down_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.bounce_off_walls_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.dodges_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.dodge_profiles_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.dodge_profile_weights_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.min_profile_change_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.max_profile_change_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.randomize_profiles_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.repeat_profiles_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.jetpack_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.abilities_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.ability_check_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.ability_use_chance_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.crouch_max_speed_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.crouch_acceleration_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.can_jump_from_crouch_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.knocks_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.seeks_target_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovement, _impl_.aims_at_target_),
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        21,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        0,
+        1,
+        25,
+        26,
+        24,
+        27,
+        3,
+        2,
+        28,
+        29,
+        30,
+        32,
+        33,
+        31,
+        34,
+        35,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksKnock, _impl_._has_bits_),
+        12, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksKnock, _impl_.name_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksKnock, _impl_.radius_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksKnock, _impl_.min_horizontal_speed_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksKnock, _impl_.max_horizontal_speed_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksKnock, _impl_.min_up_speed_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksKnock, _impl_.max_up_speed_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksKnock, _impl_.interval_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksKnock, _impl_.chance_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksKnock, _impl_.see_through_walls_),
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksJetpack, _impl_._has_bits_),
+        10, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksJetpack, _impl_.thrust_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksJetpack, _impl_.max_up_speed_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksJetpack, _impl_.activation_delay_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksJetpack, _impl_.full_fuel_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksJetpack, _impl_.fuel_regen_per_second_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksJetpack, _impl_.fuel_regens_in_air_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksJetpack, _impl_.air_control_),
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_._has_bits_),
+        30, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.name_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.max_charges_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.charges_on_spawn_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.recharge_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.delay_after_use_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.ai_reuse_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.use_on_ground_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.use_in_air_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.min_target_distance_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.max_target_distance_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.max_target_angle_degrees_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.min_health_fraction_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.max_health_fraction_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.duration_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.speed_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.up_speed_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.along_movement_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.can_go_vertical_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.lock_direction_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.negate_gravity_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.blocks_movement_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.end_velocity_factor_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.health_change_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.is_weapon_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.player_damage_center_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.player_damage_edge_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementAbility, _impl_.player_damage_radius_),
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        11,
+        6,
+        7,
+        8,
+        9,
+        14,
+        15,
+        16,
+        17,
+        12,
+        13,
+        18,
+        19,
+        20,
+        22,
+        23,
+        21,
+        24,
+        25,
+        26,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBotProfile, _impl_._has_bits_),
+        7, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBotProfile, _impl_.name_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBotProfile, _impl_.character_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBotProfile, _impl_.movement_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBotProfile, _impl_.self_damage_),
+        0,
+        1,
+        2,
+        3,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSelfDamage, _impl_._has_bits_),
+        6, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSelfDamage, _impl_.damage_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSelfDamage, _impl_.first_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSelfDamage, _impl_.interval_seconds_),
+        0,
+        1,
+        2,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBot, _impl_._has_bits_),
+        11, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBot, _impl_.name_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBot, _impl_.team_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBot, _impl_.profiles_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBot, _impl_.weights_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBot, _impl_.randomized_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBot, _impl_.allow_repeat_entries_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBot, _impl_.helper_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksBot, _impl_.max_lives_),
+        2,
+        3,
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlane, _impl_._has_bits_),
+        5, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlane, _impl_.normal_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlane, _impl_.distance_),
+        0,
+        1,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSolid, _impl_._has_bits_),
+        5, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSolid, _impl_.planes_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSolid, _impl_.see_through_),
+        0,
+        1,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_._has_bits_),
+        27, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.name_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.full_auto_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.time_between_shots_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.damage_per_shot_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.shots_per_click_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.magazine_size_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.reload_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.max_range_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.pierces_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.head_multiplier_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.falloff_start_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.falloff_end_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.damage_at_max_range_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.spread_still_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.spread_moving_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.spread_stationary_speed_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.square_spread_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.projectile_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.min_recoil_up_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.max_recoil_up_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.min_recoil_horizontal_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.max_recoil_horizontal_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.recoil_auto_reset_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksWeapon, _impl_.recoil_reset_seconds_),
+        0,
+        13,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        14,
+        10,
+        11,
+        12,
+        17,
+        1,
+        2,
+        18,
+        15,
+        3,
+        19,
+        20,
+        21,
+        22,
+        16,
+        23,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSpread, _impl_._has_bits_),
+        7, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSpread, _impl_.min_degrees_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSpread, _impl_.max_degrees_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSpread, _impl_.increase_per_shot_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksSpread, _impl_.recovery_per_second_),
+        0,
+        1,
+        2,
+        3,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksProjectile, _impl_._has_bits_),
+        13, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksProjectile, _impl_.speed_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksProjectile, _impl_.gravity_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksProjectile, _impl_.hit_radius_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksProjectile, _impl_.lifetime_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksProjectile, _impl_.explosion_radius_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksProjectile, _impl_.explosion_damage_center_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksProjectile, _impl_.explosion_damage_edge_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksProjectile, _impl_.knockback_per_damage_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksProjectile, _impl_.explodes_on_world_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksProjectile, _impl_.passes_through_world_),
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlayerKnock, _impl_._has_bits_),
+        9, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlayerKnock, _impl_.name_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlayerKnock, _impl_.knock_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlayerKnock, _impl_.max_charges_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlayerKnock, _impl_.recharge_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlayerKnock, _impl_.charges_refunded_on_kill_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlayerKnock, _impl_.delay_after_use_seconds_),
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_._has_bits_),
+        19, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.per_kill_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.per_hit_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.per_damage_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.per_second_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.loss_per_miss_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.multiply_by_accuracy_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.sqrt_accuracy_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.count_over_damage_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.multiply_by_damage_efficiency_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.loss_per_damage_taken_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.movement_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.per_distance_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.max_distance_score_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.distance_condition_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.distance_accept_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScoring, _impl_.per_midair_direct_),
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        0,
+        11,
+        12,
+        13,
+        14,
+        15,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementScoring, _impl_._has_bits_),
+        8, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementScoring, _impl_.hold_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementScoring, _impl_.points_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementScoring, _impl_.forward_back_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementScoring, _impl_.require_bot_alive_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksMovementScoring, _impl_.max_score_),
+        0,
+        1,
+        2,
+        3,
+        4,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_._has_bits_),
+        20, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.source_name_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.duration_seconds_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.player_position_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.player_yaw_degrees_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.spawn_points_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.bots_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.weapon_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.scoring_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.solids_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.bounds_min_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.bounds_max_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.invincible_bots_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.timescale_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.end_after_kills_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.end_after_damage_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.player_movement_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksScenarioDef, _impl_.player_knock_),
+        3,
+        11,
+        4,
+        12,
+        0,
+        1,
+        5,
+        6,
+        2,
+        7,
+        8,
+        13,
+        14,
+        15,
+        16,
+        9,
+        10,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlayerMovement, _impl_._has_bits_),
+        7, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlayerMovement, _impl_.movement_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlayerMovement, _impl_.radius_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlayerMovement, _impl_.height_),
+        PROTOBUF_FIELD_OFFSET(::aim::KovaaksPlayerMovement, _impl_.eye_offset_),
+        0,
+        2,
+        3,
+        1,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::aim::ReferenceScenarioDef, _impl_._has_bits_),
         11, // hasbit index offset
@@ -1887,47 +3271,71 @@ static const ::_pbi::MigrationSchema
         {0, sizeof(::aim::SimpleRoom)},
         {9, sizeof(::aim::CylinderRoom)},
         {24, sizeof(::aim::BarrelRoom)},
-        {29, sizeof(::aim::Room)},
-        {58, sizeof(::aim::RegionLength)},
-        {65, sizeof(::aim::RegionVec2)},
-        {72, sizeof(::aim::TargetRegion)},
-        {99, sizeof(::aim::RectangleTargetRegion)},
-        {110, sizeof(::aim::EllipseTargetRegion)},
-        {117, sizeof(::aim::CircleTargetRegion)},
-        {124, sizeof(::aim::TargetPlacementStrategy)},
-        {139, sizeof(::aim::ScenarioOverrides)},
-        {166, sizeof(::aim::ReloadInfo)},
-        {175, sizeof(::aim::ShotType)},
-        {218, sizeof(::aim::ScoreTargets)},
-        {223, sizeof(::aim::ScenarioDef)},
-        {270, sizeof(::aim::ReferenceScenarioDef)},
-        {289, sizeof(::aim::StaticScenarioDef)},
-        {294, sizeof(::aim::CircleScenarioDef)},
-        {313, sizeof(::aim::CenteringScenarioDef)},
-        {324, sizeof(::aim::WaypointScenarioDef)},
-        {331, sizeof(::aim::BarrelScenarioDef)},
-        {338, sizeof(::aim::LinearScenarioDef)},
-        {351, sizeof(::aim::SineScenarioDef)},
-        {360, sizeof(::aim::ProfileInfo)},
-        {375, sizeof(::aim::ProfileListInfo)},
-        {382, sizeof(::aim::AngleStrafeProfile)},
-        {407, sizeof(::aim::Bounds)},
-        {416, sizeof(::aim::AngleStrafeScenarioDef)},
-        {433, sizeof(::aim::StrafeProfile)},
-        {468, sizeof(::aim::StrafeScenarioDef)},
-        {495, sizeof(::aim::BounceProfile)},
-        {530, sizeof(::aim::BounceScenarioDef)},
-        {559, sizeof(::aim::WallArcScenarioDef)},
-        {572, sizeof(::aim::WallWanderProfile)},
-        {585, sizeof(::aim::WallWanderScenarioDef)},
-        {594, sizeof(::aim::TargetDef)},
-        {615, sizeof(::aim::PillTargetDef)},
-        {620, sizeof(::aim::TargetProfile)},
+        {29, sizeof(::aim::MapFace)},
+        {40, sizeof(::aim::MeshRoom)},
+        {45, sizeof(::aim::Room)},
+        {78, sizeof(::aim::RegionLength)},
+        {85, sizeof(::aim::RegionVec2)},
+        {92, sizeof(::aim::TargetRegion)},
+        {119, sizeof(::aim::RectangleTargetRegion)},
+        {130, sizeof(::aim::EllipseTargetRegion)},
+        {137, sizeof(::aim::CircleTargetRegion)},
+        {144, sizeof(::aim::TargetPlacementStrategy)},
+        {159, sizeof(::aim::ScenarioOverrides)},
+        {186, sizeof(::aim::ReloadInfo)},
+        {195, sizeof(::aim::ShotType)},
+        {238, sizeof(::aim::ScoreTargets)},
+        {243, sizeof(::aim::ScenarioDef)},
+        {292, sizeof(::aim::KovaaksSpawnPoint)},
+        {305, sizeof(::aim::KovaaksCharacter)},
+        {342, sizeof(::aim::KovaaksDodgeProfile)},
+        {433, sizeof(::aim::KovaaksMovement)},
+        {508, sizeof(::aim::KovaaksKnock)},
+        {529, sizeof(::aim::KovaaksJetpack)},
+        {546, sizeof(::aim::KovaaksMovementAbility)},
+        {603, sizeof(::aim::KovaaksBotProfile)},
+        {614, sizeof(::aim::KovaaksSelfDamage)},
+        {623, sizeof(::aim::KovaaksBot)},
+        {642, sizeof(::aim::KovaaksPlane)},
+        {649, sizeof(::aim::KovaaksSolid)},
+        {656, sizeof(::aim::KovaaksWeapon)},
+        {707, sizeof(::aim::KovaaksSpread)},
+        {718, sizeof(::aim::KovaaksProjectile)},
+        {741, sizeof(::aim::KovaaksPlayerKnock)},
+        {756, sizeof(::aim::KovaaksScoring)},
+        {791, sizeof(::aim::KovaaksMovementScoring)},
+        {804, sizeof(::aim::KovaaksScenarioDef)},
+        {841, sizeof(::aim::KovaaksPlayerMovement)},
+        {852, sizeof(::aim::ReferenceScenarioDef)},
+        {871, sizeof(::aim::StaticScenarioDef)},
+        {876, sizeof(::aim::CircleScenarioDef)},
+        {895, sizeof(::aim::CenteringScenarioDef)},
+        {906, sizeof(::aim::WaypointScenarioDef)},
+        {913, sizeof(::aim::BarrelScenarioDef)},
+        {920, sizeof(::aim::LinearScenarioDef)},
+        {933, sizeof(::aim::SineScenarioDef)},
+        {942, sizeof(::aim::ProfileInfo)},
+        {957, sizeof(::aim::ProfileListInfo)},
+        {964, sizeof(::aim::AngleStrafeProfile)},
+        {989, sizeof(::aim::Bounds)},
+        {998, sizeof(::aim::AngleStrafeScenarioDef)},
+        {1015, sizeof(::aim::StrafeProfile)},
+        {1050, sizeof(::aim::StrafeScenarioDef)},
+        {1077, sizeof(::aim::BounceProfile)},
+        {1112, sizeof(::aim::BounceScenarioDef)},
+        {1141, sizeof(::aim::WallArcScenarioDef)},
+        {1154, sizeof(::aim::WallWanderProfile)},
+        {1167, sizeof(::aim::WallWanderScenarioDef)},
+        {1176, sizeof(::aim::TargetDef)},
+        {1197, sizeof(::aim::PillTargetDef)},
+        {1202, sizeof(::aim::TargetProfile)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::aim::_SimpleRoom_default_instance_._instance,
     &::aim::_CylinderRoom_default_instance_._instance,
     &::aim::_BarrelRoom_default_instance_._instance,
+    &::aim::_MapFace_default_instance_._instance,
+    &::aim::_MeshRoom_default_instance_._instance,
     &::aim::_Room_default_instance_._instance,
     &::aim::_RegionLength_default_instance_._instance,
     &::aim::_RegionVec2_default_instance_._instance,
@@ -1941,6 +3349,26 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::aim::_ShotType_default_instance_._instance,
     &::aim::_ScoreTargets_default_instance_._instance,
     &::aim::_ScenarioDef_default_instance_._instance,
+    &::aim::_KovaaksSpawnPoint_default_instance_._instance,
+    &::aim::_KovaaksCharacter_default_instance_._instance,
+    &::aim::_KovaaksDodgeProfile_default_instance_._instance,
+    &::aim::_KovaaksMovement_default_instance_._instance,
+    &::aim::_KovaaksKnock_default_instance_._instance,
+    &::aim::_KovaaksJetpack_default_instance_._instance,
+    &::aim::_KovaaksMovementAbility_default_instance_._instance,
+    &::aim::_KovaaksBotProfile_default_instance_._instance,
+    &::aim::_KovaaksSelfDamage_default_instance_._instance,
+    &::aim::_KovaaksBot_default_instance_._instance,
+    &::aim::_KovaaksPlane_default_instance_._instance,
+    &::aim::_KovaaksSolid_default_instance_._instance,
+    &::aim::_KovaaksWeapon_default_instance_._instance,
+    &::aim::_KovaaksSpread_default_instance_._instance,
+    &::aim::_KovaaksProjectile_default_instance_._instance,
+    &::aim::_KovaaksPlayerKnock_default_instance_._instance,
+    &::aim::_KovaaksScoring_default_instance_._instance,
+    &::aim::_KovaaksMovementScoring_default_instance_._instance,
+    &::aim::_KovaaksScenarioDef_default_instance_._instance,
+    &::aim::_KovaaksPlayerMovement_default_instance_._instance,
     &::aim::_ReferenceScenarioDef_default_instance_._instance,
     &::aim::_StaticScenarioDef_default_instance_._instance,
     &::aim::_CircleScenarioDef_default_instance_._instance,
@@ -1973,264 +3401,464 @@ const char descriptor_table_protodef_scenario_2eproto[] ABSL_ATTRIBUTE_SECTION_V
     "ht\030\001 \001(\002\022\016\n\006radius\030\002 \001(\002\022\r\n\005width\030\003 \001(\002\022"
     "\037\n\027width_perimeter_percent\030\004 \001(\002\022\025\n\rwidt"
     "h_degrees\030\007 \001(\002\022\032\n\022side_angle_degrees\030\006 "
-    "\001(\002\"\034\n\nBarrelRoom\022\016\n\006radius\030\001 \001(\002\"\254\003\n\004Ro"
-    "om\022(\n\017camera_position\030\001 \001(\0132\017.aim.Stored"
-    "Vec3\022\"\n\tcamera_up\030\002 \001(\0132\017.aim.StoredVec3"
-    "\022%\n\014camera_front\030\003 \001(\0132\017.aim.StoredVec3\022"
-    "\023\n\013start_pitch\030\004 \001(\002\022\021\n\tstart_yaw\030\005 \001(\002\022"
-    "&\n\rlook_at_point\030\007 \001(\0132\017.aim.RegionVec2\022"
-    "\026\n\016horizontal_fov\030\006 \001(\002\022!\n\022draw_floor_sh"
-    "adows\030\010 \001(\010B\005\252\001\002\010\002\022 \n\021draw_roof_shadows\030"
-    "\t \001(\010B\005\252\001\002\010\002\022&\n\013simple_room\030\025 \001(\0132\017.aim."
-    "SimpleRoomH\000\022*\n\rcylinder_room\030\026 \001(\0132\021.ai"
-    "m.CylinderRoomH\000\022&\n\013barrel_room\030\027 \001(\0132\017."
-    "aim.BarrelRoomH\000B\006\n\004type\"|\n\014RegionLength"
-    "\022\031\n\017x_percent_value\030\001 \001(\002H\000\022\031\n\017y_percent"
-    "_value\030\002 \001(\002H\000\022\035\n\023depth_percent_value\030\003 "
-    "\001(\002H\000\022\017\n\005value\030\004 \001(\002H\000B\006\n\004type\"H\n\nRegion"
-    "Vec2\022\034\n\001x\030\001 \001(\0132\021.aim.RegionLength\022\034\n\001y\030"
-    "\002 \001(\0132\021.aim.RegionLength\"\365\003\n\014TargetRegio"
-    "n\022\036\n\004info\030\001 \001(\0132\020.aim.ProfileInfo\022#\n\010x_o"
-    "ffset\030\002 \001(\0132\021.aim.RegionLength\022#\n\010y_offs"
-    "et\030\003 \001(\0132\021.aim.RegionLength\022 \n\005depth\030\004 \001"
-    "(\0132\021.aim.RegionLength\022\'\n\014depth_jitter\030\005 "
-    "\001(\0132\021.aim.RegionLength\022:\n\037fixed_distance"
-    "_from_last_target\030\006 \001(\0132\021.aim.RegionLeng"
-    "th\022A\n&fixed_distance_from_last_target_ji"
-    "tter\030\007 \001(\0132\021.aim.RegionLength\022/\n\trectang"
-    "le\030\n \001(\0132\032.aim.RectangleTargetRegionH\000\022+"
-    "\n\007ellipse\030\013 \001(\0132\030.aim.EllipseTargetRegio"
-    "nH\000\022)\n\006circle\030\014 \001(\0132\027.aim.CircleTargetRe"
-    "gionH\000\022 \n\005point\030\r \001(\0132\017.aim.RegionVec2H\000"
-    "B\006\n\004type\"\267\001\n\025RectangleTargetRegion\022#\n\010x_"
-    "length\030\001 \001(\0132\021.aim.RegionLength\022#\n\010y_len"
-    "gth\030\002 \001(\0132\021.aim.RegionLength\022)\n\016inner_x_"
-    "length\030\003 \001(\0132\021.aim.RegionLength\022)\n\016inner"
-    "_y_length\030\004 \001(\0132\021.aim.RegionLength\"c\n\023El"
-    "lipseTargetRegion\022%\n\nx_diameter\030\001 \001(\0132\021."
-    "aim.RegionLength\022%\n\ny_diameter\030\002 \001(\0132\021.a"
-    "im.RegionLength\"d\n\022CircleTargetRegion\022#\n"
-    "\010diameter\030\001 \001(\0132\021.aim.RegionLength\022)\n\016in"
-    "ner_diameter\030\002 \001(\0132\021.aim.RegionLength\"\240\002"
-    "\n\027TargetPlacementStrategy\022\"\n\007regions\030\001 \003"
-    "(\0132\021.aim.TargetRegion\022*\n\014regions_info\030\002 "
-    "\001(\0132\024.aim.ProfileListInfo\022\'\n\014min_distanc"
-    "e\030\003 \001(\0132\021.aim.RegionLength\022)\n\016min_x_dist"
-    "ance\030\006 \001(\0132\021.aim.RegionLength\022)\n\016min_y_d"
-    "istance\030\007 \001(\0132\021.aim.RegionLength\0226\n\'min_"
-    "distance_ignore_last_removed_target\030\010 \001("
-    "\010B\005\252\001\002\010\002\"\246\003\n\021ScenarioOverrides\022 \n\030target"
-    "_radius_multiplier\030\003 \001(\002\022\030\n\020speed_multip"
-    "lier\030\004 \001(\002\022\037\n\027acceleration_multiplier\030\005 "
-    "\001(\002\022\035\n\025time_scale_multiplier\030\006 \001(\002\022\033\n\023di"
-    "stance_multiplier\030\007 \001(\002\022\036\n\026growth_time_m"
-    "ultiplier\030\010 \001(\002\022.\n&remove_target_after_s"
-    "econds_multiplier\030\t \001(\002\0222\n*fixed_distanc"
-    "e_from_last_target_multiplier\030\n \001(\002\022\037\n\027m"
-    "in_distance_multiplier\030\013 \001(\002\022\035\n\025wall_wid"
-    "th_multiplier\030\014 \001(\002\022\036\n\026wall_height_multi"
-    "plier\030\r \001(\002\022\024\n\014level_offset\030\016 \001(\002\"R\n\nRel"
-    "oadInfo\022\021\n\tmax_shots\030\001 \001(\005\022\034\n\024num_to_rel"
-    "oad_on_hit\030\002 \001(\005\022\023\n\013reload_time\030\003 \001(\002\"\320\004"
-    "\n\010ShotType\022\016\n\004poke\030\001 \001(\010H\000\022\027\n\rtracking_k"
-    "ill\030\002 \001(\010H\000\022\035\n\023tracking_invincible\030\003 \001(\010"
-    "H\000\022\026\n\014click_single\030\004 \001(\010H\000\022\025\n\013click_mult"
-    "i\030\005 \001(\010H\000\022\034\n\022tracking_proximity\030\006 \001(\010H\000\022"
-    "\026\n\014poke_instant\030\007 \001(\010H\000\022\036\n\026poke_kill_tim"
-    "e_seconds\030\n \001(\002\022\037\n\020no_partial_kills\030\013 \001("
-    "\010B\005\252\001\002\010\002\022\026\n\016health_seconds\030\014 \001(\002\022\031\n\021heal"
-    "th_regen_rate\030\r \001(\002\022&\n\036remove_if_below_h"
-    "ealth_seconds\030\016 \001(\002\022\025\n\rhealth_clicks\030\020 \001"
-    "(\005\022\032\n\022click_rate_seconds\030\021 \001(\002\022\035\n\025ghost_"
-    "closest_on_miss\030\022 \001(\002\022)\n\032unghost_miss_on"
-    "_expiration\030\026 \001(\010B\005\252\001\002\010\002\022%\n\026remove_close"
-    "st_on_miss\030\023 \001(\010B\005\252\001\002\010\002\022\037\n\006reload\030\024 \001(\0132"
-    "\017.aim.ReloadInfo\022.\n\020accuracy_penalty\030\025 \001"
-    "(\0162\024.aim.AccuracyPenaltyB\006\n\004type\"$\n\014Scor"
-    "eTargets\022\024\n\014target_score\030\001 \001(\002\"\251\007\n\013Scena"
-    "rioDef\022\032\n\013description\030\001 \001(\tB\005\252\001\002\010\002\022\030\n\020du"
-    "ration_seconds\030\002 \001(\005\022 \n\tshot_type\030\003 \001(\0132"
-    "\r.aim.ShotType\022\"\n\ntarget_def\030\004 \001(\0132\016.aim"
-    ".TargetDef\022\027\n\004room\030\005 \001(\0132\t.aim.Room\022)\n\to"
-    "verrides\030\007 \001(\0132\026.aim.ScenarioOverrides\022/"
-    "\n\017level_overrides\030\010 \001(\0132\026.aim.ScenarioOv"
-    "errides\022(\n\rscore_targets\030\t \001(\0132\021.aim.Sco"
-    "reTargets\022,\n\nstatic_def\030\036 \001(\0132\026.aim.Stat"
-    "icScenarioDefH\000\0222\n\rcentering_def\030\037 \001(\0132\031"
-    ".aim.CenteringScenarioDefH\000\022,\n\nbarrel_de"
-    "f\030  \001(\0132\026.aim.BarrelScenarioDefH\000\022,\n\nlin"
-    "ear_def\030! \001(\0132\026.aim.LinearScenarioDefH\000\022"
-    "7\n\020angle_strafe_def\030\" \001(\0132\033.aim.AngleStr"
-    "afeScenarioDefH\000\022/\n\014wall_arc_def\030# \001(\0132\027"
-    ".aim.WallArcScenarioDefH\000\0225\n\017wall_wander"
-    "_def\030$ \001(\0132\032.aim.WallWanderScenarioDefH\000"
-    "\0222\n\rreference_def\030% \001(\0132\031.aim.ReferenceS"
-    "cenarioDefH\000\022,\n\ncircle_def\030& \001(\0132\026.aim.C"
-    "ircleScenarioDefH\000\022(\n\010sine_def\030\' \001(\0132\024.a"
-    "im.SineScenarioDefH\000\0220\n\014waypoint_def\030( \001"
-    "(\0132\030.aim.WaypointScenarioDefH\000\022,\n\nstrafe"
-    "_def\030) \001(\0132\026.aim.StrafeScenarioDefH\000\022,\n\n"
-    "bounce_def\030* \001(\0132\026.aim.BounceScenarioDef"
-    "H\000B\006\n\004type\"\344\001\n\024ReferenceScenarioDef\022\025\n\rs"
-    "cenario_name\030\001 \001(\t\022 \n\tshot_type\030\002 \001(\0132\r."
-    "aim.ShotType\022\030\n\020duration_seconds\030\003 \001(\005\022\023"
-    "\n\013num_targets\030\004 \001(\005\022\027\n\004room\030\005 \001(\0132\t.aim."
-    "Room\022\023\n\013description\030\006 \001(\t\022\036\n\026explicit_ta"
-    "rget_radius\030\007 \001(\002\022\026\n\016horizontal_fov\030\010 \001("
-    "\002\"T\n\021StaticScenarioDef\022\?\n\031target_placeme"
-    "nt_strategy\030\001 \001(\0132\034.aim.TargetPlacementS"
-    "trategy\"\375\001\n\021CircleScenarioDef\022!\n\006radius\030"
-    "\001 \001(\0132\021.aim.RegionLength\022\025\n\rstart_degree"
-    "s\030\002 \001(\002\022\037\n\020rotate_clockwise\030\003 \001(\010B\005\252\001\002\010\002"
-    "\022 \n\005depth\030\004 \001(\0132\021.aim.RegionLength\022\034\n\024sw"
-    "itch_after_seconds\030\005 \001(\002\022\021\n\tstretch_y\030\006 "
-    "\001(\002\022\021\n\tstretch_x\030\007 \001(\002\022\'\n\014final_radius\030\010"
-    " \001(\0132\021.aim.RegionLength\"\212\001\n\024CenteringSce"
-    "narioDef\022$\n\013wall_points\030\001 \003(\0132\017.aim.Regi"
-    "onVec2\022\r\n\005angle\030\004 \001(\002\022\024\n\014angle_jitter\030\005 "
-    "\001(\002\022\'\n\014angle_length\030\006 \001(\0132\021.aim.RegionLe"
-    "ngth\"v\n\023WaypointScenarioDef\022\?\n\031target_pl"
-    "acement_strategy\030\001 \001(\0132\034.aim.TargetPlace"
-    "mentStrategy\022\036\n\017start_in_center\030\002 \001(\010B\005\252"
-    "\001\002\010\002\"v\n\021BarrelScenarioDef\022\?\n\031target_plac"
-    "ement_strategy\030\001 \001(\0132\034.aim.TargetPlaceme"
-    "ntStrategy\022 \n\030direction_radius_percent\030\002"
-    " \001(\002\"\342\001\n\021LinearScenarioDef\022\r\n\005angle\030\001 \001("
-    "\002\022\024\n\014angle_jitter\030\002 \001(\002\022\?\n\031target_placem"
-    "ent_strategy\030\005 \001(\0132\034.aim.TargetPlacement"
-    "Strategy\0224\n\034left_right_initial_direction"
-    "\030\006 \001(\0162\016.aim.Direction\0221\n\031up_down_initia"
-    "l_direction\030\007 \001(\0162\016.aim.Direction\"q\n\017Sin"
-    "eScenarioDef\022!\n\006height\030\001 \001(\0132\021.aim.Regio"
-    "nLength\022 \n\005width\030\002 \001(\0132\021.aim.RegionLengt"
-    "h\022\031\n\ngoing_left\030\003 \001(\010B\005\252\001\002\010\002\"\247\001\n\013Profile"
-    "Info\022\032\n\013description\030\001 \001(\tB\005\252\001\002\010\002\022\016\n\006weig"
-    "ht\030\002 \001(\002\022\024\n\014next_profile\030\003 \001(\005\022\031\n\021min_se"
-    "lection_gap\030\004 \001(\005\022\034\n\024next_profile_percen"
-    "t\030\005 \001(\002\022\035\n\025fallback_next_profile\030\006 \001(\005\">"
-    "\n\017ProfileListInfo\022\026\n\016explicit_order\030\001 \003("
-    "\005\022\023\n\013start_order\030\002 \003(\005\"\345\002\n\022AngleStrafePr"
-    "ofile\022\036\n\004info\030\001 \001(\0132\020.aim.ProfileInfo\022#\n"
-    "\010distance\030\002 \001(\0132\021.aim.RegionLength\022*\n\017di"
-    "stance_jitter\030\003 \001(\0132\021.aim.RegionLength\022\r"
-    "\n\005angle\030\007 \001(\002\022\024\n\014angle_jitter\030\010 \001(\002\022 \n\030d"
-    "irection_change_percent\030\t \001(\002\022\030\n\020speed_m"
-    "ultiplier\030\r \001(\002\022\037\n\027speed_multiplier_jitt"
-    "er\030\017 \001(\002\022\037\n\027acceleration_multiplier\030\016 \001("
-    "\002\022&\n\036acceleration_multiplier_jitter\030\020 \001("
-    "\002\022\023\n\013center_bias\030\021 \001(\002\"o\n\006Bounds\022 \n\005widt"
-    "h\030\001 \001(\0132\021.aim.RegionLength\022!\n\006height\030\002 \001"
-    "(\0132\021.aim.RegionLength\022 \n\005depth\030\003 \001(\0132\021.a"
-    "im.RegionLength\"\363\002\n\026AngleStrafeScenarioD"
-    "ef\022\033\n\006bounds\030\001 \001(\0132\013.aim.Bounds\022\?\n\031targe"
-    "t_placement_strategy\030\002 \001(\0132\034.aim.TargetP"
-    "lacementStrategy\022)\n\010profiles\030\004 \003(\0132\027.aim"
-    ".AngleStrafeProfile\022+\n\rprofiles_info\030\005 \001"
+    "\001(\002\"\034\n\nBarrelRoom\022\016\n\006radius\030\001 \001(\002\"\204\001\n\007Ma"
+    "pFace\022\037\n\006origin\030\001 \001(\0132\017.aim.StoredVec3\022\032"
+    "\n\001u\030\002 \001(\0132\017.aim.StoredVec3\022\032\n\001v\030\003 \001(\0132\017."
+    "aim.StoredVec3\022 \n\007surface\030\004 \001(\0162\017.aim.Ma"
+    "pSurface\"\'\n\010MeshRoom\022\033\n\005faces\030\001 \003(\0132\014.ai"
+    "m.MapFace\"\347\003\n\004Room\022(\n\017camera_position\030\001 "
+    "\001(\0132\017.aim.StoredVec3\022\"\n\tcamera_up\030\002 \001(\0132"
+    "\017.aim.StoredVec3\022%\n\014camera_front\030\003 \001(\0132\017"
+    ".aim.StoredVec3\022\023\n\013start_pitch\030\004 \001(\002\022\021\n\t"
+    "start_yaw\030\005 \001(\002\022&\n\rlook_at_point\030\007 \001(\0132\017"
+    ".aim.RegionVec2\022\026\n\016horizontal_fov\030\006 \001(\002\022"
+    "!\n\022draw_floor_shadows\030\010 \001(\010B\005\252\001\002\010\002\022 \n\021dr"
+    "aw_roof_shadows\030\t \001(\010B\005\252\001\002\010\002\022\025\n\rview_dis"
+    "tance\030\n \001(\002\022&\n\013simple_room\030\025 \001(\0132\017.aim.S"
+    "impleRoomH\000\022*\n\rcylinder_room\030\026 \001(\0132\021.aim"
+    ".CylinderRoomH\000\022&\n\013barrel_room\030\027 \001(\0132\017.a"
+    "im.BarrelRoomH\000\022\"\n\tmesh_room\030\030 \001(\0132\r.aim"
+    ".MeshRoomH\000B\006\n\004type\"|\n\014RegionLength\022\031\n\017x"
+    "_percent_value\030\001 \001(\002H\000\022\031\n\017y_percent_valu"
+    "e\030\002 \001(\002H\000\022\035\n\023depth_percent_value\030\003 \001(\002H\000"
+    "\022\017\n\005value\030\004 \001(\002H\000B\006\n\004type\"H\n\nRegionVec2\022"
+    "\034\n\001x\030\001 \001(\0132\021.aim.RegionLength\022\034\n\001y\030\002 \001(\013"
+    "2\021.aim.RegionLength\"\365\003\n\014TargetRegion\022\036\n\004"
+    "info\030\001 \001(\0132\020.aim.ProfileInfo\022#\n\010x_offset"
+    "\030\002 \001(\0132\021.aim.RegionLength\022#\n\010y_offset\030\003 "
+    "\001(\0132\021.aim.RegionLength\022 \n\005depth\030\004 \001(\0132\021."
+    "aim.RegionLength\022\'\n\014depth_jitter\030\005 \001(\0132\021"
+    ".aim.RegionLength\022:\n\037fixed_distance_from"
+    "_last_target\030\006 \001(\0132\021.aim.RegionLength\022A\n"
+    "&fixed_distance_from_last_target_jitter\030"
+    "\007 \001(\0132\021.aim.RegionLength\022/\n\trectangle\030\n "
+    "\001(\0132\032.aim.RectangleTargetRegionH\000\022+\n\007ell"
+    "ipse\030\013 \001(\0132\030.aim.EllipseTargetRegionH\000\022)"
+    "\n\006circle\030\014 \001(\0132\027.aim.CircleTargetRegionH"
+    "\000\022 \n\005point\030\r \001(\0132\017.aim.RegionVec2H\000B\006\n\004t"
+    "ype\"\267\001\n\025RectangleTargetRegion\022#\n\010x_lengt"
+    "h\030\001 \001(\0132\021.aim.RegionLength\022#\n\010y_length\030\002"
+    " \001(\0132\021.aim.RegionLength\022)\n\016inner_x_lengt"
+    "h\030\003 \001(\0132\021.aim.RegionLength\022)\n\016inner_y_le"
+    "ngth\030\004 \001(\0132\021.aim.RegionLength\"c\n\023Ellipse"
+    "TargetRegion\022%\n\nx_diameter\030\001 \001(\0132\021.aim.R"
+    "egionLength\022%\n\ny_diameter\030\002 \001(\0132\021.aim.Re"
+    "gionLength\"d\n\022CircleTargetRegion\022#\n\010diam"
+    "eter\030\001 \001(\0132\021.aim.RegionLength\022)\n\016inner_d"
+    "iameter\030\002 \001(\0132\021.aim.RegionLength\"\240\002\n\027Tar"
+    "getPlacementStrategy\022\"\n\007regions\030\001 \003(\0132\021."
+    "aim.TargetRegion\022*\n\014regions_info\030\002 \001(\0132\024"
+    ".aim.ProfileListInfo\022\'\n\014min_distance\030\003 \001"
+    "(\0132\021.aim.RegionLength\022)\n\016min_x_distance\030"
+    "\006 \001(\0132\021.aim.RegionLength\022)\n\016min_y_distan"
+    "ce\030\007 \001(\0132\021.aim.RegionLength\0226\n\'min_dista"
+    "nce_ignore_last_removed_target\030\010 \001(\010B\005\252\001"
+    "\002\010\002\"\246\003\n\021ScenarioOverrides\022 \n\030target_radi"
+    "us_multiplier\030\003 \001(\002\022\030\n\020speed_multiplier\030"
+    "\004 \001(\002\022\037\n\027acceleration_multiplier\030\005 \001(\002\022\035"
+    "\n\025time_scale_multiplier\030\006 \001(\002\022\033\n\023distanc"
+    "e_multiplier\030\007 \001(\002\022\036\n\026growth_time_multip"
+    "lier\030\010 \001(\002\022.\n&remove_target_after_second"
+    "s_multiplier\030\t \001(\002\0222\n*fixed_distance_fro"
+    "m_last_target_multiplier\030\n \001(\002\022\037\n\027min_di"
+    "stance_multiplier\030\013 \001(\002\022\035\n\025wall_width_mu"
+    "ltiplier\030\014 \001(\002\022\036\n\026wall_height_multiplier"
+    "\030\r \001(\002\022\024\n\014level_offset\030\016 \001(\002\"R\n\nReloadIn"
+    "fo\022\021\n\tmax_shots\030\001 \001(\005\022\034\n\024num_to_reload_o"
+    "n_hit\030\002 \001(\005\022\023\n\013reload_time\030\003 \001(\002\"\320\004\n\010Sho"
+    "tType\022\016\n\004poke\030\001 \001(\010H\000\022\027\n\rtracking_kill\030\002"
+    " \001(\010H\000\022\035\n\023tracking_invincible\030\003 \001(\010H\000\022\026\n"
+    "\014click_single\030\004 \001(\010H\000\022\025\n\013click_multi\030\005 \001"
+    "(\010H\000\022\034\n\022tracking_proximity\030\006 \001(\010H\000\022\026\n\014po"
+    "ke_instant\030\007 \001(\010H\000\022\036\n\026poke_kill_time_sec"
+    "onds\030\n \001(\002\022\037\n\020no_partial_kills\030\013 \001(\010B\005\252\001"
+    "\002\010\002\022\026\n\016health_seconds\030\014 \001(\002\022\031\n\021health_re"
+    "gen_rate\030\r \001(\002\022&\n\036remove_if_below_health"
+    "_seconds\030\016 \001(\002\022\025\n\rhealth_clicks\030\020 \001(\005\022\032\n"
+    "\022click_rate_seconds\030\021 \001(\002\022\035\n\025ghost_close"
+    "st_on_miss\030\022 \001(\002\022)\n\032unghost_miss_on_expi"
+    "ration\030\026 \001(\010B\005\252\001\002\010\002\022%\n\026remove_closest_on"
+    "_miss\030\023 \001(\010B\005\252\001\002\010\002\022\037\n\006reload\030\024 \001(\0132\017.aim"
+    ".ReloadInfo\022.\n\020accuracy_penalty\030\025 \001(\0162\024."
+    "aim.AccuracyPenaltyB\006\n\004type\"$\n\014ScoreTarg"
+    "ets\022\024\n\014target_score\030\001 \001(\002\"\331\007\n\013ScenarioDe"
+    "f\022\032\n\013description\030\001 \001(\tB\005\252\001\002\010\002\022\030\n\020duratio"
+    "n_seconds\030\002 \001(\005\022 \n\tshot_type\030\003 \001(\0132\r.aim"
+    ".ShotType\022\"\n\ntarget_def\030\004 \001(\0132\016.aim.Targ"
+    "etDef\022\027\n\004room\030\005 \001(\0132\t.aim.Room\022)\n\toverri"
+    "des\030\007 \001(\0132\026.aim.ScenarioOverrides\022/\n\017lev"
+    "el_overrides\030\010 \001(\0132\026.aim.ScenarioOverrid"
+    "es\022(\n\rscore_targets\030\t \001(\0132\021.aim.ScoreTar"
+    "gets\022,\n\nstatic_def\030\036 \001(\0132\026.aim.StaticSce"
+    "narioDefH\000\0222\n\rcentering_def\030\037 \001(\0132\031.aim."
+    "CenteringScenarioDefH\000\022,\n\nbarrel_def\030  \001"
+    "(\0132\026.aim.BarrelScenarioDefH\000\022,\n\nlinear_d"
+    "ef\030! \001(\0132\026.aim.LinearScenarioDefH\000\0227\n\020an"
+    "gle_strafe_def\030\" \001(\0132\033.aim.AngleStrafeSc"
+    "enarioDefH\000\022/\n\014wall_arc_def\030# \001(\0132\027.aim."
+    "WallArcScenarioDefH\000\0225\n\017wall_wander_def\030"
+    "$ \001(\0132\032.aim.WallWanderScenarioDefH\000\0222\n\rr"
+    "eference_def\030% \001(\0132\031.aim.ReferenceScenar"
+    "ioDefH\000\022,\n\ncircle_def\030& \001(\0132\026.aim.Circle"
+    "ScenarioDefH\000\022(\n\010sine_def\030\' \001(\0132\024.aim.Si"
+    "neScenarioDefH\000\0220\n\014waypoint_def\030( \001(\0132\030."
+    "aim.WaypointScenarioDefH\000\022,\n\nstrafe_def\030"
+    ") \001(\0132\026.aim.StrafeScenarioDefH\000\022,\n\nbounc"
+    "e_def\030* \001(\0132\026.aim.BounceScenarioDefH\000\022.\n"
+    "\013kovaaks_def\030+ \001(\0132\027.aim.KovaaksScenario"
+    "DefH\000B\006\n\004type\"\202\001\n\021KovaaksSpawnPoint\022!\n\010p"
+    "osition\030\001 \001(\0132\017.aim.StoredVec3\022\023\n\013yaw_de"
+    "grees\030\002 \001(\002\022\021\n\tteam_mask\030\003 \001(\005\022\016\n\006weight"
+    "\030\004 \001(\002\022\022\n\ncharacters\030\005 \003(\t\"\351\003\n\020KovaaksCh"
+    "aracter\022\014\n\004name\030\001 \001(\t\022\022\n\nmax_health\030\002 \001("
+    "\002\022!\n\031min_respawn_delay_seconds\030\003 \001(\002\022!\n\031"
+    "max_respawn_delay_seconds\030\004 \001(\002\022\016\n\006radiu"
+    "s\030\005 \001(\002\022\016\n\006height\030\006 \001(\002\022\032\n\013is_cylinder\030\007"
+    " \001(\010B\005\252\001\002\010\002\022)\n\020spawn_offset_min\030\010 \001(\0132\017."
+    "aim.StoredVec3\022)\n\020spawn_offset_max\030\t \001(\013"
+    "2\017.aim.StoredVec3\022\034\n\024blocked_spawn_radiu"
+    "s\030\n \001(\002\022\037\n\027health_regen_per_second\030\013 \001(\002"
+    "\022\"\n\032health_regen_delay_seconds\030\014 \001(\002\022\036\n\026"
+    "crouch_height_fraction\030\r \001(\002\022\027\n\010has_head"
+    "\030\016 \001(\010B\005\252\001\002\010\002\022\023\n\013head_radius\030\017 \001(\002\022\023\n\013he"
+    "ad_height\030\020 \001(\002\022\025\n\006is_box\030\021 \001(\010B\005\252\001\002\010\002\"\225"
+    "\013\n\023KovaaksDodgeProfile\022\014\n\004name\030\001 \001(\t\022\026\n\016"
+    "min_lr_seconds\030\002 \001(\002\022\026\n\016max_lr_seconds\030\003"
+    " \001(\002\022\026\n\016left_time_mult\030\004 \001(\002\022\027\n\017right_ti"
+    "me_mult\030\005 \001(\002\022 \n\021toggle_left_right\030\006 \001(\010"
+    "B\005\252\001\002\010\002\022 \n\030min_strafe_pause_seconds\030\007 \001("
+    "\002\022 \n\030max_strafe_pause_seconds\030\010 \001(\002\022\034\n\ri"
+    "nitial_right\030\t \001(\005B\005\252\001\002\010\002\022 \n\021reset_lr_on"
+    "_spawn\030\n \001(\010B\005\252\001\002\010\002\022\026\n\016min_fb_seconds\030\013 "
+    "\001(\002\022\026\n\016max_fb_seconds\030\014 \001(\002\022\031\n\021forward_t"
+    "ime_mult\030\r \001(\002\022\026\n\016back_time_mult\030\016 \001(\002\022\""
+    "\n\023toggle_forward_back\030\017 \001(\010B\005\252\001\002\010\002\022\036\n\017in"
+    "itial_forward\030\020 \001(\005B\005\252\001\002\010\002\022 \n\021reset_fb_o"
+    "n_spawn\030\021 \001(\010B\005\252\001\002\010\002\022\033\n\023min_target_dista"
+    "nce\030\022 \001(\002\022\033\n\023max_target_distance\030\023 \001(\002\022\023"
+    "\n\013jump_chance\030\024 \001(\002\022\030\n\020min_jump_seconds\030"
+    "\025 \001(\002\022\030\n\020max_jump_seconds\030\026 \001(\002\022\033\n\023min_u"
+    "p_down_seconds\030\027 \001(\002\022\033\n\023max_up_down_seco"
+    "nds\030\030 \001(\002\022!\n\031min_up_down_pause_seconds\030\031"
+    " \001(\002\022!\n\031max_up_down_pause_seconds\030\032 \001(\002\022"
+    "\036\n\026blocked_reverse_chance\030\033 \001(\002\022$\n\034min_b"
+    "locked_reaction_seconds\030\034 \001(\002\022$\n\034max_blo"
+    "cked_reaction_seconds\030\035 \001(\002\022!\n\031damage_re"
+    "action_threshold\030\036 \001(\002\022%\n\035damage_reactio"
+    "n_ignore_chance\030\037 \001(\002\022)\n!min_damage_reac"
+    "tion_delay_seconds\030  \001(\002\022)\n!max_damage_r"
+    "eaction_delay_seconds\030! \001(\002\022(\n damage_re"
+    "action_cooldown_seconds\030\" \001(\002\022%\n\035damage_"
+    "reaction_reset_seconds\030# \001(\002\0220\n!damage_r"
+    "eaction_changes_direction\030$ \001(\010B\005\252\001\002\010\002\022."
+    "\n\037damage_reaction_changes_profile\030% \001(\010B"
+    "\005\252\001\002\010\002\022\025\n\rcrouch_chance\030& \001(\002\022\032\n\022min_cro"
+    "uch_seconds\030\' \001(\002\022\032\n\022max_crouch_seconds\030"
+    "( \001(\002\022\025\n\rtarget_strafe\030) \001(\005\022\'\n\037min_targ"
+    "et_strafe_delay_seconds\030* \001(\002\022\'\n\037max_tar"
+    "get_strafe_delay_seconds\030+ \001(\002\022&\n\027jetpac"
+    "k_jump_from_timer\030, \001(\010B\005\252\001\002\010\002\"\266\010\n\017Kovaa"
+    "ksMovement\022\021\n\tmax_speed\030\001 \001(\002\022\024\n\014acceler"
+    "ation\030\002 \001(\002\022\020\n\010friction\030\003 \001(\002\022\034\n\024braking"
+    "_deceleration\030\004 \001(\002\022\037\n\027braking_friction_"
+    "factor\030\005 \001(\002\022\017\n\007gravity\030\006 \001(\002\022\023\n\013air_con"
+    "trol\030\007 \001(\002\022\027\n\017aerial_friction\030\010 \001(\002\022\031\n\021t"
+    "erminal_velocity\030\t \001(\002\022\031\n\021jump_velocity_"
+    "min\030\n \001(\002\022\031\n\021jump_velocity_max\030\013 \001(\002\022\031\n\021"
+    "strafe_speed_mult\030\014 \001(\002\022\027\n\017back_speed_mu"
+    "lt\030\r \001(\002\022\027\n\010is_flyer\030\016 \001(\010B\005\252\001\002\010\002\022\032\n\022fli"
+    "ght_velocity_up\030\017 \001(\002\022\034\n\024flight_velocity"
+    "_down\030\020 \001(\002\022\027\n\017flight_accel_up\030\021 \001(\002\022\031\n\021"
+    "flight_accel_down\030\022 \001(\002\022\037\n\020bounce_off_wa"
+    "lls\030\023 \001(\010B\005\252\001\002\010\002\022\025\n\006dodges\030\024 \001(\010B\005\252\001\002\010\002\022"
+    "0\n\016dodge_profiles\030\025 \003(\0132\030.aim.KovaaksDod"
+    "geProfile\022\035\n\025dodge_profile_weights\030\026 \003(\002"
+    "\022\"\n\032min_profile_change_seconds\030\027 \001(\002\022\"\n\032"
+    "max_profile_change_seconds\030\030 \001(\002\022!\n\022rand"
+    "omize_profiles\030\031 \001(\010B\005\252\001\002\010\002\022\036\n\017repeat_pr"
+    "ofiles\030\032 \001(\010B\005\252\001\002\010\002\022$\n\007jetpack\030\033 \001(\0132\023.a"
+    "im.KovaaksJetpack\022.\n\tabilities\030\034 \003(\0132\033.a"
+    "im.KovaaksMovementAbility\022\035\n\025ability_che"
+    "ck_seconds\030\035 \001(\002\022\032\n\022ability_use_chance\030\036"
+    " \001(\002\022\030\n\020crouch_max_speed\030\037 \001(\002\022\033\n\023crouch"
+    "_acceleration\030  \001(\002\022#\n\024can_jump_from_cro"
+    "uch\030! \001(\010B\005\252\001\002\010\002\022!\n\006knocks\030\" \003(\0132\021.aim.K"
+    "ovaaksKnock\022\033\n\014seeks_target\030# \001(\010B\005\252\001\002\010\002"
+    "\022\035\n\016aims_at_target\030$ \001(\010B\005\252\001\002\010\002\"\340\001\n\014Kova"
+    "aksKnock\022\014\n\004name\030\001 \001(\t\022\016\n\006radius\030\002 \001(\002\022\034"
+    "\n\024min_horizontal_speed\030\003 \001(\002\022\034\n\024max_hori"
+    "zontal_speed\030\004 \001(\002\022\024\n\014min_up_speed\030\005 \001(\002"
+    "\022\024\n\014max_up_speed\030\006 \001(\002\022\030\n\020interval_secon"
+    "ds\030\007 \001(\002\022\016\n\006chance\030\010 \001(\002\022 \n\021see_through_"
+    "walls\030\t \001(\010B\005\252\001\002\010\002\"\312\001\n\016KovaaksJetpack\022\016\n"
+    "\006thrust\030\001 \001(\002\022\024\n\014max_up_speed\030\002 \001(\002\022 \n\030a"
+    "ctivation_delay_seconds\030\003 \001(\002\022\031\n\021full_fu"
+    "el_seconds\030\004 \001(\002\022\035\n\025fuel_regen_per_secon"
+    "d\030\005 \001(\002\022!\n\022fuel_regens_in_air\030\006 \001(\010B\005\252\001\002"
+    "\010\002\022\023\n\013air_control\030\007 \001(\002\"\367\005\n\026KovaaksMovem"
+    "entAbility\022\014\n\004name\030\001 \001(\t\022\023\n\013max_charges\030"
+    "\002 \001(\005\022\030\n\020charges_on_spawn\030\003 \001(\005\022\030\n\020recha"
+    "rge_seconds\030\004 \001(\002\022\037\n\027delay_after_use_sec"
+    "onds\030\005 \001(\002\022\030\n\020ai_reuse_seconds\030\006 \001(\002\022\034\n\r"
+    "use_on_ground\030\007 \001(\010B\005\252\001\002\010\002\022\031\n\nuse_in_air"
+    "\030\010 \001(\010B\005\252\001\002\010\002\022\033\n\023min_target_distance\030\t \001"
+    "(\002\022\033\n\023max_target_distance\030\n \001(\002\022 \n\030max_t"
+    "arget_angle_degrees\030\013 \001(\002\022\033\n\023min_health_"
+    "fraction\030\014 \001(\002\022\033\n\023max_health_fraction\030\r "
+    "\001(\002\022\030\n\020duration_seconds\030\016 \001(\002\022\r\n\005speed\030\017"
+    " \001(\002\022\020\n\010up_speed\030\020 \001(\002\022\035\n\016along_movement"
+    "\030\021 \001(\010B\005\252\001\002\010\002\022\036\n\017can_go_vertical\030\022 \001(\010B\005"
+    "\252\001\002\010\002\022\035\n\016lock_direction\030\023 \001(\010B\005\252\001\002\010\002\022\035\n\016"
+    "negate_gravity\030\024 \001(\010B\005\252\001\002\010\002\022\036\n\017blocks_mo"
+    "vement\030\025 \001(\010B\005\252\001\002\010\002\022\033\n\023end_velocity_fact"
+    "or\030\026 \001(\002\022\025\n\rhealth_change\030\027 \001(\002\022\030\n\tis_we"
+    "apon\030\030 \001(\010B\005\252\001\002\010\002\022\034\n\024player_damage_cente"
+    "r\030\031 \001(\002\022\032\n\022player_damage_edge\030\032 \001(\002\022\034\n\024p"
+    "layer_damage_radius\030\033 \001(\002\"\240\001\n\021KovaaksBot"
+    "Profile\022\014\n\004name\030\001 \001(\t\022(\n\tcharacter\030\002 \001(\013"
+    "2\025.aim.KovaaksCharacter\022&\n\010movement\030\003 \001("
+    "\0132\024.aim.KovaaksMovement\022+\n\013self_damage\030\004"
+    " \001(\0132\026.aim.KovaaksSelfDamage\"T\n\021KovaaksS"
+    "elfDamage\022\016\n\006damage\030\001 \001(\002\022\025\n\rfirst_secon"
+    "ds\030\002 \001(\002\022\030\n\020interval_seconds\030\003 \001(\002\"\315\001\n\nK"
+    "ovaaksBot\022\014\n\004name\030\001 \001(\t\022\014\n\004team\030\002 \001(\005\022(\n"
+    "\010profiles\030\003 \003(\0132\026.aim.KovaaksBotProfile\022"
+    "\017\n\007weights\030\004 \003(\002\022\031\n\nrandomized\030\005 \001(\010B\005\252\001"
+    "\002\010\002\022#\n\024allow_repeat_entries\030\006 \001(\010B\005\252\001\002\010\002"
+    "\022\025\n\006helper\030\007 \001(\010B\005\252\001\002\010\002\022\021\n\tmax_lives\030\010 \001"
+    "(\005\"A\n\014KovaaksPlane\022\037\n\006normal\030\001 \001(\0132\017.aim"
+    ".StoredVec3\022\020\n\010distance\030\002 \001(\002\"M\n\014Kovaaks"
+    "Solid\022!\n\006planes\030\001 \003(\0132\021.aim.KovaaksPlane"
+    "\022\032\n\013see_through\030\002 \001(\010B\005\252\001\002\010\002\"\265\005\n\rKovaaks"
+    "Weapon\022\014\n\004name\030\001 \001(\t\022\030\n\tfull_auto\030\002 \001(\010B"
+    "\005\252\001\002\010\002\022\"\n\032time_between_shots_seconds\030\003 \001"
+    "(\002\022\027\n\017damage_per_shot\030\004 \001(\002\022\027\n\017shots_per"
+    "_click\030\005 \001(\005\022\025\n\rmagazine_size\030\006 \001(\005\022\026\n\016r"
+    "eload_seconds\030\007 \001(\002\022\021\n\tmax_range\030\010 \001(\002\022\026"
+    "\n\007pierces\030\t \001(\010B\005\252\001\002\010\002\022\027\n\017head_multiplie"
+    "r\030\n \001(\002\022\025\n\rfalloff_start\030\013 \001(\002\022\023\n\013fallof"
+    "f_end\030\014 \001(\002\022\033\n\023damage_at_max_range\030\r \001(\002"
+    "\022(\n\014spread_still\030\016 \001(\0132\022.aim.KovaaksSpre"
+    "ad\022)\n\rspread_moving\030\017 \001(\0132\022.aim.KovaaksS"
+    "pread\022\037\n\027spread_stationary_speed\030\020 \001(\002\022\034"
+    "\n\rsquare_spread\030\021 \001(\010B\005\252\001\002\010\002\022*\n\nprojecti"
+    "le\030\022 \001(\0132\026.aim.KovaaksProjectile\022\025\n\rmin_"
+    "recoil_up\030\023 \001(\002\022\025\n\rmax_recoil_up\030\024 \001(\002\022\035"
+    "\n\025min_recoil_horizontal\030\025 \001(\002\022\035\n\025max_rec"
+    "oil_horizontal\030\026 \001(\002\022 \n\021recoil_auto_rese"
+    "t\030\027 \001(\010B\005\252\001\002\010\002\022\034\n\024recoil_reset_seconds\030\030"
+    " \001(\002\"q\n\rKovaaksSpread\022\023\n\013min_degrees\030\001 \001"
+    "(\002\022\023\n\013max_degrees\030\002 \001(\002\022\031\n\021increase_per_"
+    "shot\030\003 \001(\002\022\033\n\023recovery_per_second\030\004 \001(\002\""
+    "\240\002\n\021KovaaksProjectile\022\r\n\005speed\030\001 \001(\002\022\017\n\007"
+    "gravity\030\002 \001(\002\022\022\n\nhit_radius\030\003 \001(\002\022\030\n\020lif"
+    "etime_seconds\030\004 \001(\002\022\030\n\020explosion_radius\030"
+    "\005 \001(\002\022\037\n\027explosion_damage_center\030\006 \001(\002\022\035"
+    "\n\025explosion_damage_edge\030\007 \001(\002\022\034\n\024knockba"
+    "ck_per_damage\030\010 \001(\002\022 \n\021explodes_on_world"
+    "\030\t \001(\010B\005\252\001\002\010\002\022#\n\024passes_through_world\030\n "
+    "\001(\010B\005\252\001\002\010\002\"\266\001\n\022KovaaksPlayerKnock\022\014\n\004nam"
+    "e\030\001 \001(\t\022 \n\005knock\030\002 \001(\0132\021.aim.KovaaksKnoc"
+    "k\022\023\n\013max_charges\030\003 \001(\005\022\030\n\020recharge_secon"
+    "ds\030\004 \001(\002\022 \n\030charges_refunded_on_kill\030\005 \001"
+    "(\005\022\037\n\027delay_after_use_seconds\030\006 \001(\002\"\335\003\n\016"
+    "KovaaksScoring\022\020\n\010per_kill\030\001 \001(\002\022\017\n\007per_"
+    "hit\030\002 \001(\002\022\022\n\nper_damage\030\003 \001(\002\022\022\n\nper_sec"
+    "ond\030\004 \001(\002\022\025\n\rloss_per_miss\030\005 \001(\002\022#\n\024mult"
+    "iply_by_accuracy\030\006 \001(\010B\005\252\001\002\010\002\022\034\n\rsqrt_ac"
+    "curacy\030\007 \001(\010B\005\252\001\002\010\002\022 \n\021count_over_damage"
+    "\030\010 \001(\010B\005\252\001\002\010\002\022,\n\035multiply_by_damage_effi"
+    "ciency\030\t \001(\010B\005\252\001\002\010\002\022\035\n\025loss_per_damage_t"
+    "aken\030\n \001(\002\022-\n\010movement\030\013 \001(\0132\033.aim.Kovaa"
+    "ksMovementScoring\022\024\n\014per_distance\030\014 \001(\002\022"
+    "\032\n\022max_distance_score\030\r \001(\002\022\032\n\022distance_"
+    "condition\030\016 \001(\005\022\037\n\027distance_accept_secon"
+    "ds\030\017 \001(\002\022\031\n\021per_midair_direct\030\020 \001(\002\"\220\001\n\026"
+    "KovaaksMovementScoring\022\024\n\014hold_seconds\030\001"
+    " \003(\002\022\016\n\006points\030\002 \003(\002\022\033\n\014forward_back\030\003 \001"
+    "(\010B\005\252\001\002\010\002\022 \n\021require_bot_alive\030\004 \001(\010B\005\252\001"
+    "\002\010\002\022\021\n\tmax_score\030\005 \001(\002\"\327\004\n\022KovaaksScenar"
+    "ioDef\022\023\n\013source_name\030\001 \001(\t\022\030\n\020duration_s"
+    "econds\030\002 \001(\002\022(\n\017player_position\030\003 \001(\0132\017."
+    "aim.StoredVec3\022\032\n\022player_yaw_degrees\030\004 \001"
+    "(\002\022,\n\014spawn_points\030\005 \003(\0132\026.aim.KovaaksSp"
+    "awnPoint\022\035\n\004bots\030\006 \003(\0132\017.aim.KovaaksBot\022"
+    "\"\n\006weapon\030\007 \001(\0132\022.aim.KovaaksWeapon\022$\n\007s"
+    "coring\030\010 \001(\0132\023.aim.KovaaksScoring\022!\n\006sol"
+    "ids\030\t \003(\0132\021.aim.KovaaksSolid\022#\n\nbounds_m"
+    "in\030\n \001(\0132\017.aim.StoredVec3\022#\n\nbounds_max\030"
+    "\013 \001(\0132\017.aim.StoredVec3\022\036\n\017invincible_bot"
+    "s\030\014 \001(\010B\005\252\001\002\010\002\022\021\n\ttimescale\030\r \001(\002\022\027\n\017end"
+    "_after_kills\030\016 \001(\005\022\030\n\020end_after_damage\030\017"
+    " \001(\002\0223\n\017player_movement\030\020 \001(\0132\032.aim.Kova"
+    "aksPlayerMovement\022-\n\014player_knock\030\021 \001(\0132"
+    "\027.aim.KovaaksPlayerKnock\"\204\001\n\025KovaaksPlay"
+    "erMovement\022&\n\010movement\030\001 \001(\0132\024.aim.Kovaa"
+    "ksMovement\022\016\n\006radius\030\002 \001(\002\022\016\n\006height\030\003 \001"
+    "(\002\022#\n\neye_offset\030\004 \001(\0132\017.aim.StoredVec3\""
+    "\344\001\n\024ReferenceScenarioDef\022\025\n\rscenario_nam"
+    "e\030\001 \001(\t\022 \n\tshot_type\030\002 \001(\0132\r.aim.ShotTyp"
+    "e\022\030\n\020duration_seconds\030\003 \001(\005\022\023\n\013num_targe"
+    "ts\030\004 \001(\005\022\027\n\004room\030\005 \001(\0132\t.aim.Room\022\023\n\013des"
+    "cription\030\006 \001(\t\022\036\n\026explicit_target_radius"
+    "\030\007 \001(\002\022\026\n\016horizontal_fov\030\010 \001(\002\"T\n\021Static"
+    "ScenarioDef\022\?\n\031target_placement_strategy"
+    "\030\001 \001(\0132\034.aim.TargetPlacementStrategy\"\375\001\n"
+    "\021CircleScenarioDef\022!\n\006radius\030\001 \001(\0132\021.aim"
+    ".RegionLength\022\025\n\rstart_degrees\030\002 \001(\002\022\037\n\020"
+    "rotate_clockwise\030\003 \001(\010B\005\252\001\002\010\002\022 \n\005depth\030\004"
+    " \001(\0132\021.aim.RegionLength\022\034\n\024switch_after_"
+    "seconds\030\005 \001(\002\022\021\n\tstretch_y\030\006 \001(\002\022\021\n\tstre"
+    "tch_x\030\007 \001(\002\022\'\n\014final_radius\030\010 \001(\0132\021.aim."
+    "RegionLength\"\212\001\n\024CenteringScenarioDef\022$\n"
+    "\013wall_points\030\001 \003(\0132\017.aim.RegionVec2\022\r\n\005a"
+    "ngle\030\004 \001(\002\022\024\n\014angle_jitter\030\005 \001(\002\022\'\n\014angl"
+    "e_length\030\006 \001(\0132\021.aim.RegionLength\"v\n\023Way"
+    "pointScenarioDef\022\?\n\031target_placement_str"
+    "ategy\030\001 \001(\0132\034.aim.TargetPlacementStrateg"
+    "y\022\036\n\017start_in_center\030\002 \001(\010B\005\252\001\002\010\002\"v\n\021Bar"
+    "relScenarioDef\022\?\n\031target_placement_strat"
+    "egy\030\001 \001(\0132\034.aim.TargetPlacementStrategy\022"
+    " \n\030direction_radius_percent\030\002 \001(\002\"\342\001\n\021Li"
+    "nearScenarioDef\022\r\n\005angle\030\001 \001(\002\022\024\n\014angle_"
+    "jitter\030\002 \001(\002\022\?\n\031target_placement_strateg"
+    "y\030\005 \001(\0132\034.aim.TargetPlacementStrategy\0224\n"
+    "\034left_right_initial_direction\030\006 \001(\0162\016.ai"
+    "m.Direction\0221\n\031up_down_initial_direction"
+    "\030\007 \001(\0162\016.aim.Direction\"q\n\017SineScenarioDe"
+    "f\022!\n\006height\030\001 \001(\0132\021.aim.RegionLength\022 \n\005"
+    "width\030\002 \001(\0132\021.aim.RegionLength\022\031\n\ngoing_"
+    "left\030\003 \001(\010B\005\252\001\002\010\002\"\247\001\n\013ProfileInfo\022\032\n\013des"
+    "cription\030\001 \001(\tB\005\252\001\002\010\002\022\016\n\006weight\030\002 \001(\002\022\024\n"
+    "\014next_profile\030\003 \001(\005\022\031\n\021min_selection_gap"
+    "\030\004 \001(\005\022\034\n\024next_profile_percent\030\005 \001(\002\022\035\n\025"
+    "fallback_next_profile\030\006 \001(\005\">\n\017ProfileLi"
+    "stInfo\022\026\n\016explicit_order\030\001 \003(\005\022\023\n\013start_"
+    "order\030\002 \003(\005\"\345\002\n\022AngleStrafeProfile\022\036\n\004in"
+    "fo\030\001 \001(\0132\020.aim.ProfileInfo\022#\n\010distance\030\002"
+    " \001(\0132\021.aim.RegionLength\022*\n\017distance_jitt"
+    "er\030\003 \001(\0132\021.aim.RegionLength\022\r\n\005angle\030\007 \001"
+    "(\002\022\024\n\014angle_jitter\030\010 \001(\002\022 \n\030direction_ch"
+    "ange_percent\030\t \001(\002\022\030\n\020speed_multiplier\030\r"
+    " \001(\002\022\037\n\027speed_multiplier_jitter\030\017 \001(\002\022\037\n"
+    "\027acceleration_multiplier\030\016 \001(\002\022&\n\036accele"
+    "ration_multiplier_jitter\030\020 \001(\002\022\023\n\013center"
+    "_bias\030\021 \001(\002\"o\n\006Bounds\022 \n\005width\030\001 \001(\0132\021.a"
+    "im.RegionLength\022!\n\006height\030\002 \001(\0132\021.aim.Re"
+    "gionLength\022 \n\005depth\030\003 \001(\0132\021.aim.RegionLe"
+    "ngth\"\363\002\n\026AngleStrafeScenarioDef\022\033\n\006bound"
+    "s\030\001 \001(\0132\013.aim.Bounds\022\?\n\031target_placement"
+    "_strategy\030\002 \001(\0132\034.aim.TargetPlacementStr"
+    "ategy\022)\n\010profiles\030\004 \003(\0132\027.aim.AngleStraf"
+    "eProfile\022+\n\rprofiles_info\030\005 \001(\0132\024.aim.Pr"
+    "ofileListInfo\0221\n\025forward_back_profiles\030\006"
+    " \003(\0132\022.aim.StrafeProfile\0228\n\032forward_back"
+    "_profiles_info\030\007 \001(\0132\024.aim.ProfileListIn"
+    "fo\0226\n\036forward_back_initial_direction\030\010 \001"
+    "(\0162\016.aim.Direction\"\361\003\n\rStrafeProfile\022\036\n\004"
+    "info\030\001 \001(\0132\020.aim.ProfileInfo\022\014\n\004time\030\002 \001"
+    "(\002\022\023\n\013time_jitter\030\003 \001(\002\022\023\n\013center_bias\030\004"
+    " \001(\002\022#\n\010distance\030\005 \001(\0132\021.aim.RegionLengt"
+    "h\022*\n\017distance_jitter\030\006 \001(\0132\021.aim.RegionL"
+    "ength\022\030\n\020speed_multiplier\030\007 \001(\002\022\037\n\027speed"
+    "_multiplier_jitter\030\010 \001(\002\022\037\n\027acceleration"
+    "_multiplier\030\t \001(\002\022&\n\036acceleration_multip"
+    "lier_jitter\030\n \001(\002\022\022\n\npause_time\030\013 \001(\002\022\031\n"
+    "\021pause_time_jitter\030\014 \001(\002\022\034\n\024pause_chance"
+    "_percent\030\r \001(\002\022 \n\030target_radius_multipli"
+    "er\030\016 \001(\002\022\'\n\037target_radius_multiplier_jit"
+    "ter\030\017 \001(\002\022\033\n\023start_speed_percent\030\020 \001(\002\"\361"
+    "\004\n\021StrafeScenarioDef\022\033\n\006bounds\030\001 \001(\0132\013.a"
+    "im.Bounds\022$\n\017relative_bounds\030\002 \001(\0132\013.aim"
+    ".Bounds\022\?\n\031target_placement_strategy\030\004 \001"
+    "(\0132\034.aim.TargetPlacementStrategy\022/\n\023left"
+    "_right_profiles\030\005 \003(\0132\022.aim.StrafeProfil"
+    "e\0226\n\030left_right_profiles_info\030\006 \001(\0132\024.ai"
+    "m.ProfileListInfo\0221\n\025forward_back_profil"
+    "es\030\007 \003(\0132\022.aim.StrafeProfile\0228\n\032forward_"
+    "back_profiles_info\030\010 \001(\0132\024.aim.ProfileLi"
+    "stInfo\022,\n\020up_down_profiles\030\t \003(\0132\022.aim.S"
+    "trafeProfile\0223\n\025up_down_profiles_info\030\n "
+    "\001(\0132\024.aim.ProfileListInfo\0224\n\034left_right_"
+    "initial_direction\030\r \001(\0162\016.aim.Direction\022"
+    "1\n\031up_down_initial_direction\030\016 \001(\0162\016.aim"
+    ".Direction\0226\n\036forward_back_initial_direc"
+    "tion\030\017 \001(\0162\016.aim.Direction\"\240\004\n\rBouncePro"
+    "file\022\036\n\004info\030\001 \001(\0132\020.aim.ProfileInfo\022!\n\006"
+    "height\030\002 \001(\0132\021.aim.RegionLength\022(\n\rheigh"
+    "t_jitter\030\003 \001(\0132\021.aim.RegionLength\022\025\n\rdel"
+    "ay_seconds\030\004 \001(\002\022\034\n\024delay_seconds_jitter"
+    "\030\005 \001(\002\022\"\n\023only_delay_on_floor\030\006 \001(\010B\005\252\001\002"
+    "\010\002\022\030\n\020speed_multiplier\030\007 \001(\002\022\037\n\027speed_mu"
+    "ltiplier_jitter\030\010 \001(\002\022\037\n\027acceleration_mu"
+    "ltiplier\030\t \001(\002\022&\n\036acceleration_multiplie"
+    "r_jitter\030\n \001(\002\022\022\n\nfloat_time\030\013 \001(\002\022\031\n\021fl"
+    "oat_time_jitter\030\014 \001(\002\022\035\n\025down_speed_mult"
+    "iplier\030\r \001(\002\022$\n\034down_speed_multiplier_ji"
+    "tter\030\016 \001(\002\022$\n\034down_acceleration_multipli"
+    "er\030\017 \001(\002\022+\n#down_acceleration_multiplier"
+    "_jitter\030\020 \001(\002\"\204\005\n\021BounceScenarioDef\022\033\n\006b"
+    "ounds\030\001 \001(\0132\013.aim.Bounds\022$\n\017relative_bou"
+    "nds\030\002 \001(\0132\013.aim.Bounds\022+\n\017bounce_profile"
+    "s\030\003 \003(\0132\022.aim.BounceProfile\0222\n\024bounce_pr"
+    "ofiles_info\030\004 \001(\0132\024.aim.ProfileListInfo\022"
+    "/\n\023left_right_profiles\030\005 \003(\0132\022.aim.Straf"
+    "eProfile\0226\n\030left_right_profiles_info\030\006 \001"
     "(\0132\024.aim.ProfileListInfo\0221\n\025forward_back"
-    "_profiles\030\006 \003(\0132\022.aim.StrafeProfile\0228\n\032f"
-    "orward_back_profiles_info\030\007 \001(\0132\024.aim.Pr"
-    "ofileListInfo\0226\n\036forward_back_initial_di"
-    "rection\030\010 \001(\0162\016.aim.Direction\"\361\003\n\rStrafe"
-    "Profile\022\036\n\004info\030\001 \001(\0132\020.aim.ProfileInfo\022"
-    "\014\n\004time\030\002 \001(\002\022\023\n\013time_jitter\030\003 \001(\002\022\023\n\013ce"
-    "nter_bias\030\004 \001(\002\022#\n\010distance\030\005 \001(\0132\021.aim."
-    "RegionLength\022*\n\017distance_jitter\030\006 \001(\0132\021."
-    "aim.RegionLength\022\030\n\020speed_multiplier\030\007 \001"
-    "(\002\022\037\n\027speed_multiplier_jitter\030\010 \001(\002\022\037\n\027a"
-    "cceleration_multiplier\030\t \001(\002\022&\n\036accelera"
-    "tion_multiplier_jitter\030\n \001(\002\022\022\n\npause_ti"
-    "me\030\013 \001(\002\022\031\n\021pause_time_jitter\030\014 \001(\002\022\034\n\024p"
-    "ause_chance_percent\030\r \001(\002\022 \n\030target_radi"
-    "us_multiplier\030\016 \001(\002\022\'\n\037target_radius_mul"
-    "tiplier_jitter\030\017 \001(\002\022\033\n\023start_speed_perc"
-    "ent\030\020 \001(\002\"\361\004\n\021StrafeScenarioDef\022\033\n\006bound"
-    "s\030\001 \001(\0132\013.aim.Bounds\022$\n\017relative_bounds\030"
-    "\002 \001(\0132\013.aim.Bounds\022\?\n\031target_placement_s"
-    "trategy\030\004 \001(\0132\034.aim.TargetPlacementStrat"
-    "egy\022/\n\023left_right_profiles\030\005 \003(\0132\022.aim.S"
-    "trafeProfile\0226\n\030left_right_profiles_info"
-    "\030\006 \001(\0132\024.aim.ProfileListInfo\0221\n\025forward_"
-    "back_profiles\030\007 \003(\0132\022.aim.StrafeProfile\022"
-    "8\n\032forward_back_profiles_info\030\010 \001(\0132\024.ai"
-    "m.ProfileListInfo\022,\n\020up_down_profiles\030\t "
-    "\003(\0132\022.aim.StrafeProfile\0223\n\025up_down_profi"
-    "les_info\030\n \001(\0132\024.aim.ProfileListInfo\0224\n\034"
-    "left_right_initial_direction\030\r \001(\0162\016.aim"
-    ".Direction\0221\n\031up_down_initial_direction\030"
-    "\016 \001(\0162\016.aim.Direction\0226\n\036forward_back_in"
-    "itial_direction\030\017 \001(\0162\016.aim.Direction\"\240\004"
-    "\n\rBounceProfile\022\036\n\004info\030\001 \001(\0132\020.aim.Prof"
-    "ileInfo\022!\n\006height\030\002 \001(\0132\021.aim.RegionLeng"
-    "th\022(\n\rheight_jitter\030\003 \001(\0132\021.aim.RegionLe"
-    "ngth\022\025\n\rdelay_seconds\030\004 \001(\002\022\034\n\024delay_sec"
-    "onds_jitter\030\005 \001(\002\022\"\n\023only_delay_on_floor"
-    "\030\006 \001(\010B\005\252\001\002\010\002\022\030\n\020speed_multiplier\030\007 \001(\002\022"
-    "\037\n\027speed_multiplier_jitter\030\010 \001(\002\022\037\n\027acce"
-    "leration_multiplier\030\t \001(\002\022&\n\036acceleratio"
-    "n_multiplier_jitter\030\n \001(\002\022\022\n\nfloat_time\030"
-    "\013 \001(\002\022\031\n\021float_time_jitter\030\014 \001(\002\022\035\n\025down"
-    "_speed_multiplier\030\r \001(\002\022$\n\034down_speed_mu"
-    "ltiplier_jitter\030\016 \001(\002\022$\n\034down_accelerati"
-    "on_multiplier\030\017 \001(\002\022+\n#down_acceleration"
-    "_multiplier_jitter\030\020 \001(\002\"\204\005\n\021BounceScena"
-    "rioDef\022\033\n\006bounds\030\001 \001(\0132\013.aim.Bounds\022$\n\017r"
-    "elative_bounds\030\002 \001(\0132\013.aim.Bounds\022+\n\017bou"
-    "nce_profiles\030\003 \003(\0132\022.aim.BounceProfile\0222"
-    "\n\024bounce_profiles_info\030\004 \001(\0132\024.aim.Profi"
-    "leListInfo\022/\n\023left_right_profiles\030\005 \003(\0132"
-    "\022.aim.StrafeProfile\0226\n\030left_right_profil"
-    "es_info\030\006 \001(\0132\024.aim.ProfileListInfo\0221\n\025f"
-    "orward_back_profiles\030\007 \003(\0132\022.aim.StrafeP"
-    "rofile\0228\n\032forward_back_profiles_info\030\010 \001"
-    "(\0132\024.aim.ProfileListInfo\022\?\n\031target_place"
-    "ment_strategy\030\t \001(\0132\034.aim.TargetPlacemen"
-    "tStrategy\0224\n\034left_right_initial_directio"
-    "n\030\013 \001(\0162\016.aim.Direction\0226\n\036forward_back_"
-    "initial_direction\030\014 \001(\0162\016.aim.Direction\022"
-    "\'\n\014floor_height\030\r \001(\0132\021.aim.RegionLength"
-    "\022\035\n\016start_on_floor\030\016 \001(\010B\005\252\001\002\010\002\"\273\001\n\022Wall"
-    "ArcScenarioDef\022 \n\005width\030\001 \001(\0132\021.aim.Regi"
-    "onLength\022!\n\006height\030\002 \001(\0132\021.aim.RegionLen"
-    "gth\022(\n\rheight_jitter\030\003 \001(\0132\021.aim.RegionL"
-    "ength\022\036\n\017start_on_ground\030\006 \001(\010B\005\252\001\002\010\002\022\026\n"
-    "\007reflect\030\007 \001(\010B\005\252\001\002\010\002\"\215\001\n\021WallWanderProf"
-    "ile\022\036\n\004info\030\001 \001(\0132\020.aim.ProfileInfo\022\021\n\tt"
-    "urn_time\030\002 \001(\002\022\030\n\020turn_time_jitter\030\003 \001(\002"
-    "\022\021\n\tturn_rate\030\004 \001(\002\022\030\n\020turn_rate_jitter\030"
-    "\005 \001(\002\"\257\001\n\025WallWanderScenarioDef\022\?\n\031targe"
-    "t_placement_strategy\030\001 \001(\0132\034.aim.TargetP"
-    "lacementStrategy\022(\n\010profiles\030\002 \003(\0132\026.aim"
-    ".WallWanderProfile\022+\n\rprofiles_info\030\003 \001("
-    "\0132\024.aim.ProfileListInfo\"\306\002\n\tTargetDef\022\023\n"
-    "\013num_targets\030\001 \001(\005\022$\n\010profiles\030\002 \003(\0132\022.a"
-    "im.TargetProfile\022+\n\rprofiles_info\030\003 \001(\0132"
-    "\024.aim.ProfileListInfo\022%\n\026newest_target_i"
-    "s_ghost\030\005 \001(\010B\005\252\001\002\010\002\022 \n\030new_target_delay"
-    "_seconds\030\006 \001(\002\022#\n\033remove_target_after_se"
-    "conds\030\007 \001(\002\022\'\n\037stagger_initial_targets_s"
-    "econds\030\010 \001(\002\022\034\n\024delayed_target_times\030\t \003"
-    "(\002\022\034\n\024ghost_border_percent\030\n \001(\002\"\037\n\rPill"
-    "TargetDef\022\016\n\006height\030\001 \001(\002\"\254\004\n\rTargetProf"
-    "ile\022\036\n\004info\030\001 \001(\0132\020.aim.ProfileInfo\022\025\n\rt"
-    "arget_radius\030\002 \001(\002\022\034\n\024target_radius_jitt"
-    "er\030\003 \001(\002\022\r\n\005speed\030\004 \001(\002\022\024\n\014speed_jitter\030"
-    "\005 \001(\002\022\024\n\014acceleration\030\006 \001(\002\022\033\n\023accelerat"
-    "ion_jitter\030\007 \001(\002\022\035\n\025target_radius_at_kil"
-    "l\030\010 \001(\002\022)\n!target_radius_growth_time_sec"
-    "onds\030\014 \001(\002\022!\n\031target_radius_growth_size\030"
-    "\r \001(\002\0224\n,target_radius_growth_final_size"
-    "_time_seconds\030\016 \001(\002\0220\n(target_radius_gro"
-    "wth_acceleration_factor\030\017 \001(\002\0222\n*target_"
-    "radius_growth_initial_delay_seconds\030\020 \001("
-    "\002\0229\n1target_radius_growth_initial_delay_"
-    "seconds_jitter\030\021 \001(\002\022\"\n\004pill\030\n \001(\0132\022.aim"
-    ".PillTargetDefH\000B\006\n\004type*e\n\017AccuracyPena"
-    "lty\022\034\n\030ACCURACY_PENALTY_UNKNOWN\020\000\022\031\n\025ACC"
-    "URACY_PENALTY_SQRT\020\001\022\031\n\025ACCURACY_PENALTY"
-    "_NONE\020\002*v\n\tDirection\022\024\n\020DIRECTION_RANDOM"
-    "\020\000\022\026\n\022DIRECTION_POSITIVE\020\001\022\026\n\022DIRECTION_"
-    "NEGATIVE\020\002\022\020\n\014DIRECTION_IN\020\003\022\021\n\rDIRECTIO"
-    "N_OUT\020\004b\010editionsp\350\007"
+    "_profiles\030\007 \003(\0132\022.aim.StrafeProfile\0228\n\032f"
+    "orward_back_profiles_info\030\010 \001(\0132\024.aim.Pr"
+    "ofileListInfo\022\?\n\031target_placement_strate"
+    "gy\030\t \001(\0132\034.aim.TargetPlacementStrategy\0224"
+    "\n\034left_right_initial_direction\030\013 \001(\0162\016.a"
+    "im.Direction\0226\n\036forward_back_initial_dir"
+    "ection\030\014 \001(\0162\016.aim.Direction\022\'\n\014floor_he"
+    "ight\030\r \001(\0132\021.aim.RegionLength\022\035\n\016start_o"
+    "n_floor\030\016 \001(\010B\005\252\001\002\010\002\"\273\001\n\022WallArcScenario"
+    "Def\022 \n\005width\030\001 \001(\0132\021.aim.RegionLength\022!\n"
+    "\006height\030\002 \001(\0132\021.aim.RegionLength\022(\n\rheig"
+    "ht_jitter\030\003 \001(\0132\021.aim.RegionLength\022\036\n\017st"
+    "art_on_ground\030\006 \001(\010B\005\252\001\002\010\002\022\026\n\007reflect\030\007 "
+    "\001(\010B\005\252\001\002\010\002\"\215\001\n\021WallWanderProfile\022\036\n\004info"
+    "\030\001 \001(\0132\020.aim.ProfileInfo\022\021\n\tturn_time\030\002 "
+    "\001(\002\022\030\n\020turn_time_jitter\030\003 \001(\002\022\021\n\tturn_ra"
+    "te\030\004 \001(\002\022\030\n\020turn_rate_jitter\030\005 \001(\002\"\257\001\n\025W"
+    "allWanderScenarioDef\022\?\n\031target_placement"
+    "_strategy\030\001 \001(\0132\034.aim.TargetPlacementStr"
+    "ategy\022(\n\010profiles\030\002 \003(\0132\026.aim.WallWander"
+    "Profile\022+\n\rprofiles_info\030\003 \001(\0132\024.aim.Pro"
+    "fileListInfo\"\306\002\n\tTargetDef\022\023\n\013num_target"
+    "s\030\001 \001(\005\022$\n\010profiles\030\002 \003(\0132\022.aim.TargetPr"
+    "ofile\022+\n\rprofiles_info\030\003 \001(\0132\024.aim.Profi"
+    "leListInfo\022%\n\026newest_target_is_ghost\030\005 \001"
+    "(\010B\005\252\001\002\010\002\022 \n\030new_target_delay_seconds\030\006 "
+    "\001(\002\022#\n\033remove_target_after_seconds\030\007 \001(\002"
+    "\022\'\n\037stagger_initial_targets_seconds\030\010 \001("
+    "\002\022\034\n\024delayed_target_times\030\t \003(\002\022\034\n\024ghost"
+    "_border_percent\030\n \001(\002\"\037\n\rPillTargetDef\022\016"
+    "\n\006height\030\001 \001(\002\"\254\004\n\rTargetProfile\022\036\n\004info"
+    "\030\001 \001(\0132\020.aim.ProfileInfo\022\025\n\rtarget_radiu"
+    "s\030\002 \001(\002\022\034\n\024target_radius_jitter\030\003 \001(\002\022\r\n"
+    "\005speed\030\004 \001(\002\022\024\n\014speed_jitter\030\005 \001(\002\022\024\n\014ac"
+    "celeration\030\006 \001(\002\022\033\n\023acceleration_jitter\030"
+    "\007 \001(\002\022\035\n\025target_radius_at_kill\030\010 \001(\002\022)\n!"
+    "target_radius_growth_time_seconds\030\014 \001(\002\022"
+    "!\n\031target_radius_growth_size\030\r \001(\002\0224\n,ta"
+    "rget_radius_growth_final_size_time_secon"
+    "ds\030\016 \001(\002\0220\n(target_radius_growth_acceler"
+    "ation_factor\030\017 \001(\002\0222\n*target_radius_grow"
+    "th_initial_delay_seconds\030\020 \001(\002\0229\n1target"
+    "_radius_growth_initial_delay_seconds_jit"
+    "ter\030\021 \001(\002\022\"\n\004pill\030\n \001(\0132\022.aim.PillTarget"
+    "DefH\000B\006\n\004type*s\n\nMapSurface\022\031\n\025MAP_SURFA"
+    "CE_SIDE_WALL\020\000\022\032\n\026MAP_SURFACE_FRONT_WALL"
+    "\020\001\022\025\n\021MAP_SURFACE_FLOOR\020\002\022\027\n\023MAP_SURFACE"
+    "_CEILING\020\003*e\n\017AccuracyPenalty\022\034\n\030ACCURAC"
+    "Y_PENALTY_UNKNOWN\020\000\022\031\n\025ACCURACY_PENALTY_"
+    "SQRT\020\001\022\031\n\025ACCURACY_PENALTY_NONE\020\002*v\n\tDir"
+    "ection\022\024\n\020DIRECTION_RANDOM\020\000\022\026\n\022DIRECTIO"
+    "N_POSITIVE\020\001\022\026\n\022DIRECTION_NEGATIVE\020\002\022\020\n\014"
+    "DIRECTION_IN\020\003\022\021\n\rDIRECTION_OUT\020\004b\010editi"
+    "onsp\350\007"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_scenario_2eproto_deps[1] = {
@@ -2240,13 +3868,13 @@ static ::absl::once_flag descriptor_table_scenario_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_scenario_2eproto = {
     false,
     false,
-    10540,
+    18526,
     descriptor_table_protodef_scenario_2eproto,
     "scenario.proto",
     &descriptor_table_scenario_2eproto_once,
     descriptor_table_scenario_2eproto_deps,
     1,
-    39,
+    61,
     schemas,
     file_default_instances,
     TableStruct_scenario_2eproto::offsets,
@@ -2254,15 +3882,21 @@ PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_scenario_2epro
     file_level_service_descriptors_scenario_2eproto,
 };
 namespace aim {
-const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL AccuracyPenalty_descriptor() {
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL MapSurface_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_scenario_2eproto);
   return file_level_enum_descriptors_scenario_2eproto[0];
+}
+PROTOBUF_CONSTINIT const uint32_t MapSurface_internal_data_[] = {
+    262144u, 0u, };
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL AccuracyPenalty_descriptor() {
+  ::google::protobuf::internal::AssignDescriptors(&descriptor_table_scenario_2eproto);
+  return file_level_enum_descriptors_scenario_2eproto[1];
 }
 PROTOBUF_CONSTINIT const uint32_t AccuracyPenalty_internal_data_[] = {
     196608u, 0u, };
 const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Direction_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_scenario_2eproto);
-  return file_level_enum_descriptors_scenario_2eproto[1];
+  return file_level_enum_descriptors_scenario_2eproto[2];
 }
 PROTOBUF_CONSTINIT const uint32_t Direction_internal_data_[] = {
     327680u, 0u, };
@@ -3127,6 +4761,687 @@ void BarrelRoom::InternalSwap(BarrelRoom* PROTOBUF_RESTRICT PROTOBUF_NONNULL oth
 }
 // ===================================================================
 
+class MapFace::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<MapFace>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(MapFace, _impl_._has_bits_);
+};
+
+void MapFace::clear_origin() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.origin_ != nullptr) _impl_.origin_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+void MapFace::clear_u() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.u_ != nullptr) _impl_.u_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+void MapFace::clear_v() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.v_ != nullptr) _impl_.v_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+MapFace::MapFace(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, MapFace_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.MapFace)
+}
+PROTOBUF_NDEBUG_INLINE MapFace::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::MapFace& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0} {}
+
+MapFace::MapFace(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const MapFace& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, MapFace_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  MapFace* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.origin_ = (CheckHasBit(cached_has_bits, 0x00000001U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.origin_)
+                : nullptr;
+  _impl_.u_ = (CheckHasBit(cached_has_bits, 0x00000002U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.u_)
+                : nullptr;
+  _impl_.v_ = (CheckHasBit(cached_has_bits, 0x00000004U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.v_)
+                : nullptr;
+  _impl_.surface_ = from._impl_.surface_;
+
+  // @@protoc_insertion_point(copy_constructor:aim.MapFace)
+}
+PROTOBUF_NDEBUG_INLINE MapFace::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0} {}
+
+inline void MapFace::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, origin_),
+           0,
+           offsetof(Impl_, surface_) -
+               offsetof(Impl_, origin_) +
+               sizeof(Impl_::surface_));
+}
+MapFace::~MapFace() {
+  // @@protoc_insertion_point(destructor:aim.MapFace)
+  SharedDtor(*this);
+}
+inline void MapFace::SharedDtor(MessageLite& self) {
+  MapFace& this_ = static_cast<MapFace&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  delete this_._impl_.origin_;
+  delete this_._impl_.u_;
+  delete this_._impl_.v_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL MapFace::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) MapFace(arena);
+}
+constexpr auto MapFace::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(MapFace),
+                                            alignof(MapFace));
+}
+constexpr auto MapFace::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_MapFace_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &MapFace::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<MapFace>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &MapFace::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<MapFace>(), &MapFace::ByteSizeLong,
+              &MapFace::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(MapFace, _impl_._cached_size_),
+          false,
+      },
+      &MapFace::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull MapFace_class_data_ =
+        MapFace::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+MapFace::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&MapFace_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(MapFace_class_data_.tc_table);
+  return MapFace_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 4, 3, 0, 2>
+MapFace::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(MapFace, _impl_._has_bits_),
+    0, // no _extensions_
+    4, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967280,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    4,  // num_field_entries
+    3,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    MapFace_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::MapFace>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // .aim.MapSurface surface = 4;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(MapFace, _impl_.surface_), 3>(),
+     {32, 3, 0,
+      PROTOBUF_FIELD_OFFSET(MapFace, _impl_.surface_)}},
+    // .aim.StoredVec3 origin = 1;
+    {::_pbi::TcParser::FastMtS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(MapFace, _impl_.origin_)}},
+    // .aim.StoredVec3 u = 2;
+    {::_pbi::TcParser::FastMtS1,
+     {18, 1, 1,
+      PROTOBUF_FIELD_OFFSET(MapFace, _impl_.u_)}},
+    // .aim.StoredVec3 v = 3;
+    {::_pbi::TcParser::FastMtS1,
+     {26, 2, 2,
+      PROTOBUF_FIELD_OFFSET(MapFace, _impl_.v_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // .aim.StoredVec3 origin = 1;
+    {PROTOBUF_FIELD_OFFSET(MapFace, _impl_.origin_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.StoredVec3 u = 2;
+    {PROTOBUF_FIELD_OFFSET(MapFace, _impl_.u_), _Internal::kHasBitsOffset + 1, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.StoredVec3 v = 3;
+    {PROTOBUF_FIELD_OFFSET(MapFace, _impl_.v_), _Internal::kHasBitsOffset + 2, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.MapSurface surface = 4;
+    {PROTOBUF_FIELD_OFFSET(MapFace, _impl_.surface_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
+      {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
+      {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
+  }},
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void MapFace::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.MapFace)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      ABSL_DCHECK(_impl_.origin_ != nullptr);
+      _impl_.origin_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(_impl_.u_ != nullptr);
+      _impl_.u_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(_impl_.v_ != nullptr);
+      _impl_.v_->Clear();
+    }
+  }
+  _impl_.surface_ = 0;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL MapFace::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const MapFace& this_ = static_cast<const MapFace&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL MapFace::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const MapFace& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.MapFace)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // .aim.StoredVec3 origin = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        1, *this_._impl_.origin_, this_._impl_.origin_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .aim.StoredVec3 u = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        2, *this_._impl_.u_, this_._impl_.u_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .aim.StoredVec3 v = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        3, *this_._impl_.v_, this_._impl_.v_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .aim.MapSurface surface = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+        4, this_._internal_surface(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.MapFace)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t MapFace::ByteSizeLong(const MessageLite& base) {
+  const MapFace& this_ = static_cast<const MapFace&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t MapFace::ByteSizeLong() const {
+  const MapFace& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.MapFace)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    // .aim.StoredVec3 origin = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.origin_);
+    }
+    // .aim.StoredVec3 u = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.u_);
+    }
+    // .aim.StoredVec3 v = 3;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.v_);
+    }
+    // .aim.MapSurface surface = 4;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      total_size += 1 +
+                    ::_pbi::WireFormatLite::EnumSize(this_._internal_surface());
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void MapFace::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<MapFace*>(&to_msg);
+  auto& from = static_cast<const MapFace&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.MapFace)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      ABSL_DCHECK(from._impl_.origin_ != nullptr);
+      if (_this->_impl_.origin_ == nullptr) {
+        _this->_impl_.origin_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.origin_);
+      } else {
+        _this->_impl_.origin_->MergeFrom(*from._impl_.origin_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(from._impl_.u_ != nullptr);
+      if (_this->_impl_.u_ == nullptr) {
+        _this->_impl_.u_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.u_);
+      } else {
+        _this->_impl_.u_->MergeFrom(*from._impl_.u_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(from._impl_.v_ != nullptr);
+      if (_this->_impl_.v_ == nullptr) {
+        _this->_impl_.v_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.v_);
+      } else {
+        _this->_impl_.v_->MergeFrom(*from._impl_.v_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.surface_ = from._impl_.surface_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void MapFace::CopyFrom(const MapFace& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.MapFace)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void MapFace::InternalSwap(MapFace* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(MapFace, _impl_.surface_)
+      + sizeof(MapFace::_impl_.surface_)
+      - PROTOBUF_FIELD_OFFSET(MapFace, _impl_.origin_)>(
+          reinterpret_cast<char*>(&_impl_.origin_),
+          reinterpret_cast<char*>(&other->_impl_.origin_));
+}
+
+::google::protobuf::Metadata MapFace::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class MeshRoom::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<MeshRoom>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(MeshRoom, _impl_._has_bits_);
+};
+
+MeshRoom::MeshRoom(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, MeshRoom_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.MeshRoom)
+}
+PROTOBUF_NDEBUG_INLINE MeshRoom::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::MeshRoom& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        faces_{visibility, arena, from.faces_} {}
+
+MeshRoom::MeshRoom(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const MeshRoom& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, MeshRoom_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  MeshRoom* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+
+  // @@protoc_insertion_point(copy_constructor:aim.MeshRoom)
+}
+PROTOBUF_NDEBUG_INLINE MeshRoom::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        faces_{visibility, arena} {}
+
+inline void MeshRoom::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+}
+MeshRoom::~MeshRoom() {
+  // @@protoc_insertion_point(destructor:aim.MeshRoom)
+  SharedDtor(*this);
+}
+inline void MeshRoom::SharedDtor(MessageLite& self) {
+  MeshRoom& this_ = static_cast<MeshRoom&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL MeshRoom::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) MeshRoom(arena);
+}
+constexpr auto MeshRoom::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(MeshRoom, _impl_.faces_) +
+          decltype(MeshRoom::_impl_.faces_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::ZeroInit(
+        sizeof(MeshRoom), alignof(MeshRoom), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&MeshRoom::PlacementNew_,
+                                 sizeof(MeshRoom),
+                                 alignof(MeshRoom));
+  }
+}
+constexpr auto MeshRoom::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_MeshRoom_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &MeshRoom::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<MeshRoom>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &MeshRoom::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<MeshRoom>(), &MeshRoom::ByteSizeLong,
+              &MeshRoom::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(MeshRoom, _impl_._cached_size_),
+          false,
+      },
+      &MeshRoom::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull MeshRoom_class_data_ =
+        MeshRoom::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+MeshRoom::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&MeshRoom_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(MeshRoom_class_data_.tc_table);
+  return MeshRoom_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<0, 1, 1, 0, 2>
+MeshRoom::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(MeshRoom, _impl_._has_bits_),
+    0, // no _extensions_
+    1, 0,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967294,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    1,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    MeshRoom_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::MeshRoom>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // repeated .aim.MapFace faces = 1;
+    {::_pbi::TcParser::FastMtR1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(MeshRoom, _impl_.faces_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // repeated .aim.MapFace faces = 1;
+    {PROTOBUF_FIELD_OFFSET(MeshRoom, _impl_.faces_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::MapFace>()},
+  }},
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void MeshRoom::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.MeshRoom)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    _impl_.faces_.Clear();
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL MeshRoom::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const MeshRoom& this_ = static_cast<const MeshRoom&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL MeshRoom::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const MeshRoom& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.MeshRoom)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // repeated .aim.MapFace faces = 1;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_faces_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_faces().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              1, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.MeshRoom)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t MeshRoom::ByteSizeLong(const MessageLite& base) {
+  const MeshRoom& this_ = static_cast<const MeshRoom&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t MeshRoom::ByteSizeLong() const {
+  const MeshRoom& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.MeshRoom)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+   {
+    // repeated .aim.MapFace faces = 1;
+    cached_has_bits = this_._impl_._has_bits_[0];
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      total_size += 1UL * this_._internal_faces_size();
+      for (const auto& msg : this_._internal_faces()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void MeshRoom::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<MeshRoom*>(&to_msg);
+  auto& from = static_cast<const MeshRoom&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.MeshRoom)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    _this->_internal_mutable_faces()->InternalMergeFromWithArena(
+        ::google::protobuf::MessageLite::internal_visibility(), arena,
+        from._internal_faces());
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void MeshRoom::CopyFrom(const MeshRoom& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.MeshRoom)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void MeshRoom::InternalSwap(MeshRoom* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.faces_.InternalSwap(&other->_impl_.faces_);
+}
+
+::google::protobuf::Metadata MeshRoom::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
 class Room::_Internal {
  public:
   using HasBits =
@@ -3194,6 +5509,19 @@ void Room::set_allocated_barrel_room(::aim::BarrelRoom* PROTOBUF_NULLABLE barrel
   }
   // @@protoc_insertion_point(field_set_allocated:aim.Room.barrel_room)
 }
+void Room::set_allocated_mesh_room(::aim::MeshRoom* PROTOBUF_NULLABLE mesh_room) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  clear_type();
+  if (mesh_room) {
+    ::google::protobuf::Arena* submessage_arena = mesh_room->GetArena();
+    if (message_arena != submessage_arena) {
+      mesh_room = ::google::protobuf::internal::GetOwnedMessage(message_arena, mesh_room, submessage_arena);
+    }
+    set_has_mesh_room();
+    _impl_.type_.mesh_room_ = mesh_room;
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.Room.mesh_room)
+}
 Room::Room(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
     : ::google::protobuf::Message(arena, Room_class_data_.base()) {
@@ -3242,9 +5570,9 @@ Room::Room(
                offsetof(Impl_, start_pitch_),
            reinterpret_cast<const char*>(&from._impl_) +
                offsetof(Impl_, start_pitch_),
-           offsetof(Impl_, draw_roof_shadows_) -
+           offsetof(Impl_, view_distance_) -
                offsetof(Impl_, start_pitch_) +
-               sizeof(Impl_::draw_roof_shadows_));
+               sizeof(Impl_::view_distance_));
   switch (type_case()) {
     case TYPE_NOT_SET:
       break;
@@ -3256,6 +5584,9 @@ Room::Room(
         break;
       case kBarrelRoom:
         _impl_.type_.barrel_room_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.type_.barrel_room_);
+        break;
+      case kMeshRoom:
+        _impl_.type_.mesh_room_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.type_.mesh_room_);
         break;
   }
 
@@ -3273,9 +5604,9 @@ inline void Room::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   ::memset(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, camera_position_),
            0,
-           offsetof(Impl_, draw_roof_shadows_) -
+           offsetof(Impl_, view_distance_) -
                offsetof(Impl_, camera_position_) +
-               sizeof(Impl_::draw_roof_shadows_));
+               sizeof(Impl_::view_distance_));
 }
 Room::~Room() {
   // @@protoc_insertion_point(destructor:aim.Room)
@@ -3323,6 +5654,14 @@ void Room::clear_type() {
         delete _impl_.type_.barrel_room_;
       } else if (::google::protobuf::internal::DebugHardenClearOneofMessageOnArena()) {
         ::google::protobuf::internal::MaybePoisonAfterClear(_impl_.type_.barrel_room_);
+      }
+      break;
+    }
+    case kMeshRoom: {
+      if (GetArena() == nullptr) {
+        delete _impl_.type_.mesh_room_;
+      } else if (::google::protobuf::internal::DebugHardenClearOneofMessageOnArena()) {
+        ::google::protobuf::internal::MaybePoisonAfterClear(_impl_.type_.mesh_room_);
       }
       break;
     }
@@ -3377,17 +5716,17 @@ Room::GetClassData() const {
   return Room_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 12, 7, 0, 2>
+const ::_pbi::TcParseTable<4, 14, 8, 0, 2>
 Room::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(Room, _impl_._has_bits_),
     0, // no _extensions_
-    23, 120,  // max_field_number, fast_idx_mask
+    24, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4287626752,  // skipmap
+    4279237632,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    12,  // num_field_entries
-    7,  // num_aux_entries
+    14,  // num_field_entries
+    8,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     Room_class_data_.base(),
     nullptr,  // post_loop_handler
@@ -3433,7 +5772,10 @@ Room::_table_ = {
     {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(Room, _impl_.draw_roof_shadows_), 8>(),
      {72, 8, 0,
       PROTOBUF_FIELD_OFFSET(Room, _impl_.draw_roof_shadows_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // float view_distance = 10;
+    {::_pbi::TcParser::FastF32S1,
+     {85, 9, 0,
+      PROTOBUF_FIELD_OFFSET(Room, _impl_.view_distance_)}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
@@ -3460,12 +5802,16 @@ Room::_table_ = {
     {PROTOBUF_FIELD_OFFSET(Room, _impl_.draw_floor_shadows_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // bool draw_roof_shadows = 9 [features = {
     {PROTOBUF_FIELD_OFFSET(Room, _impl_.draw_roof_shadows_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float view_distance = 10;
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.view_distance_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
     // .aim.SimpleRoom simple_room = 21;
     {PROTOBUF_FIELD_OFFSET(Room, _impl_.type_.simple_room_), _Internal::kOneofCaseOffset + 0, 4, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
     // .aim.CylinderRoom cylinder_room = 22;
     {PROTOBUF_FIELD_OFFSET(Room, _impl_.type_.cylinder_room_), _Internal::kOneofCaseOffset + 0, 5, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
     // .aim.BarrelRoom barrel_room = 23;
     {PROTOBUF_FIELD_OFFSET(Room, _impl_.type_.barrel_room_), _Internal::kOneofCaseOffset + 0, 6, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.MeshRoom mesh_room = 24;
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.type_.mesh_room_), _Internal::kOneofCaseOffset + 0, 7, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
@@ -3475,6 +5821,7 @@ Room::_table_ = {
       {::_pbi::TcParser::GetTable<::aim::SimpleRoom>()},
       {::_pbi::TcParser::GetTable<::aim::CylinderRoom>()},
       {::_pbi::TcParser::GetTable<::aim::BarrelRoom>()},
+      {::_pbi::TcParser::GetTable<::aim::MeshRoom>()},
   }},
   {{
   }},
@@ -3510,7 +5857,11 @@ PROTOBUF_NOINLINE void Room::Clear() {
         reinterpret_cast<char*>(&_impl_.draw_floor_shadows_) -
         reinterpret_cast<char*>(&_impl_.start_pitch_)) + sizeof(_impl_.draw_floor_shadows_));
   }
-  _impl_.draw_roof_shadows_ = false;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
+    ::memset(&_impl_.draw_roof_shadows_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.view_distance_) -
+        reinterpret_cast<char*>(&_impl_.draw_roof_shadows_)) + sizeof(_impl_.view_distance_));
+  }
   clear_type();
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
@@ -3602,6 +5953,13 @@ PROTOBUF_NOINLINE void Room::Clear() {
     }
   }
 
+  // float view_distance = 10;
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        10, this_._internal_view_distance(), target);
+  }
+
   switch (this_.type_case()) {
     case kSimpleRoom: {
       target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
@@ -3618,6 +5976,12 @@ PROTOBUF_NOINLINE void Room::Clear() {
     case kBarrelRoom: {
       target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
           23, *this_._impl_.type_.barrel_room_, this_._impl_.type_.barrel_room_->GetCachedSize(), target,
+          stream);
+      break;
+    }
+    case kMeshRoom: {
+      target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+          24, *this_._impl_.type_.mesh_room_, this_._impl_.type_.mesh_room_->GetCachedSize(), target,
           stream);
       break;
     }
@@ -3649,7 +6013,7 @@ PROTOBUF_NOINLINE void Room::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  total_size += ::absl::popcount(0x00000070U & cached_has_bits) * 5;
+  total_size += ::absl::popcount(0x00000270U & cached_has_bits) * 5;
   if (BatchCheckHasBit(cached_has_bits, 0x0000008fU)) {
     // .aim.StoredVec3 camera_position = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
@@ -3703,6 +6067,12 @@ PROTOBUF_NOINLINE void Room::Clear() {
     case kBarrelRoom: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.type_.barrel_room_);
+      break;
+    }
+    // .aim.MeshRoom mesh_room = 24;
+    case kMeshRoom: {
+      total_size += 2 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.type_.mesh_room_);
       break;
     }
     case TYPE_NOT_SET: {
@@ -3776,9 +6146,14 @@ void Room::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
   }
-  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
-    if (from._internal_draw_roof_shadows() != 0) {
-      _this->_impl_.draw_roof_shadows_ = from._impl_.draw_roof_shadows_;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (from._internal_draw_roof_shadows() != 0) {
+        _this->_impl_.draw_roof_shadows_ = from._impl_.draw_roof_shadows_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      _this->_impl_.view_distance_ = from._impl_.view_distance_;
     }
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
@@ -3818,6 +6193,14 @@ void Room::MergeImpl(::google::protobuf::MessageLite& to_msg,
         }
         break;
       }
+      case kMeshRoom: {
+        if (oneof_needs_init) {
+          _this->_impl_.type_.mesh_room_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.type_.mesh_room_);
+        } else {
+          _this->_impl_.type_.mesh_room_->MergeFrom(*from._impl_.type_.mesh_room_);
+        }
+        break;
+      }
       case TYPE_NOT_SET:
         break;
     }
@@ -3839,8 +6222,8 @@ void Room::InternalSwap(Room* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(Room, _impl_.draw_roof_shadows_)
-      + sizeof(Room::_impl_.draw_roof_shadows_)
+      PROTOBUF_FIELD_OFFSET(Room, _impl_.view_distance_)
+      + sizeof(Room::_impl_.view_distance_)
       - PROTOBUF_FIELD_OFFSET(Room, _impl_.camera_position_)>(
           reinterpret_cast<char*>(&_impl_.camera_position_),
           reinterpret_cast<char*>(&other->_impl_.camera_position_));
@@ -8657,6 +11040,19 @@ void ScenarioDef::set_allocated_bounce_def(::aim::BounceScenarioDef* PROTOBUF_NU
   }
   // @@protoc_insertion_point(field_set_allocated:aim.ScenarioDef.bounce_def)
 }
+void ScenarioDef::set_allocated_kovaaks_def(::aim::KovaaksScenarioDef* PROTOBUF_NULLABLE kovaaks_def) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  clear_type();
+  if (kovaaks_def) {
+    ::google::protobuf::Arena* submessage_arena = kovaaks_def->GetArena();
+    if (message_arena != submessage_arena) {
+      kovaaks_def = ::google::protobuf::internal::GetOwnedMessage(message_arena, kovaaks_def, submessage_arena);
+    }
+    set_has_kovaaks_def();
+    _impl_.type_.kovaaks_def_ = kovaaks_def;
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.ScenarioDef.kovaaks_def)
+}
 ScenarioDef::ScenarioDef(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
     : ::google::protobuf::Message(arena, ScenarioDef_class_data_.base()) {
@@ -8750,6 +11146,9 @@ ScenarioDef::ScenarioDef(
         break;
       case kBounceDef:
         _impl_.type_.bounce_def_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.type_.bounce_def_);
+        break;
+      case kKovaaksDef:
+        _impl_.type_.kovaaks_def_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.type_.kovaaks_def_);
         break;
   }
 
@@ -8904,6 +11303,14 @@ void ScenarioDef::clear_type() {
       }
       break;
     }
+    case kKovaaksDef: {
+      if (GetArena() == nullptr) {
+        delete _impl_.type_.kovaaks_def_;
+      } else if (::google::protobuf::internal::DebugHardenClearOneofMessageOnArena()) {
+        ::google::protobuf::internal::MaybePoisonAfterClear(_impl_.type_.kovaaks_def_);
+      }
+      break;
+    }
     case TYPE_NOT_SET: {
       break;
     }
@@ -8955,17 +11362,17 @@ ScenarioDef::GetClassData() const {
   return ScenarioDef_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 21, 19, 51, 7>
+const ::_pbi::TcParseTable<4, 22, 20, 51, 7>
 ScenarioDef::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(ScenarioDef, _impl_._has_bits_),
     0, // no _extensions_
-    42, 120,  // max_field_number, fast_idx_mask
+    43, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
     536870432,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    21,  // num_field_entries
-    19,  // num_aux_entries
+    22,  // num_field_entries
+    20,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     ScenarioDef_class_data_.base(),
     nullptr,  // post_loop_handler
@@ -9016,7 +11423,7 @@ ScenarioDef::_table_ = {
     {::_pbi::TcParser::MiniParse, {}},
   }}, {{
     33, 0, 1,
-    64512, 11,
+    63488, 11,
     65535, 65535
   }}, {{
     // string description = 1 [features = {
@@ -9061,6 +11468,8 @@ ScenarioDef::_table_ = {
     {PROTOBUF_FIELD_OFFSET(ScenarioDef, _impl_.type_.strafe_def_), _Internal::kOneofCaseOffset + 0, 17, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
     // .aim.BounceScenarioDef bounce_def = 42;
     {PROTOBUF_FIELD_OFFSET(ScenarioDef, _impl_.type_.bounce_def_), _Internal::kOneofCaseOffset + 0, 18, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.KovaaksScenarioDef kovaaks_def = 43;
+    {PROTOBUF_FIELD_OFFSET(ScenarioDef, _impl_.type_.kovaaks_def_), _Internal::kOneofCaseOffset + 0, 19, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::aim::ShotType>()},
@@ -9082,6 +11491,7 @@ ScenarioDef::_table_ = {
       {::_pbi::TcParser::GetTable<::aim::WaypointScenarioDef>()},
       {::_pbi::TcParser::GetTable<::aim::StrafeScenarioDef>()},
       {::_pbi::TcParser::GetTable<::aim::BounceScenarioDef>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksScenarioDef>()},
   }},
   {{
     "\17\13\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
@@ -9289,6 +11699,12 @@ PROTOBUF_NOINLINE void ScenarioDef::Clear() {
           stream);
       break;
     }
+    case kKovaaksDef: {
+      target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+          43, *this_._impl_.type_.kovaaks_def_, this_._impl_.type_.kovaaks_def_->GetCachedSize(), target,
+          stream);
+      break;
+    }
     default:
       break;
   }
@@ -9438,6 +11854,12 @@ PROTOBUF_NOINLINE void ScenarioDef::Clear() {
     case kBounceDef: {
       total_size += 2 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.type_.bounce_def_);
+      break;
+    }
+    // .aim.KovaaksScenarioDef kovaaks_def = 43;
+    case kKovaaksDef: {
+      total_size += 2 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.type_.kovaaks_def_);
       break;
     }
     case TYPE_NOT_SET: {
@@ -9642,6 +12064,14 @@ void ScenarioDef::MergeImpl(::google::protobuf::MessageLite& to_msg,
         }
         break;
       }
+      case kKovaaksDef: {
+        if (oneof_needs_init) {
+          _this->_impl_.type_.kovaaks_def_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.type_.kovaaks_def_);
+        } else {
+          _this->_impl_.type_.kovaaks_def_->MergeFrom(*from._impl_.type_.kovaaks_def_);
+        }
+        break;
+      }
       case TYPE_NOT_SET:
         break;
     }
@@ -9676,6 +12106,10835 @@ void ScenarioDef::InternalSwap(ScenarioDef* PROTOBUF_RESTRICT PROTOBUF_NONNULL o
 }
 
 ::google::protobuf::Metadata ScenarioDef::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksSpawnPoint::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksSpawnPoint>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_._has_bits_);
+};
+
+void KovaaksSpawnPoint::clear_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.position_ != nullptr) _impl_.position_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+KovaaksSpawnPoint::KovaaksSpawnPoint(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksSpawnPoint_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksSpawnPoint)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksSpawnPoint::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksSpawnPoint& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        characters_{visibility, arena, from.characters_} {}
+
+KovaaksSpawnPoint::KovaaksSpawnPoint(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksSpawnPoint& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksSpawnPoint_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksSpawnPoint* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.position_ = (CheckHasBit(cached_has_bits, 0x00000002U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.position_)
+                : nullptr;
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, yaw_degrees_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, yaw_degrees_),
+           offsetof(Impl_, weight_) -
+               offsetof(Impl_, yaw_degrees_) +
+               sizeof(Impl_::weight_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksSpawnPoint)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksSpawnPoint::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        characters_{visibility, arena} {}
+
+inline void KovaaksSpawnPoint::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, position_),
+           0,
+           offsetof(Impl_, weight_) -
+               offsetof(Impl_, position_) +
+               sizeof(Impl_::weight_));
+}
+KovaaksSpawnPoint::~KovaaksSpawnPoint() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksSpawnPoint)
+  SharedDtor(*this);
+}
+inline void KovaaksSpawnPoint::SharedDtor(MessageLite& self) {
+  KovaaksSpawnPoint& this_ = static_cast<KovaaksSpawnPoint&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  delete this_._impl_.position_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksSpawnPoint::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksSpawnPoint(arena);
+}
+constexpr auto KovaaksSpawnPoint::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.characters_) +
+          decltype(KovaaksSpawnPoint::_impl_.characters_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::ZeroInit(
+        sizeof(KovaaksSpawnPoint), alignof(KovaaksSpawnPoint), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&KovaaksSpawnPoint::PlacementNew_,
+                                 sizeof(KovaaksSpawnPoint),
+                                 alignof(KovaaksSpawnPoint));
+  }
+}
+constexpr auto KovaaksSpawnPoint::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksSpawnPoint_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksSpawnPoint::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksSpawnPoint>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksSpawnPoint::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksSpawnPoint>(), &KovaaksSpawnPoint::ByteSizeLong,
+              &KovaaksSpawnPoint::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksSpawnPoint::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksSpawnPoint_class_data_ =
+        KovaaksSpawnPoint::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksSpawnPoint::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksSpawnPoint_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksSpawnPoint_class_data_.tc_table);
+  return KovaaksSpawnPoint_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<3, 5, 1, 40, 2>
+KovaaksSpawnPoint::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_._has_bits_),
+    0, // no _extensions_
+    5, 56,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967264,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    5,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    KovaaksSpawnPoint_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksSpawnPoint>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // .aim.StoredVec3 position = 1;
+    {::_pbi::TcParser::FastMtS1,
+     {10, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.position_)}},
+    // float yaw_degrees = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.yaw_degrees_)}},
+    // int32 team_mask = 3;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(KovaaksSpawnPoint, _impl_.team_mask_), 3>(),
+     {24, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.team_mask_)}},
+    // float weight = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.weight_)}},
+    // repeated string characters = 5;
+    {::_pbi::TcParser::FastUR1,
+     {42, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.characters_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // .aim.StoredVec3 position = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.position_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // float yaw_degrees = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.yaw_degrees_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // int32 team_mask = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.team_mask_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // float weight = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.weight_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // repeated string characters = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.characters_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
+  }},
+  {{
+    "\25\0\0\0\0\12\0\0"
+    "aim.KovaaksSpawnPoint"
+    "characters"
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksSpawnPoint::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksSpawnPoint)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _impl_.characters_.Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(_impl_.position_ != nullptr);
+      _impl_.position_->Clear();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001cU)) {
+    ::memset(&_impl_.yaw_degrees_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.weight_) -
+        reinterpret_cast<char*>(&_impl_.yaw_degrees_)) + sizeof(_impl_.weight_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksSpawnPoint::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksSpawnPoint& this_ = static_cast<const KovaaksSpawnPoint&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksSpawnPoint::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksSpawnPoint& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksSpawnPoint)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // .aim.StoredVec3 position = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        1, *this_._impl_.position_, this_._impl_.position_->GetCachedSize(), target,
+        stream);
+  }
+
+  // float yaw_degrees = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_yaw_degrees(), target);
+  }
+
+  // int32 team_mask = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target =
+        ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<3>(
+            stream, this_._internal_team_mask(), target);
+  }
+
+  // float weight = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_weight(), target);
+  }
+
+  // repeated string characters = 5;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    for (int i = 0, n = this_._internal_characters_size(); i < n; ++i) {
+      const auto& s = this_._internal_characters().Get(i);
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.KovaaksSpawnPoint.characters");
+      target = stream->WriteString(5, s, target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksSpawnPoint)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksSpawnPoint::ByteSizeLong(const MessageLite& base) {
+  const KovaaksSpawnPoint& this_ = static_cast<const KovaaksSpawnPoint&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksSpawnPoint::ByteSizeLong() const {
+  const KovaaksSpawnPoint& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksSpawnPoint)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x00000014U & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000bU)) {
+    // repeated string characters = 5;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      total_size +=
+          1 * ::google::protobuf::internal::FromIntSize(this_._internal_characters().size());
+      for (int i = 0, n = this_._internal_characters().size(); i < n; ++i) {
+        total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+            this_._internal_characters().Get(i));
+      }
+    }
+    // .aim.StoredVec3 position = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.position_);
+    }
+    // int32 team_mask = 3;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+          this_._internal_team_mask());
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksSpawnPoint::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksSpawnPoint*>(&to_msg);
+  auto& from = static_cast<const KovaaksSpawnPoint&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksSpawnPoint)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _this->_internal_mutable_characters()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_characters());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(from._impl_.position_ != nullptr);
+      if (_this->_impl_.position_ == nullptr) {
+        _this->_impl_.position_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.position_);
+      } else {
+        _this->_impl_.position_->MergeFrom(*from._impl_.position_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.yaw_degrees_ = from._impl_.yaw_degrees_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.team_mask_ = from._impl_.team_mask_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.weight_ = from._impl_.weight_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksSpawnPoint::CopyFrom(const KovaaksSpawnPoint& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksSpawnPoint)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksSpawnPoint::InternalSwap(KovaaksSpawnPoint* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.characters_.InternalSwap(&other->_impl_.characters_);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.weight_)
+      + sizeof(KovaaksSpawnPoint::_impl_.weight_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksSpawnPoint, _impl_.position_)>(
+          reinterpret_cast<char*>(&_impl_.position_),
+          reinterpret_cast<char*>(&other->_impl_.position_));
+}
+
+::google::protobuf::Metadata KovaaksSpawnPoint::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksCharacter::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksCharacter>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_._has_bits_);
+};
+
+void KovaaksCharacter::clear_spawn_offset_min() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.spawn_offset_min_ != nullptr) _impl_.spawn_offset_min_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+void KovaaksCharacter::clear_spawn_offset_max() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.spawn_offset_max_ != nullptr) _impl_.spawn_offset_max_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+KovaaksCharacter::KovaaksCharacter(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksCharacter_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksCharacter)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksCharacter::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksCharacter& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        name_(arena, from.name_) {}
+
+KovaaksCharacter::KovaaksCharacter(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksCharacter& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksCharacter_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksCharacter* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.spawn_offset_min_ = (CheckHasBit(cached_has_bits, 0x00000002U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.spawn_offset_min_)
+                : nullptr;
+  _impl_.spawn_offset_max_ = (CheckHasBit(cached_has_bits, 0x00000004U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.spawn_offset_max_)
+                : nullptr;
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, max_health_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, max_health_),
+           offsetof(Impl_, head_height_) -
+               offsetof(Impl_, max_health_) +
+               sizeof(Impl_::head_height_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksCharacter)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksCharacter::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        name_(arena) {}
+
+inline void KovaaksCharacter::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, spawn_offset_min_),
+           0,
+           offsetof(Impl_, head_height_) -
+               offsetof(Impl_, spawn_offset_min_) +
+               sizeof(Impl_::head_height_));
+}
+KovaaksCharacter::~KovaaksCharacter() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksCharacter)
+  SharedDtor(*this);
+}
+inline void KovaaksCharacter::SharedDtor(MessageLite& self) {
+  KovaaksCharacter& this_ = static_cast<KovaaksCharacter&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.name_.Destroy();
+  delete this_._impl_.spawn_offset_min_;
+  delete this_._impl_.spawn_offset_max_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksCharacter::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksCharacter(arena);
+}
+constexpr auto KovaaksCharacter::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(KovaaksCharacter),
+                                            alignof(KovaaksCharacter));
+}
+constexpr auto KovaaksCharacter::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksCharacter_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksCharacter::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksCharacter>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksCharacter::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksCharacter>(), &KovaaksCharacter::ByteSizeLong,
+              &KovaaksCharacter::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksCharacter::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksCharacter_class_data_ =
+        KovaaksCharacter::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksCharacter::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksCharacter_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksCharacter_class_data_.tc_table);
+  return KovaaksCharacter_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<5, 17, 2, 49, 2>
+KovaaksCharacter::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_._has_bits_),
+    0, // no _extensions_
+    17, 248,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294836224,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    17,  // num_field_entries
+    2,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    KovaaksCharacter_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksCharacter>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // string name = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.name_)}},
+    // float max_health = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.max_health_)}},
+    // float min_respawn_delay_seconds = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.min_respawn_delay_seconds_)}},
+    // float max_respawn_delay_seconds = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 5, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.max_respawn_delay_seconds_)}},
+    // float radius = 5;
+    {::_pbi::TcParser::FastF32S1,
+     {45, 6, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.radius_)}},
+    // float height = 6;
+    {::_pbi::TcParser::FastF32S1,
+     {53, 7, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.height_)}},
+    // bool is_cylinder = 7 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksCharacter, _impl_.is_cylinder_), 11>(),
+     {56, 11, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.is_cylinder_)}},
+    // .aim.StoredVec3 spawn_offset_min = 8;
+    {::_pbi::TcParser::FastMtS1,
+     {66, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.spawn_offset_min_)}},
+    // .aim.StoredVec3 spawn_offset_max = 9;
+    {::_pbi::TcParser::FastMtS1,
+     {74, 2, 1,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.spawn_offset_max_)}},
+    // float blocked_spawn_radius = 10;
+    {::_pbi::TcParser::FastF32S1,
+     {85, 8, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.blocked_spawn_radius_)}},
+    // float health_regen_per_second = 11;
+    {::_pbi::TcParser::FastF32S1,
+     {93, 9, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.health_regen_per_second_)}},
+    // float health_regen_delay_seconds = 12;
+    {::_pbi::TcParser::FastF32S1,
+     {101, 10, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.health_regen_delay_seconds_)}},
+    // float crouch_height_fraction = 13;
+    {::_pbi::TcParser::FastF32S1,
+     {109, 14, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.crouch_height_fraction_)}},
+    // bool has_head = 14 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksCharacter, _impl_.has_head_), 12>(),
+     {112, 12, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.has_head_)}},
+    // float head_radius = 15;
+    {::_pbi::TcParser::FastF32S1,
+     {125, 15, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.head_radius_)}},
+    // float head_height = 16;
+    {::_pbi::TcParser::FastF32S2,
+     {389, 16, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.head_height_)}},
+    // bool is_box = 17 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {392, 13, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.is_box_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string name = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.name_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // float max_health = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.max_health_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float min_respawn_delay_seconds = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.min_respawn_delay_seconds_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_respawn_delay_seconds = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.max_respawn_delay_seconds_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float radius = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.radius_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float height = 6;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.height_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool is_cylinder = 7 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.is_cylinder_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // .aim.StoredVec3 spawn_offset_min = 8;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.spawn_offset_min_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.StoredVec3 spawn_offset_max = 9;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.spawn_offset_max_), _Internal::kHasBitsOffset + 2, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // float blocked_spawn_radius = 10;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.blocked_spawn_radius_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float health_regen_per_second = 11;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.health_regen_per_second_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float health_regen_delay_seconds = 12;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.health_regen_delay_seconds_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float crouch_height_fraction = 13;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.crouch_height_fraction_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool has_head = 14 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.has_head_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float head_radius = 15;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.head_radius_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float head_height = 16;
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.head_height_), _Internal::kHasBitsOffset + 16, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool is_box = 17 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.is_box_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
+      {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
+  }},
+  {{
+    "\24\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "aim.KovaaksCharacter"
+    "name"
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksCharacter::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksCharacter)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.name_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(_impl_.spawn_offset_min_ != nullptr);
+      _impl_.spawn_offset_min_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(_impl_.spawn_offset_max_ != nullptr);
+      _impl_.spawn_offset_max_->Clear();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x000000f8U)) {
+    ::memset(&_impl_.max_health_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.height_) -
+        reinterpret_cast<char*>(&_impl_.max_health_)) + sizeof(_impl_.height_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    ::memset(&_impl_.blocked_spawn_radius_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.head_radius_) -
+        reinterpret_cast<char*>(&_impl_.blocked_spawn_radius_)) + sizeof(_impl_.head_radius_));
+  }
+  _impl_.head_height_ = 0;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksCharacter::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksCharacter& this_ = static_cast<const KovaaksCharacter&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksCharacter::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksCharacter& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksCharacter)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string name = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    const ::std::string& _s = this_._internal_name();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.KovaaksCharacter.name");
+    target = stream->WriteStringMaybeAliased(1, _s, target);
+  }
+
+  // float max_health = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_max_health(), target);
+  }
+
+  // float min_respawn_delay_seconds = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        3, this_._internal_min_respawn_delay_seconds(), target);
+  }
+
+  // float max_respawn_delay_seconds = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_max_respawn_delay_seconds(), target);
+  }
+
+  // float radius = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        5, this_._internal_radius(), target);
+  }
+
+  // float height = 6;
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        6, this_._internal_height(), target);
+  }
+
+  // bool is_cylinder = 7 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (this_._internal_is_cylinder() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          7, this_._internal_is_cylinder(), target);
+    }
+  }
+
+  // .aim.StoredVec3 spawn_offset_min = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        8, *this_._impl_.spawn_offset_min_, this_._impl_.spawn_offset_min_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .aim.StoredVec3 spawn_offset_max = 9;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        9, *this_._impl_.spawn_offset_max_, this_._impl_.spawn_offset_max_->GetCachedSize(), target,
+        stream);
+  }
+
+  // float blocked_spawn_radius = 10;
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        10, this_._internal_blocked_spawn_radius(), target);
+  }
+
+  // float health_regen_per_second = 11;
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        11, this_._internal_health_regen_per_second(), target);
+  }
+
+  // float health_regen_delay_seconds = 12;
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        12, this_._internal_health_regen_delay_seconds(), target);
+  }
+
+  // float crouch_height_fraction = 13;
+  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        13, this_._internal_crouch_height_fraction(), target);
+  }
+
+  // bool has_head = 14 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (this_._internal_has_head() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          14, this_._internal_has_head(), target);
+    }
+  }
+
+  // float head_radius = 15;
+  if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        15, this_._internal_head_radius(), target);
+  }
+
+  // float head_height = 16;
+  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        16, this_._internal_head_height(), target);
+  }
+
+  // bool is_box = 17 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (this_._internal_is_box() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          17, this_._internal_is_box(), target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksCharacter)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksCharacter::ByteSizeLong(const MessageLite& base) {
+  const KovaaksCharacter& this_ = static_cast<const KovaaksCharacter&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksCharacter::ByteSizeLong() const {
+  const KovaaksCharacter& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksCharacter)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += static_cast<bool>(0x00010000U & cached_has_bits) * 6;
+  total_size += ::absl::popcount(0x0000c7f8U & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    // string name = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_name());
+    }
+    // .aim.StoredVec3 spawn_offset_min = 8;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.spawn_offset_min_);
+    }
+    // .aim.StoredVec3 spawn_offset_max = 9;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.spawn_offset_max_);
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00003800U)) {
+    // bool is_cylinder = 7 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+      if (this_._internal_is_cylinder() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool has_head = 14 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+      if (this_._internal_has_head() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool is_box = 17 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (this_._internal_is_box() != 0) {
+        total_size += 3;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksCharacter::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksCharacter*>(&to_msg);
+  auto& from = static_cast<const KovaaksCharacter&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksCharacter)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_internal_set_name(from._internal_name());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(from._impl_.spawn_offset_min_ != nullptr);
+      if (_this->_impl_.spawn_offset_min_ == nullptr) {
+        _this->_impl_.spawn_offset_min_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.spawn_offset_min_);
+      } else {
+        _this->_impl_.spawn_offset_min_->MergeFrom(*from._impl_.spawn_offset_min_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(from._impl_.spawn_offset_max_ != nullptr);
+      if (_this->_impl_.spawn_offset_max_ == nullptr) {
+        _this->_impl_.spawn_offset_max_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.spawn_offset_max_);
+      } else {
+        _this->_impl_.spawn_offset_max_->MergeFrom(*from._impl_.spawn_offset_max_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.max_health_ = from._impl_.max_health_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.min_respawn_delay_seconds_ = from._impl_.min_respawn_delay_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _this->_impl_.max_respawn_delay_seconds_ = from._impl_.max_respawn_delay_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      _this->_impl_.radius_ = from._impl_.radius_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      _this->_impl_.height_ = from._impl_.height_;
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      _this->_impl_.blocked_spawn_radius_ = from._impl_.blocked_spawn_radius_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      _this->_impl_.health_regen_per_second_ = from._impl_.health_regen_per_second_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      _this->_impl_.health_regen_delay_seconds_ = from._impl_.health_regen_delay_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+      if (from._internal_is_cylinder() != 0) {
+        _this->_impl_.is_cylinder_ = from._impl_.is_cylinder_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+      if (from._internal_has_head() != 0) {
+        _this->_impl_.has_head_ = from._impl_.has_head_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (from._internal_is_box() != 0) {
+        _this->_impl_.is_box_ = from._impl_.is_box_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+      _this->_impl_.crouch_height_fraction_ = from._impl_.crouch_height_fraction_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+      _this->_impl_.head_radius_ = from._impl_.head_radius_;
+    }
+  }
+  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    _this->_impl_.head_height_ = from._impl_.head_height_;
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksCharacter::CopyFrom(const KovaaksCharacter& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksCharacter)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksCharacter::InternalSwap(KovaaksCharacter* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.head_height_)
+      + sizeof(KovaaksCharacter::_impl_.head_height_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksCharacter, _impl_.spawn_offset_min_)>(
+          reinterpret_cast<char*>(&_impl_.spawn_offset_min_),
+          reinterpret_cast<char*>(&other->_impl_.spawn_offset_min_));
+}
+
+::google::protobuf::Metadata KovaaksCharacter::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksDodgeProfile::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksDodgeProfile>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_._has_bits_);
+};
+
+KovaaksDodgeProfile::KovaaksDodgeProfile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksDodgeProfile_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksDodgeProfile)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksDodgeProfile::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksDodgeProfile& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        name_(arena, from.name_) {}
+
+KovaaksDodgeProfile::KovaaksDodgeProfile(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksDodgeProfile& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksDodgeProfile_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksDodgeProfile* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, min_lr_seconds_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, min_lr_seconds_),
+           offsetof(Impl_, min_target_strafe_delay_seconds_) -
+               offsetof(Impl_, min_lr_seconds_) +
+               sizeof(Impl_::min_target_strafe_delay_seconds_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksDodgeProfile)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksDodgeProfile::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        name_(arena) {}
+
+inline void KovaaksDodgeProfile::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, min_lr_seconds_),
+           0,
+           offsetof(Impl_, min_target_strafe_delay_seconds_) -
+               offsetof(Impl_, min_lr_seconds_) +
+               sizeof(Impl_::min_target_strafe_delay_seconds_));
+}
+KovaaksDodgeProfile::~KovaaksDodgeProfile() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksDodgeProfile)
+  SharedDtor(*this);
+}
+inline void KovaaksDodgeProfile::SharedDtor(MessageLite& self) {
+  KovaaksDodgeProfile& this_ = static_cast<KovaaksDodgeProfile&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.name_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksDodgeProfile::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksDodgeProfile(arena);
+}
+constexpr auto KovaaksDodgeProfile::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(KovaaksDodgeProfile),
+                                            alignof(KovaaksDodgeProfile));
+}
+constexpr auto KovaaksDodgeProfile::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksDodgeProfile_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksDodgeProfile::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksDodgeProfile>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksDodgeProfile::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksDodgeProfile>(), &KovaaksDodgeProfile::ByteSizeLong,
+              &KovaaksDodgeProfile::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksDodgeProfile::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksDodgeProfile_class_data_ =
+        KovaaksDodgeProfile::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksDodgeProfile::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksDodgeProfile_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksDodgeProfile_class_data_.tc_table);
+  return KovaaksDodgeProfile_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<5, 44, 0, 76, 7>
+KovaaksDodgeProfile::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_._has_bits_),
+    0, // no _extensions_
+    44, 248,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    0,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    44,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    KovaaksDodgeProfile_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksDodgeProfile>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // string name = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.name_)}},
+    // float min_lr_seconds = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_lr_seconds_)}},
+    // float max_lr_seconds = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_lr_seconds_)}},
+    // float left_time_mult = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.left_time_mult_)}},
+    // float right_time_mult = 5;
+    {::_pbi::TcParser::FastF32S1,
+     {45, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.right_time_mult_)}},
+    // bool toggle_left_right = 6 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksDodgeProfile, _impl_.toggle_left_right_), 10>(),
+     {48, 10, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.toggle_left_right_)}},
+    // float min_strafe_pause_seconds = 7;
+    {::_pbi::TcParser::FastF32S1,
+     {61, 5, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_strafe_pause_seconds_)}},
+    // float max_strafe_pause_seconds = 8;
+    {::_pbi::TcParser::FastF32S1,
+     {69, 6, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_strafe_pause_seconds_)}},
+    // int32 initial_right = 9 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(KovaaksDodgeProfile, _impl_.initial_right_), 7>(),
+     {72, 7, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.initial_right_)}},
+    // bool reset_lr_on_spawn = 10 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksDodgeProfile, _impl_.reset_lr_on_spawn_), 11>(),
+     {80, 11, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.reset_lr_on_spawn_)}},
+    // float min_fb_seconds = 11;
+    {::_pbi::TcParser::FastF32S1,
+     {93, 8, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_fb_seconds_)}},
+    // float max_fb_seconds = 12;
+    {::_pbi::TcParser::FastF32S1,
+     {101, 9, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_fb_seconds_)}},
+    // float forward_time_mult = 13;
+    {::_pbi::TcParser::FastF32S1,
+     {109, 14, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.forward_time_mult_)}},
+    // float back_time_mult = 14;
+    {::_pbi::TcParser::FastF32S1,
+     {117, 15, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.back_time_mult_)}},
+    // bool toggle_forward_back = 15 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksDodgeProfile, _impl_.toggle_forward_back_), 12>(),
+     {120, 12, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.toggle_forward_back_)}},
+    // int32 initial_forward = 16 [features = {
+    {::_pbi::TcParser::FastV32S2,
+     {384, 16, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.initial_forward_)}},
+    // bool reset_fb_on_spawn = 17 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {392, 13, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.reset_fb_on_spawn_)}},
+    // float min_target_distance = 18;
+    {::_pbi::TcParser::FastF32S2,
+     {405, 17, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_target_distance_)}},
+    // float max_target_distance = 19;
+    {::_pbi::TcParser::FastF32S2,
+     {413, 18, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_target_distance_)}},
+    // float jump_chance = 20;
+    {::_pbi::TcParser::FastF32S2,
+     {421, 19, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.jump_chance_)}},
+    // float min_jump_seconds = 21;
+    {::_pbi::TcParser::FastF32S2,
+     {429, 20, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_jump_seconds_)}},
+    // float max_jump_seconds = 22;
+    {::_pbi::TcParser::FastF32S2,
+     {437, 21, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_jump_seconds_)}},
+    // float min_up_down_seconds = 23;
+    {::_pbi::TcParser::FastF32S2,
+     {445, 22, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_up_down_seconds_)}},
+    // float max_up_down_seconds = 24;
+    {::_pbi::TcParser::FastF32S2,
+     {453, 23, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_up_down_seconds_)}},
+    // float min_up_down_pause_seconds = 25;
+    {::_pbi::TcParser::FastF32S2,
+     {461, 24, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_up_down_pause_seconds_)}},
+    // float max_up_down_pause_seconds = 26;
+    {::_pbi::TcParser::FastF32S2,
+     {469, 25, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_up_down_pause_seconds_)}},
+    // float blocked_reverse_chance = 27;
+    {::_pbi::TcParser::FastF32S2,
+     {477, 26, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.blocked_reverse_chance_)}},
+    // float min_blocked_reaction_seconds = 28;
+    {::_pbi::TcParser::FastF32S2,
+     {485, 27, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_blocked_reaction_seconds_)}},
+    // float max_blocked_reaction_seconds = 29;
+    {::_pbi::TcParser::FastF32S2,
+     {493, 28, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_blocked_reaction_seconds_)}},
+    // float damage_reaction_threshold = 30;
+    {::_pbi::TcParser::FastF32S2,
+     {501, 29, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.damage_reaction_threshold_)}},
+    // float damage_reaction_ignore_chance = 31;
+    {::_pbi::TcParser::FastF32S2,
+     {509, 30, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.damage_reaction_ignore_chance_)}},
+  }}, {{
+    33, 0, 1,
+    61440, 32,
+    65535, 65535
+  }}, {{
+    // string name = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.name_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // float min_lr_seconds = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_lr_seconds_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_lr_seconds = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_lr_seconds_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float left_time_mult = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.left_time_mult_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float right_time_mult = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.right_time_mult_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool toggle_left_right = 6 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.toggle_left_right_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float min_strafe_pause_seconds = 7;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_strafe_pause_seconds_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_strafe_pause_seconds = 8;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_strafe_pause_seconds_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // int32 initial_right = 9 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.initial_right_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // bool reset_lr_on_spawn = 10 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.reset_lr_on_spawn_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float min_fb_seconds = 11;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_fb_seconds_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_fb_seconds = 12;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_fb_seconds_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float forward_time_mult = 13;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.forward_time_mult_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float back_time_mult = 14;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.back_time_mult_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool toggle_forward_back = 15 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.toggle_forward_back_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // int32 initial_forward = 16 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.initial_forward_), _Internal::kHasBitsOffset + 16, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // bool reset_fb_on_spawn = 17 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.reset_fb_on_spawn_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float min_target_distance = 18;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_target_distance_), _Internal::kHasBitsOffset + 17, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_target_distance = 19;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_target_distance_), _Internal::kHasBitsOffset + 18, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float jump_chance = 20;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.jump_chance_), _Internal::kHasBitsOffset + 19, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float min_jump_seconds = 21;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_jump_seconds_), _Internal::kHasBitsOffset + 20, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_jump_seconds = 22;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_jump_seconds_), _Internal::kHasBitsOffset + 21, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float min_up_down_seconds = 23;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_up_down_seconds_), _Internal::kHasBitsOffset + 22, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_up_down_seconds = 24;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_up_down_seconds_), _Internal::kHasBitsOffset + 23, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float min_up_down_pause_seconds = 25;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_up_down_pause_seconds_), _Internal::kHasBitsOffset + 24, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_up_down_pause_seconds = 26;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_up_down_pause_seconds_), _Internal::kHasBitsOffset + 25, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float blocked_reverse_chance = 27;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.blocked_reverse_chance_), _Internal::kHasBitsOffset + 26, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float min_blocked_reaction_seconds = 28;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_blocked_reaction_seconds_), _Internal::kHasBitsOffset + 27, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_blocked_reaction_seconds = 29;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_blocked_reaction_seconds_), _Internal::kHasBitsOffset + 28, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float damage_reaction_threshold = 30;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.damage_reaction_threshold_), _Internal::kHasBitsOffset + 29, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float damage_reaction_ignore_chance = 31;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.damage_reaction_ignore_chance_), _Internal::kHasBitsOffset + 30, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float min_damage_reaction_delay_seconds = 32;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_damage_reaction_delay_seconds_), _Internal::kHasBitsOffset + 32, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_damage_reaction_delay_seconds = 33;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_damage_reaction_delay_seconds_), _Internal::kHasBitsOffset + 33, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float damage_reaction_cooldown_seconds = 34;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.damage_reaction_cooldown_seconds_), _Internal::kHasBitsOffset + 34, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float damage_reaction_reset_seconds = 35;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.damage_reaction_reset_seconds_), _Internal::kHasBitsOffset + 35, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool damage_reaction_changes_direction = 36 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.damage_reaction_changes_direction_), _Internal::kHasBitsOffset + 38, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool damage_reaction_changes_profile = 37 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.damage_reaction_changes_profile_), _Internal::kHasBitsOffset + 39, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float crouch_chance = 38;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.crouch_chance_), _Internal::kHasBitsOffset + 36, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float min_crouch_seconds = 39;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_crouch_seconds_), _Internal::kHasBitsOffset + 37, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_crouch_seconds = 40;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_crouch_seconds_), _Internal::kHasBitsOffset + 41, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // int32 target_strafe = 41;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.target_strafe_), _Internal::kHasBitsOffset + 42, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // float min_target_strafe_delay_seconds = 42;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_target_strafe_delay_seconds_), _Internal::kHasBitsOffset + 43, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_target_strafe_delay_seconds = 43;
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.max_target_strafe_delay_seconds_), _Internal::kHasBitsOffset + 31, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool jetpack_jump_from_timer = 44 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.jetpack_jump_from_timer_), _Internal::kHasBitsOffset + 40, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+  }},
+  // no aux_entries
+  {{
+    "\27\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "aim.KovaaksDodgeProfile"
+    "name"
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksDodgeProfile::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksDodgeProfile)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    _impl_.name_.ClearNonDefaultToEmpty();
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x000000feU)) {
+    ::memset(&_impl_.min_lr_seconds_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.initial_right_) -
+        reinterpret_cast<char*>(&_impl_.min_lr_seconds_)) + sizeof(_impl_.initial_right_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    ::memset(&_impl_.min_fb_seconds_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.back_time_mult_) -
+        reinterpret_cast<char*>(&_impl_.min_fb_seconds_)) + sizeof(_impl_.back_time_mult_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
+    ::memset(&_impl_.initial_forward_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.max_up_down_seconds_) -
+        reinterpret_cast<char*>(&_impl_.initial_forward_)) + sizeof(_impl_.max_up_down_seconds_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0xff000000U)) {
+    ::memset(&_impl_.min_up_down_pause_seconds_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.max_target_strafe_delay_seconds_) -
+        reinterpret_cast<char*>(&_impl_.min_up_down_pause_seconds_)) + sizeof(_impl_.max_target_strafe_delay_seconds_));
+  }
+  cached_has_bits = _impl_._has_bits_[1];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    ::memset(&_impl_.min_damage_reaction_delay_seconds_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.damage_reaction_changes_profile_) -
+        reinterpret_cast<char*>(&_impl_.min_damage_reaction_delay_seconds_)) + sizeof(_impl_.damage_reaction_changes_profile_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000f00U)) {
+    ::memset(&_impl_.jetpack_jump_from_timer_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.min_target_strafe_delay_seconds_) -
+        reinterpret_cast<char*>(&_impl_.jetpack_jump_from_timer_)) + sizeof(_impl_.min_target_strafe_delay_seconds_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksDodgeProfile::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksDodgeProfile& this_ = static_cast<const KovaaksDodgeProfile&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksDodgeProfile::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksDodgeProfile& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksDodgeProfile)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string name = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    const ::std::string& _s = this_._internal_name();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.KovaaksDodgeProfile.name");
+    target = stream->WriteStringMaybeAliased(1, _s, target);
+  }
+
+  // float min_lr_seconds = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_min_lr_seconds(), target);
+  }
+
+  // float max_lr_seconds = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        3, this_._internal_max_lr_seconds(), target);
+  }
+
+  // float left_time_mult = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_left_time_mult(), target);
+  }
+
+  // float right_time_mult = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        5, this_._internal_right_time_mult(), target);
+  }
+
+  // bool toggle_left_right = 6 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    if (this_._internal_toggle_left_right() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          6, this_._internal_toggle_left_right(), target);
+    }
+  }
+
+  // float min_strafe_pause_seconds = 7;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        7, this_._internal_min_strafe_pause_seconds(), target);
+  }
+
+  // float max_strafe_pause_seconds = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        8, this_._internal_max_strafe_pause_seconds(), target);
+  }
+
+  // int32 initial_right = 9 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (this_._internal_initial_right() != 0) {
+      target =
+          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<9>(
+              stream, this_._internal_initial_right(), target);
+    }
+  }
+
+  // bool reset_lr_on_spawn = 10 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (this_._internal_reset_lr_on_spawn() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          10, this_._internal_reset_lr_on_spawn(), target);
+    }
+  }
+
+  // float min_fb_seconds = 11;
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        11, this_._internal_min_fb_seconds(), target);
+  }
+
+  // float max_fb_seconds = 12;
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        12, this_._internal_max_fb_seconds(), target);
+  }
+
+  // float forward_time_mult = 13;
+  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        13, this_._internal_forward_time_mult(), target);
+  }
+
+  // float back_time_mult = 14;
+  if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        14, this_._internal_back_time_mult(), target);
+  }
+
+  // bool toggle_forward_back = 15 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (this_._internal_toggle_forward_back() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          15, this_._internal_toggle_forward_back(), target);
+    }
+  }
+
+  // int32 initial_forward = 16 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    if (this_._internal_initial_forward() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteInt32ToArray(
+          16, this_._internal_initial_forward(), target);
+    }
+  }
+
+  // bool reset_fb_on_spawn = 17 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (this_._internal_reset_fb_on_spawn() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          17, this_._internal_reset_fb_on_spawn(), target);
+    }
+  }
+
+  // float min_target_distance = 18;
+  if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        18, this_._internal_min_target_distance(), target);
+  }
+
+  // float max_target_distance = 19;
+  if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        19, this_._internal_max_target_distance(), target);
+  }
+
+  // float jump_chance = 20;
+  if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        20, this_._internal_jump_chance(), target);
+  }
+
+  // float min_jump_seconds = 21;
+  if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        21, this_._internal_min_jump_seconds(), target);
+  }
+
+  // float max_jump_seconds = 22;
+  if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        22, this_._internal_max_jump_seconds(), target);
+  }
+
+  // float min_up_down_seconds = 23;
+  if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        23, this_._internal_min_up_down_seconds(), target);
+  }
+
+  // float max_up_down_seconds = 24;
+  if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        24, this_._internal_max_up_down_seconds(), target);
+  }
+
+  // float min_up_down_pause_seconds = 25;
+  if (CheckHasBit(cached_has_bits, 0x01000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        25, this_._internal_min_up_down_pause_seconds(), target);
+  }
+
+  // float max_up_down_pause_seconds = 26;
+  if (CheckHasBit(cached_has_bits, 0x02000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        26, this_._internal_max_up_down_pause_seconds(), target);
+  }
+
+  // float blocked_reverse_chance = 27;
+  if (CheckHasBit(cached_has_bits, 0x04000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        27, this_._internal_blocked_reverse_chance(), target);
+  }
+
+  // float min_blocked_reaction_seconds = 28;
+  if (CheckHasBit(cached_has_bits, 0x08000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        28, this_._internal_min_blocked_reaction_seconds(), target);
+  }
+
+  // float max_blocked_reaction_seconds = 29;
+  if (CheckHasBit(cached_has_bits, 0x10000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        29, this_._internal_max_blocked_reaction_seconds(), target);
+  }
+
+  // float damage_reaction_threshold = 30;
+  if (CheckHasBit(cached_has_bits, 0x20000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        30, this_._internal_damage_reaction_threshold(), target);
+  }
+
+  // float damage_reaction_ignore_chance = 31;
+  if (CheckHasBit(cached_has_bits, 0x40000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        31, this_._internal_damage_reaction_ignore_chance(), target);
+  }
+
+  cached_has_bits = this_._impl_._has_bits_[1];
+  // float min_damage_reaction_delay_seconds = 32;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        32, this_._internal_min_damage_reaction_delay_seconds(), target);
+  }
+
+  // float max_damage_reaction_delay_seconds = 33;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        33, this_._internal_max_damage_reaction_delay_seconds(), target);
+  }
+
+  // float damage_reaction_cooldown_seconds = 34;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        34, this_._internal_damage_reaction_cooldown_seconds(), target);
+  }
+
+  // float damage_reaction_reset_seconds = 35;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        35, this_._internal_damage_reaction_reset_seconds(), target);
+  }
+
+  // bool damage_reaction_changes_direction = 36 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (this_._internal_damage_reaction_changes_direction() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          36, this_._internal_damage_reaction_changes_direction(), target);
+    }
+  }
+
+  // bool damage_reaction_changes_profile = 37 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (this_._internal_damage_reaction_changes_profile() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          37, this_._internal_damage_reaction_changes_profile(), target);
+    }
+  }
+
+  // float crouch_chance = 38;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        38, this_._internal_crouch_chance(), target);
+  }
+
+  // float min_crouch_seconds = 39;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        39, this_._internal_min_crouch_seconds(), target);
+  }
+
+  // float max_crouch_seconds = 40;
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        40, this_._internal_max_crouch_seconds(), target);
+  }
+
+  // int32 target_strafe = 41;
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(
+        41, this_._internal_target_strafe(), target);
+  }
+
+  // float min_target_strafe_delay_seconds = 42;
+  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        42, this_._internal_min_target_strafe_delay_seconds(), target);
+  }
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // float max_target_strafe_delay_seconds = 43;
+  if (CheckHasBit(cached_has_bits, 0x80000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        43, this_._internal_max_target_strafe_delay_seconds(), target);
+  }
+
+  cached_has_bits = this_._impl_._has_bits_[1];
+  // bool jetpack_jump_from_timer = 44 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (this_._internal_jetpack_jump_from_timer() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          44, this_._internal_jetpack_jump_from_timer(), target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksDodgeProfile)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksDodgeProfile::ByteSizeLong(const MessageLite& base) {
+  const KovaaksDodgeProfile& this_ = static_cast<const KovaaksDodgeProfile&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksDodgeProfile::ByteSizeLong() const {
+  const KovaaksDodgeProfile& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksDodgeProfile)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0xfffe0000U & cached_has_bits) * 6;
+  total_size += ::absl::popcount(0x0000c37eU & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000081U)) {
+    // string name = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_name());
+    }
+    // int32 initial_right = 9 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (this_._internal_initial_right() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_initial_right());
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00003c00U)) {
+    // bool toggle_left_right = 6 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      if (this_._internal_toggle_left_right() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool reset_lr_on_spawn = 10 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+      if (this_._internal_reset_lr_on_spawn() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool toggle_forward_back = 15 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+      if (this_._internal_toggle_forward_back() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool reset_fb_on_spawn = 17 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (this_._internal_reset_fb_on_spawn() != 0) {
+        total_size += 3;
+      }
+    }
+  }
+   {
+    // int32 initial_forward = 16 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+      if (this_._internal_initial_forward() != 0) {
+        total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
+                                        this_._internal_initial_forward());
+      }
+    }
+  }
+  cached_has_bits = this_._impl_._has_bits_[1];
+  total_size += ::absl::popcount(0x00000a3fU & cached_has_bits) * 6;
+  if (BatchCheckHasBit(cached_has_bits, 0x000000c0U)) {
+    // bool damage_reaction_changes_direction = 36 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      if (this_._internal_damage_reaction_changes_direction() != 0) {
+        total_size += 3;
+      }
+    }
+    // bool damage_reaction_changes_profile = 37 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (this_._internal_damage_reaction_changes_profile() != 0) {
+        total_size += 3;
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000500U)) {
+    // bool jetpack_jump_from_timer = 44 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (this_._internal_jetpack_jump_from_timer() != 0) {
+        total_size += 3;
+      }
+    }
+    // int32 target_strafe = 41;
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
+                                      this_._internal_target_strafe());
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksDodgeProfile::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksDodgeProfile*>(&to_msg);
+  auto& from = static_cast<const KovaaksDodgeProfile&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksDodgeProfile)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_internal_set_name(from._internal_name());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.min_lr_seconds_ = from._impl_.min_lr_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.max_lr_seconds_ = from._impl_.max_lr_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.left_time_mult_ = from._impl_.left_time_mult_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.right_time_mult_ = from._impl_.right_time_mult_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _this->_impl_.min_strafe_pause_seconds_ = from._impl_.min_strafe_pause_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      _this->_impl_.max_strafe_pause_seconds_ = from._impl_.max_strafe_pause_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (from._internal_initial_right() != 0) {
+        _this->_impl_.initial_right_ = from._impl_.initial_right_;
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      _this->_impl_.min_fb_seconds_ = from._impl_.min_fb_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      _this->_impl_.max_fb_seconds_ = from._impl_.max_fb_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      if (from._internal_toggle_left_right() != 0) {
+        _this->_impl_.toggle_left_right_ = from._impl_.toggle_left_right_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+      if (from._internal_reset_lr_on_spawn() != 0) {
+        _this->_impl_.reset_lr_on_spawn_ = from._impl_.reset_lr_on_spawn_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+      if (from._internal_toggle_forward_back() != 0) {
+        _this->_impl_.toggle_forward_back_ = from._impl_.toggle_forward_back_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (from._internal_reset_fb_on_spawn() != 0) {
+        _this->_impl_.reset_fb_on_spawn_ = from._impl_.reset_fb_on_spawn_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+      _this->_impl_.forward_time_mult_ = from._impl_.forward_time_mult_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+      _this->_impl_.back_time_mult_ = from._impl_.back_time_mult_;
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+      if (from._internal_initial_forward() != 0) {
+        _this->_impl_.initial_forward_ = from._impl_.initial_forward_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+      _this->_impl_.min_target_distance_ = from._impl_.min_target_distance_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+      _this->_impl_.max_target_distance_ = from._impl_.max_target_distance_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+      _this->_impl_.jump_chance_ = from._impl_.jump_chance_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+      _this->_impl_.min_jump_seconds_ = from._impl_.min_jump_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+      _this->_impl_.max_jump_seconds_ = from._impl_.max_jump_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+      _this->_impl_.min_up_down_seconds_ = from._impl_.min_up_down_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+      _this->_impl_.max_up_down_seconds_ = from._impl_.max_up_down_seconds_;
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0xff000000U)) {
+    if (CheckHasBit(cached_has_bits, 0x01000000U)) {
+      _this->_impl_.min_up_down_pause_seconds_ = from._impl_.min_up_down_pause_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x02000000U)) {
+      _this->_impl_.max_up_down_pause_seconds_ = from._impl_.max_up_down_pause_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x04000000U)) {
+      _this->_impl_.blocked_reverse_chance_ = from._impl_.blocked_reverse_chance_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x08000000U)) {
+      _this->_impl_.min_blocked_reaction_seconds_ = from._impl_.min_blocked_reaction_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x10000000U)) {
+      _this->_impl_.max_blocked_reaction_seconds_ = from._impl_.max_blocked_reaction_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x20000000U)) {
+      _this->_impl_.damage_reaction_threshold_ = from._impl_.damage_reaction_threshold_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x40000000U)) {
+      _this->_impl_.damage_reaction_ignore_chance_ = from._impl_.damage_reaction_ignore_chance_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x80000000U)) {
+      _this->_impl_.max_target_strafe_delay_seconds_ = from._impl_.max_target_strafe_delay_seconds_;
+    }
+  }
+  cached_has_bits = from._impl_._has_bits_[1];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_impl_.min_damage_reaction_delay_seconds_ = from._impl_.min_damage_reaction_delay_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.max_damage_reaction_delay_seconds_ = from._impl_.max_damage_reaction_delay_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.damage_reaction_cooldown_seconds_ = from._impl_.damage_reaction_cooldown_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.damage_reaction_reset_seconds_ = from._impl_.damage_reaction_reset_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.crouch_chance_ = from._impl_.crouch_chance_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _this->_impl_.min_crouch_seconds_ = from._impl_.min_crouch_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      if (from._internal_damage_reaction_changes_direction() != 0) {
+        _this->_impl_.damage_reaction_changes_direction_ = from._impl_.damage_reaction_changes_direction_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (from._internal_damage_reaction_changes_profile() != 0) {
+        _this->_impl_.damage_reaction_changes_profile_ = from._impl_.damage_reaction_changes_profile_;
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000f00U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (from._internal_jetpack_jump_from_timer() != 0) {
+        _this->_impl_.jetpack_jump_from_timer_ = from._impl_.jetpack_jump_from_timer_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      _this->_impl_.max_crouch_seconds_ = from._impl_.max_crouch_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      _this->_impl_.target_strafe_ = from._impl_.target_strafe_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+      _this->_impl_.min_target_strafe_delay_seconds_ = from._impl_.min_target_strafe_delay_seconds_;
+    }
+  }
+  _this->_impl_._has_bits_.Or(from._impl_._has_bits_);
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksDodgeProfile::CopyFrom(const KovaaksDodgeProfile& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksDodgeProfile)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksDodgeProfile::InternalSwap(KovaaksDodgeProfile* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  swap(_impl_._has_bits_[1], other->_impl_._has_bits_[1]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_target_strafe_delay_seconds_)
+      + sizeof(KovaaksDodgeProfile::_impl_.min_target_strafe_delay_seconds_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksDodgeProfile, _impl_.min_lr_seconds_)>(
+          reinterpret_cast<char*>(&_impl_.min_lr_seconds_),
+          reinterpret_cast<char*>(&other->_impl_.min_lr_seconds_));
+}
+
+::google::protobuf::Metadata KovaaksDodgeProfile::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksMovement::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksMovement>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_._has_bits_);
+};
+
+KovaaksMovement::KovaaksMovement(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksMovement_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksMovement)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksMovement::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksMovement& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        dodge_profiles_{visibility, arena, from.dodge_profiles_},
+        dodge_profile_weights_{visibility, arena, from.dodge_profile_weights_},
+        abilities_{visibility, arena, from.abilities_},
+        knocks_{visibility, arena, from.knocks_} {}
+
+KovaaksMovement::KovaaksMovement(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksMovement& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksMovement_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksMovement* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.jetpack_ = (CheckHasBit(cached_has_bits, 0x00000008U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.jetpack_)
+                : nullptr;
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, max_speed_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, max_speed_),
+           offsetof(Impl_, crouch_max_speed_) -
+               offsetof(Impl_, max_speed_) +
+               sizeof(Impl_::crouch_max_speed_));
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, crouch_acceleration_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, crouch_acceleration_),
+           offsetof(Impl_, aims_at_target_) -
+               offsetof(Impl_, crouch_acceleration_) +
+               sizeof(Impl_::aims_at_target_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksMovement)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksMovement::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        dodge_profiles_{visibility, arena},
+        dodge_profile_weights_{visibility, arena},
+        abilities_{visibility, arena},
+        knocks_{visibility, arena} {}
+
+inline void KovaaksMovement::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, jetpack_),
+           0,
+           offsetof(Impl_, crouch_max_speed_) -
+               offsetof(Impl_, jetpack_) +
+               sizeof(Impl_::crouch_max_speed_));
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, crouch_acceleration_),
+           0,
+           offsetof(Impl_, aims_at_target_) -
+               offsetof(Impl_, crouch_acceleration_) +
+               sizeof(Impl_::aims_at_target_));
+}
+KovaaksMovement::~KovaaksMovement() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksMovement)
+  SharedDtor(*this);
+}
+inline void KovaaksMovement::SharedDtor(MessageLite& self) {
+  KovaaksMovement& this_ = static_cast<KovaaksMovement&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  delete this_._impl_.jetpack_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksMovement::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksMovement(arena);
+}
+constexpr auto KovaaksMovement::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.dodge_profiles_) +
+          decltype(KovaaksMovement::_impl_.dodge_profiles_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.dodge_profile_weights_) +
+          decltype(KovaaksMovement::_impl_.dodge_profile_weights_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.abilities_) +
+          decltype(KovaaksMovement::_impl_.abilities_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.knocks_) +
+          decltype(KovaaksMovement::_impl_.knocks_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::ZeroInit(
+        sizeof(KovaaksMovement), alignof(KovaaksMovement), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&KovaaksMovement::PlacementNew_,
+                                 sizeof(KovaaksMovement),
+                                 alignof(KovaaksMovement));
+  }
+}
+constexpr auto KovaaksMovement::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksMovement_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksMovement::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksMovement>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksMovement::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksMovement>(), &KovaaksMovement::ByteSizeLong,
+              &KovaaksMovement::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksMovement::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksMovement_class_data_ =
+        KovaaksMovement::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksMovement::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksMovement_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksMovement_class_data_.tc_table);
+  return KovaaksMovement_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<5, 36, 4, 0, 7>
+KovaaksMovement::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_._has_bits_),
+    0, // no _extensions_
+    36, 248,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    0,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    36,  // num_field_entries
+    4,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    KovaaksMovement_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksMovement>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // float max_speed = 1;
+    {::_pbi::TcParser::FastF32S1,
+     {13, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.max_speed_)}},
+    // float acceleration = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 5, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.acceleration_)}},
+    // float friction = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 6, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.friction_)}},
+    // float braking_deceleration = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 7, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.braking_deceleration_)}},
+    // float braking_friction_factor = 5;
+    {::_pbi::TcParser::FastF32S1,
+     {45, 8, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.braking_friction_factor_)}},
+    // float gravity = 6;
+    {::_pbi::TcParser::FastF32S1,
+     {53, 9, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.gravity_)}},
+    // float air_control = 7;
+    {::_pbi::TcParser::FastF32S1,
+     {61, 10, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.air_control_)}},
+    // float aerial_friction = 8;
+    {::_pbi::TcParser::FastF32S1,
+     {69, 11, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.aerial_friction_)}},
+    // float terminal_velocity = 9;
+    {::_pbi::TcParser::FastF32S1,
+     {77, 12, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.terminal_velocity_)}},
+    // float jump_velocity_min = 10;
+    {::_pbi::TcParser::FastF32S1,
+     {85, 13, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.jump_velocity_min_)}},
+    // float jump_velocity_max = 11;
+    {::_pbi::TcParser::FastF32S1,
+     {93, 14, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.jump_velocity_max_)}},
+    // float strafe_speed_mult = 12;
+    {::_pbi::TcParser::FastF32S1,
+     {101, 15, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.strafe_speed_mult_)}},
+    // float back_speed_mult = 13;
+    {::_pbi::TcParser::FastF32S1,
+     {109, 16, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.back_speed_mult_)}},
+    // bool is_flyer = 14 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksMovement, _impl_.is_flyer_), 21>(),
+     {112, 21, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.is_flyer_)}},
+    // float flight_velocity_up = 15;
+    {::_pbi::TcParser::FastF32S1,
+     {125, 17, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.flight_velocity_up_)}},
+    // float flight_velocity_down = 16;
+    {::_pbi::TcParser::FastF32S2,
+     {389, 18, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.flight_velocity_down_)}},
+    // float flight_accel_up = 17;
+    {::_pbi::TcParser::FastF32S2,
+     {397, 19, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.flight_accel_up_)}},
+    // float flight_accel_down = 18;
+    {::_pbi::TcParser::FastF32S2,
+     {405, 20, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.flight_accel_down_)}},
+    // bool bounce_off_walls = 19 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {408, 22, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.bounce_off_walls_)}},
+    // bool dodges = 20 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {416, 23, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.dodges_)}},
+    // repeated .aim.KovaaksDodgeProfile dodge_profiles = 21;
+    {::_pbi::TcParser::FastMtR2,
+     {426, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.dodge_profiles_)}},
+    // repeated float dodge_profile_weights = 22;
+    {::_pbi::TcParser::FastF32P2,
+     {434, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.dodge_profile_weights_)}},
+    // float min_profile_change_seconds = 23;
+    {::_pbi::TcParser::FastF32S2,
+     {445, 25, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.min_profile_change_seconds_)}},
+    // float max_profile_change_seconds = 24;
+    {::_pbi::TcParser::FastF32S2,
+     {453, 26, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.max_profile_change_seconds_)}},
+    // bool randomize_profiles = 25 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {456, 24, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.randomize_profiles_)}},
+    // bool repeat_profiles = 26 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {464, 27, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.repeat_profiles_)}},
+    // .aim.KovaaksJetpack jetpack = 27;
+    {::_pbi::TcParser::FastMtS2,
+     {474, 3, 1,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.jetpack_)}},
+    // repeated .aim.KovaaksMovementAbility abilities = 28;
+    {::_pbi::TcParser::FastMtR2,
+     {482, 2, 2,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.abilities_)}},
+    // float ability_check_seconds = 29;
+    {::_pbi::TcParser::FastF32S2,
+     {493, 28, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.ability_check_seconds_)}},
+    // float ability_use_chance = 30;
+    {::_pbi::TcParser::FastF32S2,
+     {501, 29, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.ability_use_chance_)}},
+    // float crouch_max_speed = 31;
+    {::_pbi::TcParser::FastF32S2,
+     {509, 30, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.crouch_max_speed_)}},
+  }}, {{
+    33, 0, 1,
+    65520, 32,
+    65535, 65535
+  }}, {{
+    // float max_speed = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.max_speed_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float acceleration = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.acceleration_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float friction = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.friction_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float braking_deceleration = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.braking_deceleration_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float braking_friction_factor = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.braking_friction_factor_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float gravity = 6;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.gravity_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float air_control = 7;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.air_control_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float aerial_friction = 8;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.aerial_friction_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float terminal_velocity = 9;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.terminal_velocity_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float jump_velocity_min = 10;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.jump_velocity_min_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float jump_velocity_max = 11;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.jump_velocity_max_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float strafe_speed_mult = 12;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.strafe_speed_mult_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float back_speed_mult = 13;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.back_speed_mult_), _Internal::kHasBitsOffset + 16, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool is_flyer = 14 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.is_flyer_), _Internal::kHasBitsOffset + 21, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float flight_velocity_up = 15;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.flight_velocity_up_), _Internal::kHasBitsOffset + 17, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float flight_velocity_down = 16;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.flight_velocity_down_), _Internal::kHasBitsOffset + 18, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float flight_accel_up = 17;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.flight_accel_up_), _Internal::kHasBitsOffset + 19, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float flight_accel_down = 18;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.flight_accel_down_), _Internal::kHasBitsOffset + 20, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool bounce_off_walls = 19 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.bounce_off_walls_), _Internal::kHasBitsOffset + 22, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool dodges = 20 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.dodges_), _Internal::kHasBitsOffset + 23, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // repeated .aim.KovaaksDodgeProfile dodge_profiles = 21;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.dodge_profiles_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated float dodge_profile_weights = 22;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.dodge_profile_weights_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedFloat)},
+    // float min_profile_change_seconds = 23;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.min_profile_change_seconds_), _Internal::kHasBitsOffset + 25, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_profile_change_seconds = 24;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.max_profile_change_seconds_), _Internal::kHasBitsOffset + 26, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool randomize_profiles = 25 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.randomize_profiles_), _Internal::kHasBitsOffset + 24, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool repeat_profiles = 26 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.repeat_profiles_), _Internal::kHasBitsOffset + 27, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // .aim.KovaaksJetpack jetpack = 27;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.jetpack_), _Internal::kHasBitsOffset + 3, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated .aim.KovaaksMovementAbility abilities = 28;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.abilities_), _Internal::kHasBitsOffset + 2, 2, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // float ability_check_seconds = 29;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.ability_check_seconds_), _Internal::kHasBitsOffset + 28, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float ability_use_chance = 30;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.ability_use_chance_), _Internal::kHasBitsOffset + 29, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float crouch_max_speed = 31;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.crouch_max_speed_), _Internal::kHasBitsOffset + 30, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float crouch_acceleration = 32;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.crouch_acceleration_), _Internal::kHasBitsOffset + 32, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool can_jump_from_crouch = 33 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.can_jump_from_crouch_), _Internal::kHasBitsOffset + 33, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // repeated .aim.KovaaksKnock knocks = 34;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.knocks_), _Internal::kHasBitsOffset + 31, 3, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // bool seeks_target = 35 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.seeks_target_), _Internal::kHasBitsOffset + 34, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool aims_at_target = 36 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.aims_at_target_), _Internal::kHasBitsOffset + 35, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::KovaaksDodgeProfile>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksJetpack>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksMovementAbility>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksKnock>()},
+  }},
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksMovement::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksMovement)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _impl_.dodge_profiles_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      _impl_.dodge_profile_weights_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+      _impl_.abilities_.Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      ABSL_DCHECK(_impl_.jetpack_ != nullptr);
+      _impl_.jetpack_->Clear();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x000000f0U)) {
+    ::memset(&_impl_.max_speed_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.braking_deceleration_) -
+        reinterpret_cast<char*>(&_impl_.max_speed_)) + sizeof(_impl_.braking_deceleration_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    ::memset(&_impl_.braking_friction_factor_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.strafe_speed_mult_) -
+        reinterpret_cast<char*>(&_impl_.braking_friction_factor_)) + sizeof(_impl_.strafe_speed_mult_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
+    ::memset(&_impl_.back_speed_mult_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.dodges_) -
+        reinterpret_cast<char*>(&_impl_.back_speed_mult_)) + sizeof(_impl_.dodges_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0xff000000U)) {
+    ::memset(&_impl_.randomize_profiles_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.crouch_max_speed_) -
+        reinterpret_cast<char*>(&_impl_.randomize_profiles_)) + sizeof(_impl_.crouch_max_speed_));
+    if (CheckHasBitForRepeated(cached_has_bits, 0x80000000U)) {
+      _impl_.knocks_.Clear();
+    }
+  }
+  cached_has_bits = _impl_._has_bits_[1];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    ::memset(&_impl_.crouch_acceleration_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.aims_at_target_) -
+        reinterpret_cast<char*>(&_impl_.crouch_acceleration_)) + sizeof(_impl_.aims_at_target_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksMovement::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksMovement& this_ = static_cast<const KovaaksMovement&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksMovement::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksMovement& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksMovement)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // float max_speed = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        1, this_._internal_max_speed(), target);
+  }
+
+  // float acceleration = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_acceleration(), target);
+  }
+
+  // float friction = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        3, this_._internal_friction(), target);
+  }
+
+  // float braking_deceleration = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_braking_deceleration(), target);
+  }
+
+  // float braking_friction_factor = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        5, this_._internal_braking_friction_factor(), target);
+  }
+
+  // float gravity = 6;
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        6, this_._internal_gravity(), target);
+  }
+
+  // float air_control = 7;
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        7, this_._internal_air_control(), target);
+  }
+
+  // float aerial_friction = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        8, this_._internal_aerial_friction(), target);
+  }
+
+  // float terminal_velocity = 9;
+  if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        9, this_._internal_terminal_velocity(), target);
+  }
+
+  // float jump_velocity_min = 10;
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        10, this_._internal_jump_velocity_min(), target);
+  }
+
+  // float jump_velocity_max = 11;
+  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        11, this_._internal_jump_velocity_max(), target);
+  }
+
+  // float strafe_speed_mult = 12;
+  if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        12, this_._internal_strafe_speed_mult(), target);
+  }
+
+  // float back_speed_mult = 13;
+  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        13, this_._internal_back_speed_mult(), target);
+  }
+
+  // bool is_flyer = 14 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+    if (this_._internal_is_flyer() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          14, this_._internal_is_flyer(), target);
+    }
+  }
+
+  // float flight_velocity_up = 15;
+  if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        15, this_._internal_flight_velocity_up(), target);
+  }
+
+  // float flight_velocity_down = 16;
+  if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        16, this_._internal_flight_velocity_down(), target);
+  }
+
+  // float flight_accel_up = 17;
+  if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        17, this_._internal_flight_accel_up(), target);
+  }
+
+  // float flight_accel_down = 18;
+  if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        18, this_._internal_flight_accel_down(), target);
+  }
+
+  // bool bounce_off_walls = 19 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+    if (this_._internal_bounce_off_walls() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          19, this_._internal_bounce_off_walls(), target);
+    }
+  }
+
+  // bool dodges = 20 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+    if (this_._internal_dodges() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          20, this_._internal_dodges(), target);
+    }
+  }
+
+  // repeated .aim.KovaaksDodgeProfile dodge_profiles = 21;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_dodge_profiles_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_dodge_profiles().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              21, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  // repeated float dodge_profile_weights = 22;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+    if (this_._internal_dodge_profile_weights_size() > 0) {
+      target = stream->WriteFixedPacked(22, this_._internal_dodge_profile_weights(), target);
+    }
+  }
+
+  // float min_profile_change_seconds = 23;
+  if (CheckHasBit(cached_has_bits, 0x02000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        23, this_._internal_min_profile_change_seconds(), target);
+  }
+
+  // float max_profile_change_seconds = 24;
+  if (CheckHasBit(cached_has_bits, 0x04000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        24, this_._internal_max_profile_change_seconds(), target);
+  }
+
+  // bool randomize_profiles = 25 [features = {
+  if (CheckHasBit(cached_has_bits, 0x01000000U)) {
+    if (this_._internal_randomize_profiles() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          25, this_._internal_randomize_profiles(), target);
+    }
+  }
+
+  // bool repeat_profiles = 26 [features = {
+  if (CheckHasBit(cached_has_bits, 0x08000000U)) {
+    if (this_._internal_repeat_profiles() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          26, this_._internal_repeat_profiles(), target);
+    }
+  }
+
+  // .aim.KovaaksJetpack jetpack = 27;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        27, *this_._impl_.jetpack_, this_._impl_.jetpack_->GetCachedSize(), target,
+        stream);
+  }
+
+  // repeated .aim.KovaaksMovementAbility abilities = 28;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_abilities_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_abilities().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              28, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  // float ability_check_seconds = 29;
+  if (CheckHasBit(cached_has_bits, 0x10000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        29, this_._internal_ability_check_seconds(), target);
+  }
+
+  // float ability_use_chance = 30;
+  if (CheckHasBit(cached_has_bits, 0x20000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        30, this_._internal_ability_use_chance(), target);
+  }
+
+  // float crouch_max_speed = 31;
+  if (CheckHasBit(cached_has_bits, 0x40000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        31, this_._internal_crouch_max_speed(), target);
+  }
+
+  cached_has_bits = this_._impl_._has_bits_[1];
+  // float crouch_acceleration = 32;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        32, this_._internal_crouch_acceleration(), target);
+  }
+
+  // bool can_jump_from_crouch = 33 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (this_._internal_can_jump_from_crouch() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          33, this_._internal_can_jump_from_crouch(), target);
+    }
+  }
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // repeated .aim.KovaaksKnock knocks = 34;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x80000000U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_knocks_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_knocks().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              34, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  cached_has_bits = this_._impl_._has_bits_[1];
+  // bool seeks_target = 35 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (this_._internal_seeks_target() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          35, this_._internal_seeks_target(), target);
+    }
+  }
+
+  // bool aims_at_target = 36 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (this_._internal_aims_at_target() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          36, this_._internal_aims_at_target(), target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksMovement)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksMovement::ByteSizeLong(const MessageLite& base) {
+  const KovaaksMovement& this_ = static_cast<const KovaaksMovement&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksMovement::ByteSizeLong() const {
+  const KovaaksMovement& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksMovement)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x761c0000U & cached_has_bits) * 6;
+  total_size += ::absl::popcount(0x0003fff0U & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    // repeated .aim.KovaaksDodgeProfile dodge_profiles = 21;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      total_size += 2UL * this_._internal_dodge_profiles_size();
+      for (const auto& msg : this_._internal_dodge_profiles()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+    // repeated float dodge_profile_weights = 22;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      ::size_t data_size = ::size_t{4} *
+          ::_pbi::FromIntSize(this_._internal_dodge_profile_weights_size());
+      ::size_t tag_size = data_size == 0
+          ? 0
+          : 2 + ::_pbi::WireFormatLite::Int32Size(
+                              static_cast<::int32_t>(data_size));
+      total_size += tag_size + data_size;
+    }
+    // repeated .aim.KovaaksMovementAbility abilities = 28;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+      total_size += 2UL * this_._internal_abilities_size();
+      for (const auto& msg : this_._internal_abilities()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+    // .aim.KovaaksJetpack jetpack = 27;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      total_size += 2 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.jetpack_);
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00e00000U)) {
+    // bool is_flyer = 14 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+      if (this_._internal_is_flyer() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool bounce_off_walls = 19 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+      if (this_._internal_bounce_off_walls() != 0) {
+        total_size += 3;
+      }
+    }
+    // bool dodges = 20 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+      if (this_._internal_dodges() != 0) {
+        total_size += 3;
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x89000000U)) {
+    // bool randomize_profiles = 25 [features = {
+    if (CheckHasBit(cached_has_bits, 0x01000000U)) {
+      if (this_._internal_randomize_profiles() != 0) {
+        total_size += 3;
+      }
+    }
+    // bool repeat_profiles = 26 [features = {
+    if (CheckHasBit(cached_has_bits, 0x08000000U)) {
+      if (this_._internal_repeat_profiles() != 0) {
+        total_size += 3;
+      }
+    }
+    // repeated .aim.KovaaksKnock knocks = 34;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x80000000U)) {
+      total_size += 2UL * this_._internal_knocks_size();
+      for (const auto& msg : this_._internal_knocks()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+  }
+  cached_has_bits = this_._impl_._has_bits_[1];
+  total_size += static_cast<bool>(0x00000001U & cached_has_bits) * 6;
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000eU)) {
+    // bool can_jump_from_crouch = 33 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (this_._internal_can_jump_from_crouch() != 0) {
+        total_size += 3;
+      }
+    }
+    // bool seeks_target = 35 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (this_._internal_seeks_target() != 0) {
+        total_size += 3;
+      }
+    }
+    // bool aims_at_target = 36 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (this_._internal_aims_at_target() != 0) {
+        total_size += 3;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksMovement::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksMovement*>(&to_msg);
+  auto& from = static_cast<const KovaaksMovement&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksMovement)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _this->_internal_mutable_dodge_profiles()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_dodge_profiles());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      _this->_internal_mutable_dodge_profile_weights()->MergeFrom(from._internal_dodge_profile_weights());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+      _this->_internal_mutable_abilities()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_abilities());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      ABSL_DCHECK(from._impl_.jetpack_ != nullptr);
+      if (_this->_impl_.jetpack_ == nullptr) {
+        _this->_impl_.jetpack_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.jetpack_);
+      } else {
+        _this->_impl_.jetpack_->MergeFrom(*from._impl_.jetpack_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.max_speed_ = from._impl_.max_speed_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _this->_impl_.acceleration_ = from._impl_.acceleration_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      _this->_impl_.friction_ = from._impl_.friction_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      _this->_impl_.braking_deceleration_ = from._impl_.braking_deceleration_;
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      _this->_impl_.braking_friction_factor_ = from._impl_.braking_friction_factor_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      _this->_impl_.gravity_ = from._impl_.gravity_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      _this->_impl_.air_control_ = from._impl_.air_control_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+      _this->_impl_.aerial_friction_ = from._impl_.aerial_friction_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+      _this->_impl_.terminal_velocity_ = from._impl_.terminal_velocity_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      _this->_impl_.jump_velocity_min_ = from._impl_.jump_velocity_min_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+      _this->_impl_.jump_velocity_max_ = from._impl_.jump_velocity_max_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+      _this->_impl_.strafe_speed_mult_ = from._impl_.strafe_speed_mult_;
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+      _this->_impl_.back_speed_mult_ = from._impl_.back_speed_mult_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+      _this->_impl_.flight_velocity_up_ = from._impl_.flight_velocity_up_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+      _this->_impl_.flight_velocity_down_ = from._impl_.flight_velocity_down_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+      _this->_impl_.flight_accel_up_ = from._impl_.flight_accel_up_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+      _this->_impl_.flight_accel_down_ = from._impl_.flight_accel_down_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+      if (from._internal_is_flyer() != 0) {
+        _this->_impl_.is_flyer_ = from._impl_.is_flyer_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+      if (from._internal_bounce_off_walls() != 0) {
+        _this->_impl_.bounce_off_walls_ = from._impl_.bounce_off_walls_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+      if (from._internal_dodges() != 0) {
+        _this->_impl_.dodges_ = from._impl_.dodges_;
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0xff000000U)) {
+    if (CheckHasBit(cached_has_bits, 0x01000000U)) {
+      if (from._internal_randomize_profiles() != 0) {
+        _this->_impl_.randomize_profiles_ = from._impl_.randomize_profiles_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x02000000U)) {
+      _this->_impl_.min_profile_change_seconds_ = from._impl_.min_profile_change_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x04000000U)) {
+      _this->_impl_.max_profile_change_seconds_ = from._impl_.max_profile_change_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x08000000U)) {
+      if (from._internal_repeat_profiles() != 0) {
+        _this->_impl_.repeat_profiles_ = from._impl_.repeat_profiles_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x10000000U)) {
+      _this->_impl_.ability_check_seconds_ = from._impl_.ability_check_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x20000000U)) {
+      _this->_impl_.ability_use_chance_ = from._impl_.ability_use_chance_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x40000000U)) {
+      _this->_impl_.crouch_max_speed_ = from._impl_.crouch_max_speed_;
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x80000000U)) {
+      _this->_internal_mutable_knocks()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_knocks());
+    }
+  }
+  cached_has_bits = from._impl_._has_bits_[1];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_impl_.crouch_acceleration_ = from._impl_.crouch_acceleration_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (from._internal_can_jump_from_crouch() != 0) {
+        _this->_impl_.can_jump_from_crouch_ = from._impl_.can_jump_from_crouch_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (from._internal_seeks_target() != 0) {
+        _this->_impl_.seeks_target_ = from._impl_.seeks_target_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (from._internal_aims_at_target() != 0) {
+        _this->_impl_.aims_at_target_ = from._impl_.aims_at_target_;
+      }
+    }
+  }
+  _this->_impl_._has_bits_.Or(from._impl_._has_bits_);
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksMovement::CopyFrom(const KovaaksMovement& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksMovement)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksMovement::InternalSwap(KovaaksMovement* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  swap(_impl_._has_bits_[1], other->_impl_._has_bits_[1]);
+  _impl_.dodge_profiles_.InternalSwap(&other->_impl_.dodge_profiles_);
+  _impl_.dodge_profile_weights_.InternalSwap(&other->_impl_.dodge_profile_weights_);
+  _impl_.abilities_.InternalSwap(&other->_impl_.abilities_);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.crouch_max_speed_)
+      + sizeof(KovaaksMovement::_impl_.crouch_max_speed_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.jetpack_)>(
+          reinterpret_cast<char*>(&_impl_.jetpack_),
+          reinterpret_cast<char*>(&other->_impl_.jetpack_));
+  _impl_.knocks_.InternalSwap(&other->_impl_.knocks_);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.aims_at_target_)
+      + sizeof(KovaaksMovement::_impl_.aims_at_target_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksMovement, _impl_.crouch_acceleration_)>(
+          reinterpret_cast<char*>(&_impl_.crouch_acceleration_),
+          reinterpret_cast<char*>(&other->_impl_.crouch_acceleration_));
+}
+
+::google::protobuf::Metadata KovaaksMovement::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksKnock::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksKnock>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_._has_bits_);
+};
+
+KovaaksKnock::KovaaksKnock(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksKnock_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksKnock)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksKnock::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksKnock& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        name_(arena, from.name_) {}
+
+KovaaksKnock::KovaaksKnock(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksKnock& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksKnock_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksKnock* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, radius_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, radius_),
+           offsetof(Impl_, see_through_walls_) -
+               offsetof(Impl_, radius_) +
+               sizeof(Impl_::see_through_walls_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksKnock)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksKnock::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        name_(arena) {}
+
+inline void KovaaksKnock::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, radius_),
+           0,
+           offsetof(Impl_, see_through_walls_) -
+               offsetof(Impl_, radius_) +
+               sizeof(Impl_::see_through_walls_));
+}
+KovaaksKnock::~KovaaksKnock() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksKnock)
+  SharedDtor(*this);
+}
+inline void KovaaksKnock::SharedDtor(MessageLite& self) {
+  KovaaksKnock& this_ = static_cast<KovaaksKnock&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.name_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksKnock::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksKnock(arena);
+}
+constexpr auto KovaaksKnock::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(KovaaksKnock),
+                                            alignof(KovaaksKnock));
+}
+constexpr auto KovaaksKnock::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksKnock_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksKnock::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksKnock>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksKnock::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksKnock>(), &KovaaksKnock::ByteSizeLong,
+              &KovaaksKnock::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksKnock::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksKnock_class_data_ =
+        KovaaksKnock::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksKnock::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksKnock_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksKnock_class_data_.tc_table);
+  return KovaaksKnock_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<4, 9, 0, 37, 2>
+KovaaksKnock::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_._has_bits_),
+    0, // no _extensions_
+    9, 120,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294966784,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    9,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    KovaaksKnock_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksKnock>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // string name = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.name_)}},
+    // float radius = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.radius_)}},
+    // float min_horizontal_speed = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.min_horizontal_speed_)}},
+    // float max_horizontal_speed = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.max_horizontal_speed_)}},
+    // float min_up_speed = 5;
+    {::_pbi::TcParser::FastF32S1,
+     {45, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.min_up_speed_)}},
+    // float max_up_speed = 6;
+    {::_pbi::TcParser::FastF32S1,
+     {53, 5, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.max_up_speed_)}},
+    // float interval_seconds = 7;
+    {::_pbi::TcParser::FastF32S1,
+     {61, 6, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.interval_seconds_)}},
+    // float chance = 8;
+    {::_pbi::TcParser::FastF32S1,
+     {69, 7, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.chance_)}},
+    // bool see_through_walls = 9 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksKnock, _impl_.see_through_walls_), 8>(),
+     {72, 8, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.see_through_walls_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string name = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.name_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // float radius = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.radius_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float min_horizontal_speed = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.min_horizontal_speed_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_horizontal_speed = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.max_horizontal_speed_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float min_up_speed = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.min_up_speed_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_up_speed = 6;
+    {PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.max_up_speed_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float interval_seconds = 7;
+    {PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.interval_seconds_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float chance = 8;
+    {PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.chance_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool see_through_walls = 9 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.see_through_walls_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+  }},
+  // no aux_entries
+  {{
+    "\20\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "aim.KovaaksKnock"
+    "name"
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksKnock::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksKnock)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    _impl_.name_.ClearNonDefaultToEmpty();
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x000000feU)) {
+    ::memset(&_impl_.radius_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.chance_) -
+        reinterpret_cast<char*>(&_impl_.radius_)) + sizeof(_impl_.chance_));
+  }
+  _impl_.see_through_walls_ = false;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksKnock::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksKnock& this_ = static_cast<const KovaaksKnock&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksKnock::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksKnock& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksKnock)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string name = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    const ::std::string& _s = this_._internal_name();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.KovaaksKnock.name");
+    target = stream->WriteStringMaybeAliased(1, _s, target);
+  }
+
+  // float radius = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_radius(), target);
+  }
+
+  // float min_horizontal_speed = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        3, this_._internal_min_horizontal_speed(), target);
+  }
+
+  // float max_horizontal_speed = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_max_horizontal_speed(), target);
+  }
+
+  // float min_up_speed = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        5, this_._internal_min_up_speed(), target);
+  }
+
+  // float max_up_speed = 6;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        6, this_._internal_max_up_speed(), target);
+  }
+
+  // float interval_seconds = 7;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        7, this_._internal_interval_seconds(), target);
+  }
+
+  // float chance = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        8, this_._internal_chance(), target);
+  }
+
+  // bool see_through_walls = 9 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (this_._internal_see_through_walls() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          9, this_._internal_see_through_walls(), target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksKnock)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksKnock::ByteSizeLong(const MessageLite& base) {
+  const KovaaksKnock& this_ = static_cast<const KovaaksKnock&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksKnock::ByteSizeLong() const {
+  const KovaaksKnock& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksKnock)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x000000feU & cached_has_bits) * 5;
+   {
+    // string name = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_name());
+    }
+  }
+   {
+    // bool see_through_walls = 9 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (this_._internal_see_through_walls() != 0) {
+        total_size += 2;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksKnock::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksKnock*>(&to_msg);
+  auto& from = static_cast<const KovaaksKnock&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksKnock)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_internal_set_name(from._internal_name());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.radius_ = from._impl_.radius_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.min_horizontal_speed_ = from._impl_.min_horizontal_speed_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.max_horizontal_speed_ = from._impl_.max_horizontal_speed_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.min_up_speed_ = from._impl_.min_up_speed_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _this->_impl_.max_up_speed_ = from._impl_.max_up_speed_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      _this->_impl_.interval_seconds_ = from._impl_.interval_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      _this->_impl_.chance_ = from._impl_.chance_;
+    }
+  }
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (from._internal_see_through_walls() != 0) {
+      _this->_impl_.see_through_walls_ = from._impl_.see_through_walls_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksKnock::CopyFrom(const KovaaksKnock& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksKnock)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksKnock::InternalSwap(KovaaksKnock* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.see_through_walls_)
+      + sizeof(KovaaksKnock::_impl_.see_through_walls_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksKnock, _impl_.radius_)>(
+          reinterpret_cast<char*>(&_impl_.radius_),
+          reinterpret_cast<char*>(&other->_impl_.radius_));
+}
+
+::google::protobuf::Metadata KovaaksKnock::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksJetpack::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksJetpack>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_._has_bits_);
+};
+
+KovaaksJetpack::KovaaksJetpack(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksJetpack_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksJetpack)
+}
+KovaaksJetpack::KovaaksJetpack(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksJetpack& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksJetpack_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(from._impl_) {
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+PROTOBUF_NDEBUG_INLINE KovaaksJetpack::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0} {}
+
+inline void KovaaksJetpack::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, thrust_),
+           0,
+           offsetof(Impl_, air_control_) -
+               offsetof(Impl_, thrust_) +
+               sizeof(Impl_::air_control_));
+}
+KovaaksJetpack::~KovaaksJetpack() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksJetpack)
+  SharedDtor(*this);
+}
+inline void KovaaksJetpack::SharedDtor(MessageLite& self) {
+  KovaaksJetpack& this_ = static_cast<KovaaksJetpack&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksJetpack::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksJetpack(arena);
+}
+constexpr auto KovaaksJetpack::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(KovaaksJetpack),
+                                            alignof(KovaaksJetpack));
+}
+constexpr auto KovaaksJetpack::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksJetpack_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksJetpack::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksJetpack>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksJetpack::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksJetpack>(), &KovaaksJetpack::ByteSizeLong,
+              &KovaaksJetpack::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksJetpack::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksJetpack_class_data_ =
+        KovaaksJetpack::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksJetpack::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksJetpack_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksJetpack_class_data_.tc_table);
+  return KovaaksJetpack_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<3, 7, 0, 0, 2>
+KovaaksJetpack::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_._has_bits_),
+    0, // no _extensions_
+    7, 56,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967168,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    7,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    KovaaksJetpack_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksJetpack>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // float thrust = 1;
+    {::_pbi::TcParser::FastF32S1,
+     {13, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.thrust_)}},
+    // float max_up_speed = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.max_up_speed_)}},
+    // float activation_delay_seconds = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.activation_delay_seconds_)}},
+    // float full_fuel_seconds = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.full_fuel_seconds_)}},
+    // float fuel_regen_per_second = 5;
+    {::_pbi::TcParser::FastF32S1,
+     {45, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.fuel_regen_per_second_)}},
+    // bool fuel_regens_in_air = 6 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksJetpack, _impl_.fuel_regens_in_air_), 5>(),
+     {48, 5, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.fuel_regens_in_air_)}},
+    // float air_control = 7;
+    {::_pbi::TcParser::FastF32S1,
+     {61, 6, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.air_control_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // float thrust = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.thrust_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_up_speed = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.max_up_speed_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float activation_delay_seconds = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.activation_delay_seconds_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float full_fuel_seconds = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.full_fuel_seconds_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float fuel_regen_per_second = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.fuel_regen_per_second_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool fuel_regens_in_air = 6 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.fuel_regens_in_air_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float air_control = 7;
+    {PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.air_control_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksJetpack::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksJetpack)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000007fU)) {
+    ::memset(&_impl_.thrust_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.air_control_) -
+        reinterpret_cast<char*>(&_impl_.thrust_)) + sizeof(_impl_.air_control_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksJetpack::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksJetpack& this_ = static_cast<const KovaaksJetpack&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksJetpack::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksJetpack& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksJetpack)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // float thrust = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        1, this_._internal_thrust(), target);
+  }
+
+  // float max_up_speed = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_max_up_speed(), target);
+  }
+
+  // float activation_delay_seconds = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        3, this_._internal_activation_delay_seconds(), target);
+  }
+
+  // float full_fuel_seconds = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_full_fuel_seconds(), target);
+  }
+
+  // float fuel_regen_per_second = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        5, this_._internal_fuel_regen_per_second(), target);
+  }
+
+  // bool fuel_regens_in_air = 6 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (this_._internal_fuel_regens_in_air() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          6, this_._internal_fuel_regens_in_air(), target);
+    }
+  }
+
+  // float air_control = 7;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        7, this_._internal_air_control(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksJetpack)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksJetpack::ByteSizeLong(const MessageLite& base) {
+  const KovaaksJetpack& this_ = static_cast<const KovaaksJetpack&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksJetpack::ByteSizeLong() const {
+  const KovaaksJetpack& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksJetpack)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x0000005fU & cached_has_bits) * 5;
+   {
+    // bool fuel_regens_in_air = 6 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (this_._internal_fuel_regens_in_air() != 0) {
+        total_size += 2;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksJetpack::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksJetpack*>(&to_msg);
+  auto& from = static_cast<const KovaaksJetpack&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksJetpack)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000007fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_impl_.thrust_ = from._impl_.thrust_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.max_up_speed_ = from._impl_.max_up_speed_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.activation_delay_seconds_ = from._impl_.activation_delay_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.full_fuel_seconds_ = from._impl_.full_fuel_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.fuel_regen_per_second_ = from._impl_.fuel_regen_per_second_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (from._internal_fuel_regens_in_air() != 0) {
+        _this->_impl_.fuel_regens_in_air_ = from._impl_.fuel_regens_in_air_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      _this->_impl_.air_control_ = from._impl_.air_control_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksJetpack::CopyFrom(const KovaaksJetpack& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksJetpack)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksJetpack::InternalSwap(KovaaksJetpack* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.air_control_)
+      + sizeof(KovaaksJetpack::_impl_.air_control_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksJetpack, _impl_.thrust_)>(
+          reinterpret_cast<char*>(&_impl_.thrust_),
+          reinterpret_cast<char*>(&other->_impl_.thrust_));
+}
+
+::google::protobuf::Metadata KovaaksJetpack::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksMovementAbility::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksMovementAbility>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_._has_bits_);
+};
+
+KovaaksMovementAbility::KovaaksMovementAbility(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksMovementAbility_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksMovementAbility)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksMovementAbility::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksMovementAbility& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        name_(arena, from.name_) {}
+
+KovaaksMovementAbility::KovaaksMovementAbility(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksMovementAbility& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksMovementAbility_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksMovementAbility* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, max_charges_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, max_charges_),
+           offsetof(Impl_, player_damage_radius_) -
+               offsetof(Impl_, max_charges_) +
+               sizeof(Impl_::player_damage_radius_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksMovementAbility)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksMovementAbility::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        name_(arena) {}
+
+inline void KovaaksMovementAbility::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, max_charges_),
+           0,
+           offsetof(Impl_, player_damage_radius_) -
+               offsetof(Impl_, max_charges_) +
+               sizeof(Impl_::player_damage_radius_));
+}
+KovaaksMovementAbility::~KovaaksMovementAbility() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksMovementAbility)
+  SharedDtor(*this);
+}
+inline void KovaaksMovementAbility::SharedDtor(MessageLite& self) {
+  KovaaksMovementAbility& this_ = static_cast<KovaaksMovementAbility&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.name_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksMovementAbility::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksMovementAbility(arena);
+}
+constexpr auto KovaaksMovementAbility::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(KovaaksMovementAbility),
+                                            alignof(KovaaksMovementAbility));
+}
+constexpr auto KovaaksMovementAbility::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksMovementAbility_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksMovementAbility::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksMovementAbility>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksMovementAbility::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksMovementAbility>(), &KovaaksMovementAbility::ByteSizeLong,
+              &KovaaksMovementAbility::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksMovementAbility::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksMovementAbility_class_data_ =
+        KovaaksMovementAbility::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksMovementAbility::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksMovementAbility_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksMovementAbility_class_data_.tc_table);
+  return KovaaksMovementAbility_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<5, 27, 0, 63, 2>
+KovaaksMovementAbility::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_._has_bits_),
+    0, // no _extensions_
+    27, 248,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4160749568,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    27,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    KovaaksMovementAbility_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksMovementAbility>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // string name = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.name_)}},
+    // int32 max_charges = 2;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(KovaaksMovementAbility, _impl_.max_charges_), 1>(),
+     {16, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.max_charges_)}},
+    // int32 charges_on_spawn = 3;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(KovaaksMovementAbility, _impl_.charges_on_spawn_), 2>(),
+     {24, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.charges_on_spawn_)}},
+    // float recharge_seconds = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.recharge_seconds_)}},
+    // float delay_after_use_seconds = 5;
+    {::_pbi::TcParser::FastF32S1,
+     {45, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.delay_after_use_seconds_)}},
+    // float ai_reuse_seconds = 6;
+    {::_pbi::TcParser::FastF32S1,
+     {53, 5, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.ai_reuse_seconds_)}},
+    // bool use_on_ground = 7 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksMovementAbility, _impl_.use_on_ground_), 10>(),
+     {56, 10, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.use_on_ground_)}},
+    // bool use_in_air = 8 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksMovementAbility, _impl_.use_in_air_), 11>(),
+     {64, 11, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.use_in_air_)}},
+    // float min_target_distance = 9;
+    {::_pbi::TcParser::FastF32S1,
+     {77, 6, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.min_target_distance_)}},
+    // float max_target_distance = 10;
+    {::_pbi::TcParser::FastF32S1,
+     {85, 7, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.max_target_distance_)}},
+    // float max_target_angle_degrees = 11;
+    {::_pbi::TcParser::FastF32S1,
+     {93, 8, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.max_target_angle_degrees_)}},
+    // float min_health_fraction = 12;
+    {::_pbi::TcParser::FastF32S1,
+     {101, 9, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.min_health_fraction_)}},
+    // float max_health_fraction = 13;
+    {::_pbi::TcParser::FastF32S1,
+     {109, 14, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.max_health_fraction_)}},
+    // float duration_seconds = 14;
+    {::_pbi::TcParser::FastF32S1,
+     {117, 15, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.duration_seconds_)}},
+    // float speed = 15;
+    {::_pbi::TcParser::FastF32S1,
+     {125, 16, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.speed_)}},
+    // float up_speed = 16;
+    {::_pbi::TcParser::FastF32S2,
+     {389, 17, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.up_speed_)}},
+    // bool along_movement = 17 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {392, 12, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.along_movement_)}},
+    // bool can_go_vertical = 18 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {400, 13, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.can_go_vertical_)}},
+    // bool lock_direction = 19 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {408, 18, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.lock_direction_)}},
+    // bool negate_gravity = 20 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {416, 19, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.negate_gravity_)}},
+    // bool blocks_movement = 21 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {424, 20, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.blocks_movement_)}},
+    // float end_velocity_factor = 22;
+    {::_pbi::TcParser::FastF32S2,
+     {437, 22, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.end_velocity_factor_)}},
+    // float health_change = 23;
+    {::_pbi::TcParser::FastF32S2,
+     {445, 23, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.health_change_)}},
+    // bool is_weapon = 24 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {448, 21, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.is_weapon_)}},
+    // float player_damage_center = 25;
+    {::_pbi::TcParser::FastF32S2,
+     {461, 24, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.player_damage_center_)}},
+    // float player_damage_edge = 26;
+    {::_pbi::TcParser::FastF32S2,
+     {469, 25, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.player_damage_edge_)}},
+    // float player_damage_radius = 27;
+    {::_pbi::TcParser::FastF32S2,
+     {477, 26, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.player_damage_radius_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string name = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.name_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // int32 max_charges = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.max_charges_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // int32 charges_on_spawn = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.charges_on_spawn_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // float recharge_seconds = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.recharge_seconds_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float delay_after_use_seconds = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.delay_after_use_seconds_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float ai_reuse_seconds = 6;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.ai_reuse_seconds_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool use_on_ground = 7 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.use_on_ground_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool use_in_air = 8 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.use_in_air_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float min_target_distance = 9;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.min_target_distance_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_target_distance = 10;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.max_target_distance_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_target_angle_degrees = 11;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.max_target_angle_degrees_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float min_health_fraction = 12;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.min_health_fraction_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_health_fraction = 13;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.max_health_fraction_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float duration_seconds = 14;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.duration_seconds_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float speed = 15;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.speed_), _Internal::kHasBitsOffset + 16, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float up_speed = 16;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.up_speed_), _Internal::kHasBitsOffset + 17, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool along_movement = 17 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.along_movement_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool can_go_vertical = 18 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.can_go_vertical_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool lock_direction = 19 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.lock_direction_), _Internal::kHasBitsOffset + 18, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool negate_gravity = 20 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.negate_gravity_), _Internal::kHasBitsOffset + 19, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool blocks_movement = 21 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.blocks_movement_), _Internal::kHasBitsOffset + 20, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float end_velocity_factor = 22;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.end_velocity_factor_), _Internal::kHasBitsOffset + 22, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float health_change = 23;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.health_change_), _Internal::kHasBitsOffset + 23, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool is_weapon = 24 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.is_weapon_), _Internal::kHasBitsOffset + 21, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float player_damage_center = 25;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.player_damage_center_), _Internal::kHasBitsOffset + 24, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float player_damage_edge = 26;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.player_damage_edge_), _Internal::kHasBitsOffset + 25, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float player_damage_radius = 27;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.player_damage_radius_), _Internal::kHasBitsOffset + 26, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+  }},
+  // no aux_entries
+  {{
+    "\32\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "aim.KovaaksMovementAbility"
+    "name"
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksMovementAbility::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksMovementAbility)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    _impl_.name_.ClearNonDefaultToEmpty();
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x000000feU)) {
+    ::memset(&_impl_.max_charges_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.max_target_distance_) -
+        reinterpret_cast<char*>(&_impl_.max_charges_)) + sizeof(_impl_.max_target_distance_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    ::memset(&_impl_.max_target_angle_degrees_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.duration_seconds_) -
+        reinterpret_cast<char*>(&_impl_.max_target_angle_degrees_)) + sizeof(_impl_.duration_seconds_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
+    ::memset(&_impl_.speed_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.health_change_) -
+        reinterpret_cast<char*>(&_impl_.speed_)) + sizeof(_impl_.health_change_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x07000000U)) {
+    ::memset(&_impl_.player_damage_center_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.player_damage_radius_) -
+        reinterpret_cast<char*>(&_impl_.player_damage_center_)) + sizeof(_impl_.player_damage_radius_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksMovementAbility::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksMovementAbility& this_ = static_cast<const KovaaksMovementAbility&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksMovementAbility::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksMovementAbility& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksMovementAbility)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string name = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    const ::std::string& _s = this_._internal_name();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.KovaaksMovementAbility.name");
+    target = stream->WriteStringMaybeAliased(1, _s, target);
+  }
+
+  // int32 max_charges = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target =
+        ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<2>(
+            stream, this_._internal_max_charges(), target);
+  }
+
+  // int32 charges_on_spawn = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target =
+        ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<3>(
+            stream, this_._internal_charges_on_spawn(), target);
+  }
+
+  // float recharge_seconds = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_recharge_seconds(), target);
+  }
+
+  // float delay_after_use_seconds = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        5, this_._internal_delay_after_use_seconds(), target);
+  }
+
+  // float ai_reuse_seconds = 6;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        6, this_._internal_ai_reuse_seconds(), target);
+  }
+
+  // bool use_on_ground = 7 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    if (this_._internal_use_on_ground() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          7, this_._internal_use_on_ground(), target);
+    }
+  }
+
+  // bool use_in_air = 8 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    if (this_._internal_use_in_air() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          8, this_._internal_use_in_air(), target);
+    }
+  }
+
+  // float min_target_distance = 9;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        9, this_._internal_min_target_distance(), target);
+  }
+
+  // float max_target_distance = 10;
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        10, this_._internal_max_target_distance(), target);
+  }
+
+  // float max_target_angle_degrees = 11;
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        11, this_._internal_max_target_angle_degrees(), target);
+  }
+
+  // float min_health_fraction = 12;
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        12, this_._internal_min_health_fraction(), target);
+  }
+
+  // float max_health_fraction = 13;
+  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        13, this_._internal_max_health_fraction(), target);
+  }
+
+  // float duration_seconds = 14;
+  if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        14, this_._internal_duration_seconds(), target);
+  }
+
+  // float speed = 15;
+  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        15, this_._internal_speed(), target);
+  }
+
+  // float up_speed = 16;
+  if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        16, this_._internal_up_speed(), target);
+  }
+
+  // bool along_movement = 17 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    if (this_._internal_along_movement() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          17, this_._internal_along_movement(), target);
+    }
+  }
+
+  // bool can_go_vertical = 18 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (this_._internal_can_go_vertical() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          18, this_._internal_can_go_vertical(), target);
+    }
+  }
+
+  // bool lock_direction = 19 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+    if (this_._internal_lock_direction() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          19, this_._internal_lock_direction(), target);
+    }
+  }
+
+  // bool negate_gravity = 20 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+    if (this_._internal_negate_gravity() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          20, this_._internal_negate_gravity(), target);
+    }
+  }
+
+  // bool blocks_movement = 21 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+    if (this_._internal_blocks_movement() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          21, this_._internal_blocks_movement(), target);
+    }
+  }
+
+  // float end_velocity_factor = 22;
+  if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        22, this_._internal_end_velocity_factor(), target);
+  }
+
+  // float health_change = 23;
+  if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        23, this_._internal_health_change(), target);
+  }
+
+  // bool is_weapon = 24 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+    if (this_._internal_is_weapon() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          24, this_._internal_is_weapon(), target);
+    }
+  }
+
+  // float player_damage_center = 25;
+  if (CheckHasBit(cached_has_bits, 0x01000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        25, this_._internal_player_damage_center(), target);
+  }
+
+  // float player_damage_edge = 26;
+  if (CheckHasBit(cached_has_bits, 0x02000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        26, this_._internal_player_damage_edge(), target);
+  }
+
+  // float player_damage_radius = 27;
+  if (CheckHasBit(cached_has_bits, 0x04000000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        27, this_._internal_player_damage_radius(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksMovementAbility)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksMovementAbility::ByteSizeLong(const MessageLite& base) {
+  const KovaaksMovementAbility& this_ = static_cast<const KovaaksMovementAbility&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksMovementAbility::ByteSizeLong() const {
+  const KovaaksMovementAbility& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksMovementAbility)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x07c20000U & cached_has_bits) * 6;
+  total_size += ::absl::popcount(0x0001c3f8U & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    // string name = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_name());
+    }
+    // int32 max_charges = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+          this_._internal_max_charges());
+    }
+    // int32 charges_on_spawn = 3;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+          this_._internal_charges_on_spawn());
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00003c00U)) {
+    // bool use_on_ground = 7 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      if (this_._internal_use_on_ground() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool use_in_air = 8 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+      if (this_._internal_use_in_air() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool along_movement = 17 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+      if (this_._internal_along_movement() != 0) {
+        total_size += 3;
+      }
+    }
+    // bool can_go_vertical = 18 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (this_._internal_can_go_vertical() != 0) {
+        total_size += 3;
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x003c0000U)) {
+    // bool lock_direction = 19 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+      if (this_._internal_lock_direction() != 0) {
+        total_size += 3;
+      }
+    }
+    // bool negate_gravity = 20 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+      if (this_._internal_negate_gravity() != 0) {
+        total_size += 3;
+      }
+    }
+    // bool blocks_movement = 21 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+      if (this_._internal_blocks_movement() != 0) {
+        total_size += 3;
+      }
+    }
+    // bool is_weapon = 24 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+      if (this_._internal_is_weapon() != 0) {
+        total_size += 3;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksMovementAbility::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksMovementAbility*>(&to_msg);
+  auto& from = static_cast<const KovaaksMovementAbility&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksMovementAbility)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_internal_set_name(from._internal_name());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.max_charges_ = from._impl_.max_charges_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.charges_on_spawn_ = from._impl_.charges_on_spawn_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.recharge_seconds_ = from._impl_.recharge_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.delay_after_use_seconds_ = from._impl_.delay_after_use_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _this->_impl_.ai_reuse_seconds_ = from._impl_.ai_reuse_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      _this->_impl_.min_target_distance_ = from._impl_.min_target_distance_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      _this->_impl_.max_target_distance_ = from._impl_.max_target_distance_;
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      _this->_impl_.max_target_angle_degrees_ = from._impl_.max_target_angle_degrees_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      _this->_impl_.min_health_fraction_ = from._impl_.min_health_fraction_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      if (from._internal_use_on_ground() != 0) {
+        _this->_impl_.use_on_ground_ = from._impl_.use_on_ground_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+      if (from._internal_use_in_air() != 0) {
+        _this->_impl_.use_in_air_ = from._impl_.use_in_air_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+      if (from._internal_along_movement() != 0) {
+        _this->_impl_.along_movement_ = from._impl_.along_movement_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (from._internal_can_go_vertical() != 0) {
+        _this->_impl_.can_go_vertical_ = from._impl_.can_go_vertical_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+      _this->_impl_.max_health_fraction_ = from._impl_.max_health_fraction_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+      _this->_impl_.duration_seconds_ = from._impl_.duration_seconds_;
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+      _this->_impl_.speed_ = from._impl_.speed_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+      _this->_impl_.up_speed_ = from._impl_.up_speed_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+      if (from._internal_lock_direction() != 0) {
+        _this->_impl_.lock_direction_ = from._impl_.lock_direction_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+      if (from._internal_negate_gravity() != 0) {
+        _this->_impl_.negate_gravity_ = from._impl_.negate_gravity_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+      if (from._internal_blocks_movement() != 0) {
+        _this->_impl_.blocks_movement_ = from._impl_.blocks_movement_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+      if (from._internal_is_weapon() != 0) {
+        _this->_impl_.is_weapon_ = from._impl_.is_weapon_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+      _this->_impl_.end_velocity_factor_ = from._impl_.end_velocity_factor_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+      _this->_impl_.health_change_ = from._impl_.health_change_;
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x07000000U)) {
+    if (CheckHasBit(cached_has_bits, 0x01000000U)) {
+      _this->_impl_.player_damage_center_ = from._impl_.player_damage_center_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x02000000U)) {
+      _this->_impl_.player_damage_edge_ = from._impl_.player_damage_edge_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x04000000U)) {
+      _this->_impl_.player_damage_radius_ = from._impl_.player_damage_radius_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksMovementAbility::CopyFrom(const KovaaksMovementAbility& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksMovementAbility)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksMovementAbility::InternalSwap(KovaaksMovementAbility* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.player_damage_radius_)
+      + sizeof(KovaaksMovementAbility::_impl_.player_damage_radius_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksMovementAbility, _impl_.max_charges_)>(
+          reinterpret_cast<char*>(&_impl_.max_charges_),
+          reinterpret_cast<char*>(&other->_impl_.max_charges_));
+}
+
+::google::protobuf::Metadata KovaaksMovementAbility::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksBotProfile::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksBotProfile>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_._has_bits_);
+};
+
+KovaaksBotProfile::KovaaksBotProfile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksBotProfile_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksBotProfile)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksBotProfile::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksBotProfile& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        name_(arena, from.name_) {}
+
+KovaaksBotProfile::KovaaksBotProfile(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksBotProfile& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksBotProfile_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksBotProfile* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.character_ = (CheckHasBit(cached_has_bits, 0x00000002U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.character_)
+                : nullptr;
+  _impl_.movement_ = (CheckHasBit(cached_has_bits, 0x00000004U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.movement_)
+                : nullptr;
+  _impl_.self_damage_ = (CheckHasBit(cached_has_bits, 0x00000008U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.self_damage_)
+                : nullptr;
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksBotProfile)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksBotProfile::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        name_(arena) {}
+
+inline void KovaaksBotProfile::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, character_),
+           0,
+           offsetof(Impl_, self_damage_) -
+               offsetof(Impl_, character_) +
+               sizeof(Impl_::self_damage_));
+}
+KovaaksBotProfile::~KovaaksBotProfile() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksBotProfile)
+  SharedDtor(*this);
+}
+inline void KovaaksBotProfile::SharedDtor(MessageLite& self) {
+  KovaaksBotProfile& this_ = static_cast<KovaaksBotProfile&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.name_.Destroy();
+  delete this_._impl_.character_;
+  delete this_._impl_.movement_;
+  delete this_._impl_.self_damage_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksBotProfile::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksBotProfile(arena);
+}
+constexpr auto KovaaksBotProfile::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(KovaaksBotProfile),
+                                            alignof(KovaaksBotProfile));
+}
+constexpr auto KovaaksBotProfile::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksBotProfile_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksBotProfile::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksBotProfile>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksBotProfile::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksBotProfile>(), &KovaaksBotProfile::ByteSizeLong,
+              &KovaaksBotProfile::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksBotProfile::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksBotProfile_class_data_ =
+        KovaaksBotProfile::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksBotProfile::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksBotProfile_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksBotProfile_class_data_.tc_table);
+  return KovaaksBotProfile_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 4, 3, 34, 2>
+KovaaksBotProfile::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_._has_bits_),
+    0, // no _extensions_
+    4, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967280,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    4,  // num_field_entries
+    3,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    KovaaksBotProfile_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksBotProfile>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // .aim.KovaaksSelfDamage self_damage = 4;
+    {::_pbi::TcParser::FastMtS1,
+     {34, 3, 2,
+      PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_.self_damage_)}},
+    // string name = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_.name_)}},
+    // .aim.KovaaksCharacter character = 2;
+    {::_pbi::TcParser::FastMtS1,
+     {18, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_.character_)}},
+    // .aim.KovaaksMovement movement = 3;
+    {::_pbi::TcParser::FastMtS1,
+     {26, 2, 1,
+      PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_.movement_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string name = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_.name_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // .aim.KovaaksCharacter character = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_.character_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.KovaaksMovement movement = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_.movement_), _Internal::kHasBitsOffset + 2, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.KovaaksSelfDamage self_damage = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_.self_damage_), _Internal::kHasBitsOffset + 3, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::KovaaksCharacter>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksMovement>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksSelfDamage>()},
+  }},
+  {{
+    "\25\4\0\0\0\0\0\0"
+    "aim.KovaaksBotProfile"
+    "name"
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksBotProfile::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksBotProfile)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.name_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(_impl_.character_ != nullptr);
+      _impl_.character_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(_impl_.movement_ != nullptr);
+      _impl_.movement_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      ABSL_DCHECK(_impl_.self_damage_ != nullptr);
+      _impl_.self_damage_->Clear();
+    }
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksBotProfile::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksBotProfile& this_ = static_cast<const KovaaksBotProfile&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksBotProfile::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksBotProfile& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksBotProfile)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string name = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    const ::std::string& _s = this_._internal_name();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.KovaaksBotProfile.name");
+    target = stream->WriteStringMaybeAliased(1, _s, target);
+  }
+
+  // .aim.KovaaksCharacter character = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        2, *this_._impl_.character_, this_._impl_.character_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .aim.KovaaksMovement movement = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        3, *this_._impl_.movement_, this_._impl_.movement_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .aim.KovaaksSelfDamage self_damage = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        4, *this_._impl_.self_damage_, this_._impl_.self_damage_->GetCachedSize(), target,
+        stream);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksBotProfile)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksBotProfile::ByteSizeLong(const MessageLite& base) {
+  const KovaaksBotProfile& this_ = static_cast<const KovaaksBotProfile&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksBotProfile::ByteSizeLong() const {
+  const KovaaksBotProfile& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksBotProfile)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    // string name = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_name());
+    }
+    // .aim.KovaaksCharacter character = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.character_);
+    }
+    // .aim.KovaaksMovement movement = 3;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.movement_);
+    }
+    // .aim.KovaaksSelfDamage self_damage = 4;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.self_damage_);
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksBotProfile::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksBotProfile*>(&to_msg);
+  auto& from = static_cast<const KovaaksBotProfile&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksBotProfile)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_internal_set_name(from._internal_name());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(from._impl_.character_ != nullptr);
+      if (_this->_impl_.character_ == nullptr) {
+        _this->_impl_.character_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.character_);
+      } else {
+        _this->_impl_.character_->MergeFrom(*from._impl_.character_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(from._impl_.movement_ != nullptr);
+      if (_this->_impl_.movement_ == nullptr) {
+        _this->_impl_.movement_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.movement_);
+      } else {
+        _this->_impl_.movement_->MergeFrom(*from._impl_.movement_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      ABSL_DCHECK(from._impl_.self_damage_ != nullptr);
+      if (_this->_impl_.self_damage_ == nullptr) {
+        _this->_impl_.self_damage_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.self_damage_);
+      } else {
+        _this->_impl_.self_damage_->MergeFrom(*from._impl_.self_damage_);
+      }
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksBotProfile::CopyFrom(const KovaaksBotProfile& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksBotProfile)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksBotProfile::InternalSwap(KovaaksBotProfile* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_.self_damage_)
+      + sizeof(KovaaksBotProfile::_impl_.self_damage_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksBotProfile, _impl_.character_)>(
+          reinterpret_cast<char*>(&_impl_.character_),
+          reinterpret_cast<char*>(&other->_impl_.character_));
+}
+
+::google::protobuf::Metadata KovaaksBotProfile::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksSelfDamage::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksSelfDamage>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksSelfDamage, _impl_._has_bits_);
+};
+
+KovaaksSelfDamage::KovaaksSelfDamage(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksSelfDamage_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksSelfDamage)
+}
+KovaaksSelfDamage::KovaaksSelfDamage(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksSelfDamage& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksSelfDamage_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(from._impl_) {
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+PROTOBUF_NDEBUG_INLINE KovaaksSelfDamage::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0} {}
+
+inline void KovaaksSelfDamage::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, damage_),
+           0,
+           offsetof(Impl_, interval_seconds_) -
+               offsetof(Impl_, damage_) +
+               sizeof(Impl_::interval_seconds_));
+}
+KovaaksSelfDamage::~KovaaksSelfDamage() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksSelfDamage)
+  SharedDtor(*this);
+}
+inline void KovaaksSelfDamage::SharedDtor(MessageLite& self) {
+  KovaaksSelfDamage& this_ = static_cast<KovaaksSelfDamage&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksSelfDamage::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksSelfDamage(arena);
+}
+constexpr auto KovaaksSelfDamage::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(KovaaksSelfDamage),
+                                            alignof(KovaaksSelfDamage));
+}
+constexpr auto KovaaksSelfDamage::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksSelfDamage_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksSelfDamage::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksSelfDamage>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksSelfDamage::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksSelfDamage>(), &KovaaksSelfDamage::ByteSizeLong,
+              &KovaaksSelfDamage::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksSelfDamage, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksSelfDamage::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksSelfDamage_class_data_ =
+        KovaaksSelfDamage::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksSelfDamage::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksSelfDamage_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksSelfDamage_class_data_.tc_table);
+  return KovaaksSelfDamage_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 3, 0, 0, 2>
+KovaaksSelfDamage::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksSelfDamage, _impl_._has_bits_),
+    0, // no _extensions_
+    3, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967288,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    3,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    KovaaksSelfDamage_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksSelfDamage>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // float damage = 1;
+    {::_pbi::TcParser::FastF32S1,
+     {13, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSelfDamage, _impl_.damage_)}},
+    // float first_seconds = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSelfDamage, _impl_.first_seconds_)}},
+    // float interval_seconds = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSelfDamage, _impl_.interval_seconds_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // float damage = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSelfDamage, _impl_.damage_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float first_seconds = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSelfDamage, _impl_.first_seconds_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float interval_seconds = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSelfDamage, _impl_.interval_seconds_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksSelfDamage::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksSelfDamage)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    ::memset(&_impl_.damage_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.interval_seconds_) -
+        reinterpret_cast<char*>(&_impl_.damage_)) + sizeof(_impl_.interval_seconds_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksSelfDamage::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksSelfDamage& this_ = static_cast<const KovaaksSelfDamage&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksSelfDamage::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksSelfDamage& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksSelfDamage)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // float damage = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        1, this_._internal_damage(), target);
+  }
+
+  // float first_seconds = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_first_seconds(), target);
+  }
+
+  // float interval_seconds = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        3, this_._internal_interval_seconds(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksSelfDamage)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksSelfDamage::ByteSizeLong(const MessageLite& base) {
+  const KovaaksSelfDamage& this_ = static_cast<const KovaaksSelfDamage&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksSelfDamage::ByteSizeLong() const {
+  const KovaaksSelfDamage& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksSelfDamage)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x00000007U & cached_has_bits) * 5;
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksSelfDamage::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksSelfDamage*>(&to_msg);
+  auto& from = static_cast<const KovaaksSelfDamage&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksSelfDamage)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_impl_.damage_ = from._impl_.damage_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.first_seconds_ = from._impl_.first_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.interval_seconds_ = from._impl_.interval_seconds_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksSelfDamage::CopyFrom(const KovaaksSelfDamage& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksSelfDamage)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksSelfDamage::InternalSwap(KovaaksSelfDamage* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksSelfDamage, _impl_.interval_seconds_)
+      + sizeof(KovaaksSelfDamage::_impl_.interval_seconds_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksSelfDamage, _impl_.damage_)>(
+          reinterpret_cast<char*>(&_impl_.damage_),
+          reinterpret_cast<char*>(&other->_impl_.damage_));
+}
+
+::google::protobuf::Metadata KovaaksSelfDamage::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksBot::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksBot>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_._has_bits_);
+};
+
+KovaaksBot::KovaaksBot(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksBot_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksBot)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksBot::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksBot& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        profiles_{visibility, arena, from.profiles_},
+        weights_{visibility, arena, from.weights_},
+        name_(arena, from.name_) {}
+
+KovaaksBot::KovaaksBot(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksBot& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksBot_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksBot* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, team_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, team_),
+           offsetof(Impl_, max_lives_) -
+               offsetof(Impl_, team_) +
+               sizeof(Impl_::max_lives_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksBot)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksBot::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        profiles_{visibility, arena},
+        weights_{visibility, arena},
+        name_(arena) {}
+
+inline void KovaaksBot::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, team_),
+           0,
+           offsetof(Impl_, max_lives_) -
+               offsetof(Impl_, team_) +
+               sizeof(Impl_::max_lives_));
+}
+KovaaksBot::~KovaaksBot() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksBot)
+  SharedDtor(*this);
+}
+inline void KovaaksBot::SharedDtor(MessageLite& self) {
+  KovaaksBot& this_ = static_cast<KovaaksBot&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.name_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksBot::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksBot(arena);
+}
+constexpr auto KovaaksBot::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.profiles_) +
+          decltype(KovaaksBot::_impl_.profiles_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.weights_) +
+          decltype(KovaaksBot::_impl_.weights_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::CopyInit(
+        sizeof(KovaaksBot), alignof(KovaaksBot), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&KovaaksBot::PlacementNew_,
+                                 sizeof(KovaaksBot),
+                                 alignof(KovaaksBot));
+  }
+}
+constexpr auto KovaaksBot::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksBot_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksBot::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksBot>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksBot::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksBot>(), &KovaaksBot::ByteSizeLong,
+              &KovaaksBot::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksBot::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksBot_class_data_ =
+        KovaaksBot::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksBot::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksBot_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksBot_class_data_.tc_table);
+  return KovaaksBot_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<3, 8, 1, 35, 2>
+KovaaksBot::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_._has_bits_),
+    0, // no _extensions_
+    8, 56,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967040,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    8,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    KovaaksBot_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksBot>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // int32 max_lives = 8;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(KovaaksBot, _impl_.max_lives_), 7>(),
+     {64, 7, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.max_lives_)}},
+    // string name = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.name_)}},
+    // int32 team = 2;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(KovaaksBot, _impl_.team_), 3>(),
+     {16, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.team_)}},
+    // repeated .aim.KovaaksBotProfile profiles = 3;
+    {::_pbi::TcParser::FastMtR1,
+     {26, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.profiles_)}},
+    // repeated float weights = 4;
+    {::_pbi::TcParser::FastF32P1,
+     {34, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.weights_)}},
+    // bool randomized = 5 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksBot, _impl_.randomized_), 4>(),
+     {40, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.randomized_)}},
+    // bool allow_repeat_entries = 6 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksBot, _impl_.allow_repeat_entries_), 5>(),
+     {48, 5, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.allow_repeat_entries_)}},
+    // bool helper = 7 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksBot, _impl_.helper_), 6>(),
+     {56, 6, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.helper_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string name = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.name_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // int32 team = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.team_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // repeated .aim.KovaaksBotProfile profiles = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.profiles_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated float weights = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.weights_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedFloat)},
+    // bool randomized = 5 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.randomized_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool allow_repeat_entries = 6 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.allow_repeat_entries_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool helper = 7 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.helper_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // int32 max_lives = 8;
+    {PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.max_lives_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::KovaaksBotProfile>()},
+  }},
+  {{
+    "\16\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "aim.KovaaksBot"
+    "name"
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksBot::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksBot)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _impl_.profiles_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      _impl_.weights_.Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _impl_.name_.ClearNonDefaultToEmpty();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x000000f8U)) {
+    ::memset(&_impl_.team_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.max_lives_) -
+        reinterpret_cast<char*>(&_impl_.team_)) + sizeof(_impl_.max_lives_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksBot::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksBot& this_ = static_cast<const KovaaksBot&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksBot::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksBot& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksBot)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string name = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    const ::std::string& _s = this_._internal_name();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.KovaaksBot.name");
+    target = stream->WriteStringMaybeAliased(1, _s, target);
+  }
+
+  // int32 team = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target =
+        ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<2>(
+            stream, this_._internal_team(), target);
+  }
+
+  // repeated .aim.KovaaksBotProfile profiles = 3;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_profiles_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_profiles().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              3, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  // repeated float weights = 4;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+    if (this_._internal_weights_size() > 0) {
+      target = stream->WriteFixedPacked(4, this_._internal_weights(), target);
+    }
+  }
+
+  // bool randomized = 5 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (this_._internal_randomized() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          5, this_._internal_randomized(), target);
+    }
+  }
+
+  // bool allow_repeat_entries = 6 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (this_._internal_allow_repeat_entries() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          6, this_._internal_allow_repeat_entries(), target);
+    }
+  }
+
+  // bool helper = 7 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (this_._internal_helper() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          7, this_._internal_helper(), target);
+    }
+  }
+
+  // int32 max_lives = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    target =
+        ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<8>(
+            stream, this_._internal_max_lives(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksBot)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksBot::ByteSizeLong(const MessageLite& base) {
+  const KovaaksBot& this_ = static_cast<const KovaaksBot&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksBot::ByteSizeLong() const {
+  const KovaaksBot& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksBot)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    // repeated .aim.KovaaksBotProfile profiles = 3;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      total_size += 1UL * this_._internal_profiles_size();
+      for (const auto& msg : this_._internal_profiles()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+    // repeated float weights = 4;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      ::size_t data_size = ::size_t{4} *
+          ::_pbi::FromIntSize(this_._internal_weights_size());
+      ::size_t tag_size = data_size == 0
+          ? 0
+          : 1 + ::_pbi::WireFormatLite::Int32Size(
+                              static_cast<::int32_t>(data_size));
+      total_size += tag_size + data_size;
+    }
+    // string name = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_name());
+    }
+    // int32 team = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+          this_._internal_team());
+    }
+    // bool randomized = 5 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (this_._internal_randomized() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool allow_repeat_entries = 6 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (this_._internal_allow_repeat_entries() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool helper = 7 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      if (this_._internal_helper() != 0) {
+        total_size += 2;
+      }
+    }
+    // int32 max_lives = 8;
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+          this_._internal_max_lives());
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksBot::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksBot*>(&to_msg);
+  auto& from = static_cast<const KovaaksBot&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksBot)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _this->_internal_mutable_profiles()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_profiles());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      _this->_internal_mutable_weights()->MergeFrom(from._internal_weights());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_internal_set_name(from._internal_name());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.team_ = from._impl_.team_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (from._internal_randomized() != 0) {
+        _this->_impl_.randomized_ = from._impl_.randomized_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (from._internal_allow_repeat_entries() != 0) {
+        _this->_impl_.allow_repeat_entries_ = from._impl_.allow_repeat_entries_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      if (from._internal_helper() != 0) {
+        _this->_impl_.helper_ = from._impl_.helper_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      _this->_impl_.max_lives_ = from._impl_.max_lives_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksBot::CopyFrom(const KovaaksBot& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksBot)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksBot::InternalSwap(KovaaksBot* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.profiles_.InternalSwap(&other->_impl_.profiles_);
+  _impl_.weights_.InternalSwap(&other->_impl_.weights_);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.max_lives_)
+      + sizeof(KovaaksBot::_impl_.max_lives_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksBot, _impl_.team_)>(
+          reinterpret_cast<char*>(&_impl_.team_),
+          reinterpret_cast<char*>(&other->_impl_.team_));
+}
+
+::google::protobuf::Metadata KovaaksBot::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksPlane::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksPlane>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksPlane, _impl_._has_bits_);
+};
+
+void KovaaksPlane::clear_normal() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.normal_ != nullptr) _impl_.normal_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+KovaaksPlane::KovaaksPlane(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksPlane_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksPlane)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksPlane::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksPlane& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0} {}
+
+KovaaksPlane::KovaaksPlane(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksPlane& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksPlane_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksPlane* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.normal_ = (CheckHasBit(cached_has_bits, 0x00000001U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.normal_)
+                : nullptr;
+  _impl_.distance_ = from._impl_.distance_;
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksPlane)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksPlane::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0} {}
+
+inline void KovaaksPlane::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, normal_),
+           0,
+           offsetof(Impl_, distance_) -
+               offsetof(Impl_, normal_) +
+               sizeof(Impl_::distance_));
+}
+KovaaksPlane::~KovaaksPlane() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksPlane)
+  SharedDtor(*this);
+}
+inline void KovaaksPlane::SharedDtor(MessageLite& self) {
+  KovaaksPlane& this_ = static_cast<KovaaksPlane&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  delete this_._impl_.normal_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksPlane::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksPlane(arena);
+}
+constexpr auto KovaaksPlane::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(KovaaksPlane),
+                                            alignof(KovaaksPlane));
+}
+constexpr auto KovaaksPlane::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksPlane_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksPlane::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksPlane>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksPlane::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksPlane>(), &KovaaksPlane::ByteSizeLong,
+              &KovaaksPlane::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksPlane, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksPlane::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksPlane_class_data_ =
+        KovaaksPlane::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksPlane::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksPlane_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksPlane_class_data_.tc_table);
+  return KovaaksPlane_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<1, 2, 1, 0, 2>
+KovaaksPlane::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksPlane, _impl_._has_bits_),
+    0, // no _extensions_
+    2, 8,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967292,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    2,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    KovaaksPlane_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksPlane>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // float distance = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksPlane, _impl_.distance_)}},
+    // .aim.StoredVec3 normal = 1;
+    {::_pbi::TcParser::FastMtS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksPlane, _impl_.normal_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // .aim.StoredVec3 normal = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksPlane, _impl_.normal_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // float distance = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksPlane, _impl_.distance_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
+  }},
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksPlane::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksPlane)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    ABSL_DCHECK(_impl_.normal_ != nullptr);
+    _impl_.normal_->Clear();
+  }
+  _impl_.distance_ = 0;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksPlane::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksPlane& this_ = static_cast<const KovaaksPlane&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksPlane::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksPlane& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksPlane)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // .aim.StoredVec3 normal = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        1, *this_._impl_.normal_, this_._impl_.normal_->GetCachedSize(), target,
+        stream);
+  }
+
+  // float distance = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_distance(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksPlane)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksPlane::ByteSizeLong(const MessageLite& base) {
+  const KovaaksPlane& this_ = static_cast<const KovaaksPlane&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksPlane::ByteSizeLong() const {
+  const KovaaksPlane& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksPlane)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += static_cast<bool>(0x00000002U & cached_has_bits) * 5;
+   {
+    // .aim.StoredVec3 normal = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.normal_);
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksPlane::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksPlane*>(&to_msg);
+  auto& from = static_cast<const KovaaksPlane&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksPlane)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      ABSL_DCHECK(from._impl_.normal_ != nullptr);
+      if (_this->_impl_.normal_ == nullptr) {
+        _this->_impl_.normal_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.normal_);
+      } else {
+        _this->_impl_.normal_->MergeFrom(*from._impl_.normal_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.distance_ = from._impl_.distance_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksPlane::CopyFrom(const KovaaksPlane& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksPlane)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksPlane::InternalSwap(KovaaksPlane* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksPlane, _impl_.distance_)
+      + sizeof(KovaaksPlane::_impl_.distance_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksPlane, _impl_.normal_)>(
+          reinterpret_cast<char*>(&_impl_.normal_),
+          reinterpret_cast<char*>(&other->_impl_.normal_));
+}
+
+::google::protobuf::Metadata KovaaksPlane::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksSolid::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksSolid>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksSolid, _impl_._has_bits_);
+};
+
+KovaaksSolid::KovaaksSolid(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksSolid_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksSolid)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksSolid::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksSolid& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        planes_{visibility, arena, from.planes_} {}
+
+KovaaksSolid::KovaaksSolid(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksSolid& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksSolid_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksSolid* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  _impl_.see_through_ = from._impl_.see_through_;
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksSolid)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksSolid::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        planes_{visibility, arena} {}
+
+inline void KovaaksSolid::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.see_through_ = {};
+}
+KovaaksSolid::~KovaaksSolid() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksSolid)
+  SharedDtor(*this);
+}
+inline void KovaaksSolid::SharedDtor(MessageLite& self) {
+  KovaaksSolid& this_ = static_cast<KovaaksSolid&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksSolid::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksSolid(arena);
+}
+constexpr auto KovaaksSolid::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(KovaaksSolid, _impl_.planes_) +
+          decltype(KovaaksSolid::_impl_.planes_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::ZeroInit(
+        sizeof(KovaaksSolid), alignof(KovaaksSolid), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&KovaaksSolid::PlacementNew_,
+                                 sizeof(KovaaksSolid),
+                                 alignof(KovaaksSolid));
+  }
+}
+constexpr auto KovaaksSolid::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksSolid_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksSolid::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksSolid>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksSolid::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksSolid>(), &KovaaksSolid::ByteSizeLong,
+              &KovaaksSolid::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksSolid, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksSolid::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksSolid_class_data_ =
+        KovaaksSolid::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksSolid::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksSolid_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksSolid_class_data_.tc_table);
+  return KovaaksSolid_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<1, 2, 1, 0, 2>
+KovaaksSolid::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksSolid, _impl_._has_bits_),
+    0, // no _extensions_
+    2, 8,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967292,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    2,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    KovaaksSolid_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksSolid>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // bool see_through = 2 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksSolid, _impl_.see_through_), 1>(),
+     {16, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSolid, _impl_.see_through_)}},
+    // repeated .aim.KovaaksPlane planes = 1;
+    {::_pbi::TcParser::FastMtR1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSolid, _impl_.planes_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // repeated .aim.KovaaksPlane planes = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSolid, _impl_.planes_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // bool see_through = 2 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksSolid, _impl_.see_through_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::KovaaksPlane>()},
+  }},
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksSolid::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksSolid)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    _impl_.planes_.Clear();
+  }
+  _impl_.see_through_ = false;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksSolid::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksSolid& this_ = static_cast<const KovaaksSolid&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksSolid::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksSolid& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksSolid)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // repeated .aim.KovaaksPlane planes = 1;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_planes_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_planes().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              1, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  // bool see_through = 2 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (this_._internal_see_through() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          2, this_._internal_see_through(), target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksSolid)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksSolid::ByteSizeLong(const MessageLite& base) {
+  const KovaaksSolid& this_ = static_cast<const KovaaksSolid&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksSolid::ByteSizeLong() const {
+  const KovaaksSolid& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksSolid)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    // repeated .aim.KovaaksPlane planes = 1;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      total_size += 1UL * this_._internal_planes_size();
+      for (const auto& msg : this_._internal_planes()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+    // bool see_through = 2 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (this_._internal_see_through() != 0) {
+        total_size += 2;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksSolid::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksSolid*>(&to_msg);
+  auto& from = static_cast<const KovaaksSolid&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksSolid)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _this->_internal_mutable_planes()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_planes());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (from._internal_see_through() != 0) {
+        _this->_impl_.see_through_ = from._impl_.see_through_;
+      }
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksSolid::CopyFrom(const KovaaksSolid& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksSolid)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksSolid::InternalSwap(KovaaksSolid* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.planes_.InternalSwap(&other->_impl_.planes_);
+  swap(_impl_.see_through_, other->_impl_.see_through_);
+}
+
+::google::protobuf::Metadata KovaaksSolid::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksWeapon::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksWeapon>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_._has_bits_);
+};
+
+KovaaksWeapon::KovaaksWeapon(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksWeapon_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksWeapon)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksWeapon::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksWeapon& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        name_(arena, from.name_) {}
+
+KovaaksWeapon::KovaaksWeapon(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksWeapon& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksWeapon_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksWeapon* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.spread_still_ = (CheckHasBit(cached_has_bits, 0x00000002U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.spread_still_)
+                : nullptr;
+  _impl_.spread_moving_ = (CheckHasBit(cached_has_bits, 0x00000004U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.spread_moving_)
+                : nullptr;
+  _impl_.projectile_ = (CheckHasBit(cached_has_bits, 0x00000008U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.projectile_)
+                : nullptr;
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, time_between_shots_seconds_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, time_between_shots_seconds_),
+           offsetof(Impl_, recoil_reset_seconds_) -
+               offsetof(Impl_, time_between_shots_seconds_) +
+               sizeof(Impl_::recoil_reset_seconds_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksWeapon)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksWeapon::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        name_(arena) {}
+
+inline void KovaaksWeapon::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, spread_still_),
+           0,
+           offsetof(Impl_, recoil_reset_seconds_) -
+               offsetof(Impl_, spread_still_) +
+               sizeof(Impl_::recoil_reset_seconds_));
+}
+KovaaksWeapon::~KovaaksWeapon() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksWeapon)
+  SharedDtor(*this);
+}
+inline void KovaaksWeapon::SharedDtor(MessageLite& self) {
+  KovaaksWeapon& this_ = static_cast<KovaaksWeapon&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.name_.Destroy();
+  delete this_._impl_.spread_still_;
+  delete this_._impl_.spread_moving_;
+  delete this_._impl_.projectile_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksWeapon::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksWeapon(arena);
+}
+constexpr auto KovaaksWeapon::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(KovaaksWeapon),
+                                            alignof(KovaaksWeapon));
+}
+constexpr auto KovaaksWeapon::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksWeapon_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksWeapon::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksWeapon>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksWeapon::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksWeapon>(), &KovaaksWeapon::ByteSizeLong,
+              &KovaaksWeapon::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksWeapon::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksWeapon_class_data_ =
+        KovaaksWeapon::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksWeapon::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksWeapon_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksWeapon_class_data_.tc_table);
+  return KovaaksWeapon_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<5, 24, 3, 54, 2>
+KovaaksWeapon::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_._has_bits_),
+    0, // no _extensions_
+    24, 248,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4278190080,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    24,  // num_field_entries
+    3,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    KovaaksWeapon_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksWeapon>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // string name = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.name_)}},
+    // bool full_auto = 2 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksWeapon, _impl_.full_auto_), 13>(),
+     {16, 13, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.full_auto_)}},
+    // float time_between_shots_seconds = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.time_between_shots_seconds_)}},
+    // float damage_per_shot = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 5, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.damage_per_shot_)}},
+    // int32 shots_per_click = 5;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(KovaaksWeapon, _impl_.shots_per_click_), 6>(),
+     {40, 6, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.shots_per_click_)}},
+    // int32 magazine_size = 6;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(KovaaksWeapon, _impl_.magazine_size_), 7>(),
+     {48, 7, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.magazine_size_)}},
+    // float reload_seconds = 7;
+    {::_pbi::TcParser::FastF32S1,
+     {61, 8, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.reload_seconds_)}},
+    // float max_range = 8;
+    {::_pbi::TcParser::FastF32S1,
+     {69, 9, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.max_range_)}},
+    // bool pierces = 9 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksWeapon, _impl_.pierces_), 14>(),
+     {72, 14, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.pierces_)}},
+    // float head_multiplier = 10;
+    {::_pbi::TcParser::FastF32S1,
+     {85, 10, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.head_multiplier_)}},
+    // float falloff_start = 11;
+    {::_pbi::TcParser::FastF32S1,
+     {93, 11, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.falloff_start_)}},
+    // float falloff_end = 12;
+    {::_pbi::TcParser::FastF32S1,
+     {101, 12, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.falloff_end_)}},
+    // float damage_at_max_range = 13;
+    {::_pbi::TcParser::FastF32S1,
+     {109, 17, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.damage_at_max_range_)}},
+    // .aim.KovaaksSpread spread_still = 14;
+    {::_pbi::TcParser::FastMtS1,
+     {114, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.spread_still_)}},
+    // .aim.KovaaksSpread spread_moving = 15;
+    {::_pbi::TcParser::FastMtS1,
+     {122, 2, 1,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.spread_moving_)}},
+    // float spread_stationary_speed = 16;
+    {::_pbi::TcParser::FastF32S2,
+     {389, 18, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.spread_stationary_speed_)}},
+    // bool square_spread = 17 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {392, 15, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.square_spread_)}},
+    // .aim.KovaaksProjectile projectile = 18;
+    {::_pbi::TcParser::FastMtS2,
+     {402, 3, 2,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.projectile_)}},
+    // float min_recoil_up = 19;
+    {::_pbi::TcParser::FastF32S2,
+     {413, 19, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.min_recoil_up_)}},
+    // float max_recoil_up = 20;
+    {::_pbi::TcParser::FastF32S2,
+     {421, 20, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.max_recoil_up_)}},
+    // float min_recoil_horizontal = 21;
+    {::_pbi::TcParser::FastF32S2,
+     {429, 21, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.min_recoil_horizontal_)}},
+    // float max_recoil_horizontal = 22;
+    {::_pbi::TcParser::FastF32S2,
+     {437, 22, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.max_recoil_horizontal_)}},
+    // bool recoil_auto_reset = 23 [features = {
+    {::_pbi::TcParser::FastV8S2,
+     {440, 16, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.recoil_auto_reset_)}},
+    // float recoil_reset_seconds = 24;
+    {::_pbi::TcParser::FastF32S2,
+     {453, 23, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.recoil_reset_seconds_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string name = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.name_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // bool full_auto = 2 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.full_auto_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float time_between_shots_seconds = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.time_between_shots_seconds_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float damage_per_shot = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.damage_per_shot_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // int32 shots_per_click = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.shots_per_click_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // int32 magazine_size = 6;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.magazine_size_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // float reload_seconds = 7;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.reload_seconds_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_range = 8;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.max_range_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool pierces = 9 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.pierces_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float head_multiplier = 10;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.head_multiplier_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float falloff_start = 11;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.falloff_start_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float falloff_end = 12;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.falloff_end_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float damage_at_max_range = 13;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.damage_at_max_range_), _Internal::kHasBitsOffset + 17, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // .aim.KovaaksSpread spread_still = 14;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.spread_still_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.KovaaksSpread spread_moving = 15;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.spread_moving_), _Internal::kHasBitsOffset + 2, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // float spread_stationary_speed = 16;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.spread_stationary_speed_), _Internal::kHasBitsOffset + 18, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool square_spread = 17 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.square_spread_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // .aim.KovaaksProjectile projectile = 18;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.projectile_), _Internal::kHasBitsOffset + 3, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // float min_recoil_up = 19;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.min_recoil_up_), _Internal::kHasBitsOffset + 19, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_recoil_up = 20;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.max_recoil_up_), _Internal::kHasBitsOffset + 20, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float min_recoil_horizontal = 21;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.min_recoil_horizontal_), _Internal::kHasBitsOffset + 21, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_recoil_horizontal = 22;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.max_recoil_horizontal_), _Internal::kHasBitsOffset + 22, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool recoil_auto_reset = 23 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.recoil_auto_reset_), _Internal::kHasBitsOffset + 16, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float recoil_reset_seconds = 24;
+    {PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.recoil_reset_seconds_), _Internal::kHasBitsOffset + 23, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::KovaaksSpread>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksSpread>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksProjectile>()},
+  }},
+  {{
+    "\21\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "aim.KovaaksWeapon"
+    "name"
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksWeapon::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksWeapon)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.name_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(_impl_.spread_still_ != nullptr);
+      _impl_.spread_still_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(_impl_.spread_moving_ != nullptr);
+      _impl_.spread_moving_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      ABSL_DCHECK(_impl_.projectile_ != nullptr);
+      _impl_.projectile_->Clear();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x000000f0U)) {
+    ::memset(&_impl_.time_between_shots_seconds_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.magazine_size_) -
+        reinterpret_cast<char*>(&_impl_.time_between_shots_seconds_)) + sizeof(_impl_.magazine_size_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    ::memset(&_impl_.reload_seconds_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.square_spread_) -
+        reinterpret_cast<char*>(&_impl_.reload_seconds_)) + sizeof(_impl_.square_spread_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
+    ::memset(&_impl_.recoil_auto_reset_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.recoil_reset_seconds_) -
+        reinterpret_cast<char*>(&_impl_.recoil_auto_reset_)) + sizeof(_impl_.recoil_reset_seconds_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksWeapon::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksWeapon& this_ = static_cast<const KovaaksWeapon&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksWeapon::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksWeapon& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksWeapon)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string name = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    const ::std::string& _s = this_._internal_name();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.KovaaksWeapon.name");
+    target = stream->WriteStringMaybeAliased(1, _s, target);
+  }
+
+  // bool full_auto = 2 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (this_._internal_full_auto() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          2, this_._internal_full_auto(), target);
+    }
+  }
+
+  // float time_between_shots_seconds = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        3, this_._internal_time_between_shots_seconds(), target);
+  }
+
+  // float damage_per_shot = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_damage_per_shot(), target);
+  }
+
+  // int32 shots_per_click = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    target =
+        ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<5>(
+            stream, this_._internal_shots_per_click(), target);
+  }
+
+  // int32 magazine_size = 6;
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    target =
+        ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<6>(
+            stream, this_._internal_magazine_size(), target);
+  }
+
+  // float reload_seconds = 7;
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        7, this_._internal_reload_seconds(), target);
+  }
+
+  // float max_range = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        8, this_._internal_max_range(), target);
+  }
+
+  // bool pierces = 9 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    if (this_._internal_pierces() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          9, this_._internal_pierces(), target);
+    }
+  }
+
+  // float head_multiplier = 10;
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        10, this_._internal_head_multiplier(), target);
+  }
+
+  // float falloff_start = 11;
+  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        11, this_._internal_falloff_start(), target);
+  }
+
+  // float falloff_end = 12;
+  if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        12, this_._internal_falloff_end(), target);
+  }
+
+  // float damage_at_max_range = 13;
+  if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        13, this_._internal_damage_at_max_range(), target);
+  }
+
+  // .aim.KovaaksSpread spread_still = 14;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        14, *this_._impl_.spread_still_, this_._impl_.spread_still_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .aim.KovaaksSpread spread_moving = 15;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        15, *this_._impl_.spread_moving_, this_._impl_.spread_moving_->GetCachedSize(), target,
+        stream);
+  }
+
+  // float spread_stationary_speed = 16;
+  if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        16, this_._internal_spread_stationary_speed(), target);
+  }
+
+  // bool square_spread = 17 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    if (this_._internal_square_spread() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          17, this_._internal_square_spread(), target);
+    }
+  }
+
+  // .aim.KovaaksProjectile projectile = 18;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        18, *this_._impl_.projectile_, this_._impl_.projectile_->GetCachedSize(), target,
+        stream);
+  }
+
+  // float min_recoil_up = 19;
+  if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        19, this_._internal_min_recoil_up(), target);
+  }
+
+  // float max_recoil_up = 20;
+  if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        20, this_._internal_max_recoil_up(), target);
+  }
+
+  // float min_recoil_horizontal = 21;
+  if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        21, this_._internal_min_recoil_horizontal(), target);
+  }
+
+  // float max_recoil_horizontal = 22;
+  if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        22, this_._internal_max_recoil_horizontal(), target);
+  }
+
+  // bool recoil_auto_reset = 23 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    if (this_._internal_recoil_auto_reset() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          23, this_._internal_recoil_auto_reset(), target);
+    }
+  }
+
+  // float recoil_reset_seconds = 24;
+  if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        24, this_._internal_recoil_reset_seconds(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksWeapon)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksWeapon::ByteSizeLong(const MessageLite& base) {
+  const KovaaksWeapon& this_ = static_cast<const KovaaksWeapon&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksWeapon::ByteSizeLong() const {
+  const KovaaksWeapon& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksWeapon)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x00fc0000U & cached_has_bits) * 6;
+  total_size += ::absl::popcount(0x00021f30U & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x000000cfU)) {
+    // string name = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_name());
+    }
+    // .aim.KovaaksSpread spread_still = 14;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.spread_still_);
+    }
+    // .aim.KovaaksSpread spread_moving = 15;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.spread_moving_);
+    }
+    // .aim.KovaaksProjectile projectile = 18;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      total_size += 2 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.projectile_);
+    }
+    // int32 shots_per_click = 5;
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+          this_._internal_shots_per_click());
+    }
+    // int32 magazine_size = 6;
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+          this_._internal_magazine_size());
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000e000U)) {
+    // bool full_auto = 2 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (this_._internal_full_auto() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool pierces = 9 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+      if (this_._internal_pierces() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool square_spread = 17 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+      if (this_._internal_square_spread() != 0) {
+        total_size += 3;
+      }
+    }
+  }
+   {
+    // bool recoil_auto_reset = 23 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+      if (this_._internal_recoil_auto_reset() != 0) {
+        total_size += 3;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksWeapon::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksWeapon*>(&to_msg);
+  auto& from = static_cast<const KovaaksWeapon&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksWeapon)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_internal_set_name(from._internal_name());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(from._impl_.spread_still_ != nullptr);
+      if (_this->_impl_.spread_still_ == nullptr) {
+        _this->_impl_.spread_still_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.spread_still_);
+      } else {
+        _this->_impl_.spread_still_->MergeFrom(*from._impl_.spread_still_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(from._impl_.spread_moving_ != nullptr);
+      if (_this->_impl_.spread_moving_ == nullptr) {
+        _this->_impl_.spread_moving_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.spread_moving_);
+      } else {
+        _this->_impl_.spread_moving_->MergeFrom(*from._impl_.spread_moving_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      ABSL_DCHECK(from._impl_.projectile_ != nullptr);
+      if (_this->_impl_.projectile_ == nullptr) {
+        _this->_impl_.projectile_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.projectile_);
+      } else {
+        _this->_impl_.projectile_->MergeFrom(*from._impl_.projectile_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.time_between_shots_seconds_ = from._impl_.time_between_shots_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _this->_impl_.damage_per_shot_ = from._impl_.damage_per_shot_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      _this->_impl_.shots_per_click_ = from._impl_.shots_per_click_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      _this->_impl_.magazine_size_ = from._impl_.magazine_size_;
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      _this->_impl_.reload_seconds_ = from._impl_.reload_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      _this->_impl_.max_range_ = from._impl_.max_range_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      _this->_impl_.head_multiplier_ = from._impl_.head_multiplier_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+      _this->_impl_.falloff_start_ = from._impl_.falloff_start_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+      _this->_impl_.falloff_end_ = from._impl_.falloff_end_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (from._internal_full_auto() != 0) {
+        _this->_impl_.full_auto_ = from._impl_.full_auto_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+      if (from._internal_pierces() != 0) {
+        _this->_impl_.pierces_ = from._impl_.pierces_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+      if (from._internal_square_spread() != 0) {
+        _this->_impl_.square_spread_ = from._impl_.square_spread_;
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00ff0000U)) {
+    if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+      if (from._internal_recoil_auto_reset() != 0) {
+        _this->_impl_.recoil_auto_reset_ = from._impl_.recoil_auto_reset_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00020000U)) {
+      _this->_impl_.damage_at_max_range_ = from._impl_.damage_at_max_range_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00040000U)) {
+      _this->_impl_.spread_stationary_speed_ = from._impl_.spread_stationary_speed_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00080000U)) {
+      _this->_impl_.min_recoil_up_ = from._impl_.min_recoil_up_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00100000U)) {
+      _this->_impl_.max_recoil_up_ = from._impl_.max_recoil_up_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00200000U)) {
+      _this->_impl_.min_recoil_horizontal_ = from._impl_.min_recoil_horizontal_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00400000U)) {
+      _this->_impl_.max_recoil_horizontal_ = from._impl_.max_recoil_horizontal_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00800000U)) {
+      _this->_impl_.recoil_reset_seconds_ = from._impl_.recoil_reset_seconds_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksWeapon::CopyFrom(const KovaaksWeapon& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksWeapon)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksWeapon::InternalSwap(KovaaksWeapon* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.recoil_reset_seconds_)
+      + sizeof(KovaaksWeapon::_impl_.recoil_reset_seconds_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksWeapon, _impl_.spread_still_)>(
+          reinterpret_cast<char*>(&_impl_.spread_still_),
+          reinterpret_cast<char*>(&other->_impl_.spread_still_));
+}
+
+::google::protobuf::Metadata KovaaksWeapon::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksSpread::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksSpread>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_._has_bits_);
+};
+
+KovaaksSpread::KovaaksSpread(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksSpread_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksSpread)
+}
+KovaaksSpread::KovaaksSpread(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksSpread& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksSpread_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(from._impl_) {
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+PROTOBUF_NDEBUG_INLINE KovaaksSpread::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0} {}
+
+inline void KovaaksSpread::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, min_degrees_),
+           0,
+           offsetof(Impl_, recovery_per_second_) -
+               offsetof(Impl_, min_degrees_) +
+               sizeof(Impl_::recovery_per_second_));
+}
+KovaaksSpread::~KovaaksSpread() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksSpread)
+  SharedDtor(*this);
+}
+inline void KovaaksSpread::SharedDtor(MessageLite& self) {
+  KovaaksSpread& this_ = static_cast<KovaaksSpread&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksSpread::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksSpread(arena);
+}
+constexpr auto KovaaksSpread::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(KovaaksSpread),
+                                            alignof(KovaaksSpread));
+}
+constexpr auto KovaaksSpread::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksSpread_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksSpread::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksSpread>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksSpread::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksSpread>(), &KovaaksSpread::ByteSizeLong,
+              &KovaaksSpread::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksSpread::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksSpread_class_data_ =
+        KovaaksSpread::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksSpread::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksSpread_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksSpread_class_data_.tc_table);
+  return KovaaksSpread_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 4, 0, 0, 2>
+KovaaksSpread::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_._has_bits_),
+    0, // no _extensions_
+    4, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967280,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    4,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    KovaaksSpread_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksSpread>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // float recovery_per_second = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_.recovery_per_second_)}},
+    // float min_degrees = 1;
+    {::_pbi::TcParser::FastF32S1,
+     {13, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_.min_degrees_)}},
+    // float max_degrees = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_.max_degrees_)}},
+    // float increase_per_shot = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_.increase_per_shot_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // float min_degrees = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_.min_degrees_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_degrees = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_.max_degrees_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float increase_per_shot = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_.increase_per_shot_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float recovery_per_second = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_.recovery_per_second_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksSpread::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksSpread)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    ::memset(&_impl_.min_degrees_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.recovery_per_second_) -
+        reinterpret_cast<char*>(&_impl_.min_degrees_)) + sizeof(_impl_.recovery_per_second_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksSpread::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksSpread& this_ = static_cast<const KovaaksSpread&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksSpread::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksSpread& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksSpread)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // float min_degrees = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        1, this_._internal_min_degrees(), target);
+  }
+
+  // float max_degrees = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_max_degrees(), target);
+  }
+
+  // float increase_per_shot = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        3, this_._internal_increase_per_shot(), target);
+  }
+
+  // float recovery_per_second = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_recovery_per_second(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksSpread)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksSpread::ByteSizeLong(const MessageLite& base) {
+  const KovaaksSpread& this_ = static_cast<const KovaaksSpread&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksSpread::ByteSizeLong() const {
+  const KovaaksSpread& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksSpread)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x0000000fU & cached_has_bits) * 5;
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksSpread::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksSpread*>(&to_msg);
+  auto& from = static_cast<const KovaaksSpread&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksSpread)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_impl_.min_degrees_ = from._impl_.min_degrees_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.max_degrees_ = from._impl_.max_degrees_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.increase_per_shot_ = from._impl_.increase_per_shot_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.recovery_per_second_ = from._impl_.recovery_per_second_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksSpread::CopyFrom(const KovaaksSpread& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksSpread)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksSpread::InternalSwap(KovaaksSpread* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_.recovery_per_second_)
+      + sizeof(KovaaksSpread::_impl_.recovery_per_second_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksSpread, _impl_.min_degrees_)>(
+          reinterpret_cast<char*>(&_impl_.min_degrees_),
+          reinterpret_cast<char*>(&other->_impl_.min_degrees_));
+}
+
+::google::protobuf::Metadata KovaaksSpread::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksProjectile::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksProjectile>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_._has_bits_);
+};
+
+KovaaksProjectile::KovaaksProjectile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksProjectile_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksProjectile)
+}
+KovaaksProjectile::KovaaksProjectile(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksProjectile& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksProjectile_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(from._impl_) {
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+PROTOBUF_NDEBUG_INLINE KovaaksProjectile::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0} {}
+
+inline void KovaaksProjectile::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, speed_),
+           0,
+           offsetof(Impl_, passes_through_world_) -
+               offsetof(Impl_, speed_) +
+               sizeof(Impl_::passes_through_world_));
+}
+KovaaksProjectile::~KovaaksProjectile() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksProjectile)
+  SharedDtor(*this);
+}
+inline void KovaaksProjectile::SharedDtor(MessageLite& self) {
+  KovaaksProjectile& this_ = static_cast<KovaaksProjectile&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksProjectile::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksProjectile(arena);
+}
+constexpr auto KovaaksProjectile::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(KovaaksProjectile),
+                                            alignof(KovaaksProjectile));
+}
+constexpr auto KovaaksProjectile::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksProjectile_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksProjectile::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksProjectile>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksProjectile::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksProjectile>(), &KovaaksProjectile::ByteSizeLong,
+              &KovaaksProjectile::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksProjectile::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksProjectile_class_data_ =
+        KovaaksProjectile::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksProjectile::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksProjectile_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksProjectile_class_data_.tc_table);
+  return KovaaksProjectile_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<4, 10, 0, 0, 2>
+KovaaksProjectile::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_._has_bits_),
+    0, // no _extensions_
+    10, 120,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294966272,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    10,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    KovaaksProjectile_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksProjectile>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // float speed = 1;
+    {::_pbi::TcParser::FastF32S1,
+     {13, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.speed_)}},
+    // float gravity = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.gravity_)}},
+    // float hit_radius = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.hit_radius_)}},
+    // float lifetime_seconds = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.lifetime_seconds_)}},
+    // float explosion_radius = 5;
+    {::_pbi::TcParser::FastF32S1,
+     {45, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.explosion_radius_)}},
+    // float explosion_damage_center = 6;
+    {::_pbi::TcParser::FastF32S1,
+     {53, 5, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.explosion_damage_center_)}},
+    // float explosion_damage_edge = 7;
+    {::_pbi::TcParser::FastF32S1,
+     {61, 6, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.explosion_damage_edge_)}},
+    // float knockback_per_damage = 8;
+    {::_pbi::TcParser::FastF32S1,
+     {69, 7, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.knockback_per_damage_)}},
+    // bool explodes_on_world = 9 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksProjectile, _impl_.explodes_on_world_), 8>(),
+     {72, 8, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.explodes_on_world_)}},
+    // bool passes_through_world = 10 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksProjectile, _impl_.passes_through_world_), 9>(),
+     {80, 9, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.passes_through_world_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // float speed = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.speed_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float gravity = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.gravity_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float hit_radius = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.hit_radius_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float lifetime_seconds = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.lifetime_seconds_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float explosion_radius = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.explosion_radius_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float explosion_damage_center = 6;
+    {PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.explosion_damage_center_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float explosion_damage_edge = 7;
+    {PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.explosion_damage_edge_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float knockback_per_damage = 8;
+    {PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.knockback_per_damage_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool explodes_on_world = 9 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.explodes_on_world_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool passes_through_world = 10 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.passes_through_world_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksProjectile::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksProjectile)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    ::memset(&_impl_.speed_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.knockback_per_damage_) -
+        reinterpret_cast<char*>(&_impl_.speed_)) + sizeof(_impl_.knockback_per_damage_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
+    ::memset(&_impl_.explodes_on_world_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.passes_through_world_) -
+        reinterpret_cast<char*>(&_impl_.explodes_on_world_)) + sizeof(_impl_.passes_through_world_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksProjectile::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksProjectile& this_ = static_cast<const KovaaksProjectile&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksProjectile::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksProjectile& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksProjectile)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // float speed = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        1, this_._internal_speed(), target);
+  }
+
+  // float gravity = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_gravity(), target);
+  }
+
+  // float hit_radius = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        3, this_._internal_hit_radius(), target);
+  }
+
+  // float lifetime_seconds = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_lifetime_seconds(), target);
+  }
+
+  // float explosion_radius = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        5, this_._internal_explosion_radius(), target);
+  }
+
+  // float explosion_damage_center = 6;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        6, this_._internal_explosion_damage_center(), target);
+  }
+
+  // float explosion_damage_edge = 7;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        7, this_._internal_explosion_damage_edge(), target);
+  }
+
+  // float knockback_per_damage = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        8, this_._internal_knockback_per_damage(), target);
+  }
+
+  // bool explodes_on_world = 9 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (this_._internal_explodes_on_world() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          9, this_._internal_explodes_on_world(), target);
+    }
+  }
+
+  // bool passes_through_world = 10 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    if (this_._internal_passes_through_world() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          10, this_._internal_passes_through_world(), target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksProjectile)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksProjectile::ByteSizeLong(const MessageLite& base) {
+  const KovaaksProjectile& this_ = static_cast<const KovaaksProjectile&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksProjectile::ByteSizeLong() const {
+  const KovaaksProjectile& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksProjectile)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x000000ffU & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
+    // bool explodes_on_world = 9 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (this_._internal_explodes_on_world() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool passes_through_world = 10 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      if (this_._internal_passes_through_world() != 0) {
+        total_size += 2;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksProjectile::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksProjectile*>(&to_msg);
+  auto& from = static_cast<const KovaaksProjectile&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksProjectile)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_impl_.speed_ = from._impl_.speed_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.gravity_ = from._impl_.gravity_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.hit_radius_ = from._impl_.hit_radius_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.lifetime_seconds_ = from._impl_.lifetime_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.explosion_radius_ = from._impl_.explosion_radius_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _this->_impl_.explosion_damage_center_ = from._impl_.explosion_damage_center_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      _this->_impl_.explosion_damage_edge_ = from._impl_.explosion_damage_edge_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      _this->_impl_.knockback_per_damage_ = from._impl_.knockback_per_damage_;
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (from._internal_explodes_on_world() != 0) {
+        _this->_impl_.explodes_on_world_ = from._impl_.explodes_on_world_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      if (from._internal_passes_through_world() != 0) {
+        _this->_impl_.passes_through_world_ = from._impl_.passes_through_world_;
+      }
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksProjectile::CopyFrom(const KovaaksProjectile& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksProjectile)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksProjectile::InternalSwap(KovaaksProjectile* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.passes_through_world_)
+      + sizeof(KovaaksProjectile::_impl_.passes_through_world_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksProjectile, _impl_.speed_)>(
+          reinterpret_cast<char*>(&_impl_.speed_),
+          reinterpret_cast<char*>(&other->_impl_.speed_));
+}
+
+::google::protobuf::Metadata KovaaksProjectile::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksPlayerKnock::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksPlayerKnock>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_._has_bits_);
+};
+
+KovaaksPlayerKnock::KovaaksPlayerKnock(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksPlayerKnock_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksPlayerKnock)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksPlayerKnock::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksPlayerKnock& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        name_(arena, from.name_) {}
+
+KovaaksPlayerKnock::KovaaksPlayerKnock(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksPlayerKnock& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksPlayerKnock_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksPlayerKnock* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.knock_ = (CheckHasBit(cached_has_bits, 0x00000002U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.knock_)
+                : nullptr;
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, max_charges_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, max_charges_),
+           offsetof(Impl_, delay_after_use_seconds_) -
+               offsetof(Impl_, max_charges_) +
+               sizeof(Impl_::delay_after_use_seconds_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksPlayerKnock)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksPlayerKnock::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        name_(arena) {}
+
+inline void KovaaksPlayerKnock::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, knock_),
+           0,
+           offsetof(Impl_, delay_after_use_seconds_) -
+               offsetof(Impl_, knock_) +
+               sizeof(Impl_::delay_after_use_seconds_));
+}
+KovaaksPlayerKnock::~KovaaksPlayerKnock() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksPlayerKnock)
+  SharedDtor(*this);
+}
+inline void KovaaksPlayerKnock::SharedDtor(MessageLite& self) {
+  KovaaksPlayerKnock& this_ = static_cast<KovaaksPlayerKnock&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.name_.Destroy();
+  delete this_._impl_.knock_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksPlayerKnock::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksPlayerKnock(arena);
+}
+constexpr auto KovaaksPlayerKnock::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(KovaaksPlayerKnock),
+                                            alignof(KovaaksPlayerKnock));
+}
+constexpr auto KovaaksPlayerKnock::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksPlayerKnock_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksPlayerKnock::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksPlayerKnock>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksPlayerKnock::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksPlayerKnock>(), &KovaaksPlayerKnock::ByteSizeLong,
+              &KovaaksPlayerKnock::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksPlayerKnock::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksPlayerKnock_class_data_ =
+        KovaaksPlayerKnock::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksPlayerKnock::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksPlayerKnock_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksPlayerKnock_class_data_.tc_table);
+  return KovaaksPlayerKnock_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<3, 6, 1, 35, 2>
+KovaaksPlayerKnock::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_._has_bits_),
+    0, // no _extensions_
+    6, 56,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967232,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    6,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    KovaaksPlayerKnock_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksPlayerKnock>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // string name = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.name_)}},
+    // .aim.KovaaksKnock knock = 2;
+    {::_pbi::TcParser::FastMtS1,
+     {18, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.knock_)}},
+    // int32 max_charges = 3;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(KovaaksPlayerKnock, _impl_.max_charges_), 2>(),
+     {24, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.max_charges_)}},
+    // float recharge_seconds = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.recharge_seconds_)}},
+    // int32 charges_refunded_on_kill = 5;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(KovaaksPlayerKnock, _impl_.charges_refunded_on_kill_), 4>(),
+     {40, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.charges_refunded_on_kill_)}},
+    // float delay_after_use_seconds = 6;
+    {::_pbi::TcParser::FastF32S1,
+     {53, 5, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.delay_after_use_seconds_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string name = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.name_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // .aim.KovaaksKnock knock = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.knock_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // int32 max_charges = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.max_charges_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // float recharge_seconds = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.recharge_seconds_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // int32 charges_refunded_on_kill = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.charges_refunded_on_kill_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // float delay_after_use_seconds = 6;
+    {PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.delay_after_use_seconds_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::KovaaksKnock>()},
+  }},
+  {{
+    "\26\4\0\0\0\0\0\0"
+    "aim.KovaaksPlayerKnock"
+    "name"
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksPlayerKnock::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksPlayerKnock)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.name_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(_impl_.knock_ != nullptr);
+      _impl_.knock_->Clear();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000003cU)) {
+    ::memset(&_impl_.max_charges_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.delay_after_use_seconds_) -
+        reinterpret_cast<char*>(&_impl_.max_charges_)) + sizeof(_impl_.delay_after_use_seconds_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksPlayerKnock::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksPlayerKnock& this_ = static_cast<const KovaaksPlayerKnock&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksPlayerKnock::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksPlayerKnock& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksPlayerKnock)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string name = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    const ::std::string& _s = this_._internal_name();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.KovaaksPlayerKnock.name");
+    target = stream->WriteStringMaybeAliased(1, _s, target);
+  }
+
+  // .aim.KovaaksKnock knock = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        2, *this_._impl_.knock_, this_._impl_.knock_->GetCachedSize(), target,
+        stream);
+  }
+
+  // int32 max_charges = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target =
+        ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<3>(
+            stream, this_._internal_max_charges(), target);
+  }
+
+  // float recharge_seconds = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_recharge_seconds(), target);
+  }
+
+  // int32 charges_refunded_on_kill = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target =
+        ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<5>(
+            stream, this_._internal_charges_refunded_on_kill(), target);
+  }
+
+  // float delay_after_use_seconds = 6;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        6, this_._internal_delay_after_use_seconds(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksPlayerKnock)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksPlayerKnock::ByteSizeLong(const MessageLite& base) {
+  const KovaaksPlayerKnock& this_ = static_cast<const KovaaksPlayerKnock&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksPlayerKnock::ByteSizeLong() const {
+  const KovaaksPlayerKnock& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksPlayerKnock)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x00000028U & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000017U)) {
+    // string name = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_name());
+    }
+    // .aim.KovaaksKnock knock = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.knock_);
+    }
+    // int32 max_charges = 3;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+          this_._internal_max_charges());
+    }
+    // int32 charges_refunded_on_kill = 5;
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+          this_._internal_charges_refunded_on_kill());
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksPlayerKnock::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksPlayerKnock*>(&to_msg);
+  auto& from = static_cast<const KovaaksPlayerKnock&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksPlayerKnock)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_internal_set_name(from._internal_name());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(from._impl_.knock_ != nullptr);
+      if (_this->_impl_.knock_ == nullptr) {
+        _this->_impl_.knock_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.knock_);
+      } else {
+        _this->_impl_.knock_->MergeFrom(*from._impl_.knock_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.max_charges_ = from._impl_.max_charges_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.recharge_seconds_ = from._impl_.recharge_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.charges_refunded_on_kill_ = from._impl_.charges_refunded_on_kill_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _this->_impl_.delay_after_use_seconds_ = from._impl_.delay_after_use_seconds_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksPlayerKnock::CopyFrom(const KovaaksPlayerKnock& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksPlayerKnock)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksPlayerKnock::InternalSwap(KovaaksPlayerKnock* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.delay_after_use_seconds_)
+      + sizeof(KovaaksPlayerKnock::_impl_.delay_after_use_seconds_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksPlayerKnock, _impl_.knock_)>(
+          reinterpret_cast<char*>(&_impl_.knock_),
+          reinterpret_cast<char*>(&other->_impl_.knock_));
+}
+
+::google::protobuf::Metadata KovaaksPlayerKnock::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksScoring::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksScoring>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_._has_bits_);
+};
+
+KovaaksScoring::KovaaksScoring(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksScoring_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksScoring)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksScoring::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksScoring& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0} {}
+
+KovaaksScoring::KovaaksScoring(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksScoring& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksScoring_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksScoring* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.movement_ = (CheckHasBit(cached_has_bits, 0x00000001U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.movement_)
+                : nullptr;
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, per_kill_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, per_kill_),
+           offsetof(Impl_, per_midair_direct_) -
+               offsetof(Impl_, per_kill_) +
+               sizeof(Impl_::per_midair_direct_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksScoring)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksScoring::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0} {}
+
+inline void KovaaksScoring::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, movement_),
+           0,
+           offsetof(Impl_, per_midair_direct_) -
+               offsetof(Impl_, movement_) +
+               sizeof(Impl_::per_midair_direct_));
+}
+KovaaksScoring::~KovaaksScoring() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksScoring)
+  SharedDtor(*this);
+}
+inline void KovaaksScoring::SharedDtor(MessageLite& self) {
+  KovaaksScoring& this_ = static_cast<KovaaksScoring&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  delete this_._impl_.movement_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksScoring::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksScoring(arena);
+}
+constexpr auto KovaaksScoring::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(KovaaksScoring),
+                                            alignof(KovaaksScoring));
+}
+constexpr auto KovaaksScoring::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksScoring_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksScoring::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksScoring>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksScoring::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksScoring>(), &KovaaksScoring::ByteSizeLong,
+              &KovaaksScoring::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksScoring::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksScoring_class_data_ =
+        KovaaksScoring::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksScoring::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksScoring_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksScoring_class_data_.tc_table);
+  return KovaaksScoring_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<4, 16, 1, 0, 2>
+KovaaksScoring::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_._has_bits_),
+    0, // no _extensions_
+    16, 120,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294901760,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    16,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    KovaaksScoring_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksScoring>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // float per_midair_direct = 16;
+    {::_pbi::TcParser::FastF32S2,
+     {389, 15, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_midair_direct_)}},
+    // float per_kill = 1;
+    {::_pbi::TcParser::FastF32S1,
+     {13, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_kill_)}},
+    // float per_hit = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_hit_)}},
+    // float per_damage = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_damage_)}},
+    // float per_second = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_second_)}},
+    // float loss_per_miss = 5;
+    {::_pbi::TcParser::FastF32S1,
+     {45, 5, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.loss_per_miss_)}},
+    // bool multiply_by_accuracy = 6 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksScoring, _impl_.multiply_by_accuracy_), 6>(),
+     {48, 6, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.multiply_by_accuracy_)}},
+    // bool sqrt_accuracy = 7 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksScoring, _impl_.sqrt_accuracy_), 7>(),
+     {56, 7, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.sqrt_accuracy_)}},
+    // bool count_over_damage = 8 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksScoring, _impl_.count_over_damage_), 8>(),
+     {64, 8, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.count_over_damage_)}},
+    // bool multiply_by_damage_efficiency = 9 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksScoring, _impl_.multiply_by_damage_efficiency_), 9>(),
+     {72, 9, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.multiply_by_damage_efficiency_)}},
+    // float loss_per_damage_taken = 10;
+    {::_pbi::TcParser::FastF32S1,
+     {85, 10, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.loss_per_damage_taken_)}},
+    // .aim.KovaaksMovementScoring movement = 11;
+    {::_pbi::TcParser::FastMtS1,
+     {90, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.movement_)}},
+    // float per_distance = 12;
+    {::_pbi::TcParser::FastF32S1,
+     {101, 11, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_distance_)}},
+    // float max_distance_score = 13;
+    {::_pbi::TcParser::FastF32S1,
+     {109, 12, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.max_distance_score_)}},
+    // int32 distance_condition = 14;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(KovaaksScoring, _impl_.distance_condition_), 13>(),
+     {112, 13, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.distance_condition_)}},
+    // float distance_accept_seconds = 15;
+    {::_pbi::TcParser::FastF32S1,
+     {125, 14, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.distance_accept_seconds_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // float per_kill = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_kill_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float per_hit = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_hit_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float per_damage = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_damage_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float per_second = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_second_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float loss_per_miss = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.loss_per_miss_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // bool multiply_by_accuracy = 6 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.multiply_by_accuracy_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool sqrt_accuracy = 7 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.sqrt_accuracy_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool count_over_damage = 8 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.count_over_damage_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool multiply_by_damage_efficiency = 9 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.multiply_by_damage_efficiency_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float loss_per_damage_taken = 10;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.loss_per_damage_taken_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // .aim.KovaaksMovementScoring movement = 11;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.movement_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // float per_distance = 12;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_distance_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max_distance_score = 13;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.max_distance_score_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // int32 distance_condition = 14;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.distance_condition_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // float distance_accept_seconds = 15;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.distance_accept_seconds_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float per_midair_direct = 16;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_midair_direct_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::KovaaksMovementScoring>()},
+  }},
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksScoring::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksScoring)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    ABSL_DCHECK(_impl_.movement_ != nullptr);
+    _impl_.movement_->Clear();
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x000000feU)) {
+    ::memset(&_impl_.per_kill_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.sqrt_accuracy_) -
+        reinterpret_cast<char*>(&_impl_.per_kill_)) + sizeof(_impl_.sqrt_accuracy_));
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    ::memset(&_impl_.count_over_damage_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.per_midair_direct_) -
+        reinterpret_cast<char*>(&_impl_.count_over_damage_)) + sizeof(_impl_.per_midair_direct_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksScoring::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksScoring& this_ = static_cast<const KovaaksScoring&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksScoring::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksScoring& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksScoring)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // float per_kill = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        1, this_._internal_per_kill(), target);
+  }
+
+  // float per_hit = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_per_hit(), target);
+  }
+
+  // float per_damage = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        3, this_._internal_per_damage(), target);
+  }
+
+  // float per_second = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_per_second(), target);
+  }
+
+  // float loss_per_miss = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        5, this_._internal_loss_per_miss(), target);
+  }
+
+  // bool multiply_by_accuracy = 6 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (this_._internal_multiply_by_accuracy() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          6, this_._internal_multiply_by_accuracy(), target);
+    }
+  }
+
+  // bool sqrt_accuracy = 7 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (this_._internal_sqrt_accuracy() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          7, this_._internal_sqrt_accuracy(), target);
+    }
+  }
+
+  // bool count_over_damage = 8 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (this_._internal_count_over_damage() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          8, this_._internal_count_over_damage(), target);
+    }
+  }
+
+  // bool multiply_by_damage_efficiency = 9 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    if (this_._internal_multiply_by_damage_efficiency() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          9, this_._internal_multiply_by_damage_efficiency(), target);
+    }
+  }
+
+  // float loss_per_damage_taken = 10;
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        10, this_._internal_loss_per_damage_taken(), target);
+  }
+
+  // .aim.KovaaksMovementScoring movement = 11;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        11, *this_._impl_.movement_, this_._impl_.movement_->GetCachedSize(), target,
+        stream);
+  }
+
+  // float per_distance = 12;
+  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        12, this_._internal_per_distance(), target);
+  }
+
+  // float max_distance_score = 13;
+  if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        13, this_._internal_max_distance_score(), target);
+  }
+
+  // int32 distance_condition = 14;
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    target =
+        ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<14>(
+            stream, this_._internal_distance_condition(), target);
+  }
+
+  // float distance_accept_seconds = 15;
+  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        15, this_._internal_distance_accept_seconds(), target);
+  }
+
+  // float per_midair_direct = 16;
+  if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        16, this_._internal_per_midair_direct(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksScoring)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksScoring::ByteSizeLong(const MessageLite& base) {
+  const KovaaksScoring& this_ = static_cast<const KovaaksScoring&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksScoring::ByteSizeLong() const {
+  const KovaaksScoring& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksScoring)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += static_cast<bool>(0x00008000U & cached_has_bits) * 6;
+  total_size += ::absl::popcount(0x00005c3eU & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x000000c1U)) {
+    // .aim.KovaaksMovementScoring movement = 11;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.movement_);
+    }
+    // bool multiply_by_accuracy = 6 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      if (this_._internal_multiply_by_accuracy() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool sqrt_accuracy = 7 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (this_._internal_sqrt_accuracy() != 0) {
+        total_size += 2;
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00002300U)) {
+    // bool count_over_damage = 8 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (this_._internal_count_over_damage() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool multiply_by_damage_efficiency = 9 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      if (this_._internal_multiply_by_damage_efficiency() != 0) {
+        total_size += 2;
+      }
+    }
+    // int32 distance_condition = 14;
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+          this_._internal_distance_condition());
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksScoring::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksScoring*>(&to_msg);
+  auto& from = static_cast<const KovaaksScoring&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksScoring)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      ABSL_DCHECK(from._impl_.movement_ != nullptr);
+      if (_this->_impl_.movement_ == nullptr) {
+        _this->_impl_.movement_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.movement_);
+      } else {
+        _this->_impl_.movement_->MergeFrom(*from._impl_.movement_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.per_kill_ = from._impl_.per_kill_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.per_hit_ = from._impl_.per_hit_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.per_damage_ = from._impl_.per_damage_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.per_second_ = from._impl_.per_second_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      _this->_impl_.loss_per_miss_ = from._impl_.loss_per_miss_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      if (from._internal_multiply_by_accuracy() != 0) {
+        _this->_impl_.multiply_by_accuracy_ = from._impl_.multiply_by_accuracy_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (from._internal_sqrt_accuracy() != 0) {
+        _this->_impl_.sqrt_accuracy_ = from._impl_.sqrt_accuracy_;
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (from._internal_count_over_damage() != 0) {
+        _this->_impl_.count_over_damage_ = from._impl_.count_over_damage_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      if (from._internal_multiply_by_damage_efficiency() != 0) {
+        _this->_impl_.multiply_by_damage_efficiency_ = from._impl_.multiply_by_damage_efficiency_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      _this->_impl_.loss_per_damage_taken_ = from._impl_.loss_per_damage_taken_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+      _this->_impl_.per_distance_ = from._impl_.per_distance_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+      _this->_impl_.max_distance_score_ = from._impl_.max_distance_score_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      _this->_impl_.distance_condition_ = from._impl_.distance_condition_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+      _this->_impl_.distance_accept_seconds_ = from._impl_.distance_accept_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+      _this->_impl_.per_midair_direct_ = from._impl_.per_midair_direct_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksScoring::CopyFrom(const KovaaksScoring& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksScoring)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksScoring::InternalSwap(KovaaksScoring* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.per_midair_direct_)
+      + sizeof(KovaaksScoring::_impl_.per_midair_direct_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksScoring, _impl_.movement_)>(
+          reinterpret_cast<char*>(&_impl_.movement_),
+          reinterpret_cast<char*>(&other->_impl_.movement_));
+}
+
+::google::protobuf::Metadata KovaaksScoring::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksMovementScoring::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksMovementScoring>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_._has_bits_);
+};
+
+KovaaksMovementScoring::KovaaksMovementScoring(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksMovementScoring_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksMovementScoring)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksMovementScoring::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksMovementScoring& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        hold_seconds_{visibility, arena, from.hold_seconds_},
+        points_{visibility, arena, from.points_} {}
+
+KovaaksMovementScoring::KovaaksMovementScoring(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksMovementScoring& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksMovementScoring_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksMovementScoring* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, forward_back_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, forward_back_),
+           offsetof(Impl_, max_score_) -
+               offsetof(Impl_, forward_back_) +
+               sizeof(Impl_::max_score_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksMovementScoring)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksMovementScoring::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        hold_seconds_{visibility, arena},
+        points_{visibility, arena} {}
+
+inline void KovaaksMovementScoring::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, forward_back_),
+           0,
+           offsetof(Impl_, max_score_) -
+               offsetof(Impl_, forward_back_) +
+               sizeof(Impl_::max_score_));
+}
+KovaaksMovementScoring::~KovaaksMovementScoring() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksMovementScoring)
+  SharedDtor(*this);
+}
+inline void KovaaksMovementScoring::SharedDtor(MessageLite& self) {
+  KovaaksMovementScoring& this_ = static_cast<KovaaksMovementScoring&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksMovementScoring::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksMovementScoring(arena);
+}
+constexpr auto KovaaksMovementScoring::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.hold_seconds_) +
+          decltype(KovaaksMovementScoring::_impl_.hold_seconds_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.points_) +
+          decltype(KovaaksMovementScoring::_impl_.points_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::ZeroInit(
+        sizeof(KovaaksMovementScoring), alignof(KovaaksMovementScoring), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&KovaaksMovementScoring::PlacementNew_,
+                                 sizeof(KovaaksMovementScoring),
+                                 alignof(KovaaksMovementScoring));
+  }
+}
+constexpr auto KovaaksMovementScoring::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksMovementScoring_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksMovementScoring::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksMovementScoring>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksMovementScoring::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksMovementScoring>(), &KovaaksMovementScoring::ByteSizeLong,
+              &KovaaksMovementScoring::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksMovementScoring::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksMovementScoring_class_data_ =
+        KovaaksMovementScoring::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksMovementScoring::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksMovementScoring_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksMovementScoring_class_data_.tc_table);
+  return KovaaksMovementScoring_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<3, 5, 0, 0, 2>
+KovaaksMovementScoring::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_._has_bits_),
+    0, // no _extensions_
+    5, 56,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967264,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    5,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    KovaaksMovementScoring_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksMovementScoring>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // repeated float hold_seconds = 1;
+    {::_pbi::TcParser::FastF32P1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.hold_seconds_)}},
+    // repeated float points = 2;
+    {::_pbi::TcParser::FastF32P1,
+     {18, 1, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.points_)}},
+    // bool forward_back = 3 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksMovementScoring, _impl_.forward_back_), 2>(),
+     {24, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.forward_back_)}},
+    // bool require_bot_alive = 4 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksMovementScoring, _impl_.require_bot_alive_), 3>(),
+     {32, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.require_bot_alive_)}},
+    // float max_score = 5;
+    {::_pbi::TcParser::FastF32S1,
+     {45, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.max_score_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // repeated float hold_seconds = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.hold_seconds_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedFloat)},
+    // repeated float points = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.points_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcRepeated | ::_fl::kPackedFloat)},
+    // bool forward_back = 3 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.forward_back_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // bool require_bot_alive = 4 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.require_bot_alive_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float max_score = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.max_score_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+  }},
+  // no aux_entries
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksMovementScoring::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksMovementScoring)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _impl_.hold_seconds_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      _impl_.points_.Clear();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001cU)) {
+    ::memset(&_impl_.forward_back_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.max_score_) -
+        reinterpret_cast<char*>(&_impl_.forward_back_)) + sizeof(_impl_.max_score_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksMovementScoring::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksMovementScoring& this_ = static_cast<const KovaaksMovementScoring&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksMovementScoring::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksMovementScoring& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksMovementScoring)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // repeated float hold_seconds = 1;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    if (this_._internal_hold_seconds_size() > 0) {
+      target = stream->WriteFixedPacked(1, this_._internal_hold_seconds(), target);
+    }
+  }
+
+  // repeated float points = 2;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+    if (this_._internal_points_size() > 0) {
+      target = stream->WriteFixedPacked(2, this_._internal_points(), target);
+    }
+  }
+
+  // bool forward_back = 3 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (this_._internal_forward_back() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          3, this_._internal_forward_back(), target);
+    }
+  }
+
+  // bool require_bot_alive = 4 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (this_._internal_require_bot_alive() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          4, this_._internal_require_bot_alive(), target);
+    }
+  }
+
+  // float max_score = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        5, this_._internal_max_score(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksMovementScoring)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksMovementScoring::ByteSizeLong(const MessageLite& base) {
+  const KovaaksMovementScoring& this_ = static_cast<const KovaaksMovementScoring&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksMovementScoring::ByteSizeLong() const {
+  const KovaaksMovementScoring& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksMovementScoring)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += static_cast<bool>(0x00000010U & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    // repeated float hold_seconds = 1;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      ::size_t data_size = ::size_t{4} *
+          ::_pbi::FromIntSize(this_._internal_hold_seconds_size());
+      ::size_t tag_size = data_size == 0
+          ? 0
+          : 1 + ::_pbi::WireFormatLite::Int32Size(
+                              static_cast<::int32_t>(data_size));
+      total_size += tag_size + data_size;
+    }
+    // repeated float points = 2;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      ::size_t data_size = ::size_t{4} *
+          ::_pbi::FromIntSize(this_._internal_points_size());
+      ::size_t tag_size = data_size == 0
+          ? 0
+          : 1 + ::_pbi::WireFormatLite::Int32Size(
+                              static_cast<::int32_t>(data_size));
+      total_size += tag_size + data_size;
+    }
+    // bool forward_back = 3 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (this_._internal_forward_back() != 0) {
+        total_size += 2;
+      }
+    }
+    // bool require_bot_alive = 4 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (this_._internal_require_bot_alive() != 0) {
+        total_size += 2;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksMovementScoring::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksMovementScoring*>(&to_msg);
+  auto& from = static_cast<const KovaaksMovementScoring&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksMovementScoring)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _this->_internal_mutable_hold_seconds()->MergeFrom(from._internal_hold_seconds());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      _this->_internal_mutable_points()->MergeFrom(from._internal_points());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (from._internal_forward_back() != 0) {
+        _this->_impl_.forward_back_ = from._impl_.forward_back_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (from._internal_require_bot_alive() != 0) {
+        _this->_impl_.require_bot_alive_ = from._impl_.require_bot_alive_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      _this->_impl_.max_score_ = from._impl_.max_score_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksMovementScoring::CopyFrom(const KovaaksMovementScoring& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksMovementScoring)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksMovementScoring::InternalSwap(KovaaksMovementScoring* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.hold_seconds_.InternalSwap(&other->_impl_.hold_seconds_);
+  _impl_.points_.InternalSwap(&other->_impl_.points_);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.max_score_)
+      + sizeof(KovaaksMovementScoring::_impl_.max_score_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksMovementScoring, _impl_.forward_back_)>(
+          reinterpret_cast<char*>(&_impl_.forward_back_),
+          reinterpret_cast<char*>(&other->_impl_.forward_back_));
+}
+
+::google::protobuf::Metadata KovaaksMovementScoring::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksScenarioDef::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksScenarioDef>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_._has_bits_);
+};
+
+void KovaaksScenarioDef::clear_player_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.player_position_ != nullptr) _impl_.player_position_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+void KovaaksScenarioDef::clear_bounds_min() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.bounds_min_ != nullptr) _impl_.bounds_min_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+void KovaaksScenarioDef::clear_bounds_max() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.bounds_max_ != nullptr) _impl_.bounds_max_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+KovaaksScenarioDef::KovaaksScenarioDef(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksScenarioDef_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksScenarioDef)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksScenarioDef::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksScenarioDef& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        spawn_points_{visibility, arena, from.spawn_points_},
+        bots_{visibility, arena, from.bots_},
+        solids_{visibility, arena, from.solids_},
+        source_name_(arena, from.source_name_) {}
+
+KovaaksScenarioDef::KovaaksScenarioDef(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksScenarioDef& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksScenarioDef_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksScenarioDef* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.player_position_ = (CheckHasBit(cached_has_bits, 0x00000010U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.player_position_)
+                : nullptr;
+  _impl_.weapon_ = (CheckHasBit(cached_has_bits, 0x00000020U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.weapon_)
+                : nullptr;
+  _impl_.scoring_ = (CheckHasBit(cached_has_bits, 0x00000040U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.scoring_)
+                : nullptr;
+  _impl_.bounds_min_ = (CheckHasBit(cached_has_bits, 0x00000080U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.bounds_min_)
+                : nullptr;
+  _impl_.bounds_max_ = (CheckHasBit(cached_has_bits, 0x00000100U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.bounds_max_)
+                : nullptr;
+  _impl_.player_movement_ = (CheckHasBit(cached_has_bits, 0x00000200U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.player_movement_)
+                : nullptr;
+  _impl_.player_knock_ = (CheckHasBit(cached_has_bits, 0x00000400U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.player_knock_)
+                : nullptr;
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, duration_seconds_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, duration_seconds_),
+           offsetof(Impl_, end_after_damage_) -
+               offsetof(Impl_, duration_seconds_) +
+               sizeof(Impl_::end_after_damage_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksScenarioDef)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksScenarioDef::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        spawn_points_{visibility, arena},
+        bots_{visibility, arena},
+        solids_{visibility, arena},
+        source_name_(arena) {}
+
+inline void KovaaksScenarioDef::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, player_position_),
+           0,
+           offsetof(Impl_, end_after_damage_) -
+               offsetof(Impl_, player_position_) +
+               sizeof(Impl_::end_after_damage_));
+}
+KovaaksScenarioDef::~KovaaksScenarioDef() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksScenarioDef)
+  SharedDtor(*this);
+}
+inline void KovaaksScenarioDef::SharedDtor(MessageLite& self) {
+  KovaaksScenarioDef& this_ = static_cast<KovaaksScenarioDef&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.source_name_.Destroy();
+  delete this_._impl_.player_position_;
+  delete this_._impl_.weapon_;
+  delete this_._impl_.scoring_;
+  delete this_._impl_.bounds_min_;
+  delete this_._impl_.bounds_max_;
+  delete this_._impl_.player_movement_;
+  delete this_._impl_.player_knock_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksScenarioDef::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksScenarioDef(arena);
+}
+constexpr auto KovaaksScenarioDef::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.spawn_points_) +
+          decltype(KovaaksScenarioDef::_impl_.spawn_points_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.bots_) +
+          decltype(KovaaksScenarioDef::_impl_.bots_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.solids_) +
+          decltype(KovaaksScenarioDef::_impl_.solids_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::CopyInit(
+        sizeof(KovaaksScenarioDef), alignof(KovaaksScenarioDef), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&KovaaksScenarioDef::PlacementNew_,
+                                 sizeof(KovaaksScenarioDef),
+                                 alignof(KovaaksScenarioDef));
+  }
+}
+constexpr auto KovaaksScenarioDef::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksScenarioDef_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksScenarioDef::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksScenarioDef>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksScenarioDef::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksScenarioDef>(), &KovaaksScenarioDef::ByteSizeLong,
+              &KovaaksScenarioDef::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksScenarioDef::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksScenarioDef_class_data_ =
+        KovaaksScenarioDef::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksScenarioDef::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksScenarioDef_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksScenarioDef_class_data_.tc_table);
+  return KovaaksScenarioDef_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<5, 17, 10, 58, 2>
+KovaaksScenarioDef::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_._has_bits_),
+    0, // no _extensions_
+    17, 248,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294836224,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    17,  // num_field_entries
+    10,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    KovaaksScenarioDef_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksScenarioDef>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // string source_name = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.source_name_)}},
+    // float duration_seconds = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 11, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.duration_seconds_)}},
+    // .aim.StoredVec3 player_position = 3;
+    {::_pbi::TcParser::FastMtS1,
+     {26, 4, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.player_position_)}},
+    // float player_yaw_degrees = 4;
+    {::_pbi::TcParser::FastF32S1,
+     {37, 12, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.player_yaw_degrees_)}},
+    // repeated .aim.KovaaksSpawnPoint spawn_points = 5;
+    {::_pbi::TcParser::FastMtR1,
+     {42, 0, 1,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.spawn_points_)}},
+    // repeated .aim.KovaaksBot bots = 6;
+    {::_pbi::TcParser::FastMtR1,
+     {50, 1, 2,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.bots_)}},
+    // .aim.KovaaksWeapon weapon = 7;
+    {::_pbi::TcParser::FastMtS1,
+     {58, 5, 3,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.weapon_)}},
+    // .aim.KovaaksScoring scoring = 8;
+    {::_pbi::TcParser::FastMtS1,
+     {66, 6, 4,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.scoring_)}},
+    // repeated .aim.KovaaksSolid solids = 9;
+    {::_pbi::TcParser::FastMtR1,
+     {74, 2, 5,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.solids_)}},
+    // .aim.StoredVec3 bounds_min = 10;
+    {::_pbi::TcParser::FastMtS1,
+     {82, 7, 6,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.bounds_min_)}},
+    // .aim.StoredVec3 bounds_max = 11;
+    {::_pbi::TcParser::FastMtS1,
+     {90, 8, 7,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.bounds_max_)}},
+    // bool invincible_bots = 12 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(KovaaksScenarioDef, _impl_.invincible_bots_), 13>(),
+     {96, 13, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.invincible_bots_)}},
+    // float timescale = 13;
+    {::_pbi::TcParser::FastF32S1,
+     {109, 14, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.timescale_)}},
+    // int32 end_after_kills = 14;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(KovaaksScenarioDef, _impl_.end_after_kills_), 15>(),
+     {112, 15, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.end_after_kills_)}},
+    // float end_after_damage = 15;
+    {::_pbi::TcParser::FastF32S1,
+     {125, 16, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.end_after_damage_)}},
+    // .aim.KovaaksPlayerMovement player_movement = 16;
+    {::_pbi::TcParser::FastMtS2,
+     {386, 9, 8,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.player_movement_)}},
+    // .aim.KovaaksPlayerKnock player_knock = 17;
+    {::_pbi::TcParser::FastMtS2,
+     {394, 10, 9,
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.player_knock_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string source_name = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.source_name_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // float duration_seconds = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.duration_seconds_), _Internal::kHasBitsOffset + 11, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // .aim.StoredVec3 player_position = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.player_position_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // float player_yaw_degrees = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.player_yaw_degrees_), _Internal::kHasBitsOffset + 12, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // repeated .aim.KovaaksSpawnPoint spawn_points = 5;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.spawn_points_), _Internal::kHasBitsOffset + 0, 1, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated .aim.KovaaksBot bots = 6;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.bots_), _Internal::kHasBitsOffset + 1, 2, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.KovaaksWeapon weapon = 7;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.weapon_), _Internal::kHasBitsOffset + 5, 3, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.KovaaksScoring scoring = 8;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.scoring_), _Internal::kHasBitsOffset + 6, 4, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated .aim.KovaaksSolid solids = 9;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.solids_), _Internal::kHasBitsOffset + 2, 5, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.StoredVec3 bounds_min = 10;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.bounds_min_), _Internal::kHasBitsOffset + 7, 6, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.StoredVec3 bounds_max = 11;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.bounds_max_), _Internal::kHasBitsOffset + 8, 7, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // bool invincible_bots = 12 [features = {
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.invincible_bots_), _Internal::kHasBitsOffset + 13, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float timescale = 13;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.timescale_), _Internal::kHasBitsOffset + 14, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // int32 end_after_kills = 14;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.end_after_kills_), _Internal::kHasBitsOffset + 15, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // float end_after_damage = 15;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.end_after_damage_), _Internal::kHasBitsOffset + 16, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // .aim.KovaaksPlayerMovement player_movement = 16;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.player_movement_), _Internal::kHasBitsOffset + 9, 8, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.KovaaksPlayerKnock player_knock = 17;
+    {PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.player_knock_), _Internal::kHasBitsOffset + 10, 9, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksSpawnPoint>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksBot>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksWeapon>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksScoring>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksSolid>()},
+      {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
+      {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksPlayerMovement>()},
+      {::_pbi::TcParser::GetTable<::aim::KovaaksPlayerKnock>()},
+  }},
+  {{
+    "\26\13\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "aim.KovaaksScenarioDef"
+    "source_name"
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksScenarioDef::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksScenarioDef)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _impl_.spawn_points_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      _impl_.bots_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+      _impl_.solids_.Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _impl_.source_name_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      ABSL_DCHECK(_impl_.player_position_ != nullptr);
+      _impl_.player_position_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      ABSL_DCHECK(_impl_.weapon_ != nullptr);
+      _impl_.weapon_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      ABSL_DCHECK(_impl_.scoring_ != nullptr);
+      _impl_.scoring_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      ABSL_DCHECK(_impl_.bounds_min_ != nullptr);
+      _impl_.bounds_min_->Clear();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000700U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      ABSL_DCHECK(_impl_.bounds_max_ != nullptr);
+      _impl_.bounds_max_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      ABSL_DCHECK(_impl_.player_movement_ != nullptr);
+      _impl_.player_movement_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      ABSL_DCHECK(_impl_.player_knock_ != nullptr);
+      _impl_.player_knock_->Clear();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000f800U)) {
+    ::memset(&_impl_.duration_seconds_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.end_after_kills_) -
+        reinterpret_cast<char*>(&_impl_.duration_seconds_)) + sizeof(_impl_.end_after_kills_));
+  }
+  _impl_.end_after_damage_ = 0;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksScenarioDef::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksScenarioDef& this_ = static_cast<const KovaaksScenarioDef&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksScenarioDef::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksScenarioDef& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksScenarioDef)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string source_name = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    const ::std::string& _s = this_._internal_source_name();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.KovaaksScenarioDef.source_name");
+    target = stream->WriteStringMaybeAliased(1, _s, target);
+  }
+
+  // float duration_seconds = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_duration_seconds(), target);
+  }
+
+  // .aim.StoredVec3 player_position = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        3, *this_._impl_.player_position_, this_._impl_.player_position_->GetCachedSize(), target,
+        stream);
+  }
+
+  // float player_yaw_degrees = 4;
+  if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        4, this_._internal_player_yaw_degrees(), target);
+  }
+
+  // repeated .aim.KovaaksSpawnPoint spawn_points = 5;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_spawn_points_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_spawn_points().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              5, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  // repeated .aim.KovaaksBot bots = 6;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_bots_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_bots().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              6, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  // .aim.KovaaksWeapon weapon = 7;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        7, *this_._impl_.weapon_, this_._impl_.weapon_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .aim.KovaaksScoring scoring = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        8, *this_._impl_.scoring_, this_._impl_.scoring_->GetCachedSize(), target,
+        stream);
+  }
+
+  // repeated .aim.KovaaksSolid solids = 9;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_solids_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_solids().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              9, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  // .aim.StoredVec3 bounds_min = 10;
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        10, *this_._impl_.bounds_min_, this_._impl_.bounds_min_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .aim.StoredVec3 bounds_max = 11;
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        11, *this_._impl_.bounds_max_, this_._impl_.bounds_max_->GetCachedSize(), target,
+        stream);
+  }
+
+  // bool invincible_bots = 12 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+    if (this_._internal_invincible_bots() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          12, this_._internal_invincible_bots(), target);
+    }
+  }
+
+  // float timescale = 13;
+  if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        13, this_._internal_timescale(), target);
+  }
+
+  // int32 end_after_kills = 14;
+  if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+    target =
+        ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<14>(
+            stream, this_._internal_end_after_kills(), target);
+  }
+
+  // float end_after_damage = 15;
+  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        15, this_._internal_end_after_damage(), target);
+  }
+
+  // .aim.KovaaksPlayerMovement player_movement = 16;
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        16, *this_._impl_.player_movement_, this_._impl_.player_movement_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .aim.KovaaksPlayerKnock player_knock = 17;
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        17, *this_._impl_.player_knock_, this_._impl_.player_knock_->GetCachedSize(), target,
+        stream);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksScenarioDef)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksScenarioDef::ByteSizeLong(const MessageLite& base) {
+  const KovaaksScenarioDef& this_ = static_cast<const KovaaksScenarioDef&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksScenarioDef::ByteSizeLong() const {
+  const KovaaksScenarioDef& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksScenarioDef)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x00015800U & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    // repeated .aim.KovaaksSpawnPoint spawn_points = 5;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      total_size += 1UL * this_._internal_spawn_points_size();
+      for (const auto& msg : this_._internal_spawn_points()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+    // repeated .aim.KovaaksBot bots = 6;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      total_size += 1UL * this_._internal_bots_size();
+      for (const auto& msg : this_._internal_bots()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+    // repeated .aim.KovaaksSolid solids = 9;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+      total_size += 1UL * this_._internal_solids_size();
+      for (const auto& msg : this_._internal_solids()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+    // string source_name = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_source_name());
+    }
+    // .aim.StoredVec3 player_position = 3;
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.player_position_);
+    }
+    // .aim.KovaaksWeapon weapon = 7;
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.weapon_);
+    }
+    // .aim.KovaaksScoring scoring = 8;
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.scoring_);
+    }
+    // .aim.StoredVec3 bounds_min = 10;
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.bounds_min_);
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000a700U)) {
+    // .aim.StoredVec3 bounds_max = 11;
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.bounds_max_);
+    }
+    // .aim.KovaaksPlayerMovement player_movement = 16;
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      total_size += 2 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.player_movement_);
+    }
+    // .aim.KovaaksPlayerKnock player_knock = 17;
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      total_size += 2 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.player_knock_);
+    }
+    // bool invincible_bots = 12 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (this_._internal_invincible_bots() != 0) {
+        total_size += 2;
+      }
+    }
+    // int32 end_after_kills = 14;
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+      total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+          this_._internal_end_after_kills());
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksScenarioDef::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksScenarioDef*>(&to_msg);
+  auto& from = static_cast<const KovaaksScenarioDef&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksScenarioDef)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _this->_internal_mutable_spawn_points()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_spawn_points());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      _this->_internal_mutable_bots()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_bots());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+      _this->_internal_mutable_solids()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_solids());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_internal_set_source_name(from._internal_source_name());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      ABSL_DCHECK(from._impl_.player_position_ != nullptr);
+      if (_this->_impl_.player_position_ == nullptr) {
+        _this->_impl_.player_position_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.player_position_);
+      } else {
+        _this->_impl_.player_position_->MergeFrom(*from._impl_.player_position_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      ABSL_DCHECK(from._impl_.weapon_ != nullptr);
+      if (_this->_impl_.weapon_ == nullptr) {
+        _this->_impl_.weapon_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.weapon_);
+      } else {
+        _this->_impl_.weapon_->MergeFrom(*from._impl_.weapon_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      ABSL_DCHECK(from._impl_.scoring_ != nullptr);
+      if (_this->_impl_.scoring_ == nullptr) {
+        _this->_impl_.scoring_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.scoring_);
+      } else {
+        _this->_impl_.scoring_->MergeFrom(*from._impl_.scoring_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      ABSL_DCHECK(from._impl_.bounds_min_ != nullptr);
+      if (_this->_impl_.bounds_min_ == nullptr) {
+        _this->_impl_.bounds_min_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.bounds_min_);
+      } else {
+        _this->_impl_.bounds_min_->MergeFrom(*from._impl_.bounds_min_);
+      }
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000ff00U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      ABSL_DCHECK(from._impl_.bounds_max_ != nullptr);
+      if (_this->_impl_.bounds_max_ == nullptr) {
+        _this->_impl_.bounds_max_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.bounds_max_);
+      } else {
+        _this->_impl_.bounds_max_->MergeFrom(*from._impl_.bounds_max_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      ABSL_DCHECK(from._impl_.player_movement_ != nullptr);
+      if (_this->_impl_.player_movement_ == nullptr) {
+        _this->_impl_.player_movement_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.player_movement_);
+      } else {
+        _this->_impl_.player_movement_->MergeFrom(*from._impl_.player_movement_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
+      ABSL_DCHECK(from._impl_.player_knock_ != nullptr);
+      if (_this->_impl_.player_knock_ == nullptr) {
+        _this->_impl_.player_knock_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.player_knock_);
+      } else {
+        _this->_impl_.player_knock_->MergeFrom(*from._impl_.player_knock_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000800U)) {
+      _this->_impl_.duration_seconds_ = from._impl_.duration_seconds_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00001000U)) {
+      _this->_impl_.player_yaw_degrees_ = from._impl_.player_yaw_degrees_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00002000U)) {
+      if (from._internal_invincible_bots() != 0) {
+        _this->_impl_.invincible_bots_ = from._impl_.invincible_bots_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00004000U)) {
+      _this->_impl_.timescale_ = from._impl_.timescale_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00008000U)) {
+      _this->_impl_.end_after_kills_ = from._impl_.end_after_kills_;
+    }
+  }
+  if (CheckHasBit(cached_has_bits, 0x00010000U)) {
+    _this->_impl_.end_after_damage_ = from._impl_.end_after_damage_;
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksScenarioDef::CopyFrom(const KovaaksScenarioDef& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksScenarioDef)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksScenarioDef::InternalSwap(KovaaksScenarioDef* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.spawn_points_.InternalSwap(&other->_impl_.spawn_points_);
+  _impl_.bots_.InternalSwap(&other->_impl_.bots_);
+  _impl_.solids_.InternalSwap(&other->_impl_.solids_);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.source_name_, &other->_impl_.source_name_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.end_after_damage_)
+      + sizeof(KovaaksScenarioDef::_impl_.end_after_damage_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksScenarioDef, _impl_.player_position_)>(
+          reinterpret_cast<char*>(&_impl_.player_position_),
+          reinterpret_cast<char*>(&other->_impl_.player_position_));
+}
+
+::google::protobuf::Metadata KovaaksScenarioDef::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class KovaaksPlayerMovement::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<KovaaksPlayerMovement>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_._has_bits_);
+};
+
+void KovaaksPlayerMovement::clear_eye_offset() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.eye_offset_ != nullptr) _impl_.eye_offset_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+KovaaksPlayerMovement::KovaaksPlayerMovement(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksPlayerMovement_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.KovaaksPlayerMovement)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksPlayerMovement::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::KovaaksPlayerMovement& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0} {}
+
+KovaaksPlayerMovement::KovaaksPlayerMovement(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const KovaaksPlayerMovement& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, KovaaksPlayerMovement_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  KovaaksPlayerMovement* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.movement_ = (CheckHasBit(cached_has_bits, 0x00000001U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.movement_)
+                : nullptr;
+  _impl_.eye_offset_ = (CheckHasBit(cached_has_bits, 0x00000002U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.eye_offset_)
+                : nullptr;
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, radius_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, radius_),
+           offsetof(Impl_, height_) -
+               offsetof(Impl_, radius_) +
+               sizeof(Impl_::height_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.KovaaksPlayerMovement)
+}
+PROTOBUF_NDEBUG_INLINE KovaaksPlayerMovement::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0} {}
+
+inline void KovaaksPlayerMovement::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, movement_),
+           0,
+           offsetof(Impl_, height_) -
+               offsetof(Impl_, movement_) +
+               sizeof(Impl_::height_));
+}
+KovaaksPlayerMovement::~KovaaksPlayerMovement() {
+  // @@protoc_insertion_point(destructor:aim.KovaaksPlayerMovement)
+  SharedDtor(*this);
+}
+inline void KovaaksPlayerMovement::SharedDtor(MessageLite& self) {
+  KovaaksPlayerMovement& this_ = static_cast<KovaaksPlayerMovement&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  delete this_._impl_.movement_;
+  delete this_._impl_.eye_offset_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL KovaaksPlayerMovement::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) KovaaksPlayerMovement(arena);
+}
+constexpr auto KovaaksPlayerMovement::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(KovaaksPlayerMovement),
+                                            alignof(KovaaksPlayerMovement));
+}
+constexpr auto KovaaksPlayerMovement::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_KovaaksPlayerMovement_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &KovaaksPlayerMovement::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<KovaaksPlayerMovement>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &KovaaksPlayerMovement::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<KovaaksPlayerMovement>(), &KovaaksPlayerMovement::ByteSizeLong,
+              &KovaaksPlayerMovement::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_._cached_size_),
+          false,
+      },
+      &KovaaksPlayerMovement::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull KovaaksPlayerMovement_class_data_ =
+        KovaaksPlayerMovement::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+KovaaksPlayerMovement::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&KovaaksPlayerMovement_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(KovaaksPlayerMovement_class_data_.tc_table);
+  return KovaaksPlayerMovement_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 4, 2, 0, 2>
+KovaaksPlayerMovement::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_._has_bits_),
+    0, // no _extensions_
+    4, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967280,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    4,  // num_field_entries
+    2,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    KovaaksPlayerMovement_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::KovaaksPlayerMovement>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // .aim.StoredVec3 eye_offset = 4;
+    {::_pbi::TcParser::FastMtS1,
+     {34, 1, 1,
+      PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_.eye_offset_)}},
+    // .aim.KovaaksMovement movement = 1;
+    {::_pbi::TcParser::FastMtS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_.movement_)}},
+    // float radius = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 2, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_.radius_)}},
+    // float height = 3;
+    {::_pbi::TcParser::FastF32S1,
+     {29, 3, 0,
+      PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_.height_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // .aim.KovaaksMovement movement = 1;
+    {PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_.movement_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // float radius = 2;
+    {PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_.radius_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float height = 3;
+    {PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_.height_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // .aim.StoredVec3 eye_offset = 4;
+    {PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_.eye_offset_), _Internal::kHasBitsOffset + 1, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::aim::KovaaksMovement>()},
+      {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
+  }},
+  {{
+  }},
+};
+PROTOBUF_NOINLINE void KovaaksPlayerMovement::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.KovaaksPlayerMovement)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      ABSL_DCHECK(_impl_.movement_ != nullptr);
+      _impl_.movement_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(_impl_.eye_offset_ != nullptr);
+      _impl_.eye_offset_->Clear();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000cU)) {
+    ::memset(&_impl_.radius_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.height_) -
+        reinterpret_cast<char*>(&_impl_.radius_)) + sizeof(_impl_.height_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL KovaaksPlayerMovement::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const KovaaksPlayerMovement& this_ = static_cast<const KovaaksPlayerMovement&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL KovaaksPlayerMovement::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const KovaaksPlayerMovement& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.KovaaksPlayerMovement)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // .aim.KovaaksMovement movement = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        1, *this_._impl_.movement_, this_._impl_.movement_->GetCachedSize(), target,
+        stream);
+  }
+
+  // float radius = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_radius(), target);
+  }
+
+  // float height = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        3, this_._internal_height(), target);
+  }
+
+  // .aim.StoredVec3 eye_offset = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        4, *this_._impl_.eye_offset_, this_._impl_.eye_offset_->GetCachedSize(), target,
+        stream);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.KovaaksPlayerMovement)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t KovaaksPlayerMovement::ByteSizeLong(const MessageLite& base) {
+  const KovaaksPlayerMovement& this_ = static_cast<const KovaaksPlayerMovement&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t KovaaksPlayerMovement::ByteSizeLong() const {
+  const KovaaksPlayerMovement& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.KovaaksPlayerMovement)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x0000000cU & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    // .aim.KovaaksMovement movement = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.movement_);
+    }
+    // .aim.StoredVec3 eye_offset = 4;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.eye_offset_);
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void KovaaksPlayerMovement::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<KovaaksPlayerMovement*>(&to_msg);
+  auto& from = static_cast<const KovaaksPlayerMovement&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.KovaaksPlayerMovement)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      ABSL_DCHECK(from._impl_.movement_ != nullptr);
+      if (_this->_impl_.movement_ == nullptr) {
+        _this->_impl_.movement_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.movement_);
+      } else {
+        _this->_impl_.movement_->MergeFrom(*from._impl_.movement_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      ABSL_DCHECK(from._impl_.eye_offset_ != nullptr);
+      if (_this->_impl_.eye_offset_ == nullptr) {
+        _this->_impl_.eye_offset_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.eye_offset_);
+      } else {
+        _this->_impl_.eye_offset_->MergeFrom(*from._impl_.eye_offset_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.radius_ = from._impl_.radius_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.height_ = from._impl_.height_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void KovaaksPlayerMovement::CopyFrom(const KovaaksPlayerMovement& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.KovaaksPlayerMovement)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void KovaaksPlayerMovement::InternalSwap(KovaaksPlayerMovement* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_.height_)
+      + sizeof(KovaaksPlayerMovement::_impl_.height_)
+      - PROTOBUF_FIELD_OFFSET(KovaaksPlayerMovement, _impl_.movement_)>(
+          reinterpret_cast<char*>(&_impl_.movement_),
+          reinterpret_cast<char*>(&other->_impl_.movement_));
+}
+
+::google::protobuf::Metadata KovaaksPlayerMovement::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // ===================================================================

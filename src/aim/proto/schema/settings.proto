@@ -88,10 +88,104 @@ message Settings {
 
   MovementSettings movement = 27;
 
-  // Motion blur strength for the 3D scene. 0 disables blur. A value of 1 blends
-  // roughly the last half-refresh of motion into the current frame. UI and
+  // Motion blur shutter for the 3D scene, in display refreshes. 0 disables blur.
+  // 1 is a full (360 degree) shutter: every displayed frame shows exactly the
+  // motion since the previous refresh, which makes motion continuous. UI and
   // crosshair are never blurred.
   float motion_blur = 28;
+
+  // How the menus look.
+  InterfaceSettings appearance = 29;
+
+  // What the in-game overlay shows.
+  HudSettings hud = 30;
+
+  // Crosshair feedback on hits, kills and while over a target.
+  HitFeedbackSettings hit_feedback = 31;
+
+  // Raised when stored settings need a one-time fix-up on load (see SettingsManager::Initialize).
+  int32 settings_version = 32 [features.field_presence = IMPLICIT];
+}
+
+enum InterfaceTone {
+  INTERFACE_TONE_CHARCOAL = 0;
+  INTERFACE_TONE_MIDNIGHT = 1;
+  INTERFACE_TONE_GRAPHITE = 2;
+  INTERFACE_TONE_OLED = 3;
+  INTERFACE_TONE_WARM = 4;
+  INTERFACE_TONE_FOREST = 5;
+}
+
+enum InterfacePattern {
+  INTERFACE_PATTERN_DOTS = 0;
+  INTERFACE_PATTERN_GRID = 1;
+  INTERFACE_PATTERN_NONE = 2;
+  INTERFACE_PATTERN_GLOW = 3;
+}
+
+enum InterfaceDensity {
+  INTERFACE_DENSITY_COMFORTABLE = 0;
+  INTERFACE_DENSITY_COMPACT = 1;
+  INTERFACE_DENSITY_SPACIOUS = 2;
+}
+
+message InterfaceSettings {
+  // Buttons, selection and charts. Unset is the default teal.
+  StoredColor accent_color = 1;
+  InterfaceTone tone = 2;
+  InterfacePattern pattern = 3;
+  // Multiplier for corner rounding. Unset is 1; 0 is square corners.
+  float rounding = 4;
+  // Multiplier for text (and so most of the UI). Unset is 1.
+  float text_scale = 5;
+  InterfaceDensity density = 6;
+  // Turns off hover animations and the moving backdrop.
+  bool reduce_motion = 7;
+  // Personal bests and stars. Unset is the default amber.
+  StoredColor highlight_color = 8;
+  // Live previews of scenarios in lists and cards.
+  bool disable_previews = 9;
+}
+
+enum HudPosition {
+  HUD_POSITION_TOP_CENTER = 0;
+  HUD_POSITION_TOP_LEFT = 1;
+  HUD_POSITION_TOP_RIGHT = 2;
+  HUD_POSITION_BOTTOM_CENTER = 3;
+}
+
+message HudSettings {
+  bool hide_timer = 1;
+  bool hide_score = 2;
+  bool hide_accuracy = 3;
+  bool show_kills = 4;
+  // Frame rate, update rate and sensitivity, as small text in the corner.
+  bool show_debug_stats = 5;
+  HudPosition position = 6;
+  // Unset is 1.
+  float scale = 7;
+  // Unset is 1.
+  float opacity = 8;
+  // Shows the score you need to beat (your best) next to the score.
+  bool show_best = 9;
+  // A thin bar at the top edge that empties as time runs out.
+  bool show_time_bar = 10;
+}
+
+message HitFeedbackSettings {
+  // An X drawn around the crosshair when a shot hits.
+  bool show_hit_marker = 1;
+  StoredColor hit_marker_color = 2;
+  // In pixels. Unset is 10.
+  float hit_marker_size = 3;
+  // In seconds. Unset is 0.12.
+  float hit_marker_duration = 4;
+  StoredColor kill_marker_color = 5;
+  // Tint the crosshair while it is over a target.
+  bool color_on_target = 6;
+  StoredColor on_target_color = 7;
+  // In pixels. Unset is 2.
+  float hit_marker_thickness = 8;
 }
 
 message MovementSettings {
@@ -184,4 +278,6 @@ message Keybinds {
   KeyMapping right = 10;
   KeyMapping forward = 11;
   KeyMapping back = 12;
+  // KovaaK's scenarios' player ability.
+  KeyMapping ability = 13;
 }

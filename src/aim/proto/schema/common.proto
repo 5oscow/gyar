@@ -32,4 +32,6 @@ enum PresentMode {
   PRESENT_MODE_IMMEDIATE = 0;
   PRESENT_MODE_MAILBOX = 1;
   PRESENT_MODE_VSYNC = 2;
+  // Vsync with one frame per refresh rendered just before it: no tearing, low latency.
+  PRESENT_MODE_PACED_VSYNC = 3;
 }

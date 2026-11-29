@@ -244,6 +244,7 @@ class PlusCrosshair final : public ::google::protobuf::Message
     kOutlineThicknessFieldNumber = 5,
     kVerticalGapSizeFieldNumber = 6,
     kHorizontalGapSizeFieldNumber = 7,
+    kTStyleFieldNumber = 8,
   };
   // float rounding = 1;
   bool has_rounding() const;
@@ -322,11 +323,22 @@ class PlusCrosshair final : public ::google::protobuf::Message
   void _internal_set_horizontal_gap_size(float value);
 
   public:
+  // bool t_style = 8;
+  bool has_t_style() const;
+  void clear_t_style() ;
+  bool t_style() const;
+  void set_t_style(bool value);
+
+  private:
+  bool _internal_t_style() const;
+  void _internal_set_t_style(bool value);
+
+  public:
   // @@protoc_insertion_point(class_scope:aim.PlusCrosshair)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 7,
+  static const ::google::protobuf::internal::TcParseTable<3, 8,
                                    0, 0,
                                    2>
       _table_;
@@ -355,6 +367,7 @@ class PlusCrosshair final : public ::google::protobuf::Message
     float outline_thickness_;
     float vertical_gap_size_;
     float horizontal_gap_size_;
+    bool t_style_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -703,6 +716,7 @@ class DotCrosshair final : public ::google::protobuf::Message
   // accessors -------------------------------------------------------
   enum : int {
     kOutlineThicknessFieldNumber = 4,
+    kSquareFieldNumber = 5,
   };
   // float outline_thickness = 4;
   bool has_outline_thickness() const;
@@ -715,11 +729,22 @@ class DotCrosshair final : public ::google::protobuf::Message
   void _internal_set_outline_thickness(float value);
 
   public:
+  // bool square = 5;
+  bool has_square() const;
+  void clear_square() ;
+  bool square() const;
+  void set_square(bool value);
+
+  private:
+  bool _internal_square() const;
+  void _internal_set_square(bool value);
+
+  public:
   // @@protoc_insertion_point(class_scope:aim.DotCrosshair)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<0, 1,
+  static const ::google::protobuf::internal::TcParseTable<1, 2,
                                    0, 0,
                                    2>
       _table_;
@@ -742,6 +767,7 @@ class DotCrosshair final : public ::google::protobuf::Message
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     float outline_thickness_;
+    bool square_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -1112,6 +1138,9 @@ class CircleCrosshair final : public ::google::protobuf::Message
   enum : int {
     kThicknessFieldNumber = 1,
     kUseOutlineColorFieldNumber = 2,
+    kSegmentsFieldNumber = 3,
+    kSegmentGapDegreesFieldNumber = 4,
+    kSegmentOffsetDegreesFieldNumber = 5,
   };
   // float thickness = 1;
   bool has_thickness() const;
@@ -1135,11 +1164,44 @@ class CircleCrosshair final : public ::google::protobuf::Message
   void _internal_set_use_outline_color(bool value);
 
   public:
+  // int32 segments = 3;
+  bool has_segments() const;
+  void clear_segments() ;
+  ::int32_t segments() const;
+  void set_segments(::int32_t value);
+
+  private:
+  ::int32_t _internal_segments() const;
+  void _internal_set_segments(::int32_t value);
+
+  public:
+  // float segment_gap_degrees = 4;
+  bool has_segment_gap_degrees() const;
+  void clear_segment_gap_degrees() ;
+  float segment_gap_degrees() const;
+  void set_segment_gap_degrees(float value);
+
+  private:
+  float _internal_segment_gap_degrees() const;
+  void _internal_set_segment_gap_degrees(float value);
+
+  public:
+  // float segment_offset_degrees = 5;
+  bool has_segment_offset_degrees() const;
+  void clear_segment_offset_degrees() ;
+  float segment_offset_degrees() const;
+  void set_segment_offset_degrees(float value);
+
+  private:
+  float _internal_segment_offset_degrees() const;
+  void _internal_set_segment_offset_degrees(float value);
+
+  public:
   // @@protoc_insertion_point(class_scope:aim.CircleCrosshair)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<1, 2,
+  static const ::google::protobuf::internal::TcParseTable<3, 5,
                                    0, 0,
                                    2>
       _table_;
@@ -1163,6 +1225,9 @@ class CircleCrosshair final : public ::google::protobuf::Message
     ::google::protobuf::internal::CachedSize _cached_size_;
     float thickness_;
     bool use_outline_color_;
+    ::int32_t segments_;
+    float segment_gap_degrees_;
+    float segment_offset_degrees_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -1327,6 +1392,9 @@ class CrosshairLayer final : public ::google::protobuf::Message
     kScaleFieldNumber = 3,
     kAlphaFieldNumber = 4,
     kUseOutlineColorFieldNumber = 5,
+    kRotationFieldNumber = 6,
+    kOffsetXFieldNumber = 7,
+    kOffsetYFieldNumber = 8,
     kDotFieldNumber = 10,
     kPlusFieldNumber = 11,
     kImageFieldNumber = 12,
@@ -1394,6 +1462,39 @@ class CrosshairLayer final : public ::google::protobuf::Message
   private:
   bool _internal_use_outline_color() const;
   void _internal_set_use_outline_color(bool value);
+
+  public:
+  // float rotation = 6;
+  bool has_rotation() const;
+  void clear_rotation() ;
+  float rotation() const;
+  void set_rotation(float value);
+
+  private:
+  float _internal_rotation() const;
+  void _internal_set_rotation(float value);
+
+  public:
+  // float offset_x = 7;
+  bool has_offset_x() const;
+  void clear_offset_x() ;
+  float offset_x() const;
+  void set_offset_x(float value);
+
+  private:
+  float _internal_offset_x() const;
+  void _internal_set_offset_x(float value);
+
+  public:
+  // float offset_y = 8;
+  bool has_offset_y() const;
+  void clear_offset_y() ;
+  float offset_y() const;
+  void set_offset_y(float value);
+
+  private:
+  float _internal_offset_y() const;
+  void _internal_set_offset_y(float value);
 
   public:
   // .aim.DotCrosshair dot = 10;
@@ -1504,7 +1605,7 @@ class CrosshairLayer final : public ::google::protobuf::Message
   inline bool has_type() const;
   inline void clear_has_type();
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 10,
+  static const ::google::protobuf::internal::TcParseTable<3, 13,
                                    7, 0,
                                    2>
       _table_;
@@ -1531,6 +1632,9 @@ class CrosshairLayer final : public ::google::protobuf::Message
     float scale_;
     float alpha_;
     bool use_outline_color_;
+    float rotation_;
+    float offset_x_;
+    float offset_y_;
     union TypeUnion {
       constexpr TypeUnion() : _constinit_{} {}
       ::google::protobuf::internal::ConstantInitialized _constinit_;
@@ -1791,6 +1895,35 @@ inline void DotCrosshair::_internal_set_outline_thickness(float value) {
   _impl_.outline_thickness_ = value;
 }
 
+// bool square = 5;
+inline bool DotCrosshair::has_square() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void DotCrosshair::clear_square() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.square_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline bool DotCrosshair::square() const {
+  // @@protoc_insertion_point(field_get:aim.DotCrosshair.square)
+  return _internal_square();
+}
+inline void DotCrosshair::set_square(bool value) {
+  _internal_set_square(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.DotCrosshair.square)
+}
+inline bool DotCrosshair::_internal_square() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.square_;
+}
+inline void DotCrosshair::_internal_set_square(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.square_ = value;
+}
+
 // -------------------------------------------------------------------
 
 // PlusCrosshair
@@ -1998,6 +2131,35 @@ inline void PlusCrosshair::_internal_set_horizontal_gap_size(float value) {
   _impl_.horizontal_gap_size_ = value;
 }
 
+// bool t_style = 8;
+inline bool PlusCrosshair::has_t_style() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void PlusCrosshair::clear_t_style() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.t_style_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline bool PlusCrosshair::t_style() const {
+  // @@protoc_insertion_point(field_get:aim.PlusCrosshair.t_style)
+  return _internal_t_style();
+}
+inline void PlusCrosshair::set_t_style(bool value) {
+  _internal_set_t_style(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.PlusCrosshair.t_style)
+}
+inline bool PlusCrosshair::_internal_t_style() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.t_style_;
+}
+inline void PlusCrosshair::_internal_set_t_style(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.t_style_ = value;
+}
+
 // -------------------------------------------------------------------
 
 // CircleCrosshair
@@ -2058,6 +2220,93 @@ inline bool CircleCrosshair::_internal_use_outline_color() const {
 inline void CircleCrosshair::_internal_set_use_outline_color(bool value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.use_outline_color_ = value;
+}
+
+// int32 segments = 3;
+inline bool CircleCrosshair::has_segments() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void CircleCrosshair::clear_segments() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.segments_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline ::int32_t CircleCrosshair::segments() const {
+  // @@protoc_insertion_point(field_get:aim.CircleCrosshair.segments)
+  return _internal_segments();
+}
+inline void CircleCrosshair::set_segments(::int32_t value) {
+  _internal_set_segments(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.CircleCrosshair.segments)
+}
+inline ::int32_t CircleCrosshair::_internal_segments() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.segments_;
+}
+inline void CircleCrosshair::_internal_set_segments(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.segments_ = value;
+}
+
+// float segment_gap_degrees = 4;
+inline bool CircleCrosshair::has_segment_gap_degrees() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void CircleCrosshair::clear_segment_gap_degrees() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.segment_gap_degrees_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float CircleCrosshair::segment_gap_degrees() const {
+  // @@protoc_insertion_point(field_get:aim.CircleCrosshair.segment_gap_degrees)
+  return _internal_segment_gap_degrees();
+}
+inline void CircleCrosshair::set_segment_gap_degrees(float value) {
+  _internal_set_segment_gap_degrees(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.CircleCrosshair.segment_gap_degrees)
+}
+inline float CircleCrosshair::_internal_segment_gap_degrees() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.segment_gap_degrees_;
+}
+inline void CircleCrosshair::_internal_set_segment_gap_degrees(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.segment_gap_degrees_ = value;
+}
+
+// float segment_offset_degrees = 5;
+inline bool CircleCrosshair::has_segment_offset_degrees() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void CircleCrosshair::clear_segment_offset_degrees() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.segment_offset_degrees_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float CircleCrosshair::segment_offset_degrees() const {
+  // @@protoc_insertion_point(field_get:aim.CircleCrosshair.segment_offset_degrees)
+  return _internal_segment_offset_degrees();
+}
+inline void CircleCrosshair::set_segment_offset_degrees(float value) {
+  _internal_set_segment_offset_degrees(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.CircleCrosshair.segment_offset_degrees)
+}
+inline float CircleCrosshair::_internal_segment_offset_degrees() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.segment_offset_degrees_;
+}
+inline void CircleCrosshair::_internal_set_segment_offset_degrees(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.segment_offset_degrees_ = value;
 }
 
 // -------------------------------------------------------------------
@@ -2499,6 +2748,93 @@ inline bool CrosshairLayer::_internal_use_outline_color() const {
 inline void CrosshairLayer::_internal_set_use_outline_color(bool value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.use_outline_color_ = value;
+}
+
+// float rotation = 6;
+inline bool CrosshairLayer::has_rotation() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void CrosshairLayer::clear_rotation() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.rotation_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float CrosshairLayer::rotation() const {
+  // @@protoc_insertion_point(field_get:aim.CrosshairLayer.rotation)
+  return _internal_rotation();
+}
+inline void CrosshairLayer::set_rotation(float value) {
+  _internal_set_rotation(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.CrosshairLayer.rotation)
+}
+inline float CrosshairLayer::_internal_rotation() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.rotation_;
+}
+inline void CrosshairLayer::_internal_set_rotation(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.rotation_ = value;
+}
+
+// float offset_x = 7;
+inline bool CrosshairLayer::has_offset_x() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void CrosshairLayer::clear_offset_x() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.offset_x_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline float CrosshairLayer::offset_x() const {
+  // @@protoc_insertion_point(field_get:aim.CrosshairLayer.offset_x)
+  return _internal_offset_x();
+}
+inline void CrosshairLayer::set_offset_x(float value) {
+  _internal_set_offset_x(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.CrosshairLayer.offset_x)
+}
+inline float CrosshairLayer::_internal_offset_x() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.offset_x_;
+}
+inline void CrosshairLayer::_internal_set_offset_x(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.offset_x_ = value;
+}
+
+// float offset_y = 8;
+inline bool CrosshairLayer::has_offset_y() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void CrosshairLayer::clear_offset_y() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.offset_y_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline float CrosshairLayer::offset_y() const {
+  // @@protoc_insertion_point(field_get:aim.CrosshairLayer.offset_y)
+  return _internal_offset_y();
+}
+inline void CrosshairLayer::set_offset_y(float value) {
+  _internal_set_offset_y(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.CrosshairLayer.offset_y)
+}
+inline float CrosshairLayer::_internal_offset_y() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.offset_y_;
+}
+inline void CrosshairLayer::_internal_set_offset_y(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.offset_y_ = value;
 }
 
 // .aim.DotCrosshair dot = 10;

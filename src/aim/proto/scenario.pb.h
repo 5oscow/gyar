@@ -59,6 +59,8 @@ enum AccuracyPenalty : int;
 extern const uint32_t AccuracyPenalty_internal_data_[];
 enum Direction : int;
 extern const uint32_t Direction_internal_data_[];
+enum MapSurface : int;
+extern const uint32_t MapSurface_internal_data_[];
 class AngleStrafeProfile;
 struct AngleStrafeProfileDefaultTypeInternal;
 extern AngleStrafeProfileDefaultTypeInternal _AngleStrafeProfile_default_instance_;
@@ -107,10 +109,98 @@ class EllipseTargetRegion;
 struct EllipseTargetRegionDefaultTypeInternal;
 extern EllipseTargetRegionDefaultTypeInternal _EllipseTargetRegion_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull EllipseTargetRegion_class_data_;
+class KovaaksBot;
+struct KovaaksBotDefaultTypeInternal;
+extern KovaaksBotDefaultTypeInternal _KovaaksBot_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksBot_class_data_;
+class KovaaksBotProfile;
+struct KovaaksBotProfileDefaultTypeInternal;
+extern KovaaksBotProfileDefaultTypeInternal _KovaaksBotProfile_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksBotProfile_class_data_;
+class KovaaksCharacter;
+struct KovaaksCharacterDefaultTypeInternal;
+extern KovaaksCharacterDefaultTypeInternal _KovaaksCharacter_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksCharacter_class_data_;
+class KovaaksDodgeProfile;
+struct KovaaksDodgeProfileDefaultTypeInternal;
+extern KovaaksDodgeProfileDefaultTypeInternal _KovaaksDodgeProfile_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksDodgeProfile_class_data_;
+class KovaaksJetpack;
+struct KovaaksJetpackDefaultTypeInternal;
+extern KovaaksJetpackDefaultTypeInternal _KovaaksJetpack_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksJetpack_class_data_;
+class KovaaksKnock;
+struct KovaaksKnockDefaultTypeInternal;
+extern KovaaksKnockDefaultTypeInternal _KovaaksKnock_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksKnock_class_data_;
+class KovaaksMovement;
+struct KovaaksMovementDefaultTypeInternal;
+extern KovaaksMovementDefaultTypeInternal _KovaaksMovement_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksMovement_class_data_;
+class KovaaksMovementAbility;
+struct KovaaksMovementAbilityDefaultTypeInternal;
+extern KovaaksMovementAbilityDefaultTypeInternal _KovaaksMovementAbility_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksMovementAbility_class_data_;
+class KovaaksMovementScoring;
+struct KovaaksMovementScoringDefaultTypeInternal;
+extern KovaaksMovementScoringDefaultTypeInternal _KovaaksMovementScoring_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksMovementScoring_class_data_;
+class KovaaksPlane;
+struct KovaaksPlaneDefaultTypeInternal;
+extern KovaaksPlaneDefaultTypeInternal _KovaaksPlane_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksPlane_class_data_;
+class KovaaksPlayerKnock;
+struct KovaaksPlayerKnockDefaultTypeInternal;
+extern KovaaksPlayerKnockDefaultTypeInternal _KovaaksPlayerKnock_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksPlayerKnock_class_data_;
+class KovaaksPlayerMovement;
+struct KovaaksPlayerMovementDefaultTypeInternal;
+extern KovaaksPlayerMovementDefaultTypeInternal _KovaaksPlayerMovement_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksPlayerMovement_class_data_;
+class KovaaksProjectile;
+struct KovaaksProjectileDefaultTypeInternal;
+extern KovaaksProjectileDefaultTypeInternal _KovaaksProjectile_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksProjectile_class_data_;
+class KovaaksScenarioDef;
+struct KovaaksScenarioDefDefaultTypeInternal;
+extern KovaaksScenarioDefDefaultTypeInternal _KovaaksScenarioDef_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksScenarioDef_class_data_;
+class KovaaksScoring;
+struct KovaaksScoringDefaultTypeInternal;
+extern KovaaksScoringDefaultTypeInternal _KovaaksScoring_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksScoring_class_data_;
+class KovaaksSelfDamage;
+struct KovaaksSelfDamageDefaultTypeInternal;
+extern KovaaksSelfDamageDefaultTypeInternal _KovaaksSelfDamage_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksSelfDamage_class_data_;
+class KovaaksSolid;
+struct KovaaksSolidDefaultTypeInternal;
+extern KovaaksSolidDefaultTypeInternal _KovaaksSolid_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksSolid_class_data_;
+class KovaaksSpawnPoint;
+struct KovaaksSpawnPointDefaultTypeInternal;
+extern KovaaksSpawnPointDefaultTypeInternal _KovaaksSpawnPoint_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksSpawnPoint_class_data_;
+class KovaaksSpread;
+struct KovaaksSpreadDefaultTypeInternal;
+extern KovaaksSpreadDefaultTypeInternal _KovaaksSpread_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksSpread_class_data_;
+class KovaaksWeapon;
+struct KovaaksWeaponDefaultTypeInternal;
+extern KovaaksWeaponDefaultTypeInternal _KovaaksWeapon_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull KovaaksWeapon_class_data_;
 class LinearScenarioDef;
 struct LinearScenarioDefDefaultTypeInternal;
 extern LinearScenarioDefDefaultTypeInternal _LinearScenarioDef_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull LinearScenarioDef_class_data_;
+class MapFace;
+struct MapFaceDefaultTypeInternal;
+extern MapFaceDefaultTypeInternal _MapFace_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull MapFace_class_data_;
+class MeshRoom;
+struct MeshRoomDefaultTypeInternal;
+extern MeshRoomDefaultTypeInternal _MeshRoom_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull MeshRoom_class_data_;
 class PillTargetDef;
 struct PillTargetDefDefaultTypeInternal;
 extern PillTargetDefDefaultTypeInternal _PillTargetDef_default_instance_;
@@ -224,10 +314,51 @@ internal::EnumTraitsT<::aim::AccuracyPenalty_internal_data_>
 template <>
 internal::EnumTraitsT<::aim::Direction_internal_data_>
     internal::EnumTraitsImpl::value<::aim::Direction>;
+template <>
+internal::EnumTraitsT<::aim::MapSurface_internal_data_>
+    internal::EnumTraitsImpl::value<::aim::MapSurface>;
 }  // namespace protobuf
 }  // namespace google
 
 namespace aim {
+enum MapSurface : int {
+  MAP_SURFACE_SIDE_WALL = 0,
+  MAP_SURFACE_FRONT_WALL = 1,
+  MAP_SURFACE_FLOOR = 2,
+  MAP_SURFACE_CEILING = 3,
+  MapSurface_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::min(),
+  MapSurface_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::max(),
+};
+
+extern const uint32_t MapSurface_internal_data_[];
+inline constexpr MapSurface MapSurface_MIN =
+    static_cast<MapSurface>(0);
+inline constexpr MapSurface MapSurface_MAX =
+    static_cast<MapSurface>(3);
+inline bool MapSurface_IsValid(int value) {
+  return 0 <= value && value <= 3;
+}
+inline constexpr int MapSurface_ARRAYSIZE = 3 + 1;
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL MapSurface_descriptor();
+template <typename T>
+const ::std::string& MapSurface_Name(T value) {
+  static_assert(::std::is_same<T, MapSurface>::value ||
+                    ::std::is_integral<T>::value,
+                "Incorrect type passed to MapSurface_Name().");
+  return MapSurface_Name(static_cast<MapSurface>(value));
+}
+template <>
+inline const ::std::string& MapSurface_Name(MapSurface value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<MapSurface_descriptor, 0, 3>(
+      static_cast<int>(value));
+}
+inline bool MapSurface_Parse(
+    ::absl::string_view name, MapSurface* PROTOBUF_NONNULL value) {
+  return ::google::protobuf::internal::ParseNamedEnum<MapSurface>(MapSurface_descriptor(), name,
+                                           value);
+}
 enum AccuracyPenalty : int {
   ACCURACY_PENALTY_UNKNOWN = 0,
   ACCURACY_PENALTY_SQRT = 1,
@@ -582,7 +713,7 @@ class ScoreTargets final : public ::google::protobuf::Message
     return *reinterpret_cast<const ScoreTargets*>(
         &_ScoreTargets_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 14;
+  static constexpr int kIndexInFileMessages = 16;
   friend void swap(ScoreTargets& a, ScoreTargets& b) { a.Swap(&b); }
   inline void Swap(ScoreTargets* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -773,7 +904,7 @@ class ScenarioOverrides final : public ::google::protobuf::Message
     return *reinterpret_cast<const ScenarioOverrides*>(
         &_ScenarioOverrides_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 11;
+  static constexpr int kIndexInFileMessages = 13;
   friend void swap(ScenarioOverrides& a, ScenarioOverrides& b) { a.Swap(&b); }
   inline void Swap(ScenarioOverrides* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1107,7 +1238,7 @@ class ReloadInfo final : public ::google::protobuf::Message
     return *reinterpret_cast<const ReloadInfo*>(
         &_ReloadInfo_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 12;
+  static constexpr int kIndexInFileMessages = 14;
   friend void swap(ReloadInfo& a, ReloadInfo& b) { a.Swap(&b); }
   inline void Swap(ReloadInfo* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1331,7 +1462,7 @@ class RegionLength final : public ::google::protobuf::Message
     kValue = 4,
     TYPE_NOT_SET = 0,
   };
-  static constexpr int kIndexInFileMessages = 4;
+  static constexpr int kIndexInFileMessages = 6;
   friend void swap(RegionLength& a, RegionLength& b) { a.Swap(&b); }
   inline void Swap(RegionLength* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1573,7 +1704,7 @@ class ProfileListInfo final : public ::google::protobuf::Message
     return *reinterpret_cast<const ProfileListInfo*>(
         &_ProfileListInfo_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 25;
+  static constexpr int kIndexInFileMessages = 47;
   friend void swap(ProfileListInfo& a, ProfileListInfo& b) { a.Swap(&b); }
   inline void Swap(ProfileListInfo* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1793,7 +1924,7 @@ class ProfileInfo final : public ::google::protobuf::Message
     return *reinterpret_cast<const ProfileInfo*>(
         &_ProfileInfo_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 24;
+  static constexpr int kIndexInFileMessages = 46;
   friend void swap(ProfileInfo& a, ProfileInfo& b) { a.Swap(&b); }
   inline void Swap(ProfileInfo* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2053,7 +2184,7 @@ class PillTargetDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const PillTargetDef*>(
         &_PillTargetDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 37;
+  static constexpr int kIndexInFileMessages = 59;
   friend void swap(PillTargetDef& a, PillTargetDef& b) { a.Swap(&b); }
   inline void Swap(PillTargetDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2187,6 +2318,2853 @@ class PillTargetDef final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull PillTargetDef_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksSpread final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksSpread) */ {
+ public:
+  inline KovaaksSpread() : KovaaksSpread(nullptr) {}
+  ~KovaaksSpread() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksSpread* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksSpread));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksSpread(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksSpread(const KovaaksSpread& from) : KovaaksSpread(nullptr, from) {}
+  inline KovaaksSpread(KovaaksSpread&& from) noexcept
+      : KovaaksSpread(nullptr, ::std::move(from)) {}
+  inline KovaaksSpread& operator=(const KovaaksSpread& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksSpread& operator=(KovaaksSpread&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksSpread& default_instance() {
+    return *reinterpret_cast<const KovaaksSpread*>(
+        &_KovaaksSpread_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 31;
+  friend void swap(KovaaksSpread& a, KovaaksSpread& b) { a.Swap(&b); }
+  inline void Swap(KovaaksSpread* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksSpread* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksSpread* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksSpread>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksSpread& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksSpread& from) { KovaaksSpread::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksSpread* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksSpread"; }
+
+  explicit KovaaksSpread(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksSpread(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksSpread& from);
+  KovaaksSpread(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksSpread&& from) noexcept
+      : KovaaksSpread(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kMinDegreesFieldNumber = 1,
+    kMaxDegreesFieldNumber = 2,
+    kIncreasePerShotFieldNumber = 3,
+    kRecoveryPerSecondFieldNumber = 4,
+  };
+  // float min_degrees = 1;
+  bool has_min_degrees() const;
+  void clear_min_degrees() ;
+  float min_degrees() const;
+  void set_min_degrees(float value);
+
+  private:
+  float _internal_min_degrees() const;
+  void _internal_set_min_degrees(float value);
+
+  public:
+  // float max_degrees = 2;
+  bool has_max_degrees() const;
+  void clear_max_degrees() ;
+  float max_degrees() const;
+  void set_max_degrees(float value);
+
+  private:
+  float _internal_max_degrees() const;
+  void _internal_set_max_degrees(float value);
+
+  public:
+  // float increase_per_shot = 3;
+  bool has_increase_per_shot() const;
+  void clear_increase_per_shot() ;
+  float increase_per_shot() const;
+  void set_increase_per_shot(float value);
+
+  private:
+  float _internal_increase_per_shot() const;
+  void _internal_set_increase_per_shot(float value);
+
+  public:
+  // float recovery_per_second = 4;
+  bool has_recovery_per_second() const;
+  void clear_recovery_per_second() ;
+  float recovery_per_second() const;
+  void set_recovery_per_second(float value);
+
+  private:
+  float _internal_recovery_per_second() const;
+  void _internal_set_recovery_per_second(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksSpread)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<2, 4,
+                                   0, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksSpread& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    float min_degrees_;
+    float max_degrees_;
+    float increase_per_shot_;
+    float recovery_per_second_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksSpread_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksSelfDamage final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksSelfDamage) */ {
+ public:
+  inline KovaaksSelfDamage() : KovaaksSelfDamage(nullptr) {}
+  ~KovaaksSelfDamage() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksSelfDamage* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksSelfDamage));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksSelfDamage(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksSelfDamage(const KovaaksSelfDamage& from) : KovaaksSelfDamage(nullptr, from) {}
+  inline KovaaksSelfDamage(KovaaksSelfDamage&& from) noexcept
+      : KovaaksSelfDamage(nullptr, ::std::move(from)) {}
+  inline KovaaksSelfDamage& operator=(const KovaaksSelfDamage& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksSelfDamage& operator=(KovaaksSelfDamage&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksSelfDamage& default_instance() {
+    return *reinterpret_cast<const KovaaksSelfDamage*>(
+        &_KovaaksSelfDamage_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 26;
+  friend void swap(KovaaksSelfDamage& a, KovaaksSelfDamage& b) { a.Swap(&b); }
+  inline void Swap(KovaaksSelfDamage* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksSelfDamage* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksSelfDamage* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksSelfDamage>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksSelfDamage& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksSelfDamage& from) { KovaaksSelfDamage::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksSelfDamage* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksSelfDamage"; }
+
+  explicit KovaaksSelfDamage(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksSelfDamage(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksSelfDamage& from);
+  KovaaksSelfDamage(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksSelfDamage&& from) noexcept
+      : KovaaksSelfDamage(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kDamageFieldNumber = 1,
+    kFirstSecondsFieldNumber = 2,
+    kIntervalSecondsFieldNumber = 3,
+  };
+  // float damage = 1;
+  bool has_damage() const;
+  void clear_damage() ;
+  float damage() const;
+  void set_damage(float value);
+
+  private:
+  float _internal_damage() const;
+  void _internal_set_damage(float value);
+
+  public:
+  // float first_seconds = 2;
+  bool has_first_seconds() const;
+  void clear_first_seconds() ;
+  float first_seconds() const;
+  void set_first_seconds(float value);
+
+  private:
+  float _internal_first_seconds() const;
+  void _internal_set_first_seconds(float value);
+
+  public:
+  // float interval_seconds = 3;
+  bool has_interval_seconds() const;
+  void clear_interval_seconds() ;
+  float interval_seconds() const;
+  void set_interval_seconds(float value);
+
+  private:
+  float _internal_interval_seconds() const;
+  void _internal_set_interval_seconds(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksSelfDamage)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<2, 3,
+                                   0, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksSelfDamage& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    float damage_;
+    float first_seconds_;
+    float interval_seconds_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksSelfDamage_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksProjectile final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksProjectile) */ {
+ public:
+  inline KovaaksProjectile() : KovaaksProjectile(nullptr) {}
+  ~KovaaksProjectile() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksProjectile* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksProjectile));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksProjectile(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksProjectile(const KovaaksProjectile& from) : KovaaksProjectile(nullptr, from) {}
+  inline KovaaksProjectile(KovaaksProjectile&& from) noexcept
+      : KovaaksProjectile(nullptr, ::std::move(from)) {}
+  inline KovaaksProjectile& operator=(const KovaaksProjectile& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksProjectile& operator=(KovaaksProjectile&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksProjectile& default_instance() {
+    return *reinterpret_cast<const KovaaksProjectile*>(
+        &_KovaaksProjectile_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 32;
+  friend void swap(KovaaksProjectile& a, KovaaksProjectile& b) { a.Swap(&b); }
+  inline void Swap(KovaaksProjectile* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksProjectile* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksProjectile* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksProjectile>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksProjectile& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksProjectile& from) { KovaaksProjectile::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksProjectile* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksProjectile"; }
+
+  explicit KovaaksProjectile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksProjectile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksProjectile& from);
+  KovaaksProjectile(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksProjectile&& from) noexcept
+      : KovaaksProjectile(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kSpeedFieldNumber = 1,
+    kGravityFieldNumber = 2,
+    kHitRadiusFieldNumber = 3,
+    kLifetimeSecondsFieldNumber = 4,
+    kExplosionRadiusFieldNumber = 5,
+    kExplosionDamageCenterFieldNumber = 6,
+    kExplosionDamageEdgeFieldNumber = 7,
+    kKnockbackPerDamageFieldNumber = 8,
+    kExplodesOnWorldFieldNumber = 9,
+    kPassesThroughWorldFieldNumber = 10,
+  };
+  // float speed = 1;
+  bool has_speed() const;
+  void clear_speed() ;
+  float speed() const;
+  void set_speed(float value);
+
+  private:
+  float _internal_speed() const;
+  void _internal_set_speed(float value);
+
+  public:
+  // float gravity = 2;
+  bool has_gravity() const;
+  void clear_gravity() ;
+  float gravity() const;
+  void set_gravity(float value);
+
+  private:
+  float _internal_gravity() const;
+  void _internal_set_gravity(float value);
+
+  public:
+  // float hit_radius = 3;
+  bool has_hit_radius() const;
+  void clear_hit_radius() ;
+  float hit_radius() const;
+  void set_hit_radius(float value);
+
+  private:
+  float _internal_hit_radius() const;
+  void _internal_set_hit_radius(float value);
+
+  public:
+  // float lifetime_seconds = 4;
+  bool has_lifetime_seconds() const;
+  void clear_lifetime_seconds() ;
+  float lifetime_seconds() const;
+  void set_lifetime_seconds(float value);
+
+  private:
+  float _internal_lifetime_seconds() const;
+  void _internal_set_lifetime_seconds(float value);
+
+  public:
+  // float explosion_radius = 5;
+  bool has_explosion_radius() const;
+  void clear_explosion_radius() ;
+  float explosion_radius() const;
+  void set_explosion_radius(float value);
+
+  private:
+  float _internal_explosion_radius() const;
+  void _internal_set_explosion_radius(float value);
+
+  public:
+  // float explosion_damage_center = 6;
+  bool has_explosion_damage_center() const;
+  void clear_explosion_damage_center() ;
+  float explosion_damage_center() const;
+  void set_explosion_damage_center(float value);
+
+  private:
+  float _internal_explosion_damage_center() const;
+  void _internal_set_explosion_damage_center(float value);
+
+  public:
+  // float explosion_damage_edge = 7;
+  bool has_explosion_damage_edge() const;
+  void clear_explosion_damage_edge() ;
+  float explosion_damage_edge() const;
+  void set_explosion_damage_edge(float value);
+
+  private:
+  float _internal_explosion_damage_edge() const;
+  void _internal_set_explosion_damage_edge(float value);
+
+  public:
+  // float knockback_per_damage = 8;
+  bool has_knockback_per_damage() const;
+  void clear_knockback_per_damage() ;
+  float knockback_per_damage() const;
+  void set_knockback_per_damage(float value);
+
+  private:
+  float _internal_knockback_per_damage() const;
+  void _internal_set_knockback_per_damage(float value);
+
+  public:
+  // bool explodes_on_world = 9 [features = {
+  void clear_explodes_on_world() ;
+  bool explodes_on_world() const;
+  void set_explodes_on_world(bool value);
+
+  private:
+  bool _internal_explodes_on_world() const;
+  void _internal_set_explodes_on_world(bool value);
+
+  public:
+  // bool passes_through_world = 10 [features = {
+  void clear_passes_through_world() ;
+  bool passes_through_world() const;
+  void set_passes_through_world(bool value);
+
+  private:
+  bool _internal_passes_through_world() const;
+  void _internal_set_passes_through_world(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksProjectile)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<4, 10,
+                                   0, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksProjectile& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    float speed_;
+    float gravity_;
+    float hit_radius_;
+    float lifetime_seconds_;
+    float explosion_radius_;
+    float explosion_damage_center_;
+    float explosion_damage_edge_;
+    float knockback_per_damage_;
+    bool explodes_on_world_;
+    bool passes_through_world_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksProjectile_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksMovementScoring final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksMovementScoring) */ {
+ public:
+  inline KovaaksMovementScoring() : KovaaksMovementScoring(nullptr) {}
+  ~KovaaksMovementScoring() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksMovementScoring* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksMovementScoring));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksMovementScoring(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksMovementScoring(const KovaaksMovementScoring& from) : KovaaksMovementScoring(nullptr, from) {}
+  inline KovaaksMovementScoring(KovaaksMovementScoring&& from) noexcept
+      : KovaaksMovementScoring(nullptr, ::std::move(from)) {}
+  inline KovaaksMovementScoring& operator=(const KovaaksMovementScoring& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksMovementScoring& operator=(KovaaksMovementScoring&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksMovementScoring& default_instance() {
+    return *reinterpret_cast<const KovaaksMovementScoring*>(
+        &_KovaaksMovementScoring_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 35;
+  friend void swap(KovaaksMovementScoring& a, KovaaksMovementScoring& b) { a.Swap(&b); }
+  inline void Swap(KovaaksMovementScoring* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksMovementScoring* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksMovementScoring* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksMovementScoring>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksMovementScoring& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksMovementScoring& from) { KovaaksMovementScoring::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksMovementScoring* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksMovementScoring"; }
+
+  explicit KovaaksMovementScoring(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksMovementScoring(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksMovementScoring& from);
+  KovaaksMovementScoring(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksMovementScoring&& from) noexcept
+      : KovaaksMovementScoring(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kHoldSecondsFieldNumber = 1,
+    kPointsFieldNumber = 2,
+    kForwardBackFieldNumber = 3,
+    kRequireBotAliveFieldNumber = 4,
+    kMaxScoreFieldNumber = 5,
+  };
+  // repeated float hold_seconds = 1;
+  int hold_seconds_size() const;
+  private:
+  int _internal_hold_seconds_size() const;
+
+  public:
+  void clear_hold_seconds() ;
+  float hold_seconds(int index) const;
+  void set_hold_seconds(int index, float value);
+  void add_hold_seconds(float value);
+  const ::google::protobuf::RepeatedField<float>& hold_seconds() const;
+  ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL mutable_hold_seconds();
+
+  private:
+  const ::google::protobuf::RepeatedField<float>& _internal_hold_seconds() const;
+  ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL _internal_mutable_hold_seconds();
+
+  public:
+  // repeated float points = 2;
+  int points_size() const;
+  private:
+  int _internal_points_size() const;
+
+  public:
+  void clear_points() ;
+  float points(int index) const;
+  void set_points(int index, float value);
+  void add_points(float value);
+  const ::google::protobuf::RepeatedField<float>& points() const;
+  ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL mutable_points();
+
+  private:
+  const ::google::protobuf::RepeatedField<float>& _internal_points() const;
+  ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL _internal_mutable_points();
+
+  public:
+  // bool forward_back = 3 [features = {
+  void clear_forward_back() ;
+  bool forward_back() const;
+  void set_forward_back(bool value);
+
+  private:
+  bool _internal_forward_back() const;
+  void _internal_set_forward_back(bool value);
+
+  public:
+  // bool require_bot_alive = 4 [features = {
+  void clear_require_bot_alive() ;
+  bool require_bot_alive() const;
+  void set_require_bot_alive(bool value);
+
+  private:
+  bool _internal_require_bot_alive() const;
+  void _internal_set_require_bot_alive(bool value);
+
+  public:
+  // float max_score = 5;
+  bool has_max_score() const;
+  void clear_max_score() ;
+  float max_score() const;
+  void set_max_score(float value);
+
+  private:
+  float _internal_max_score() const;
+  void _internal_set_max_score(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksMovementScoring)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 5,
+                                   0, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksMovementScoring& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedField<float> hold_seconds_;
+    ::google::protobuf::RepeatedField<float> points_;
+    bool forward_back_;
+    bool require_bot_alive_;
+    float max_score_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksMovementScoring_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksMovementAbility final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksMovementAbility) */ {
+ public:
+  inline KovaaksMovementAbility() : KovaaksMovementAbility(nullptr) {}
+  ~KovaaksMovementAbility() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksMovementAbility* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksMovementAbility));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksMovementAbility(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksMovementAbility(const KovaaksMovementAbility& from) : KovaaksMovementAbility(nullptr, from) {}
+  inline KovaaksMovementAbility(KovaaksMovementAbility&& from) noexcept
+      : KovaaksMovementAbility(nullptr, ::std::move(from)) {}
+  inline KovaaksMovementAbility& operator=(const KovaaksMovementAbility& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksMovementAbility& operator=(KovaaksMovementAbility&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksMovementAbility& default_instance() {
+    return *reinterpret_cast<const KovaaksMovementAbility*>(
+        &_KovaaksMovementAbility_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 24;
+  friend void swap(KovaaksMovementAbility& a, KovaaksMovementAbility& b) { a.Swap(&b); }
+  inline void Swap(KovaaksMovementAbility* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksMovementAbility* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksMovementAbility* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksMovementAbility>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksMovementAbility& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksMovementAbility& from) { KovaaksMovementAbility::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksMovementAbility* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksMovementAbility"; }
+
+  explicit KovaaksMovementAbility(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksMovementAbility(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksMovementAbility& from);
+  KovaaksMovementAbility(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksMovementAbility&& from) noexcept
+      : KovaaksMovementAbility(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kNameFieldNumber = 1,
+    kMaxChargesFieldNumber = 2,
+    kChargesOnSpawnFieldNumber = 3,
+    kRechargeSecondsFieldNumber = 4,
+    kDelayAfterUseSecondsFieldNumber = 5,
+    kAiReuseSecondsFieldNumber = 6,
+    kMinTargetDistanceFieldNumber = 9,
+    kMaxTargetDistanceFieldNumber = 10,
+    kMaxTargetAngleDegreesFieldNumber = 11,
+    kMinHealthFractionFieldNumber = 12,
+    kUseOnGroundFieldNumber = 7,
+    kUseInAirFieldNumber = 8,
+    kAlongMovementFieldNumber = 17,
+    kCanGoVerticalFieldNumber = 18,
+    kMaxHealthFractionFieldNumber = 13,
+    kDurationSecondsFieldNumber = 14,
+    kSpeedFieldNumber = 15,
+    kUpSpeedFieldNumber = 16,
+    kLockDirectionFieldNumber = 19,
+    kNegateGravityFieldNumber = 20,
+    kBlocksMovementFieldNumber = 21,
+    kIsWeaponFieldNumber = 24,
+    kEndVelocityFactorFieldNumber = 22,
+    kHealthChangeFieldNumber = 23,
+    kPlayerDamageCenterFieldNumber = 25,
+    kPlayerDamageEdgeFieldNumber = 26,
+    kPlayerDamageRadiusFieldNumber = 27,
+  };
+  // string name = 1;
+  bool has_name() const;
+  void clear_name() ;
+  const ::std::string& name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_name();
+  void set_allocated_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_name();
+
+  public:
+  // int32 max_charges = 2;
+  bool has_max_charges() const;
+  void clear_max_charges() ;
+  ::int32_t max_charges() const;
+  void set_max_charges(::int32_t value);
+
+  private:
+  ::int32_t _internal_max_charges() const;
+  void _internal_set_max_charges(::int32_t value);
+
+  public:
+  // int32 charges_on_spawn = 3;
+  bool has_charges_on_spawn() const;
+  void clear_charges_on_spawn() ;
+  ::int32_t charges_on_spawn() const;
+  void set_charges_on_spawn(::int32_t value);
+
+  private:
+  ::int32_t _internal_charges_on_spawn() const;
+  void _internal_set_charges_on_spawn(::int32_t value);
+
+  public:
+  // float recharge_seconds = 4;
+  bool has_recharge_seconds() const;
+  void clear_recharge_seconds() ;
+  float recharge_seconds() const;
+  void set_recharge_seconds(float value);
+
+  private:
+  float _internal_recharge_seconds() const;
+  void _internal_set_recharge_seconds(float value);
+
+  public:
+  // float delay_after_use_seconds = 5;
+  bool has_delay_after_use_seconds() const;
+  void clear_delay_after_use_seconds() ;
+  float delay_after_use_seconds() const;
+  void set_delay_after_use_seconds(float value);
+
+  private:
+  float _internal_delay_after_use_seconds() const;
+  void _internal_set_delay_after_use_seconds(float value);
+
+  public:
+  // float ai_reuse_seconds = 6;
+  bool has_ai_reuse_seconds() const;
+  void clear_ai_reuse_seconds() ;
+  float ai_reuse_seconds() const;
+  void set_ai_reuse_seconds(float value);
+
+  private:
+  float _internal_ai_reuse_seconds() const;
+  void _internal_set_ai_reuse_seconds(float value);
+
+  public:
+  // float min_target_distance = 9;
+  bool has_min_target_distance() const;
+  void clear_min_target_distance() ;
+  float min_target_distance() const;
+  void set_min_target_distance(float value);
+
+  private:
+  float _internal_min_target_distance() const;
+  void _internal_set_min_target_distance(float value);
+
+  public:
+  // float max_target_distance = 10;
+  bool has_max_target_distance() const;
+  void clear_max_target_distance() ;
+  float max_target_distance() const;
+  void set_max_target_distance(float value);
+
+  private:
+  float _internal_max_target_distance() const;
+  void _internal_set_max_target_distance(float value);
+
+  public:
+  // float max_target_angle_degrees = 11;
+  bool has_max_target_angle_degrees() const;
+  void clear_max_target_angle_degrees() ;
+  float max_target_angle_degrees() const;
+  void set_max_target_angle_degrees(float value);
+
+  private:
+  float _internal_max_target_angle_degrees() const;
+  void _internal_set_max_target_angle_degrees(float value);
+
+  public:
+  // float min_health_fraction = 12;
+  bool has_min_health_fraction() const;
+  void clear_min_health_fraction() ;
+  float min_health_fraction() const;
+  void set_min_health_fraction(float value);
+
+  private:
+  float _internal_min_health_fraction() const;
+  void _internal_set_min_health_fraction(float value);
+
+  public:
+  // bool use_on_ground = 7 [features = {
+  void clear_use_on_ground() ;
+  bool use_on_ground() const;
+  void set_use_on_ground(bool value);
+
+  private:
+  bool _internal_use_on_ground() const;
+  void _internal_set_use_on_ground(bool value);
+
+  public:
+  // bool use_in_air = 8 [features = {
+  void clear_use_in_air() ;
+  bool use_in_air() const;
+  void set_use_in_air(bool value);
+
+  private:
+  bool _internal_use_in_air() const;
+  void _internal_set_use_in_air(bool value);
+
+  public:
+  // bool along_movement = 17 [features = {
+  void clear_along_movement() ;
+  bool along_movement() const;
+  void set_along_movement(bool value);
+
+  private:
+  bool _internal_along_movement() const;
+  void _internal_set_along_movement(bool value);
+
+  public:
+  // bool can_go_vertical = 18 [features = {
+  void clear_can_go_vertical() ;
+  bool can_go_vertical() const;
+  void set_can_go_vertical(bool value);
+
+  private:
+  bool _internal_can_go_vertical() const;
+  void _internal_set_can_go_vertical(bool value);
+
+  public:
+  // float max_health_fraction = 13;
+  bool has_max_health_fraction() const;
+  void clear_max_health_fraction() ;
+  float max_health_fraction() const;
+  void set_max_health_fraction(float value);
+
+  private:
+  float _internal_max_health_fraction() const;
+  void _internal_set_max_health_fraction(float value);
+
+  public:
+  // float duration_seconds = 14;
+  bool has_duration_seconds() const;
+  void clear_duration_seconds() ;
+  float duration_seconds() const;
+  void set_duration_seconds(float value);
+
+  private:
+  float _internal_duration_seconds() const;
+  void _internal_set_duration_seconds(float value);
+
+  public:
+  // float speed = 15;
+  bool has_speed() const;
+  void clear_speed() ;
+  float speed() const;
+  void set_speed(float value);
+
+  private:
+  float _internal_speed() const;
+  void _internal_set_speed(float value);
+
+  public:
+  // float up_speed = 16;
+  bool has_up_speed() const;
+  void clear_up_speed() ;
+  float up_speed() const;
+  void set_up_speed(float value);
+
+  private:
+  float _internal_up_speed() const;
+  void _internal_set_up_speed(float value);
+
+  public:
+  // bool lock_direction = 19 [features = {
+  void clear_lock_direction() ;
+  bool lock_direction() const;
+  void set_lock_direction(bool value);
+
+  private:
+  bool _internal_lock_direction() const;
+  void _internal_set_lock_direction(bool value);
+
+  public:
+  // bool negate_gravity = 20 [features = {
+  void clear_negate_gravity() ;
+  bool negate_gravity() const;
+  void set_negate_gravity(bool value);
+
+  private:
+  bool _internal_negate_gravity() const;
+  void _internal_set_negate_gravity(bool value);
+
+  public:
+  // bool blocks_movement = 21 [features = {
+  void clear_blocks_movement() ;
+  bool blocks_movement() const;
+  void set_blocks_movement(bool value);
+
+  private:
+  bool _internal_blocks_movement() const;
+  void _internal_set_blocks_movement(bool value);
+
+  public:
+  // bool is_weapon = 24 [features = {
+  void clear_is_weapon() ;
+  bool is_weapon() const;
+  void set_is_weapon(bool value);
+
+  private:
+  bool _internal_is_weapon() const;
+  void _internal_set_is_weapon(bool value);
+
+  public:
+  // float end_velocity_factor = 22;
+  bool has_end_velocity_factor() const;
+  void clear_end_velocity_factor() ;
+  float end_velocity_factor() const;
+  void set_end_velocity_factor(float value);
+
+  private:
+  float _internal_end_velocity_factor() const;
+  void _internal_set_end_velocity_factor(float value);
+
+  public:
+  // float health_change = 23;
+  bool has_health_change() const;
+  void clear_health_change() ;
+  float health_change() const;
+  void set_health_change(float value);
+
+  private:
+  float _internal_health_change() const;
+  void _internal_set_health_change(float value);
+
+  public:
+  // float player_damage_center = 25;
+  bool has_player_damage_center() const;
+  void clear_player_damage_center() ;
+  float player_damage_center() const;
+  void set_player_damage_center(float value);
+
+  private:
+  float _internal_player_damage_center() const;
+  void _internal_set_player_damage_center(float value);
+
+  public:
+  // float player_damage_edge = 26;
+  bool has_player_damage_edge() const;
+  void clear_player_damage_edge() ;
+  float player_damage_edge() const;
+  void set_player_damage_edge(float value);
+
+  private:
+  float _internal_player_damage_edge() const;
+  void _internal_set_player_damage_edge(float value);
+
+  public:
+  // float player_damage_radius = 27;
+  bool has_player_damage_radius() const;
+  void clear_player_damage_radius() ;
+  float player_damage_radius() const;
+  void set_player_damage_radius(float value);
+
+  private:
+  float _internal_player_damage_radius() const;
+  void _internal_set_player_damage_radius(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksMovementAbility)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<5, 27,
+                                   0, 63,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksMovementAbility& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr name_;
+    ::int32_t max_charges_;
+    ::int32_t charges_on_spawn_;
+    float recharge_seconds_;
+    float delay_after_use_seconds_;
+    float ai_reuse_seconds_;
+    float min_target_distance_;
+    float max_target_distance_;
+    float max_target_angle_degrees_;
+    float min_health_fraction_;
+    bool use_on_ground_;
+    bool use_in_air_;
+    bool along_movement_;
+    bool can_go_vertical_;
+    float max_health_fraction_;
+    float duration_seconds_;
+    float speed_;
+    float up_speed_;
+    bool lock_direction_;
+    bool negate_gravity_;
+    bool blocks_movement_;
+    bool is_weapon_;
+    float end_velocity_factor_;
+    float health_change_;
+    float player_damage_center_;
+    float player_damage_edge_;
+    float player_damage_radius_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksMovementAbility_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksKnock final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksKnock) */ {
+ public:
+  inline KovaaksKnock() : KovaaksKnock(nullptr) {}
+  ~KovaaksKnock() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksKnock* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksKnock));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksKnock(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksKnock(const KovaaksKnock& from) : KovaaksKnock(nullptr, from) {}
+  inline KovaaksKnock(KovaaksKnock&& from) noexcept
+      : KovaaksKnock(nullptr, ::std::move(from)) {}
+  inline KovaaksKnock& operator=(const KovaaksKnock& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksKnock& operator=(KovaaksKnock&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksKnock& default_instance() {
+    return *reinterpret_cast<const KovaaksKnock*>(
+        &_KovaaksKnock_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 22;
+  friend void swap(KovaaksKnock& a, KovaaksKnock& b) { a.Swap(&b); }
+  inline void Swap(KovaaksKnock* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksKnock* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksKnock* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksKnock>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksKnock& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksKnock& from) { KovaaksKnock::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksKnock* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksKnock"; }
+
+  explicit KovaaksKnock(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksKnock(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksKnock& from);
+  KovaaksKnock(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksKnock&& from) noexcept
+      : KovaaksKnock(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kNameFieldNumber = 1,
+    kRadiusFieldNumber = 2,
+    kMinHorizontalSpeedFieldNumber = 3,
+    kMaxHorizontalSpeedFieldNumber = 4,
+    kMinUpSpeedFieldNumber = 5,
+    kMaxUpSpeedFieldNumber = 6,
+    kIntervalSecondsFieldNumber = 7,
+    kChanceFieldNumber = 8,
+    kSeeThroughWallsFieldNumber = 9,
+  };
+  // string name = 1;
+  bool has_name() const;
+  void clear_name() ;
+  const ::std::string& name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_name();
+  void set_allocated_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_name();
+
+  public:
+  // float radius = 2;
+  bool has_radius() const;
+  void clear_radius() ;
+  float radius() const;
+  void set_radius(float value);
+
+  private:
+  float _internal_radius() const;
+  void _internal_set_radius(float value);
+
+  public:
+  // float min_horizontal_speed = 3;
+  bool has_min_horizontal_speed() const;
+  void clear_min_horizontal_speed() ;
+  float min_horizontal_speed() const;
+  void set_min_horizontal_speed(float value);
+
+  private:
+  float _internal_min_horizontal_speed() const;
+  void _internal_set_min_horizontal_speed(float value);
+
+  public:
+  // float max_horizontal_speed = 4;
+  bool has_max_horizontal_speed() const;
+  void clear_max_horizontal_speed() ;
+  float max_horizontal_speed() const;
+  void set_max_horizontal_speed(float value);
+
+  private:
+  float _internal_max_horizontal_speed() const;
+  void _internal_set_max_horizontal_speed(float value);
+
+  public:
+  // float min_up_speed = 5;
+  bool has_min_up_speed() const;
+  void clear_min_up_speed() ;
+  float min_up_speed() const;
+  void set_min_up_speed(float value);
+
+  private:
+  float _internal_min_up_speed() const;
+  void _internal_set_min_up_speed(float value);
+
+  public:
+  // float max_up_speed = 6;
+  bool has_max_up_speed() const;
+  void clear_max_up_speed() ;
+  float max_up_speed() const;
+  void set_max_up_speed(float value);
+
+  private:
+  float _internal_max_up_speed() const;
+  void _internal_set_max_up_speed(float value);
+
+  public:
+  // float interval_seconds = 7;
+  bool has_interval_seconds() const;
+  void clear_interval_seconds() ;
+  float interval_seconds() const;
+  void set_interval_seconds(float value);
+
+  private:
+  float _internal_interval_seconds() const;
+  void _internal_set_interval_seconds(float value);
+
+  public:
+  // float chance = 8;
+  bool has_chance() const;
+  void clear_chance() ;
+  float chance() const;
+  void set_chance(float value);
+
+  private:
+  float _internal_chance() const;
+  void _internal_set_chance(float value);
+
+  public:
+  // bool see_through_walls = 9 [features = {
+  void clear_see_through_walls() ;
+  bool see_through_walls() const;
+  void set_see_through_walls(bool value);
+
+  private:
+  bool _internal_see_through_walls() const;
+  void _internal_set_see_through_walls(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksKnock)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<4, 9,
+                                   0, 37,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksKnock& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr name_;
+    float radius_;
+    float min_horizontal_speed_;
+    float max_horizontal_speed_;
+    float min_up_speed_;
+    float max_up_speed_;
+    float interval_seconds_;
+    float chance_;
+    bool see_through_walls_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksKnock_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksJetpack final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksJetpack) */ {
+ public:
+  inline KovaaksJetpack() : KovaaksJetpack(nullptr) {}
+  ~KovaaksJetpack() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksJetpack* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksJetpack));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksJetpack(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksJetpack(const KovaaksJetpack& from) : KovaaksJetpack(nullptr, from) {}
+  inline KovaaksJetpack(KovaaksJetpack&& from) noexcept
+      : KovaaksJetpack(nullptr, ::std::move(from)) {}
+  inline KovaaksJetpack& operator=(const KovaaksJetpack& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksJetpack& operator=(KovaaksJetpack&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksJetpack& default_instance() {
+    return *reinterpret_cast<const KovaaksJetpack*>(
+        &_KovaaksJetpack_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 23;
+  friend void swap(KovaaksJetpack& a, KovaaksJetpack& b) { a.Swap(&b); }
+  inline void Swap(KovaaksJetpack* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksJetpack* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksJetpack* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksJetpack>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksJetpack& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksJetpack& from) { KovaaksJetpack::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksJetpack* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksJetpack"; }
+
+  explicit KovaaksJetpack(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksJetpack(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksJetpack& from);
+  KovaaksJetpack(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksJetpack&& from) noexcept
+      : KovaaksJetpack(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kThrustFieldNumber = 1,
+    kMaxUpSpeedFieldNumber = 2,
+    kActivationDelaySecondsFieldNumber = 3,
+    kFullFuelSecondsFieldNumber = 4,
+    kFuelRegenPerSecondFieldNumber = 5,
+    kFuelRegensInAirFieldNumber = 6,
+    kAirControlFieldNumber = 7,
+  };
+  // float thrust = 1;
+  bool has_thrust() const;
+  void clear_thrust() ;
+  float thrust() const;
+  void set_thrust(float value);
+
+  private:
+  float _internal_thrust() const;
+  void _internal_set_thrust(float value);
+
+  public:
+  // float max_up_speed = 2;
+  bool has_max_up_speed() const;
+  void clear_max_up_speed() ;
+  float max_up_speed() const;
+  void set_max_up_speed(float value);
+
+  private:
+  float _internal_max_up_speed() const;
+  void _internal_set_max_up_speed(float value);
+
+  public:
+  // float activation_delay_seconds = 3;
+  bool has_activation_delay_seconds() const;
+  void clear_activation_delay_seconds() ;
+  float activation_delay_seconds() const;
+  void set_activation_delay_seconds(float value);
+
+  private:
+  float _internal_activation_delay_seconds() const;
+  void _internal_set_activation_delay_seconds(float value);
+
+  public:
+  // float full_fuel_seconds = 4;
+  bool has_full_fuel_seconds() const;
+  void clear_full_fuel_seconds() ;
+  float full_fuel_seconds() const;
+  void set_full_fuel_seconds(float value);
+
+  private:
+  float _internal_full_fuel_seconds() const;
+  void _internal_set_full_fuel_seconds(float value);
+
+  public:
+  // float fuel_regen_per_second = 5;
+  bool has_fuel_regen_per_second() const;
+  void clear_fuel_regen_per_second() ;
+  float fuel_regen_per_second() const;
+  void set_fuel_regen_per_second(float value);
+
+  private:
+  float _internal_fuel_regen_per_second() const;
+  void _internal_set_fuel_regen_per_second(float value);
+
+  public:
+  // bool fuel_regens_in_air = 6 [features = {
+  void clear_fuel_regens_in_air() ;
+  bool fuel_regens_in_air() const;
+  void set_fuel_regens_in_air(bool value);
+
+  private:
+  bool _internal_fuel_regens_in_air() const;
+  void _internal_set_fuel_regens_in_air(bool value);
+
+  public:
+  // float air_control = 7;
+  bool has_air_control() const;
+  void clear_air_control() ;
+  float air_control() const;
+  void set_air_control(float value);
+
+  private:
+  float _internal_air_control() const;
+  void _internal_set_air_control(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksJetpack)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 7,
+                                   0, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksJetpack& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    float thrust_;
+    float max_up_speed_;
+    float activation_delay_seconds_;
+    float full_fuel_seconds_;
+    float fuel_regen_per_second_;
+    bool fuel_regens_in_air_;
+    float air_control_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksJetpack_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksDodgeProfile final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksDodgeProfile) */ {
+ public:
+  inline KovaaksDodgeProfile() : KovaaksDodgeProfile(nullptr) {}
+  ~KovaaksDodgeProfile() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksDodgeProfile* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksDodgeProfile));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksDodgeProfile(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksDodgeProfile(const KovaaksDodgeProfile& from) : KovaaksDodgeProfile(nullptr, from) {}
+  inline KovaaksDodgeProfile(KovaaksDodgeProfile&& from) noexcept
+      : KovaaksDodgeProfile(nullptr, ::std::move(from)) {}
+  inline KovaaksDodgeProfile& operator=(const KovaaksDodgeProfile& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksDodgeProfile& operator=(KovaaksDodgeProfile&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksDodgeProfile& default_instance() {
+    return *reinterpret_cast<const KovaaksDodgeProfile*>(
+        &_KovaaksDodgeProfile_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 20;
+  friend void swap(KovaaksDodgeProfile& a, KovaaksDodgeProfile& b) { a.Swap(&b); }
+  inline void Swap(KovaaksDodgeProfile* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksDodgeProfile* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksDodgeProfile* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksDodgeProfile>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksDodgeProfile& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksDodgeProfile& from) { KovaaksDodgeProfile::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksDodgeProfile* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksDodgeProfile"; }
+
+  explicit KovaaksDodgeProfile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksDodgeProfile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksDodgeProfile& from);
+  KovaaksDodgeProfile(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksDodgeProfile&& from) noexcept
+      : KovaaksDodgeProfile(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kNameFieldNumber = 1,
+    kMinLrSecondsFieldNumber = 2,
+    kMaxLrSecondsFieldNumber = 3,
+    kLeftTimeMultFieldNumber = 4,
+    kRightTimeMultFieldNumber = 5,
+    kMinStrafePauseSecondsFieldNumber = 7,
+    kMaxStrafePauseSecondsFieldNumber = 8,
+    kInitialRightFieldNumber = 9,
+    kMinFbSecondsFieldNumber = 11,
+    kMaxFbSecondsFieldNumber = 12,
+    kToggleLeftRightFieldNumber = 6,
+    kResetLrOnSpawnFieldNumber = 10,
+    kToggleForwardBackFieldNumber = 15,
+    kResetFbOnSpawnFieldNumber = 17,
+    kForwardTimeMultFieldNumber = 13,
+    kBackTimeMultFieldNumber = 14,
+    kInitialForwardFieldNumber = 16,
+    kMinTargetDistanceFieldNumber = 18,
+    kMaxTargetDistanceFieldNumber = 19,
+    kJumpChanceFieldNumber = 20,
+    kMinJumpSecondsFieldNumber = 21,
+    kMaxJumpSecondsFieldNumber = 22,
+    kMinUpDownSecondsFieldNumber = 23,
+    kMaxUpDownSecondsFieldNumber = 24,
+    kMinUpDownPauseSecondsFieldNumber = 25,
+    kMaxUpDownPauseSecondsFieldNumber = 26,
+    kBlockedReverseChanceFieldNumber = 27,
+    kMinBlockedReactionSecondsFieldNumber = 28,
+    kMaxBlockedReactionSecondsFieldNumber = 29,
+    kDamageReactionThresholdFieldNumber = 30,
+    kDamageReactionIgnoreChanceFieldNumber = 31,
+    kMaxTargetStrafeDelaySecondsFieldNumber = 43,
+    kMinDamageReactionDelaySecondsFieldNumber = 32,
+    kMaxDamageReactionDelaySecondsFieldNumber = 33,
+    kDamageReactionCooldownSecondsFieldNumber = 34,
+    kDamageReactionResetSecondsFieldNumber = 35,
+    kCrouchChanceFieldNumber = 38,
+    kMinCrouchSecondsFieldNumber = 39,
+    kDamageReactionChangesDirectionFieldNumber = 36,
+    kDamageReactionChangesProfileFieldNumber = 37,
+    kJetpackJumpFromTimerFieldNumber = 44,
+    kMaxCrouchSecondsFieldNumber = 40,
+    kTargetStrafeFieldNumber = 41,
+    kMinTargetStrafeDelaySecondsFieldNumber = 42,
+  };
+  // string name = 1;
+  bool has_name() const;
+  void clear_name() ;
+  const ::std::string& name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_name();
+  void set_allocated_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_name();
+
+  public:
+  // float min_lr_seconds = 2;
+  bool has_min_lr_seconds() const;
+  void clear_min_lr_seconds() ;
+  float min_lr_seconds() const;
+  void set_min_lr_seconds(float value);
+
+  private:
+  float _internal_min_lr_seconds() const;
+  void _internal_set_min_lr_seconds(float value);
+
+  public:
+  // float max_lr_seconds = 3;
+  bool has_max_lr_seconds() const;
+  void clear_max_lr_seconds() ;
+  float max_lr_seconds() const;
+  void set_max_lr_seconds(float value);
+
+  private:
+  float _internal_max_lr_seconds() const;
+  void _internal_set_max_lr_seconds(float value);
+
+  public:
+  // float left_time_mult = 4;
+  bool has_left_time_mult() const;
+  void clear_left_time_mult() ;
+  float left_time_mult() const;
+  void set_left_time_mult(float value);
+
+  private:
+  float _internal_left_time_mult() const;
+  void _internal_set_left_time_mult(float value);
+
+  public:
+  // float right_time_mult = 5;
+  bool has_right_time_mult() const;
+  void clear_right_time_mult() ;
+  float right_time_mult() const;
+  void set_right_time_mult(float value);
+
+  private:
+  float _internal_right_time_mult() const;
+  void _internal_set_right_time_mult(float value);
+
+  public:
+  // float min_strafe_pause_seconds = 7;
+  bool has_min_strafe_pause_seconds() const;
+  void clear_min_strafe_pause_seconds() ;
+  float min_strafe_pause_seconds() const;
+  void set_min_strafe_pause_seconds(float value);
+
+  private:
+  float _internal_min_strafe_pause_seconds() const;
+  void _internal_set_min_strafe_pause_seconds(float value);
+
+  public:
+  // float max_strafe_pause_seconds = 8;
+  bool has_max_strafe_pause_seconds() const;
+  void clear_max_strafe_pause_seconds() ;
+  float max_strafe_pause_seconds() const;
+  void set_max_strafe_pause_seconds(float value);
+
+  private:
+  float _internal_max_strafe_pause_seconds() const;
+  void _internal_set_max_strafe_pause_seconds(float value);
+
+  public:
+  // int32 initial_right = 9 [features = {
+  void clear_initial_right() ;
+  ::int32_t initial_right() const;
+  void set_initial_right(::int32_t value);
+
+  private:
+  ::int32_t _internal_initial_right() const;
+  void _internal_set_initial_right(::int32_t value);
+
+  public:
+  // float min_fb_seconds = 11;
+  bool has_min_fb_seconds() const;
+  void clear_min_fb_seconds() ;
+  float min_fb_seconds() const;
+  void set_min_fb_seconds(float value);
+
+  private:
+  float _internal_min_fb_seconds() const;
+  void _internal_set_min_fb_seconds(float value);
+
+  public:
+  // float max_fb_seconds = 12;
+  bool has_max_fb_seconds() const;
+  void clear_max_fb_seconds() ;
+  float max_fb_seconds() const;
+  void set_max_fb_seconds(float value);
+
+  private:
+  float _internal_max_fb_seconds() const;
+  void _internal_set_max_fb_seconds(float value);
+
+  public:
+  // bool toggle_left_right = 6 [features = {
+  void clear_toggle_left_right() ;
+  bool toggle_left_right() const;
+  void set_toggle_left_right(bool value);
+
+  private:
+  bool _internal_toggle_left_right() const;
+  void _internal_set_toggle_left_right(bool value);
+
+  public:
+  // bool reset_lr_on_spawn = 10 [features = {
+  void clear_reset_lr_on_spawn() ;
+  bool reset_lr_on_spawn() const;
+  void set_reset_lr_on_spawn(bool value);
+
+  private:
+  bool _internal_reset_lr_on_spawn() const;
+  void _internal_set_reset_lr_on_spawn(bool value);
+
+  public:
+  // bool toggle_forward_back = 15 [features = {
+  void clear_toggle_forward_back() ;
+  bool toggle_forward_back() const;
+  void set_toggle_forward_back(bool value);
+
+  private:
+  bool _internal_toggle_forward_back() const;
+  void _internal_set_toggle_forward_back(bool value);
+
+  public:
+  // bool reset_fb_on_spawn = 17 [features = {
+  void clear_reset_fb_on_spawn() ;
+  bool reset_fb_on_spawn() const;
+  void set_reset_fb_on_spawn(bool value);
+
+  private:
+  bool _internal_reset_fb_on_spawn() const;
+  void _internal_set_reset_fb_on_spawn(bool value);
+
+  public:
+  // float forward_time_mult = 13;
+  bool has_forward_time_mult() const;
+  void clear_forward_time_mult() ;
+  float forward_time_mult() const;
+  void set_forward_time_mult(float value);
+
+  private:
+  float _internal_forward_time_mult() const;
+  void _internal_set_forward_time_mult(float value);
+
+  public:
+  // float back_time_mult = 14;
+  bool has_back_time_mult() const;
+  void clear_back_time_mult() ;
+  float back_time_mult() const;
+  void set_back_time_mult(float value);
+
+  private:
+  float _internal_back_time_mult() const;
+  void _internal_set_back_time_mult(float value);
+
+  public:
+  // int32 initial_forward = 16 [features = {
+  void clear_initial_forward() ;
+  ::int32_t initial_forward() const;
+  void set_initial_forward(::int32_t value);
+
+  private:
+  ::int32_t _internal_initial_forward() const;
+  void _internal_set_initial_forward(::int32_t value);
+
+  public:
+  // float min_target_distance = 18;
+  bool has_min_target_distance() const;
+  void clear_min_target_distance() ;
+  float min_target_distance() const;
+  void set_min_target_distance(float value);
+
+  private:
+  float _internal_min_target_distance() const;
+  void _internal_set_min_target_distance(float value);
+
+  public:
+  // float max_target_distance = 19;
+  bool has_max_target_distance() const;
+  void clear_max_target_distance() ;
+  float max_target_distance() const;
+  void set_max_target_distance(float value);
+
+  private:
+  float _internal_max_target_distance() const;
+  void _internal_set_max_target_distance(float value);
+
+  public:
+  // float jump_chance = 20;
+  bool has_jump_chance() const;
+  void clear_jump_chance() ;
+  float jump_chance() const;
+  void set_jump_chance(float value);
+
+  private:
+  float _internal_jump_chance() const;
+  void _internal_set_jump_chance(float value);
+
+  public:
+  // float min_jump_seconds = 21;
+  bool has_min_jump_seconds() const;
+  void clear_min_jump_seconds() ;
+  float min_jump_seconds() const;
+  void set_min_jump_seconds(float value);
+
+  private:
+  float _internal_min_jump_seconds() const;
+  void _internal_set_min_jump_seconds(float value);
+
+  public:
+  // float max_jump_seconds = 22;
+  bool has_max_jump_seconds() const;
+  void clear_max_jump_seconds() ;
+  float max_jump_seconds() const;
+  void set_max_jump_seconds(float value);
+
+  private:
+  float _internal_max_jump_seconds() const;
+  void _internal_set_max_jump_seconds(float value);
+
+  public:
+  // float min_up_down_seconds = 23;
+  bool has_min_up_down_seconds() const;
+  void clear_min_up_down_seconds() ;
+  float min_up_down_seconds() const;
+  void set_min_up_down_seconds(float value);
+
+  private:
+  float _internal_min_up_down_seconds() const;
+  void _internal_set_min_up_down_seconds(float value);
+
+  public:
+  // float max_up_down_seconds = 24;
+  bool has_max_up_down_seconds() const;
+  void clear_max_up_down_seconds() ;
+  float max_up_down_seconds() const;
+  void set_max_up_down_seconds(float value);
+
+  private:
+  float _internal_max_up_down_seconds() const;
+  void _internal_set_max_up_down_seconds(float value);
+
+  public:
+  // float min_up_down_pause_seconds = 25;
+  bool has_min_up_down_pause_seconds() const;
+  void clear_min_up_down_pause_seconds() ;
+  float min_up_down_pause_seconds() const;
+  void set_min_up_down_pause_seconds(float value);
+
+  private:
+  float _internal_min_up_down_pause_seconds() const;
+  void _internal_set_min_up_down_pause_seconds(float value);
+
+  public:
+  // float max_up_down_pause_seconds = 26;
+  bool has_max_up_down_pause_seconds() const;
+  void clear_max_up_down_pause_seconds() ;
+  float max_up_down_pause_seconds() const;
+  void set_max_up_down_pause_seconds(float value);
+
+  private:
+  float _internal_max_up_down_pause_seconds() const;
+  void _internal_set_max_up_down_pause_seconds(float value);
+
+  public:
+  // float blocked_reverse_chance = 27;
+  bool has_blocked_reverse_chance() const;
+  void clear_blocked_reverse_chance() ;
+  float blocked_reverse_chance() const;
+  void set_blocked_reverse_chance(float value);
+
+  private:
+  float _internal_blocked_reverse_chance() const;
+  void _internal_set_blocked_reverse_chance(float value);
+
+  public:
+  // float min_blocked_reaction_seconds = 28;
+  bool has_min_blocked_reaction_seconds() const;
+  void clear_min_blocked_reaction_seconds() ;
+  float min_blocked_reaction_seconds() const;
+  void set_min_blocked_reaction_seconds(float value);
+
+  private:
+  float _internal_min_blocked_reaction_seconds() const;
+  void _internal_set_min_blocked_reaction_seconds(float value);
+
+  public:
+  // float max_blocked_reaction_seconds = 29;
+  bool has_max_blocked_reaction_seconds() const;
+  void clear_max_blocked_reaction_seconds() ;
+  float max_blocked_reaction_seconds() const;
+  void set_max_blocked_reaction_seconds(float value);
+
+  private:
+  float _internal_max_blocked_reaction_seconds() const;
+  void _internal_set_max_blocked_reaction_seconds(float value);
+
+  public:
+  // float damage_reaction_threshold = 30;
+  bool has_damage_reaction_threshold() const;
+  void clear_damage_reaction_threshold() ;
+  float damage_reaction_threshold() const;
+  void set_damage_reaction_threshold(float value);
+
+  private:
+  float _internal_damage_reaction_threshold() const;
+  void _internal_set_damage_reaction_threshold(float value);
+
+  public:
+  // float damage_reaction_ignore_chance = 31;
+  bool has_damage_reaction_ignore_chance() const;
+  void clear_damage_reaction_ignore_chance() ;
+  float damage_reaction_ignore_chance() const;
+  void set_damage_reaction_ignore_chance(float value);
+
+  private:
+  float _internal_damage_reaction_ignore_chance() const;
+  void _internal_set_damage_reaction_ignore_chance(float value);
+
+  public:
+  // float max_target_strafe_delay_seconds = 43;
+  bool has_max_target_strafe_delay_seconds() const;
+  void clear_max_target_strafe_delay_seconds() ;
+  float max_target_strafe_delay_seconds() const;
+  void set_max_target_strafe_delay_seconds(float value);
+
+  private:
+  float _internal_max_target_strafe_delay_seconds() const;
+  void _internal_set_max_target_strafe_delay_seconds(float value);
+
+  public:
+  // float min_damage_reaction_delay_seconds = 32;
+  bool has_min_damage_reaction_delay_seconds() const;
+  void clear_min_damage_reaction_delay_seconds() ;
+  float min_damage_reaction_delay_seconds() const;
+  void set_min_damage_reaction_delay_seconds(float value);
+
+  private:
+  float _internal_min_damage_reaction_delay_seconds() const;
+  void _internal_set_min_damage_reaction_delay_seconds(float value);
+
+  public:
+  // float max_damage_reaction_delay_seconds = 33;
+  bool has_max_damage_reaction_delay_seconds() const;
+  void clear_max_damage_reaction_delay_seconds() ;
+  float max_damage_reaction_delay_seconds() const;
+  void set_max_damage_reaction_delay_seconds(float value);
+
+  private:
+  float _internal_max_damage_reaction_delay_seconds() const;
+  void _internal_set_max_damage_reaction_delay_seconds(float value);
+
+  public:
+  // float damage_reaction_cooldown_seconds = 34;
+  bool has_damage_reaction_cooldown_seconds() const;
+  void clear_damage_reaction_cooldown_seconds() ;
+  float damage_reaction_cooldown_seconds() const;
+  void set_damage_reaction_cooldown_seconds(float value);
+
+  private:
+  float _internal_damage_reaction_cooldown_seconds() const;
+  void _internal_set_damage_reaction_cooldown_seconds(float value);
+
+  public:
+  // float damage_reaction_reset_seconds = 35;
+  bool has_damage_reaction_reset_seconds() const;
+  void clear_damage_reaction_reset_seconds() ;
+  float damage_reaction_reset_seconds() const;
+  void set_damage_reaction_reset_seconds(float value);
+
+  private:
+  float _internal_damage_reaction_reset_seconds() const;
+  void _internal_set_damage_reaction_reset_seconds(float value);
+
+  public:
+  // float crouch_chance = 38;
+  bool has_crouch_chance() const;
+  void clear_crouch_chance() ;
+  float crouch_chance() const;
+  void set_crouch_chance(float value);
+
+  private:
+  float _internal_crouch_chance() const;
+  void _internal_set_crouch_chance(float value);
+
+  public:
+  // float min_crouch_seconds = 39;
+  bool has_min_crouch_seconds() const;
+  void clear_min_crouch_seconds() ;
+  float min_crouch_seconds() const;
+  void set_min_crouch_seconds(float value);
+
+  private:
+  float _internal_min_crouch_seconds() const;
+  void _internal_set_min_crouch_seconds(float value);
+
+  public:
+  // bool damage_reaction_changes_direction = 36 [features = {
+  void clear_damage_reaction_changes_direction() ;
+  bool damage_reaction_changes_direction() const;
+  void set_damage_reaction_changes_direction(bool value);
+
+  private:
+  bool _internal_damage_reaction_changes_direction() const;
+  void _internal_set_damage_reaction_changes_direction(bool value);
+
+  public:
+  // bool damage_reaction_changes_profile = 37 [features = {
+  void clear_damage_reaction_changes_profile() ;
+  bool damage_reaction_changes_profile() const;
+  void set_damage_reaction_changes_profile(bool value);
+
+  private:
+  bool _internal_damage_reaction_changes_profile() const;
+  void _internal_set_damage_reaction_changes_profile(bool value);
+
+  public:
+  // bool jetpack_jump_from_timer = 44 [features = {
+  void clear_jetpack_jump_from_timer() ;
+  bool jetpack_jump_from_timer() const;
+  void set_jetpack_jump_from_timer(bool value);
+
+  private:
+  bool _internal_jetpack_jump_from_timer() const;
+  void _internal_set_jetpack_jump_from_timer(bool value);
+
+  public:
+  // float max_crouch_seconds = 40;
+  bool has_max_crouch_seconds() const;
+  void clear_max_crouch_seconds() ;
+  float max_crouch_seconds() const;
+  void set_max_crouch_seconds(float value);
+
+  private:
+  float _internal_max_crouch_seconds() const;
+  void _internal_set_max_crouch_seconds(float value);
+
+  public:
+  // int32 target_strafe = 41;
+  bool has_target_strafe() const;
+  void clear_target_strafe() ;
+  ::int32_t target_strafe() const;
+  void set_target_strafe(::int32_t value);
+
+  private:
+  ::int32_t _internal_target_strafe() const;
+  void _internal_set_target_strafe(::int32_t value);
+
+  public:
+  // float min_target_strafe_delay_seconds = 42;
+  bool has_min_target_strafe_delay_seconds() const;
+  void clear_min_target_strafe_delay_seconds() ;
+  float min_target_strafe_delay_seconds() const;
+  void set_min_target_strafe_delay_seconds(float value);
+
+  private:
+  float _internal_min_target_strafe_delay_seconds() const;
+  void _internal_set_min_target_strafe_delay_seconds(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksDodgeProfile)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<5, 44,
+                                   0, 76,
+                                   7>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksDodgeProfile& from_msg);
+    ::google::protobuf::internal::HasBits<2> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr name_;
+    float min_lr_seconds_;
+    float max_lr_seconds_;
+    float left_time_mult_;
+    float right_time_mult_;
+    float min_strafe_pause_seconds_;
+    float max_strafe_pause_seconds_;
+    ::int32_t initial_right_;
+    float min_fb_seconds_;
+    float max_fb_seconds_;
+    bool toggle_left_right_;
+    bool reset_lr_on_spawn_;
+    bool toggle_forward_back_;
+    bool reset_fb_on_spawn_;
+    float forward_time_mult_;
+    float back_time_mult_;
+    ::int32_t initial_forward_;
+    float min_target_distance_;
+    float max_target_distance_;
+    float jump_chance_;
+    float min_jump_seconds_;
+    float max_jump_seconds_;
+    float min_up_down_seconds_;
+    float max_up_down_seconds_;
+    float min_up_down_pause_seconds_;
+    float max_up_down_pause_seconds_;
+    float blocked_reverse_chance_;
+    float min_blocked_reaction_seconds_;
+    float max_blocked_reaction_seconds_;
+    float damage_reaction_threshold_;
+    float damage_reaction_ignore_chance_;
+    float max_target_strafe_delay_seconds_;
+    float min_damage_reaction_delay_seconds_;
+    float max_damage_reaction_delay_seconds_;
+    float damage_reaction_cooldown_seconds_;
+    float damage_reaction_reset_seconds_;
+    float crouch_chance_;
+    float min_crouch_seconds_;
+    bool damage_reaction_changes_direction_;
+    bool damage_reaction_changes_profile_;
+    bool jetpack_jump_from_timer_;
+    float max_crouch_seconds_;
+    ::int32_t target_strafe_;
+    float min_target_strafe_delay_seconds_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksDodgeProfile_class_data_;
 // -------------------------------------------------------------------
 
 class CylinderRoom final : public ::google::protobuf::Message
@@ -2691,7 +5669,7 @@ class WallWanderProfile final : public ::google::protobuf::Message
     return *reinterpret_cast<const WallWanderProfile*>(
         &_WallWanderProfile_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 34;
+  static constexpr int kIndexInFileMessages = 56;
   friend void swap(WallWanderProfile& a, WallWanderProfile& b) { a.Swap(&b); }
   inline void Swap(WallWanderProfile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2938,7 +5916,7 @@ class WallArcScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const WallArcScenarioDef*>(
         &_WallArcScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 33;
+  static constexpr int kIndexInFileMessages = 55;
   friend void swap(WallArcScenarioDef& a, WallArcScenarioDef& b) { a.Swap(&b); }
   inline void Swap(WallArcScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -3195,7 +6173,7 @@ class TargetProfile final : public ::google::protobuf::Message
     kPill = 10,
     TYPE_NOT_SET = 0,
   };
-  static constexpr int kIndexInFileMessages = 38;
+  static constexpr int kIndexInFileMessages = 60;
   friend void swap(TargetProfile& a, TargetProfile& b) { a.Swap(&b); }
   inline void Swap(TargetProfile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -3590,7 +6568,7 @@ class StrafeProfile final : public ::google::protobuf::Message
     return *reinterpret_cast<const StrafeProfile*>(
         &_StrafeProfile_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 29;
+  static constexpr int kIndexInFileMessages = 51;
   friend void swap(StrafeProfile& a, StrafeProfile& b) { a.Swap(&b); }
   inline void Swap(StrafeProfile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -3988,7 +6966,7 @@ class SineScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const SineScenarioDef*>(
         &_SineScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 23;
+  static constexpr int kIndexInFileMessages = 45;
   friend void swap(SineScenarioDef& a, SineScenarioDef& b) { a.Swap(&b); }
   inline void Swap(SineScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -4222,7 +7200,7 @@ class ShotType final : public ::google::protobuf::Message
     kPokeInstant = 7,
     TYPE_NOT_SET = 0,
   };
-  static constexpr int kIndexInFileMessages = 13;
+  static constexpr int kIndexInFileMessages = 15;
   friend void swap(ShotType& a, ShotType& b) { a.Swap(&b); }
   inline void Swap(ShotType* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -4664,7 +7642,7 @@ class RegionVec2 final : public ::google::protobuf::Message
     return *reinterpret_cast<const RegionVec2*>(
         &_RegionVec2_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 5;
+  static constexpr int kIndexInFileMessages = 7;
   friend void swap(RegionVec2& a, RegionVec2& b) { a.Swap(&b); }
   inline void Swap(RegionVec2* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -4876,7 +7854,7 @@ class RectangleTargetRegion final : public ::google::protobuf::Message
     return *reinterpret_cast<const RectangleTargetRegion*>(
         &_RectangleTargetRegion_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 7;
+  static constexpr int kIndexInFileMessages = 9;
   friend void swap(RectangleTargetRegion& a, RectangleTargetRegion& b) { a.Swap(&b); }
   inline void Swap(RectangleTargetRegion* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -5067,6 +8045,2944 @@ class RectangleTargetRegion final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull RectangleTargetRegion_class_data_;
 // -------------------------------------------------------------------
 
+class MapFace final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.MapFace) */ {
+ public:
+  inline MapFace() : MapFace(nullptr) {}
+  ~MapFace() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(MapFace* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(MapFace));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR MapFace(::google::protobuf::internal::ConstantInitialized);
+
+  inline MapFace(const MapFace& from) : MapFace(nullptr, from) {}
+  inline MapFace(MapFace&& from) noexcept
+      : MapFace(nullptr, ::std::move(from)) {}
+  inline MapFace& operator=(const MapFace& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline MapFace& operator=(MapFace&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const MapFace& default_instance() {
+    return *reinterpret_cast<const MapFace*>(
+        &_MapFace_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 3;
+  friend void swap(MapFace& a, MapFace& b) { a.Swap(&b); }
+  inline void Swap(MapFace* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(MapFace* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  MapFace* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<MapFace>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const MapFace& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const MapFace& from) { MapFace::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(MapFace* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.MapFace"; }
+
+  explicit MapFace(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  MapFace(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const MapFace& from);
+  MapFace(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, MapFace&& from) noexcept
+      : MapFace(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kOriginFieldNumber = 1,
+    kUFieldNumber = 2,
+    kVFieldNumber = 3,
+    kSurfaceFieldNumber = 4,
+  };
+  // .aim.StoredVec3 origin = 1;
+  bool has_origin() const;
+  void clear_origin() ;
+  const ::aim::StoredVec3& origin() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_origin();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_origin();
+  void set_allocated_origin(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_origin(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_origin();
+
+  private:
+  const ::aim::StoredVec3& _internal_origin() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_origin();
+
+  public:
+  // .aim.StoredVec3 u = 2;
+  bool has_u() const;
+  void clear_u() ;
+  const ::aim::StoredVec3& u() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_u();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_u();
+  void set_allocated_u(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_u(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_u();
+
+  private:
+  const ::aim::StoredVec3& _internal_u() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_u();
+
+  public:
+  // .aim.StoredVec3 v = 3;
+  bool has_v() const;
+  void clear_v() ;
+  const ::aim::StoredVec3& v() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_v();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_v();
+  void set_allocated_v(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_v(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_v();
+
+  private:
+  const ::aim::StoredVec3& _internal_v() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_v();
+
+  public:
+  // .aim.MapSurface surface = 4;
+  bool has_surface() const;
+  void clear_surface() ;
+  ::aim::MapSurface surface() const;
+  void set_surface(::aim::MapSurface value);
+
+  private:
+  ::aim::MapSurface _internal_surface() const;
+  void _internal_set_surface(::aim::MapSurface value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.MapFace)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<2, 4,
+                                   3, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const MapFace& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE origin_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE u_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE v_;
+    int surface_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull MapFace_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksWeapon final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksWeapon) */ {
+ public:
+  inline KovaaksWeapon() : KovaaksWeapon(nullptr) {}
+  ~KovaaksWeapon() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksWeapon* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksWeapon));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksWeapon(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksWeapon(const KovaaksWeapon& from) : KovaaksWeapon(nullptr, from) {}
+  inline KovaaksWeapon(KovaaksWeapon&& from) noexcept
+      : KovaaksWeapon(nullptr, ::std::move(from)) {}
+  inline KovaaksWeapon& operator=(const KovaaksWeapon& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksWeapon& operator=(KovaaksWeapon&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksWeapon& default_instance() {
+    return *reinterpret_cast<const KovaaksWeapon*>(
+        &_KovaaksWeapon_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 30;
+  friend void swap(KovaaksWeapon& a, KovaaksWeapon& b) { a.Swap(&b); }
+  inline void Swap(KovaaksWeapon* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksWeapon* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksWeapon* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksWeapon>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksWeapon& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksWeapon& from) { KovaaksWeapon::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksWeapon* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksWeapon"; }
+
+  explicit KovaaksWeapon(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksWeapon(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksWeapon& from);
+  KovaaksWeapon(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksWeapon&& from) noexcept
+      : KovaaksWeapon(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kNameFieldNumber = 1,
+    kSpreadStillFieldNumber = 14,
+    kSpreadMovingFieldNumber = 15,
+    kProjectileFieldNumber = 18,
+    kTimeBetweenShotsSecondsFieldNumber = 3,
+    kDamagePerShotFieldNumber = 4,
+    kShotsPerClickFieldNumber = 5,
+    kMagazineSizeFieldNumber = 6,
+    kReloadSecondsFieldNumber = 7,
+    kMaxRangeFieldNumber = 8,
+    kHeadMultiplierFieldNumber = 10,
+    kFalloffStartFieldNumber = 11,
+    kFalloffEndFieldNumber = 12,
+    kFullAutoFieldNumber = 2,
+    kPiercesFieldNumber = 9,
+    kSquareSpreadFieldNumber = 17,
+    kRecoilAutoResetFieldNumber = 23,
+    kDamageAtMaxRangeFieldNumber = 13,
+    kSpreadStationarySpeedFieldNumber = 16,
+    kMinRecoilUpFieldNumber = 19,
+    kMaxRecoilUpFieldNumber = 20,
+    kMinRecoilHorizontalFieldNumber = 21,
+    kMaxRecoilHorizontalFieldNumber = 22,
+    kRecoilResetSecondsFieldNumber = 24,
+  };
+  // string name = 1;
+  bool has_name() const;
+  void clear_name() ;
+  const ::std::string& name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_name();
+  void set_allocated_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_name();
+
+  public:
+  // .aim.KovaaksSpread spread_still = 14;
+  bool has_spread_still() const;
+  void clear_spread_still() ;
+  const ::aim::KovaaksSpread& spread_still() const;
+  [[nodiscard]] ::aim::KovaaksSpread* PROTOBUF_NULLABLE release_spread_still();
+  ::aim::KovaaksSpread* PROTOBUF_NONNULL mutable_spread_still();
+  void set_allocated_spread_still(::aim::KovaaksSpread* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_spread_still(::aim::KovaaksSpread* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksSpread* PROTOBUF_NULLABLE unsafe_arena_release_spread_still();
+
+  private:
+  const ::aim::KovaaksSpread& _internal_spread_still() const;
+  ::aim::KovaaksSpread* PROTOBUF_NONNULL _internal_mutable_spread_still();
+
+  public:
+  // .aim.KovaaksSpread spread_moving = 15;
+  bool has_spread_moving() const;
+  void clear_spread_moving() ;
+  const ::aim::KovaaksSpread& spread_moving() const;
+  [[nodiscard]] ::aim::KovaaksSpread* PROTOBUF_NULLABLE release_spread_moving();
+  ::aim::KovaaksSpread* PROTOBUF_NONNULL mutable_spread_moving();
+  void set_allocated_spread_moving(::aim::KovaaksSpread* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_spread_moving(::aim::KovaaksSpread* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksSpread* PROTOBUF_NULLABLE unsafe_arena_release_spread_moving();
+
+  private:
+  const ::aim::KovaaksSpread& _internal_spread_moving() const;
+  ::aim::KovaaksSpread* PROTOBUF_NONNULL _internal_mutable_spread_moving();
+
+  public:
+  // .aim.KovaaksProjectile projectile = 18;
+  bool has_projectile() const;
+  void clear_projectile() ;
+  const ::aim::KovaaksProjectile& projectile() const;
+  [[nodiscard]] ::aim::KovaaksProjectile* PROTOBUF_NULLABLE release_projectile();
+  ::aim::KovaaksProjectile* PROTOBUF_NONNULL mutable_projectile();
+  void set_allocated_projectile(::aim::KovaaksProjectile* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_projectile(::aim::KovaaksProjectile* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksProjectile* PROTOBUF_NULLABLE unsafe_arena_release_projectile();
+
+  private:
+  const ::aim::KovaaksProjectile& _internal_projectile() const;
+  ::aim::KovaaksProjectile* PROTOBUF_NONNULL _internal_mutable_projectile();
+
+  public:
+  // float time_between_shots_seconds = 3;
+  bool has_time_between_shots_seconds() const;
+  void clear_time_between_shots_seconds() ;
+  float time_between_shots_seconds() const;
+  void set_time_between_shots_seconds(float value);
+
+  private:
+  float _internal_time_between_shots_seconds() const;
+  void _internal_set_time_between_shots_seconds(float value);
+
+  public:
+  // float damage_per_shot = 4;
+  bool has_damage_per_shot() const;
+  void clear_damage_per_shot() ;
+  float damage_per_shot() const;
+  void set_damage_per_shot(float value);
+
+  private:
+  float _internal_damage_per_shot() const;
+  void _internal_set_damage_per_shot(float value);
+
+  public:
+  // int32 shots_per_click = 5;
+  bool has_shots_per_click() const;
+  void clear_shots_per_click() ;
+  ::int32_t shots_per_click() const;
+  void set_shots_per_click(::int32_t value);
+
+  private:
+  ::int32_t _internal_shots_per_click() const;
+  void _internal_set_shots_per_click(::int32_t value);
+
+  public:
+  // int32 magazine_size = 6;
+  bool has_magazine_size() const;
+  void clear_magazine_size() ;
+  ::int32_t magazine_size() const;
+  void set_magazine_size(::int32_t value);
+
+  private:
+  ::int32_t _internal_magazine_size() const;
+  void _internal_set_magazine_size(::int32_t value);
+
+  public:
+  // float reload_seconds = 7;
+  bool has_reload_seconds() const;
+  void clear_reload_seconds() ;
+  float reload_seconds() const;
+  void set_reload_seconds(float value);
+
+  private:
+  float _internal_reload_seconds() const;
+  void _internal_set_reload_seconds(float value);
+
+  public:
+  // float max_range = 8;
+  bool has_max_range() const;
+  void clear_max_range() ;
+  float max_range() const;
+  void set_max_range(float value);
+
+  private:
+  float _internal_max_range() const;
+  void _internal_set_max_range(float value);
+
+  public:
+  // float head_multiplier = 10;
+  bool has_head_multiplier() const;
+  void clear_head_multiplier() ;
+  float head_multiplier() const;
+  void set_head_multiplier(float value);
+
+  private:
+  float _internal_head_multiplier() const;
+  void _internal_set_head_multiplier(float value);
+
+  public:
+  // float falloff_start = 11;
+  bool has_falloff_start() const;
+  void clear_falloff_start() ;
+  float falloff_start() const;
+  void set_falloff_start(float value);
+
+  private:
+  float _internal_falloff_start() const;
+  void _internal_set_falloff_start(float value);
+
+  public:
+  // float falloff_end = 12;
+  bool has_falloff_end() const;
+  void clear_falloff_end() ;
+  float falloff_end() const;
+  void set_falloff_end(float value);
+
+  private:
+  float _internal_falloff_end() const;
+  void _internal_set_falloff_end(float value);
+
+  public:
+  // bool full_auto = 2 [features = {
+  void clear_full_auto() ;
+  bool full_auto() const;
+  void set_full_auto(bool value);
+
+  private:
+  bool _internal_full_auto() const;
+  void _internal_set_full_auto(bool value);
+
+  public:
+  // bool pierces = 9 [features = {
+  void clear_pierces() ;
+  bool pierces() const;
+  void set_pierces(bool value);
+
+  private:
+  bool _internal_pierces() const;
+  void _internal_set_pierces(bool value);
+
+  public:
+  // bool square_spread = 17 [features = {
+  void clear_square_spread() ;
+  bool square_spread() const;
+  void set_square_spread(bool value);
+
+  private:
+  bool _internal_square_spread() const;
+  void _internal_set_square_spread(bool value);
+
+  public:
+  // bool recoil_auto_reset = 23 [features = {
+  void clear_recoil_auto_reset() ;
+  bool recoil_auto_reset() const;
+  void set_recoil_auto_reset(bool value);
+
+  private:
+  bool _internal_recoil_auto_reset() const;
+  void _internal_set_recoil_auto_reset(bool value);
+
+  public:
+  // float damage_at_max_range = 13;
+  bool has_damage_at_max_range() const;
+  void clear_damage_at_max_range() ;
+  float damage_at_max_range() const;
+  void set_damage_at_max_range(float value);
+
+  private:
+  float _internal_damage_at_max_range() const;
+  void _internal_set_damage_at_max_range(float value);
+
+  public:
+  // float spread_stationary_speed = 16;
+  bool has_spread_stationary_speed() const;
+  void clear_spread_stationary_speed() ;
+  float spread_stationary_speed() const;
+  void set_spread_stationary_speed(float value);
+
+  private:
+  float _internal_spread_stationary_speed() const;
+  void _internal_set_spread_stationary_speed(float value);
+
+  public:
+  // float min_recoil_up = 19;
+  bool has_min_recoil_up() const;
+  void clear_min_recoil_up() ;
+  float min_recoil_up() const;
+  void set_min_recoil_up(float value);
+
+  private:
+  float _internal_min_recoil_up() const;
+  void _internal_set_min_recoil_up(float value);
+
+  public:
+  // float max_recoil_up = 20;
+  bool has_max_recoil_up() const;
+  void clear_max_recoil_up() ;
+  float max_recoil_up() const;
+  void set_max_recoil_up(float value);
+
+  private:
+  float _internal_max_recoil_up() const;
+  void _internal_set_max_recoil_up(float value);
+
+  public:
+  // float min_recoil_horizontal = 21;
+  bool has_min_recoil_horizontal() const;
+  void clear_min_recoil_horizontal() ;
+  float min_recoil_horizontal() const;
+  void set_min_recoil_horizontal(float value);
+
+  private:
+  float _internal_min_recoil_horizontal() const;
+  void _internal_set_min_recoil_horizontal(float value);
+
+  public:
+  // float max_recoil_horizontal = 22;
+  bool has_max_recoil_horizontal() const;
+  void clear_max_recoil_horizontal() ;
+  float max_recoil_horizontal() const;
+  void set_max_recoil_horizontal(float value);
+
+  private:
+  float _internal_max_recoil_horizontal() const;
+  void _internal_set_max_recoil_horizontal(float value);
+
+  public:
+  // float recoil_reset_seconds = 24;
+  bool has_recoil_reset_seconds() const;
+  void clear_recoil_reset_seconds() ;
+  float recoil_reset_seconds() const;
+  void set_recoil_reset_seconds(float value);
+
+  private:
+  float _internal_recoil_reset_seconds() const;
+  void _internal_set_recoil_reset_seconds(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksWeapon)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<5, 24,
+                                   3, 54,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksWeapon& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr name_;
+    ::aim::KovaaksSpread* PROTOBUF_NULLABLE spread_still_;
+    ::aim::KovaaksSpread* PROTOBUF_NULLABLE spread_moving_;
+    ::aim::KovaaksProjectile* PROTOBUF_NULLABLE projectile_;
+    float time_between_shots_seconds_;
+    float damage_per_shot_;
+    ::int32_t shots_per_click_;
+    ::int32_t magazine_size_;
+    float reload_seconds_;
+    float max_range_;
+    float head_multiplier_;
+    float falloff_start_;
+    float falloff_end_;
+    bool full_auto_;
+    bool pierces_;
+    bool square_spread_;
+    bool recoil_auto_reset_;
+    float damage_at_max_range_;
+    float spread_stationary_speed_;
+    float min_recoil_up_;
+    float max_recoil_up_;
+    float min_recoil_horizontal_;
+    float max_recoil_horizontal_;
+    float recoil_reset_seconds_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksWeapon_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksSpawnPoint final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksSpawnPoint) */ {
+ public:
+  inline KovaaksSpawnPoint() : KovaaksSpawnPoint(nullptr) {}
+  ~KovaaksSpawnPoint() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksSpawnPoint* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksSpawnPoint));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksSpawnPoint(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksSpawnPoint(const KovaaksSpawnPoint& from) : KovaaksSpawnPoint(nullptr, from) {}
+  inline KovaaksSpawnPoint(KovaaksSpawnPoint&& from) noexcept
+      : KovaaksSpawnPoint(nullptr, ::std::move(from)) {}
+  inline KovaaksSpawnPoint& operator=(const KovaaksSpawnPoint& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksSpawnPoint& operator=(KovaaksSpawnPoint&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksSpawnPoint& default_instance() {
+    return *reinterpret_cast<const KovaaksSpawnPoint*>(
+        &_KovaaksSpawnPoint_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 18;
+  friend void swap(KovaaksSpawnPoint& a, KovaaksSpawnPoint& b) { a.Swap(&b); }
+  inline void Swap(KovaaksSpawnPoint* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksSpawnPoint* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksSpawnPoint* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksSpawnPoint>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksSpawnPoint& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksSpawnPoint& from) { KovaaksSpawnPoint::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksSpawnPoint* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksSpawnPoint"; }
+
+  explicit KovaaksSpawnPoint(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksSpawnPoint(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksSpawnPoint& from);
+  KovaaksSpawnPoint(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksSpawnPoint&& from) noexcept
+      : KovaaksSpawnPoint(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kCharactersFieldNumber = 5,
+    kPositionFieldNumber = 1,
+    kYawDegreesFieldNumber = 2,
+    kTeamMaskFieldNumber = 3,
+    kWeightFieldNumber = 4,
+  };
+  // repeated string characters = 5;
+  int characters_size() const;
+  private:
+  int _internal_characters_size() const;
+
+  public:
+  void clear_characters() ;
+  const ::std::string& characters(int index) const;
+  ::std::string* PROTOBUF_NONNULL mutable_characters(int index);
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_characters(int index, Arg_&& value, Args_... args);
+  ::std::string* PROTOBUF_NONNULL add_characters();
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void add_characters(Arg_&& value, Args_... args);
+  const ::google::protobuf::RepeatedPtrField<::std::string>& characters() const;
+  ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL mutable_characters();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::std::string>& _internal_characters() const;
+  ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL _internal_mutable_characters();
+
+  public:
+  // .aim.StoredVec3 position = 1;
+  bool has_position() const;
+  void clear_position() ;
+  const ::aim::StoredVec3& position() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_position();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_position();
+  void set_allocated_position(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_position(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_position();
+
+  private:
+  const ::aim::StoredVec3& _internal_position() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_position();
+
+  public:
+  // float yaw_degrees = 2;
+  bool has_yaw_degrees() const;
+  void clear_yaw_degrees() ;
+  float yaw_degrees() const;
+  void set_yaw_degrees(float value);
+
+  private:
+  float _internal_yaw_degrees() const;
+  void _internal_set_yaw_degrees(float value);
+
+  public:
+  // int32 team_mask = 3;
+  bool has_team_mask() const;
+  void clear_team_mask() ;
+  ::int32_t team_mask() const;
+  void set_team_mask(::int32_t value);
+
+  private:
+  ::int32_t _internal_team_mask() const;
+  void _internal_set_team_mask(::int32_t value);
+
+  public:
+  // float weight = 4;
+  bool has_weight() const;
+  void clear_weight() ;
+  float weight() const;
+  void set_weight(float value);
+
+  private:
+  float _internal_weight() const;
+  void _internal_set_weight(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksSpawnPoint)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 5,
+                                   1, 40,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksSpawnPoint& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField<::std::string> characters_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE position_;
+    float yaw_degrees_;
+    ::int32_t team_mask_;
+    float weight_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksSpawnPoint_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksScoring final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksScoring) */ {
+ public:
+  inline KovaaksScoring() : KovaaksScoring(nullptr) {}
+  ~KovaaksScoring() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksScoring* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksScoring));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksScoring(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksScoring(const KovaaksScoring& from) : KovaaksScoring(nullptr, from) {}
+  inline KovaaksScoring(KovaaksScoring&& from) noexcept
+      : KovaaksScoring(nullptr, ::std::move(from)) {}
+  inline KovaaksScoring& operator=(const KovaaksScoring& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksScoring& operator=(KovaaksScoring&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksScoring& default_instance() {
+    return *reinterpret_cast<const KovaaksScoring*>(
+        &_KovaaksScoring_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 34;
+  friend void swap(KovaaksScoring& a, KovaaksScoring& b) { a.Swap(&b); }
+  inline void Swap(KovaaksScoring* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksScoring* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksScoring* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksScoring>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksScoring& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksScoring& from) { KovaaksScoring::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksScoring* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksScoring"; }
+
+  explicit KovaaksScoring(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksScoring(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksScoring& from);
+  KovaaksScoring(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksScoring&& from) noexcept
+      : KovaaksScoring(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kMovementFieldNumber = 11,
+    kPerKillFieldNumber = 1,
+    kPerHitFieldNumber = 2,
+    kPerDamageFieldNumber = 3,
+    kPerSecondFieldNumber = 4,
+    kLossPerMissFieldNumber = 5,
+    kMultiplyByAccuracyFieldNumber = 6,
+    kSqrtAccuracyFieldNumber = 7,
+    kCountOverDamageFieldNumber = 8,
+    kMultiplyByDamageEfficiencyFieldNumber = 9,
+    kLossPerDamageTakenFieldNumber = 10,
+    kPerDistanceFieldNumber = 12,
+    kMaxDistanceScoreFieldNumber = 13,
+    kDistanceConditionFieldNumber = 14,
+    kDistanceAcceptSecondsFieldNumber = 15,
+    kPerMidairDirectFieldNumber = 16,
+  };
+  // .aim.KovaaksMovementScoring movement = 11;
+  bool has_movement() const;
+  void clear_movement() ;
+  const ::aim::KovaaksMovementScoring& movement() const;
+  [[nodiscard]] ::aim::KovaaksMovementScoring* PROTOBUF_NULLABLE release_movement();
+  ::aim::KovaaksMovementScoring* PROTOBUF_NONNULL mutable_movement();
+  void set_allocated_movement(::aim::KovaaksMovementScoring* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_movement(::aim::KovaaksMovementScoring* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksMovementScoring* PROTOBUF_NULLABLE unsafe_arena_release_movement();
+
+  private:
+  const ::aim::KovaaksMovementScoring& _internal_movement() const;
+  ::aim::KovaaksMovementScoring* PROTOBUF_NONNULL _internal_mutable_movement();
+
+  public:
+  // float per_kill = 1;
+  bool has_per_kill() const;
+  void clear_per_kill() ;
+  float per_kill() const;
+  void set_per_kill(float value);
+
+  private:
+  float _internal_per_kill() const;
+  void _internal_set_per_kill(float value);
+
+  public:
+  // float per_hit = 2;
+  bool has_per_hit() const;
+  void clear_per_hit() ;
+  float per_hit() const;
+  void set_per_hit(float value);
+
+  private:
+  float _internal_per_hit() const;
+  void _internal_set_per_hit(float value);
+
+  public:
+  // float per_damage = 3;
+  bool has_per_damage() const;
+  void clear_per_damage() ;
+  float per_damage() const;
+  void set_per_damage(float value);
+
+  private:
+  float _internal_per_damage() const;
+  void _internal_set_per_damage(float value);
+
+  public:
+  // float per_second = 4;
+  bool has_per_second() const;
+  void clear_per_second() ;
+  float per_second() const;
+  void set_per_second(float value);
+
+  private:
+  float _internal_per_second() const;
+  void _internal_set_per_second(float value);
+
+  public:
+  // float loss_per_miss = 5;
+  bool has_loss_per_miss() const;
+  void clear_loss_per_miss() ;
+  float loss_per_miss() const;
+  void set_loss_per_miss(float value);
+
+  private:
+  float _internal_loss_per_miss() const;
+  void _internal_set_loss_per_miss(float value);
+
+  public:
+  // bool multiply_by_accuracy = 6 [features = {
+  void clear_multiply_by_accuracy() ;
+  bool multiply_by_accuracy() const;
+  void set_multiply_by_accuracy(bool value);
+
+  private:
+  bool _internal_multiply_by_accuracy() const;
+  void _internal_set_multiply_by_accuracy(bool value);
+
+  public:
+  // bool sqrt_accuracy = 7 [features = {
+  void clear_sqrt_accuracy() ;
+  bool sqrt_accuracy() const;
+  void set_sqrt_accuracy(bool value);
+
+  private:
+  bool _internal_sqrt_accuracy() const;
+  void _internal_set_sqrt_accuracy(bool value);
+
+  public:
+  // bool count_over_damage = 8 [features = {
+  void clear_count_over_damage() ;
+  bool count_over_damage() const;
+  void set_count_over_damage(bool value);
+
+  private:
+  bool _internal_count_over_damage() const;
+  void _internal_set_count_over_damage(bool value);
+
+  public:
+  // bool multiply_by_damage_efficiency = 9 [features = {
+  void clear_multiply_by_damage_efficiency() ;
+  bool multiply_by_damage_efficiency() const;
+  void set_multiply_by_damage_efficiency(bool value);
+
+  private:
+  bool _internal_multiply_by_damage_efficiency() const;
+  void _internal_set_multiply_by_damage_efficiency(bool value);
+
+  public:
+  // float loss_per_damage_taken = 10;
+  bool has_loss_per_damage_taken() const;
+  void clear_loss_per_damage_taken() ;
+  float loss_per_damage_taken() const;
+  void set_loss_per_damage_taken(float value);
+
+  private:
+  float _internal_loss_per_damage_taken() const;
+  void _internal_set_loss_per_damage_taken(float value);
+
+  public:
+  // float per_distance = 12;
+  bool has_per_distance() const;
+  void clear_per_distance() ;
+  float per_distance() const;
+  void set_per_distance(float value);
+
+  private:
+  float _internal_per_distance() const;
+  void _internal_set_per_distance(float value);
+
+  public:
+  // float max_distance_score = 13;
+  bool has_max_distance_score() const;
+  void clear_max_distance_score() ;
+  float max_distance_score() const;
+  void set_max_distance_score(float value);
+
+  private:
+  float _internal_max_distance_score() const;
+  void _internal_set_max_distance_score(float value);
+
+  public:
+  // int32 distance_condition = 14;
+  bool has_distance_condition() const;
+  void clear_distance_condition() ;
+  ::int32_t distance_condition() const;
+  void set_distance_condition(::int32_t value);
+
+  private:
+  ::int32_t _internal_distance_condition() const;
+  void _internal_set_distance_condition(::int32_t value);
+
+  public:
+  // float distance_accept_seconds = 15;
+  bool has_distance_accept_seconds() const;
+  void clear_distance_accept_seconds() ;
+  float distance_accept_seconds() const;
+  void set_distance_accept_seconds(float value);
+
+  private:
+  float _internal_distance_accept_seconds() const;
+  void _internal_set_distance_accept_seconds(float value);
+
+  public:
+  // float per_midair_direct = 16;
+  bool has_per_midair_direct() const;
+  void clear_per_midair_direct() ;
+  float per_midair_direct() const;
+  void set_per_midair_direct(float value);
+
+  private:
+  float _internal_per_midair_direct() const;
+  void _internal_set_per_midair_direct(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksScoring)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<4, 16,
+                                   1, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksScoring& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::aim::KovaaksMovementScoring* PROTOBUF_NULLABLE movement_;
+    float per_kill_;
+    float per_hit_;
+    float per_damage_;
+    float per_second_;
+    float loss_per_miss_;
+    bool multiply_by_accuracy_;
+    bool sqrt_accuracy_;
+    bool count_over_damage_;
+    bool multiply_by_damage_efficiency_;
+    float loss_per_damage_taken_;
+    float per_distance_;
+    float max_distance_score_;
+    ::int32_t distance_condition_;
+    float distance_accept_seconds_;
+    float per_midair_direct_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksScoring_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksPlayerKnock final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksPlayerKnock) */ {
+ public:
+  inline KovaaksPlayerKnock() : KovaaksPlayerKnock(nullptr) {}
+  ~KovaaksPlayerKnock() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksPlayerKnock* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksPlayerKnock));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksPlayerKnock(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksPlayerKnock(const KovaaksPlayerKnock& from) : KovaaksPlayerKnock(nullptr, from) {}
+  inline KovaaksPlayerKnock(KovaaksPlayerKnock&& from) noexcept
+      : KovaaksPlayerKnock(nullptr, ::std::move(from)) {}
+  inline KovaaksPlayerKnock& operator=(const KovaaksPlayerKnock& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksPlayerKnock& operator=(KovaaksPlayerKnock&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksPlayerKnock& default_instance() {
+    return *reinterpret_cast<const KovaaksPlayerKnock*>(
+        &_KovaaksPlayerKnock_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 33;
+  friend void swap(KovaaksPlayerKnock& a, KovaaksPlayerKnock& b) { a.Swap(&b); }
+  inline void Swap(KovaaksPlayerKnock* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksPlayerKnock* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksPlayerKnock* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksPlayerKnock>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksPlayerKnock& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksPlayerKnock& from) { KovaaksPlayerKnock::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksPlayerKnock* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksPlayerKnock"; }
+
+  explicit KovaaksPlayerKnock(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksPlayerKnock(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksPlayerKnock& from);
+  KovaaksPlayerKnock(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksPlayerKnock&& from) noexcept
+      : KovaaksPlayerKnock(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kNameFieldNumber = 1,
+    kKnockFieldNumber = 2,
+    kMaxChargesFieldNumber = 3,
+    kRechargeSecondsFieldNumber = 4,
+    kChargesRefundedOnKillFieldNumber = 5,
+    kDelayAfterUseSecondsFieldNumber = 6,
+  };
+  // string name = 1;
+  bool has_name() const;
+  void clear_name() ;
+  const ::std::string& name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_name();
+  void set_allocated_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_name();
+
+  public:
+  // .aim.KovaaksKnock knock = 2;
+  bool has_knock() const;
+  void clear_knock() ;
+  const ::aim::KovaaksKnock& knock() const;
+  [[nodiscard]] ::aim::KovaaksKnock* PROTOBUF_NULLABLE release_knock();
+  ::aim::KovaaksKnock* PROTOBUF_NONNULL mutable_knock();
+  void set_allocated_knock(::aim::KovaaksKnock* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_knock(::aim::KovaaksKnock* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksKnock* PROTOBUF_NULLABLE unsafe_arena_release_knock();
+
+  private:
+  const ::aim::KovaaksKnock& _internal_knock() const;
+  ::aim::KovaaksKnock* PROTOBUF_NONNULL _internal_mutable_knock();
+
+  public:
+  // int32 max_charges = 3;
+  bool has_max_charges() const;
+  void clear_max_charges() ;
+  ::int32_t max_charges() const;
+  void set_max_charges(::int32_t value);
+
+  private:
+  ::int32_t _internal_max_charges() const;
+  void _internal_set_max_charges(::int32_t value);
+
+  public:
+  // float recharge_seconds = 4;
+  bool has_recharge_seconds() const;
+  void clear_recharge_seconds() ;
+  float recharge_seconds() const;
+  void set_recharge_seconds(float value);
+
+  private:
+  float _internal_recharge_seconds() const;
+  void _internal_set_recharge_seconds(float value);
+
+  public:
+  // int32 charges_refunded_on_kill = 5;
+  bool has_charges_refunded_on_kill() const;
+  void clear_charges_refunded_on_kill() ;
+  ::int32_t charges_refunded_on_kill() const;
+  void set_charges_refunded_on_kill(::int32_t value);
+
+  private:
+  ::int32_t _internal_charges_refunded_on_kill() const;
+  void _internal_set_charges_refunded_on_kill(::int32_t value);
+
+  public:
+  // float delay_after_use_seconds = 6;
+  bool has_delay_after_use_seconds() const;
+  void clear_delay_after_use_seconds() ;
+  float delay_after_use_seconds() const;
+  void set_delay_after_use_seconds(float value);
+
+  private:
+  float _internal_delay_after_use_seconds() const;
+  void _internal_set_delay_after_use_seconds(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksPlayerKnock)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 6,
+                                   1, 35,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksPlayerKnock& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr name_;
+    ::aim::KovaaksKnock* PROTOBUF_NULLABLE knock_;
+    ::int32_t max_charges_;
+    float recharge_seconds_;
+    ::int32_t charges_refunded_on_kill_;
+    float delay_after_use_seconds_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksPlayerKnock_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksPlane final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksPlane) */ {
+ public:
+  inline KovaaksPlane() : KovaaksPlane(nullptr) {}
+  ~KovaaksPlane() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksPlane* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksPlane));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksPlane(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksPlane(const KovaaksPlane& from) : KovaaksPlane(nullptr, from) {}
+  inline KovaaksPlane(KovaaksPlane&& from) noexcept
+      : KovaaksPlane(nullptr, ::std::move(from)) {}
+  inline KovaaksPlane& operator=(const KovaaksPlane& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksPlane& operator=(KovaaksPlane&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksPlane& default_instance() {
+    return *reinterpret_cast<const KovaaksPlane*>(
+        &_KovaaksPlane_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 28;
+  friend void swap(KovaaksPlane& a, KovaaksPlane& b) { a.Swap(&b); }
+  inline void Swap(KovaaksPlane* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksPlane* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksPlane* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksPlane>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksPlane& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksPlane& from) { KovaaksPlane::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksPlane* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksPlane"; }
+
+  explicit KovaaksPlane(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksPlane(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksPlane& from);
+  KovaaksPlane(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksPlane&& from) noexcept
+      : KovaaksPlane(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kNormalFieldNumber = 1,
+    kDistanceFieldNumber = 2,
+  };
+  // .aim.StoredVec3 normal = 1;
+  bool has_normal() const;
+  void clear_normal() ;
+  const ::aim::StoredVec3& normal() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_normal();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_normal();
+  void set_allocated_normal(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_normal(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_normal();
+
+  private:
+  const ::aim::StoredVec3& _internal_normal() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_normal();
+
+  public:
+  // float distance = 2;
+  bool has_distance() const;
+  void clear_distance() ;
+  float distance() const;
+  void set_distance(float value);
+
+  private:
+  float _internal_distance() const;
+  void _internal_set_distance(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksPlane)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<1, 2,
+                                   1, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksPlane& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE normal_;
+    float distance_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksPlane_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksMovement final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksMovement) */ {
+ public:
+  inline KovaaksMovement() : KovaaksMovement(nullptr) {}
+  ~KovaaksMovement() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksMovement* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksMovement));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksMovement(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksMovement(const KovaaksMovement& from) : KovaaksMovement(nullptr, from) {}
+  inline KovaaksMovement(KovaaksMovement&& from) noexcept
+      : KovaaksMovement(nullptr, ::std::move(from)) {}
+  inline KovaaksMovement& operator=(const KovaaksMovement& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksMovement& operator=(KovaaksMovement&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksMovement& default_instance() {
+    return *reinterpret_cast<const KovaaksMovement*>(
+        &_KovaaksMovement_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 21;
+  friend void swap(KovaaksMovement& a, KovaaksMovement& b) { a.Swap(&b); }
+  inline void Swap(KovaaksMovement* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksMovement* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksMovement* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksMovement>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksMovement& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksMovement& from) { KovaaksMovement::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksMovement* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksMovement"; }
+
+  explicit KovaaksMovement(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksMovement(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksMovement& from);
+  KovaaksMovement(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksMovement&& from) noexcept
+      : KovaaksMovement(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kDodgeProfilesFieldNumber = 21,
+    kDodgeProfileWeightsFieldNumber = 22,
+    kAbilitiesFieldNumber = 28,
+    kJetpackFieldNumber = 27,
+    kMaxSpeedFieldNumber = 1,
+    kAccelerationFieldNumber = 2,
+    kFrictionFieldNumber = 3,
+    kBrakingDecelerationFieldNumber = 4,
+    kBrakingFrictionFactorFieldNumber = 5,
+    kGravityFieldNumber = 6,
+    kAirControlFieldNumber = 7,
+    kAerialFrictionFieldNumber = 8,
+    kTerminalVelocityFieldNumber = 9,
+    kJumpVelocityMinFieldNumber = 10,
+    kJumpVelocityMaxFieldNumber = 11,
+    kStrafeSpeedMultFieldNumber = 12,
+    kBackSpeedMultFieldNumber = 13,
+    kFlightVelocityUpFieldNumber = 15,
+    kFlightVelocityDownFieldNumber = 16,
+    kFlightAccelUpFieldNumber = 17,
+    kFlightAccelDownFieldNumber = 18,
+    kIsFlyerFieldNumber = 14,
+    kBounceOffWallsFieldNumber = 19,
+    kDodgesFieldNumber = 20,
+    kRandomizeProfilesFieldNumber = 25,
+    kMinProfileChangeSecondsFieldNumber = 23,
+    kMaxProfileChangeSecondsFieldNumber = 24,
+    kRepeatProfilesFieldNumber = 26,
+    kAbilityCheckSecondsFieldNumber = 29,
+    kAbilityUseChanceFieldNumber = 30,
+    kCrouchMaxSpeedFieldNumber = 31,
+    kKnocksFieldNumber = 34,
+    kCrouchAccelerationFieldNumber = 32,
+    kCanJumpFromCrouchFieldNumber = 33,
+    kSeeksTargetFieldNumber = 35,
+    kAimsAtTargetFieldNumber = 36,
+  };
+  // repeated .aim.KovaaksDodgeProfile dodge_profiles = 21;
+  int dodge_profiles_size() const;
+  private:
+  int _internal_dodge_profiles_size() const;
+
+  public:
+  void clear_dodge_profiles() ;
+  ::aim::KovaaksDodgeProfile* PROTOBUF_NONNULL mutable_dodge_profiles(int index);
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksDodgeProfile>* PROTOBUF_NONNULL mutable_dodge_profiles();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksDodgeProfile>& _internal_dodge_profiles() const;
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksDodgeProfile>* PROTOBUF_NONNULL _internal_mutable_dodge_profiles();
+  public:
+  const ::aim::KovaaksDodgeProfile& dodge_profiles(int index) const;
+  ::aim::KovaaksDodgeProfile* PROTOBUF_NONNULL add_dodge_profiles();
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksDodgeProfile>& dodge_profiles() const;
+  // repeated float dodge_profile_weights = 22;
+  int dodge_profile_weights_size() const;
+  private:
+  int _internal_dodge_profile_weights_size() const;
+
+  public:
+  void clear_dodge_profile_weights() ;
+  float dodge_profile_weights(int index) const;
+  void set_dodge_profile_weights(int index, float value);
+  void add_dodge_profile_weights(float value);
+  const ::google::protobuf::RepeatedField<float>& dodge_profile_weights() const;
+  ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL mutable_dodge_profile_weights();
+
+  private:
+  const ::google::protobuf::RepeatedField<float>& _internal_dodge_profile_weights() const;
+  ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL _internal_mutable_dodge_profile_weights();
+
+  public:
+  // repeated .aim.KovaaksMovementAbility abilities = 28;
+  int abilities_size() const;
+  private:
+  int _internal_abilities_size() const;
+
+  public:
+  void clear_abilities() ;
+  ::aim::KovaaksMovementAbility* PROTOBUF_NONNULL mutable_abilities(int index);
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksMovementAbility>* PROTOBUF_NONNULL mutable_abilities();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksMovementAbility>& _internal_abilities() const;
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksMovementAbility>* PROTOBUF_NONNULL _internal_mutable_abilities();
+  public:
+  const ::aim::KovaaksMovementAbility& abilities(int index) const;
+  ::aim::KovaaksMovementAbility* PROTOBUF_NONNULL add_abilities();
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksMovementAbility>& abilities() const;
+  // .aim.KovaaksJetpack jetpack = 27;
+  bool has_jetpack() const;
+  void clear_jetpack() ;
+  const ::aim::KovaaksJetpack& jetpack() const;
+  [[nodiscard]] ::aim::KovaaksJetpack* PROTOBUF_NULLABLE release_jetpack();
+  ::aim::KovaaksJetpack* PROTOBUF_NONNULL mutable_jetpack();
+  void set_allocated_jetpack(::aim::KovaaksJetpack* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_jetpack(::aim::KovaaksJetpack* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksJetpack* PROTOBUF_NULLABLE unsafe_arena_release_jetpack();
+
+  private:
+  const ::aim::KovaaksJetpack& _internal_jetpack() const;
+  ::aim::KovaaksJetpack* PROTOBUF_NONNULL _internal_mutable_jetpack();
+
+  public:
+  // float max_speed = 1;
+  bool has_max_speed() const;
+  void clear_max_speed() ;
+  float max_speed() const;
+  void set_max_speed(float value);
+
+  private:
+  float _internal_max_speed() const;
+  void _internal_set_max_speed(float value);
+
+  public:
+  // float acceleration = 2;
+  bool has_acceleration() const;
+  void clear_acceleration() ;
+  float acceleration() const;
+  void set_acceleration(float value);
+
+  private:
+  float _internal_acceleration() const;
+  void _internal_set_acceleration(float value);
+
+  public:
+  // float friction = 3;
+  bool has_friction() const;
+  void clear_friction() ;
+  float friction() const;
+  void set_friction(float value);
+
+  private:
+  float _internal_friction() const;
+  void _internal_set_friction(float value);
+
+  public:
+  // float braking_deceleration = 4;
+  bool has_braking_deceleration() const;
+  void clear_braking_deceleration() ;
+  float braking_deceleration() const;
+  void set_braking_deceleration(float value);
+
+  private:
+  float _internal_braking_deceleration() const;
+  void _internal_set_braking_deceleration(float value);
+
+  public:
+  // float braking_friction_factor = 5;
+  bool has_braking_friction_factor() const;
+  void clear_braking_friction_factor() ;
+  float braking_friction_factor() const;
+  void set_braking_friction_factor(float value);
+
+  private:
+  float _internal_braking_friction_factor() const;
+  void _internal_set_braking_friction_factor(float value);
+
+  public:
+  // float gravity = 6;
+  bool has_gravity() const;
+  void clear_gravity() ;
+  float gravity() const;
+  void set_gravity(float value);
+
+  private:
+  float _internal_gravity() const;
+  void _internal_set_gravity(float value);
+
+  public:
+  // float air_control = 7;
+  bool has_air_control() const;
+  void clear_air_control() ;
+  float air_control() const;
+  void set_air_control(float value);
+
+  private:
+  float _internal_air_control() const;
+  void _internal_set_air_control(float value);
+
+  public:
+  // float aerial_friction = 8;
+  bool has_aerial_friction() const;
+  void clear_aerial_friction() ;
+  float aerial_friction() const;
+  void set_aerial_friction(float value);
+
+  private:
+  float _internal_aerial_friction() const;
+  void _internal_set_aerial_friction(float value);
+
+  public:
+  // float terminal_velocity = 9;
+  bool has_terminal_velocity() const;
+  void clear_terminal_velocity() ;
+  float terminal_velocity() const;
+  void set_terminal_velocity(float value);
+
+  private:
+  float _internal_terminal_velocity() const;
+  void _internal_set_terminal_velocity(float value);
+
+  public:
+  // float jump_velocity_min = 10;
+  bool has_jump_velocity_min() const;
+  void clear_jump_velocity_min() ;
+  float jump_velocity_min() const;
+  void set_jump_velocity_min(float value);
+
+  private:
+  float _internal_jump_velocity_min() const;
+  void _internal_set_jump_velocity_min(float value);
+
+  public:
+  // float jump_velocity_max = 11;
+  bool has_jump_velocity_max() const;
+  void clear_jump_velocity_max() ;
+  float jump_velocity_max() const;
+  void set_jump_velocity_max(float value);
+
+  private:
+  float _internal_jump_velocity_max() const;
+  void _internal_set_jump_velocity_max(float value);
+
+  public:
+  // float strafe_speed_mult = 12;
+  bool has_strafe_speed_mult() const;
+  void clear_strafe_speed_mult() ;
+  float strafe_speed_mult() const;
+  void set_strafe_speed_mult(float value);
+
+  private:
+  float _internal_strafe_speed_mult() const;
+  void _internal_set_strafe_speed_mult(float value);
+
+  public:
+  // float back_speed_mult = 13;
+  bool has_back_speed_mult() const;
+  void clear_back_speed_mult() ;
+  float back_speed_mult() const;
+  void set_back_speed_mult(float value);
+
+  private:
+  float _internal_back_speed_mult() const;
+  void _internal_set_back_speed_mult(float value);
+
+  public:
+  // float flight_velocity_up = 15;
+  bool has_flight_velocity_up() const;
+  void clear_flight_velocity_up() ;
+  float flight_velocity_up() const;
+  void set_flight_velocity_up(float value);
+
+  private:
+  float _internal_flight_velocity_up() const;
+  void _internal_set_flight_velocity_up(float value);
+
+  public:
+  // float flight_velocity_down = 16;
+  bool has_flight_velocity_down() const;
+  void clear_flight_velocity_down() ;
+  float flight_velocity_down() const;
+  void set_flight_velocity_down(float value);
+
+  private:
+  float _internal_flight_velocity_down() const;
+  void _internal_set_flight_velocity_down(float value);
+
+  public:
+  // float flight_accel_up = 17;
+  bool has_flight_accel_up() const;
+  void clear_flight_accel_up() ;
+  float flight_accel_up() const;
+  void set_flight_accel_up(float value);
+
+  private:
+  float _internal_flight_accel_up() const;
+  void _internal_set_flight_accel_up(float value);
+
+  public:
+  // float flight_accel_down = 18;
+  bool has_flight_accel_down() const;
+  void clear_flight_accel_down() ;
+  float flight_accel_down() const;
+  void set_flight_accel_down(float value);
+
+  private:
+  float _internal_flight_accel_down() const;
+  void _internal_set_flight_accel_down(float value);
+
+  public:
+  // bool is_flyer = 14 [features = {
+  void clear_is_flyer() ;
+  bool is_flyer() const;
+  void set_is_flyer(bool value);
+
+  private:
+  bool _internal_is_flyer() const;
+  void _internal_set_is_flyer(bool value);
+
+  public:
+  // bool bounce_off_walls = 19 [features = {
+  void clear_bounce_off_walls() ;
+  bool bounce_off_walls() const;
+  void set_bounce_off_walls(bool value);
+
+  private:
+  bool _internal_bounce_off_walls() const;
+  void _internal_set_bounce_off_walls(bool value);
+
+  public:
+  // bool dodges = 20 [features = {
+  void clear_dodges() ;
+  bool dodges() const;
+  void set_dodges(bool value);
+
+  private:
+  bool _internal_dodges() const;
+  void _internal_set_dodges(bool value);
+
+  public:
+  // bool randomize_profiles = 25 [features = {
+  void clear_randomize_profiles() ;
+  bool randomize_profiles() const;
+  void set_randomize_profiles(bool value);
+
+  private:
+  bool _internal_randomize_profiles() const;
+  void _internal_set_randomize_profiles(bool value);
+
+  public:
+  // float min_profile_change_seconds = 23;
+  bool has_min_profile_change_seconds() const;
+  void clear_min_profile_change_seconds() ;
+  float min_profile_change_seconds() const;
+  void set_min_profile_change_seconds(float value);
+
+  private:
+  float _internal_min_profile_change_seconds() const;
+  void _internal_set_min_profile_change_seconds(float value);
+
+  public:
+  // float max_profile_change_seconds = 24;
+  bool has_max_profile_change_seconds() const;
+  void clear_max_profile_change_seconds() ;
+  float max_profile_change_seconds() const;
+  void set_max_profile_change_seconds(float value);
+
+  private:
+  float _internal_max_profile_change_seconds() const;
+  void _internal_set_max_profile_change_seconds(float value);
+
+  public:
+  // bool repeat_profiles = 26 [features = {
+  void clear_repeat_profiles() ;
+  bool repeat_profiles() const;
+  void set_repeat_profiles(bool value);
+
+  private:
+  bool _internal_repeat_profiles() const;
+  void _internal_set_repeat_profiles(bool value);
+
+  public:
+  // float ability_check_seconds = 29;
+  bool has_ability_check_seconds() const;
+  void clear_ability_check_seconds() ;
+  float ability_check_seconds() const;
+  void set_ability_check_seconds(float value);
+
+  private:
+  float _internal_ability_check_seconds() const;
+  void _internal_set_ability_check_seconds(float value);
+
+  public:
+  // float ability_use_chance = 30;
+  bool has_ability_use_chance() const;
+  void clear_ability_use_chance() ;
+  float ability_use_chance() const;
+  void set_ability_use_chance(float value);
+
+  private:
+  float _internal_ability_use_chance() const;
+  void _internal_set_ability_use_chance(float value);
+
+  public:
+  // float crouch_max_speed = 31;
+  bool has_crouch_max_speed() const;
+  void clear_crouch_max_speed() ;
+  float crouch_max_speed() const;
+  void set_crouch_max_speed(float value);
+
+  private:
+  float _internal_crouch_max_speed() const;
+  void _internal_set_crouch_max_speed(float value);
+
+  public:
+  // repeated .aim.KovaaksKnock knocks = 34;
+  int knocks_size() const;
+  private:
+  int _internal_knocks_size() const;
+
+  public:
+  void clear_knocks() ;
+  ::aim::KovaaksKnock* PROTOBUF_NONNULL mutable_knocks(int index);
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksKnock>* PROTOBUF_NONNULL mutable_knocks();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksKnock>& _internal_knocks() const;
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksKnock>* PROTOBUF_NONNULL _internal_mutable_knocks();
+  public:
+  const ::aim::KovaaksKnock& knocks(int index) const;
+  ::aim::KovaaksKnock* PROTOBUF_NONNULL add_knocks();
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksKnock>& knocks() const;
+  // float crouch_acceleration = 32;
+  bool has_crouch_acceleration() const;
+  void clear_crouch_acceleration() ;
+  float crouch_acceleration() const;
+  void set_crouch_acceleration(float value);
+
+  private:
+  float _internal_crouch_acceleration() const;
+  void _internal_set_crouch_acceleration(float value);
+
+  public:
+  // bool can_jump_from_crouch = 33 [features = {
+  void clear_can_jump_from_crouch() ;
+  bool can_jump_from_crouch() const;
+  void set_can_jump_from_crouch(bool value);
+
+  private:
+  bool _internal_can_jump_from_crouch() const;
+  void _internal_set_can_jump_from_crouch(bool value);
+
+  public:
+  // bool seeks_target = 35 [features = {
+  void clear_seeks_target() ;
+  bool seeks_target() const;
+  void set_seeks_target(bool value);
+
+  private:
+  bool _internal_seeks_target() const;
+  void _internal_set_seeks_target(bool value);
+
+  public:
+  // bool aims_at_target = 36 [features = {
+  void clear_aims_at_target() ;
+  bool aims_at_target() const;
+  void set_aims_at_target(bool value);
+
+  private:
+  bool _internal_aims_at_target() const;
+  void _internal_set_aims_at_target(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksMovement)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<5, 36,
+                                   4, 0,
+                                   7>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksMovement& from_msg);
+    ::google::protobuf::internal::HasBits<2> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField< ::aim::KovaaksDodgeProfile > dodge_profiles_;
+    ::google::protobuf::RepeatedField<float> dodge_profile_weights_;
+    ::google::protobuf::RepeatedPtrField< ::aim::KovaaksMovementAbility > abilities_;
+    ::aim::KovaaksJetpack* PROTOBUF_NULLABLE jetpack_;
+    float max_speed_;
+    float acceleration_;
+    float friction_;
+    float braking_deceleration_;
+    float braking_friction_factor_;
+    float gravity_;
+    float air_control_;
+    float aerial_friction_;
+    float terminal_velocity_;
+    float jump_velocity_min_;
+    float jump_velocity_max_;
+    float strafe_speed_mult_;
+    float back_speed_mult_;
+    float flight_velocity_up_;
+    float flight_velocity_down_;
+    float flight_accel_up_;
+    float flight_accel_down_;
+    bool is_flyer_;
+    bool bounce_off_walls_;
+    bool dodges_;
+    bool randomize_profiles_;
+    float min_profile_change_seconds_;
+    float max_profile_change_seconds_;
+    bool repeat_profiles_;
+    float ability_check_seconds_;
+    float ability_use_chance_;
+    float crouch_max_speed_;
+    ::google::protobuf::RepeatedPtrField< ::aim::KovaaksKnock > knocks_;
+    float crouch_acceleration_;
+    bool can_jump_from_crouch_;
+    bool seeks_target_;
+    bool aims_at_target_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksMovement_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksCharacter final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksCharacter) */ {
+ public:
+  inline KovaaksCharacter() : KovaaksCharacter(nullptr) {}
+  ~KovaaksCharacter() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksCharacter* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksCharacter));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksCharacter(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksCharacter(const KovaaksCharacter& from) : KovaaksCharacter(nullptr, from) {}
+  inline KovaaksCharacter(KovaaksCharacter&& from) noexcept
+      : KovaaksCharacter(nullptr, ::std::move(from)) {}
+  inline KovaaksCharacter& operator=(const KovaaksCharacter& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksCharacter& operator=(KovaaksCharacter&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksCharacter& default_instance() {
+    return *reinterpret_cast<const KovaaksCharacter*>(
+        &_KovaaksCharacter_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 19;
+  friend void swap(KovaaksCharacter& a, KovaaksCharacter& b) { a.Swap(&b); }
+  inline void Swap(KovaaksCharacter* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksCharacter* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksCharacter* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksCharacter>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksCharacter& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksCharacter& from) { KovaaksCharacter::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksCharacter* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksCharacter"; }
+
+  explicit KovaaksCharacter(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksCharacter(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksCharacter& from);
+  KovaaksCharacter(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksCharacter&& from) noexcept
+      : KovaaksCharacter(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kNameFieldNumber = 1,
+    kSpawnOffsetMinFieldNumber = 8,
+    kSpawnOffsetMaxFieldNumber = 9,
+    kMaxHealthFieldNumber = 2,
+    kMinRespawnDelaySecondsFieldNumber = 3,
+    kMaxRespawnDelaySecondsFieldNumber = 4,
+    kRadiusFieldNumber = 5,
+    kHeightFieldNumber = 6,
+    kBlockedSpawnRadiusFieldNumber = 10,
+    kHealthRegenPerSecondFieldNumber = 11,
+    kHealthRegenDelaySecondsFieldNumber = 12,
+    kIsCylinderFieldNumber = 7,
+    kHasHeadFieldNumber = 14,
+    kIsBoxFieldNumber = 17,
+    kCrouchHeightFractionFieldNumber = 13,
+    kHeadRadiusFieldNumber = 15,
+    kHeadHeightFieldNumber = 16,
+  };
+  // string name = 1;
+  bool has_name() const;
+  void clear_name() ;
+  const ::std::string& name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_name();
+  void set_allocated_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_name();
+
+  public:
+  // .aim.StoredVec3 spawn_offset_min = 8;
+  bool has_spawn_offset_min() const;
+  void clear_spawn_offset_min() ;
+  const ::aim::StoredVec3& spawn_offset_min() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_spawn_offset_min();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_spawn_offset_min();
+  void set_allocated_spawn_offset_min(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_spawn_offset_min(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_spawn_offset_min();
+
+  private:
+  const ::aim::StoredVec3& _internal_spawn_offset_min() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_spawn_offset_min();
+
+  public:
+  // .aim.StoredVec3 spawn_offset_max = 9;
+  bool has_spawn_offset_max() const;
+  void clear_spawn_offset_max() ;
+  const ::aim::StoredVec3& spawn_offset_max() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_spawn_offset_max();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_spawn_offset_max();
+  void set_allocated_spawn_offset_max(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_spawn_offset_max(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_spawn_offset_max();
+
+  private:
+  const ::aim::StoredVec3& _internal_spawn_offset_max() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_spawn_offset_max();
+
+  public:
+  // float max_health = 2;
+  bool has_max_health() const;
+  void clear_max_health() ;
+  float max_health() const;
+  void set_max_health(float value);
+
+  private:
+  float _internal_max_health() const;
+  void _internal_set_max_health(float value);
+
+  public:
+  // float min_respawn_delay_seconds = 3;
+  bool has_min_respawn_delay_seconds() const;
+  void clear_min_respawn_delay_seconds() ;
+  float min_respawn_delay_seconds() const;
+  void set_min_respawn_delay_seconds(float value);
+
+  private:
+  float _internal_min_respawn_delay_seconds() const;
+  void _internal_set_min_respawn_delay_seconds(float value);
+
+  public:
+  // float max_respawn_delay_seconds = 4;
+  bool has_max_respawn_delay_seconds() const;
+  void clear_max_respawn_delay_seconds() ;
+  float max_respawn_delay_seconds() const;
+  void set_max_respawn_delay_seconds(float value);
+
+  private:
+  float _internal_max_respawn_delay_seconds() const;
+  void _internal_set_max_respawn_delay_seconds(float value);
+
+  public:
+  // float radius = 5;
+  bool has_radius() const;
+  void clear_radius() ;
+  float radius() const;
+  void set_radius(float value);
+
+  private:
+  float _internal_radius() const;
+  void _internal_set_radius(float value);
+
+  public:
+  // float height = 6;
+  bool has_height() const;
+  void clear_height() ;
+  float height() const;
+  void set_height(float value);
+
+  private:
+  float _internal_height() const;
+  void _internal_set_height(float value);
+
+  public:
+  // float blocked_spawn_radius = 10;
+  bool has_blocked_spawn_radius() const;
+  void clear_blocked_spawn_radius() ;
+  float blocked_spawn_radius() const;
+  void set_blocked_spawn_radius(float value);
+
+  private:
+  float _internal_blocked_spawn_radius() const;
+  void _internal_set_blocked_spawn_radius(float value);
+
+  public:
+  // float health_regen_per_second = 11;
+  bool has_health_regen_per_second() const;
+  void clear_health_regen_per_second() ;
+  float health_regen_per_second() const;
+  void set_health_regen_per_second(float value);
+
+  private:
+  float _internal_health_regen_per_second() const;
+  void _internal_set_health_regen_per_second(float value);
+
+  public:
+  // float health_regen_delay_seconds = 12;
+  bool has_health_regen_delay_seconds() const;
+  void clear_health_regen_delay_seconds() ;
+  float health_regen_delay_seconds() const;
+  void set_health_regen_delay_seconds(float value);
+
+  private:
+  float _internal_health_regen_delay_seconds() const;
+  void _internal_set_health_regen_delay_seconds(float value);
+
+  public:
+  // bool is_cylinder = 7 [features = {
+  void clear_is_cylinder() ;
+  bool is_cylinder() const;
+  void set_is_cylinder(bool value);
+
+  private:
+  bool _internal_is_cylinder() const;
+  void _internal_set_is_cylinder(bool value);
+
+  public:
+  // bool has_head = 14 [features = {
+  void clear_has_head() ;
+  bool has_head() const;
+  void set_has_head(bool value);
+
+  private:
+  bool _internal_has_head() const;
+  void _internal_set_has_head(bool value);
+
+  public:
+  // bool is_box = 17 [features = {
+  void clear_is_box() ;
+  bool is_box() const;
+  void set_is_box(bool value);
+
+  private:
+  bool _internal_is_box() const;
+  void _internal_set_is_box(bool value);
+
+  public:
+  // float crouch_height_fraction = 13;
+  bool has_crouch_height_fraction() const;
+  void clear_crouch_height_fraction() ;
+  float crouch_height_fraction() const;
+  void set_crouch_height_fraction(float value);
+
+  private:
+  float _internal_crouch_height_fraction() const;
+  void _internal_set_crouch_height_fraction(float value);
+
+  public:
+  // float head_radius = 15;
+  bool has_head_radius() const;
+  void clear_head_radius() ;
+  float head_radius() const;
+  void set_head_radius(float value);
+
+  private:
+  float _internal_head_radius() const;
+  void _internal_set_head_radius(float value);
+
+  public:
+  // float head_height = 16;
+  bool has_head_height() const;
+  void clear_head_height() ;
+  float head_height() const;
+  void set_head_height(float value);
+
+  private:
+  float _internal_head_height() const;
+  void _internal_set_head_height(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksCharacter)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<5, 17,
+                                   2, 49,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksCharacter& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr name_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE spawn_offset_min_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE spawn_offset_max_;
+    float max_health_;
+    float min_respawn_delay_seconds_;
+    float max_respawn_delay_seconds_;
+    float radius_;
+    float height_;
+    float blocked_spawn_radius_;
+    float health_regen_per_second_;
+    float health_regen_delay_seconds_;
+    bool is_cylinder_;
+    bool has_head_;
+    bool is_box_;
+    float crouch_height_fraction_;
+    float head_radius_;
+    float head_height_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksCharacter_class_data_;
+// -------------------------------------------------------------------
+
 class EllipseTargetRegion final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:aim.EllipseTargetRegion) */ {
  public:
@@ -5122,7 +11038,7 @@ class EllipseTargetRegion final : public ::google::protobuf::Message
     return *reinterpret_cast<const EllipseTargetRegion*>(
         &_EllipseTargetRegion_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 8;
+  static constexpr int kIndexInFileMessages = 10;
   friend void swap(EllipseTargetRegion& a, EllipseTargetRegion& b) { a.Swap(&b); }
   inline void Swap(EllipseTargetRegion* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -5334,7 +11250,7 @@ class CircleTargetRegion final : public ::google::protobuf::Message
     return *reinterpret_cast<const CircleTargetRegion*>(
         &_CircleTargetRegion_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 9;
+  static constexpr int kIndexInFileMessages = 11;
   friend void swap(CircleTargetRegion& a, CircleTargetRegion& b) { a.Swap(&b); }
   inline void Swap(CircleTargetRegion* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -5546,7 +11462,7 @@ class CircleScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const CircleScenarioDef*>(
         &_CircleScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 18;
+  static constexpr int kIndexInFileMessages = 40;
   friend void swap(CircleScenarioDef& a, CircleScenarioDef& b) { a.Swap(&b); }
   inline void Swap(CircleScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -5839,7 +11755,7 @@ class Bounds final : public ::google::protobuf::Message
     return *reinterpret_cast<const Bounds*>(
         &_Bounds_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 27;
+  static constexpr int kIndexInFileMessages = 49;
   friend void swap(Bounds& a, Bounds& b) { a.Swap(&b); }
   inline void Swap(Bounds* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -6068,7 +11984,7 @@ class BounceProfile final : public ::google::protobuf::Message
     return *reinterpret_cast<const BounceProfile*>(
         &_BounceProfile_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 31;
+  static constexpr int kIndexInFileMessages = 53;
   friend void swap(BounceProfile& a, BounceProfile& b) { a.Swap(&b); }
   inline void Swap(BounceProfile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -6465,7 +12381,7 @@ class AngleStrafeProfile final : public ::google::protobuf::Message
     return *reinterpret_cast<const AngleStrafeProfile*>(
         &_AngleStrafeProfile_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 26;
+  static constexpr int kIndexInFileMessages = 48;
   friend void swap(AngleStrafeProfile& a, AngleStrafeProfile& b) { a.Swap(&b); }
   inline void Swap(AngleStrafeProfile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -6805,7 +12721,7 @@ class TargetRegion final : public ::google::protobuf::Message
     kPoint = 13,
     TYPE_NOT_SET = 0,
   };
-  static constexpr int kIndexInFileMessages = 6;
+  static constexpr int kIndexInFileMessages = 8;
   friend void swap(TargetRegion& a, TargetRegion& b) { a.Swap(&b); }
   inline void Swap(TargetRegion* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -7199,7 +13115,7 @@ class TargetDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const TargetDef*>(
         &_TargetDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 36;
+  static constexpr int kIndexInFileMessages = 58;
   friend void swap(TargetDef& a, TargetDef& b) { a.Swap(&b); }
   inline void Swap(TargetDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -7455,30 +13371,30 @@ class TargetDef final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull TargetDef_class_data_;
 // -------------------------------------------------------------------
 
-class Room final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:aim.Room) */ {
+class MeshRoom final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.MeshRoom) */ {
  public:
-  inline Room() : Room(nullptr) {}
-  ~Room() PROTOBUF_FINAL;
+  inline MeshRoom() : MeshRoom(nullptr) {}
+  ~MeshRoom() PROTOBUF_FINAL;
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(Room* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+  void operator delete(MeshRoom* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
     SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(Room));
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(MeshRoom));
   }
 #endif
 
   template <typename = void>
-  explicit PROTOBUF_CONSTEXPR Room(::google::protobuf::internal::ConstantInitialized);
+  explicit PROTOBUF_CONSTEXPR MeshRoom(::google::protobuf::internal::ConstantInitialized);
 
-  inline Room(const Room& from) : Room(nullptr, from) {}
-  inline Room(Room&& from) noexcept
-      : Room(nullptr, ::std::move(from)) {}
-  inline Room& operator=(const Room& from) {
+  inline MeshRoom(const MeshRoom& from) : MeshRoom(nullptr, from) {}
+  inline MeshRoom(MeshRoom&& from) noexcept
+      : MeshRoom(nullptr, ::std::move(from)) {}
+  inline MeshRoom& operator=(const MeshRoom& from) {
     CopyFrom(from);
     return *this;
   }
-  inline Room& operator=(Room&& from) noexcept {
+  inline MeshRoom& operator=(MeshRoom&& from) noexcept {
     if (this == &from) return *this;
     if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
       InternalSwap(&from);
@@ -7506,19 +13422,13 @@ class Room final : public ::google::protobuf::Message
   static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
     return default_instance().GetMetadata().reflection;
   }
-  static const Room& default_instance() {
-    return *reinterpret_cast<const Room*>(
-        &_Room_default_instance_);
+  static const MeshRoom& default_instance() {
+    return *reinterpret_cast<const MeshRoom*>(
+        &_MeshRoom_default_instance_);
   }
-  enum TypeCase {
-    kSimpleRoom = 21,
-    kCylinderRoom = 22,
-    kBarrelRoom = 23,
-    TYPE_NOT_SET = 0,
-  };
-  static constexpr int kIndexInFileMessages = 3;
-  friend void swap(Room& a, Room& b) { a.Swap(&b); }
-  inline void Swap(Room* PROTOBUF_NONNULL other) {
+  static constexpr int kIndexInFileMessages = 4;
+  friend void swap(MeshRoom& a, MeshRoom& b) { a.Swap(&b); }
+  inline void Swap(MeshRoom* PROTOBUF_NONNULL other) {
     if (other == this) return;
     if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
       InternalSwap(other);
@@ -7526,7 +13436,7 @@ class Room final : public ::google::protobuf::Message
       ::google::protobuf::internal::GenericSwap(this, other);
     }
   }
-  void UnsafeArenaSwap(Room* PROTOBUF_NONNULL other) {
+  void UnsafeArenaSwap(MeshRoom* PROTOBUF_NONNULL other) {
     if (other == this) return;
     ABSL_DCHECK(GetArena() == other->GetArena());
     InternalSwap(other);
@@ -7534,13 +13444,13 @@ class Room final : public ::google::protobuf::Message
 
   // implements Message ----------------------------------------------
 
-  Room* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<Room>(arena);
+  MeshRoom* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<MeshRoom>(arena);
   }
   using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const Room& from);
+  void CopyFrom(const MeshRoom& from);
   using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const Room& from) { Room::MergeImpl(*this, from); }
+  void MergeFrom(const MeshRoom& from) { MeshRoom::MergeImpl(*this, from); }
 
   private:
   static void MergeImpl(::google::protobuf::MessageLite& to_msg,
@@ -7576,17 +13486,17 @@ class Room final : public ::google::protobuf::Message
   private:
   void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
   static void SharedDtor(MessageLite& self);
-  void InternalSwap(Room* PROTOBUF_NONNULL other);
+  void InternalSwap(MeshRoom* PROTOBUF_NONNULL other);
  private:
   template <typename T>
   friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "aim.Room"; }
+  static ::absl::string_view FullMessageName() { return "aim.MeshRoom"; }
 
-  explicit Room(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  Room(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Room& from);
-  Room(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, Room&& from) noexcept
-      : Room(arena) {
+  explicit MeshRoom(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  MeshRoom(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const MeshRoom& from);
+  MeshRoom(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, MeshRoom&& from) noexcept
+      : MeshRoom(arena) {
     *this = ::std::move(from);
   }
   const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
@@ -7603,202 +13513,31 @@ class Room final : public ::google::protobuf::Message
 
   // accessors -------------------------------------------------------
   enum : int {
-    kCameraPositionFieldNumber = 1,
-    kCameraUpFieldNumber = 2,
-    kCameraFrontFieldNumber = 3,
-    kLookAtPointFieldNumber = 7,
-    kStartPitchFieldNumber = 4,
-    kStartYawFieldNumber = 5,
-    kHorizontalFovFieldNumber = 6,
-    kDrawFloorShadowsFieldNumber = 8,
-    kDrawRoofShadowsFieldNumber = 9,
-    kSimpleRoomFieldNumber = 21,
-    kCylinderRoomFieldNumber = 22,
-    kBarrelRoomFieldNumber = 23,
+    kFacesFieldNumber = 1,
   };
-  // .aim.StoredVec3 camera_position = 1;
-  bool has_camera_position() const;
-  void clear_camera_position() ;
-  const ::aim::StoredVec3& camera_position() const;
-  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_camera_position();
-  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_camera_position();
-  void set_allocated_camera_position(::aim::StoredVec3* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_camera_position(::aim::StoredVec3* PROTOBUF_NULLABLE value);
-  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_camera_position();
-
+  // repeated .aim.MapFace faces = 1;
+  int faces_size() const;
   private:
-  const ::aim::StoredVec3& _internal_camera_position() const;
-  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_camera_position();
+  int _internal_faces_size() const;
 
   public:
-  // .aim.StoredVec3 camera_up = 2;
-  bool has_camera_up() const;
-  void clear_camera_up() ;
-  const ::aim::StoredVec3& camera_up() const;
-  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_camera_up();
-  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_camera_up();
-  void set_allocated_camera_up(::aim::StoredVec3* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_camera_up(::aim::StoredVec3* PROTOBUF_NULLABLE value);
-  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_camera_up();
+  void clear_faces() ;
+  ::aim::MapFace* PROTOBUF_NONNULL mutable_faces(int index);
+  ::google::protobuf::RepeatedPtrField<::aim::MapFace>* PROTOBUF_NONNULL mutable_faces();
 
   private:
-  const ::aim::StoredVec3& _internal_camera_up() const;
-  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_camera_up();
-
+  const ::google::protobuf::RepeatedPtrField<::aim::MapFace>& _internal_faces() const;
+  ::google::protobuf::RepeatedPtrField<::aim::MapFace>* PROTOBUF_NONNULL _internal_mutable_faces();
   public:
-  // .aim.StoredVec3 camera_front = 3;
-  bool has_camera_front() const;
-  void clear_camera_front() ;
-  const ::aim::StoredVec3& camera_front() const;
-  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_camera_front();
-  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_camera_front();
-  void set_allocated_camera_front(::aim::StoredVec3* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_camera_front(::aim::StoredVec3* PROTOBUF_NULLABLE value);
-  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_camera_front();
-
-  private:
-  const ::aim::StoredVec3& _internal_camera_front() const;
-  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_camera_front();
-
-  public:
-  // .aim.RegionVec2 look_at_point = 7;
-  bool has_look_at_point() const;
-  void clear_look_at_point() ;
-  const ::aim::RegionVec2& look_at_point() const;
-  [[nodiscard]] ::aim::RegionVec2* PROTOBUF_NULLABLE release_look_at_point();
-  ::aim::RegionVec2* PROTOBUF_NONNULL mutable_look_at_point();
-  void set_allocated_look_at_point(::aim::RegionVec2* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_look_at_point(::aim::RegionVec2* PROTOBUF_NULLABLE value);
-  ::aim::RegionVec2* PROTOBUF_NULLABLE unsafe_arena_release_look_at_point();
-
-  private:
-  const ::aim::RegionVec2& _internal_look_at_point() const;
-  ::aim::RegionVec2* PROTOBUF_NONNULL _internal_mutable_look_at_point();
-
-  public:
-  // float start_pitch = 4;
-  bool has_start_pitch() const;
-  void clear_start_pitch() ;
-  float start_pitch() const;
-  void set_start_pitch(float value);
-
-  private:
-  float _internal_start_pitch() const;
-  void _internal_set_start_pitch(float value);
-
-  public:
-  // float start_yaw = 5;
-  bool has_start_yaw() const;
-  void clear_start_yaw() ;
-  float start_yaw() const;
-  void set_start_yaw(float value);
-
-  private:
-  float _internal_start_yaw() const;
-  void _internal_set_start_yaw(float value);
-
-  public:
-  // float horizontal_fov = 6;
-  bool has_horizontal_fov() const;
-  void clear_horizontal_fov() ;
-  float horizontal_fov() const;
-  void set_horizontal_fov(float value);
-
-  private:
-  float _internal_horizontal_fov() const;
-  void _internal_set_horizontal_fov(float value);
-
-  public:
-  // bool draw_floor_shadows = 8 [features = {
-  void clear_draw_floor_shadows() ;
-  bool draw_floor_shadows() const;
-  void set_draw_floor_shadows(bool value);
-
-  private:
-  bool _internal_draw_floor_shadows() const;
-  void _internal_set_draw_floor_shadows(bool value);
-
-  public:
-  // bool draw_roof_shadows = 9 [features = {
-  void clear_draw_roof_shadows() ;
-  bool draw_roof_shadows() const;
-  void set_draw_roof_shadows(bool value);
-
-  private:
-  bool _internal_draw_roof_shadows() const;
-  void _internal_set_draw_roof_shadows(bool value);
-
-  public:
-  // .aim.SimpleRoom simple_room = 21;
-  bool has_simple_room() const;
-  private:
-  bool _internal_has_simple_room() const;
-
-  public:
-  void clear_simple_room() ;
-  const ::aim::SimpleRoom& simple_room() const;
-  [[nodiscard]] ::aim::SimpleRoom* PROTOBUF_NULLABLE release_simple_room();
-  ::aim::SimpleRoom* PROTOBUF_NONNULL mutable_simple_room();
-  void set_allocated_simple_room(::aim::SimpleRoom* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_simple_room(::aim::SimpleRoom* PROTOBUF_NULLABLE value);
-  ::aim::SimpleRoom* PROTOBUF_NULLABLE unsafe_arena_release_simple_room();
-
-  private:
-  const ::aim::SimpleRoom& _internal_simple_room() const;
-  ::aim::SimpleRoom* PROTOBUF_NONNULL _internal_mutable_simple_room();
-
-  public:
-  // .aim.CylinderRoom cylinder_room = 22;
-  bool has_cylinder_room() const;
-  private:
-  bool _internal_has_cylinder_room() const;
-
-  public:
-  void clear_cylinder_room() ;
-  const ::aim::CylinderRoom& cylinder_room() const;
-  [[nodiscard]] ::aim::CylinderRoom* PROTOBUF_NULLABLE release_cylinder_room();
-  ::aim::CylinderRoom* PROTOBUF_NONNULL mutable_cylinder_room();
-  void set_allocated_cylinder_room(::aim::CylinderRoom* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_cylinder_room(::aim::CylinderRoom* PROTOBUF_NULLABLE value);
-  ::aim::CylinderRoom* PROTOBUF_NULLABLE unsafe_arena_release_cylinder_room();
-
-  private:
-  const ::aim::CylinderRoom& _internal_cylinder_room() const;
-  ::aim::CylinderRoom* PROTOBUF_NONNULL _internal_mutable_cylinder_room();
-
-  public:
-  // .aim.BarrelRoom barrel_room = 23;
-  bool has_barrel_room() const;
-  private:
-  bool _internal_has_barrel_room() const;
-
-  public:
-  void clear_barrel_room() ;
-  const ::aim::BarrelRoom& barrel_room() const;
-  [[nodiscard]] ::aim::BarrelRoom* PROTOBUF_NULLABLE release_barrel_room();
-  ::aim::BarrelRoom* PROTOBUF_NONNULL mutable_barrel_room();
-  void set_allocated_barrel_room(::aim::BarrelRoom* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_barrel_room(::aim::BarrelRoom* PROTOBUF_NULLABLE value);
-  ::aim::BarrelRoom* PROTOBUF_NULLABLE unsafe_arena_release_barrel_room();
-
-  private:
-  const ::aim::BarrelRoom& _internal_barrel_room() const;
-  ::aim::BarrelRoom* PROTOBUF_NONNULL _internal_mutable_barrel_room();
-
-  public:
-  void clear_type();
-  TypeCase type_case() const;
-  // @@protoc_insertion_point(class_scope:aim.Room)
+  const ::aim::MapFace& faces(int index) const;
+  ::aim::MapFace* PROTOBUF_NONNULL add_faces();
+  const ::google::protobuf::RepeatedPtrField<::aim::MapFace>& faces() const;
+  // @@protoc_insertion_point(class_scope:aim.MeshRoom)
  private:
   class _Internal;
-  void set_has_simple_room();
-  void set_has_cylinder_room();
-  void set_has_barrel_room();
-  inline bool has_type() const;
-  inline void clear_has_type();
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 12,
-                                   7, 0,
+  static const ::google::protobuf::internal::TcParseTable<0, 1,
+                                   1, 0,
                                    2>
       _table_;
 
@@ -7816,33 +13555,711 @@ class Room final : public ::google::protobuf::Message
     inline explicit Impl_(
         ::google::protobuf::internal::InternalVisibility visibility,
         ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const Room& from_msg);
+        const MeshRoom& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
-    ::aim::StoredVec3* PROTOBUF_NULLABLE camera_position_;
-    ::aim::StoredVec3* PROTOBUF_NULLABLE camera_up_;
-    ::aim::StoredVec3* PROTOBUF_NULLABLE camera_front_;
-    ::aim::RegionVec2* PROTOBUF_NULLABLE look_at_point_;
-    float start_pitch_;
-    float start_yaw_;
-    float horizontal_fov_;
-    bool draw_floor_shadows_;
-    bool draw_roof_shadows_;
-    union TypeUnion {
-      constexpr TypeUnion() : _constinit_{} {}
-      ::google::protobuf::internal::ConstantInitialized _constinit_;
-      ::google::protobuf::Message* PROTOBUF_NULLABLE simple_room_;
-      ::google::protobuf::Message* PROTOBUF_NULLABLE cylinder_room_;
-      ::google::protobuf::Message* PROTOBUF_NULLABLE barrel_room_;
-    } type_;
-    ::uint32_t _oneof_case_[1];
+    ::google::protobuf::RepeatedPtrField< ::aim::MapFace > faces_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_scenario_2eproto;
 };
 
-extern const ::google::protobuf::internal::ClassDataFull Room_class_data_;
+extern const ::google::protobuf::internal::ClassDataFull MeshRoom_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksSolid final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksSolid) */ {
+ public:
+  inline KovaaksSolid() : KovaaksSolid(nullptr) {}
+  ~KovaaksSolid() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksSolid* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksSolid));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksSolid(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksSolid(const KovaaksSolid& from) : KovaaksSolid(nullptr, from) {}
+  inline KovaaksSolid(KovaaksSolid&& from) noexcept
+      : KovaaksSolid(nullptr, ::std::move(from)) {}
+  inline KovaaksSolid& operator=(const KovaaksSolid& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksSolid& operator=(KovaaksSolid&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksSolid& default_instance() {
+    return *reinterpret_cast<const KovaaksSolid*>(
+        &_KovaaksSolid_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 29;
+  friend void swap(KovaaksSolid& a, KovaaksSolid& b) { a.Swap(&b); }
+  inline void Swap(KovaaksSolid* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksSolid* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksSolid* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksSolid>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksSolid& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksSolid& from) { KovaaksSolid::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksSolid* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksSolid"; }
+
+  explicit KovaaksSolid(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksSolid(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksSolid& from);
+  KovaaksSolid(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksSolid&& from) noexcept
+      : KovaaksSolid(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kPlanesFieldNumber = 1,
+    kSeeThroughFieldNumber = 2,
+  };
+  // repeated .aim.KovaaksPlane planes = 1;
+  int planes_size() const;
+  private:
+  int _internal_planes_size() const;
+
+  public:
+  void clear_planes() ;
+  ::aim::KovaaksPlane* PROTOBUF_NONNULL mutable_planes(int index);
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksPlane>* PROTOBUF_NONNULL mutable_planes();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksPlane>& _internal_planes() const;
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksPlane>* PROTOBUF_NONNULL _internal_mutable_planes();
+  public:
+  const ::aim::KovaaksPlane& planes(int index) const;
+  ::aim::KovaaksPlane* PROTOBUF_NONNULL add_planes();
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksPlane>& planes() const;
+  // bool see_through = 2 [features = {
+  void clear_see_through() ;
+  bool see_through() const;
+  void set_see_through(bool value);
+
+  private:
+  bool _internal_see_through() const;
+  void _internal_set_see_through(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksSolid)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<1, 2,
+                                   1, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksSolid& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField< ::aim::KovaaksPlane > planes_;
+    bool see_through_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksSolid_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksPlayerMovement final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksPlayerMovement) */ {
+ public:
+  inline KovaaksPlayerMovement() : KovaaksPlayerMovement(nullptr) {}
+  ~KovaaksPlayerMovement() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksPlayerMovement* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksPlayerMovement));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksPlayerMovement(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksPlayerMovement(const KovaaksPlayerMovement& from) : KovaaksPlayerMovement(nullptr, from) {}
+  inline KovaaksPlayerMovement(KovaaksPlayerMovement&& from) noexcept
+      : KovaaksPlayerMovement(nullptr, ::std::move(from)) {}
+  inline KovaaksPlayerMovement& operator=(const KovaaksPlayerMovement& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksPlayerMovement& operator=(KovaaksPlayerMovement&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksPlayerMovement& default_instance() {
+    return *reinterpret_cast<const KovaaksPlayerMovement*>(
+        &_KovaaksPlayerMovement_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 37;
+  friend void swap(KovaaksPlayerMovement& a, KovaaksPlayerMovement& b) { a.Swap(&b); }
+  inline void Swap(KovaaksPlayerMovement* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksPlayerMovement* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksPlayerMovement* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksPlayerMovement>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksPlayerMovement& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksPlayerMovement& from) { KovaaksPlayerMovement::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksPlayerMovement* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksPlayerMovement"; }
+
+  explicit KovaaksPlayerMovement(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksPlayerMovement(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksPlayerMovement& from);
+  KovaaksPlayerMovement(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksPlayerMovement&& from) noexcept
+      : KovaaksPlayerMovement(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kMovementFieldNumber = 1,
+    kEyeOffsetFieldNumber = 4,
+    kRadiusFieldNumber = 2,
+    kHeightFieldNumber = 3,
+  };
+  // .aim.KovaaksMovement movement = 1;
+  bool has_movement() const;
+  void clear_movement() ;
+  const ::aim::KovaaksMovement& movement() const;
+  [[nodiscard]] ::aim::KovaaksMovement* PROTOBUF_NULLABLE release_movement();
+  ::aim::KovaaksMovement* PROTOBUF_NONNULL mutable_movement();
+  void set_allocated_movement(::aim::KovaaksMovement* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_movement(::aim::KovaaksMovement* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksMovement* PROTOBUF_NULLABLE unsafe_arena_release_movement();
+
+  private:
+  const ::aim::KovaaksMovement& _internal_movement() const;
+  ::aim::KovaaksMovement* PROTOBUF_NONNULL _internal_mutable_movement();
+
+  public:
+  // .aim.StoredVec3 eye_offset = 4;
+  bool has_eye_offset() const;
+  void clear_eye_offset() ;
+  const ::aim::StoredVec3& eye_offset() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_eye_offset();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_eye_offset();
+  void set_allocated_eye_offset(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_eye_offset(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_eye_offset();
+
+  private:
+  const ::aim::StoredVec3& _internal_eye_offset() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_eye_offset();
+
+  public:
+  // float radius = 2;
+  bool has_radius() const;
+  void clear_radius() ;
+  float radius() const;
+  void set_radius(float value);
+
+  private:
+  float _internal_radius() const;
+  void _internal_set_radius(float value);
+
+  public:
+  // float height = 3;
+  bool has_height() const;
+  void clear_height() ;
+  float height() const;
+  void set_height(float value);
+
+  private:
+  float _internal_height() const;
+  void _internal_set_height(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksPlayerMovement)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<2, 4,
+                                   2, 0,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksPlayerMovement& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::aim::KovaaksMovement* PROTOBUF_NULLABLE movement_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE eye_offset_;
+    float radius_;
+    float height_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksPlayerMovement_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksBotProfile final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksBotProfile) */ {
+ public:
+  inline KovaaksBotProfile() : KovaaksBotProfile(nullptr) {}
+  ~KovaaksBotProfile() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksBotProfile* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksBotProfile));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksBotProfile(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksBotProfile(const KovaaksBotProfile& from) : KovaaksBotProfile(nullptr, from) {}
+  inline KovaaksBotProfile(KovaaksBotProfile&& from) noexcept
+      : KovaaksBotProfile(nullptr, ::std::move(from)) {}
+  inline KovaaksBotProfile& operator=(const KovaaksBotProfile& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksBotProfile& operator=(KovaaksBotProfile&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksBotProfile& default_instance() {
+    return *reinterpret_cast<const KovaaksBotProfile*>(
+        &_KovaaksBotProfile_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 25;
+  friend void swap(KovaaksBotProfile& a, KovaaksBotProfile& b) { a.Swap(&b); }
+  inline void Swap(KovaaksBotProfile* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksBotProfile* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksBotProfile* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksBotProfile>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksBotProfile& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksBotProfile& from) { KovaaksBotProfile::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksBotProfile* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksBotProfile"; }
+
+  explicit KovaaksBotProfile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksBotProfile(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksBotProfile& from);
+  KovaaksBotProfile(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksBotProfile&& from) noexcept
+      : KovaaksBotProfile(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kNameFieldNumber = 1,
+    kCharacterFieldNumber = 2,
+    kMovementFieldNumber = 3,
+    kSelfDamageFieldNumber = 4,
+  };
+  // string name = 1;
+  bool has_name() const;
+  void clear_name() ;
+  const ::std::string& name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_name();
+  void set_allocated_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_name();
+
+  public:
+  // .aim.KovaaksCharacter character = 2;
+  bool has_character() const;
+  void clear_character() ;
+  const ::aim::KovaaksCharacter& character() const;
+  [[nodiscard]] ::aim::KovaaksCharacter* PROTOBUF_NULLABLE release_character();
+  ::aim::KovaaksCharacter* PROTOBUF_NONNULL mutable_character();
+  void set_allocated_character(::aim::KovaaksCharacter* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_character(::aim::KovaaksCharacter* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksCharacter* PROTOBUF_NULLABLE unsafe_arena_release_character();
+
+  private:
+  const ::aim::KovaaksCharacter& _internal_character() const;
+  ::aim::KovaaksCharacter* PROTOBUF_NONNULL _internal_mutable_character();
+
+  public:
+  // .aim.KovaaksMovement movement = 3;
+  bool has_movement() const;
+  void clear_movement() ;
+  const ::aim::KovaaksMovement& movement() const;
+  [[nodiscard]] ::aim::KovaaksMovement* PROTOBUF_NULLABLE release_movement();
+  ::aim::KovaaksMovement* PROTOBUF_NONNULL mutable_movement();
+  void set_allocated_movement(::aim::KovaaksMovement* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_movement(::aim::KovaaksMovement* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksMovement* PROTOBUF_NULLABLE unsafe_arena_release_movement();
+
+  private:
+  const ::aim::KovaaksMovement& _internal_movement() const;
+  ::aim::KovaaksMovement* PROTOBUF_NONNULL _internal_mutable_movement();
+
+  public:
+  // .aim.KovaaksSelfDamage self_damage = 4;
+  bool has_self_damage() const;
+  void clear_self_damage() ;
+  const ::aim::KovaaksSelfDamage& self_damage() const;
+  [[nodiscard]] ::aim::KovaaksSelfDamage* PROTOBUF_NULLABLE release_self_damage();
+  ::aim::KovaaksSelfDamage* PROTOBUF_NONNULL mutable_self_damage();
+  void set_allocated_self_damage(::aim::KovaaksSelfDamage* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_self_damage(::aim::KovaaksSelfDamage* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksSelfDamage* PROTOBUF_NULLABLE unsafe_arena_release_self_damage();
+
+  private:
+  const ::aim::KovaaksSelfDamage& _internal_self_damage() const;
+  ::aim::KovaaksSelfDamage* PROTOBUF_NONNULL _internal_mutable_self_damage();
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksBotProfile)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<2, 4,
+                                   3, 34,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksBotProfile& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr name_;
+    ::aim::KovaaksCharacter* PROTOBUF_NULLABLE character_;
+    ::aim::KovaaksMovement* PROTOBUF_NULLABLE movement_;
+    ::aim::KovaaksSelfDamage* PROTOBUF_NULLABLE self_damage_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksBotProfile_class_data_;
 // -------------------------------------------------------------------
 
 class CenteringScenarioDef final : public ::google::protobuf::Message
@@ -7900,7 +14317,7 @@ class CenteringScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const CenteringScenarioDef*>(
         &_CenteringScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 19;
+  static constexpr int kIndexInFileMessages = 41;
   friend void swap(CenteringScenarioDef& a, CenteringScenarioDef& b) { a.Swap(&b); }
   inline void Swap(CenteringScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -8140,7 +14557,7 @@ class TargetPlacementStrategy final : public ::google::protobuf::Message
     return *reinterpret_cast<const TargetPlacementStrategy*>(
         &_TargetPlacementStrategy_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 10;
+  static constexpr int kIndexInFileMessages = 12;
   friend void swap(TargetPlacementStrategy& a, TargetPlacementStrategy& b) { a.Swap(&b); }
   inline void Swap(TargetPlacementStrategy* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -8362,30 +14779,30 @@ class TargetPlacementStrategy final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull TargetPlacementStrategy_class_data_;
 // -------------------------------------------------------------------
 
-class ReferenceScenarioDef final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:aim.ReferenceScenarioDef) */ {
+class Room final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.Room) */ {
  public:
-  inline ReferenceScenarioDef() : ReferenceScenarioDef(nullptr) {}
-  ~ReferenceScenarioDef() PROTOBUF_FINAL;
+  inline Room() : Room(nullptr) {}
+  ~Room() PROTOBUF_FINAL;
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(ReferenceScenarioDef* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+  void operator delete(Room* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
     SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(ReferenceScenarioDef));
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(Room));
   }
 #endif
 
   template <typename = void>
-  explicit PROTOBUF_CONSTEXPR ReferenceScenarioDef(::google::protobuf::internal::ConstantInitialized);
+  explicit PROTOBUF_CONSTEXPR Room(::google::protobuf::internal::ConstantInitialized);
 
-  inline ReferenceScenarioDef(const ReferenceScenarioDef& from) : ReferenceScenarioDef(nullptr, from) {}
-  inline ReferenceScenarioDef(ReferenceScenarioDef&& from) noexcept
-      : ReferenceScenarioDef(nullptr, ::std::move(from)) {}
-  inline ReferenceScenarioDef& operator=(const ReferenceScenarioDef& from) {
+  inline Room(const Room& from) : Room(nullptr, from) {}
+  inline Room(Room&& from) noexcept
+      : Room(nullptr, ::std::move(from)) {}
+  inline Room& operator=(const Room& from) {
     CopyFrom(from);
     return *this;
   }
-  inline ReferenceScenarioDef& operator=(ReferenceScenarioDef&& from) noexcept {
+  inline Room& operator=(Room&& from) noexcept {
     if (this == &from) return *this;
     if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
       InternalSwap(&from);
@@ -8413,13 +14830,20 @@ class ReferenceScenarioDef final : public ::google::protobuf::Message
   static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
     return default_instance().GetMetadata().reflection;
   }
-  static const ReferenceScenarioDef& default_instance() {
-    return *reinterpret_cast<const ReferenceScenarioDef*>(
-        &_ReferenceScenarioDef_default_instance_);
+  static const Room& default_instance() {
+    return *reinterpret_cast<const Room*>(
+        &_Room_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 16;
-  friend void swap(ReferenceScenarioDef& a, ReferenceScenarioDef& b) { a.Swap(&b); }
-  inline void Swap(ReferenceScenarioDef* PROTOBUF_NONNULL other) {
+  enum TypeCase {
+    kSimpleRoom = 21,
+    kCylinderRoom = 22,
+    kBarrelRoom = 23,
+    kMeshRoom = 24,
+    TYPE_NOT_SET = 0,
+  };
+  static constexpr int kIndexInFileMessages = 5;
+  friend void swap(Room& a, Room& b) { a.Swap(&b); }
+  inline void Swap(Room* PROTOBUF_NONNULL other) {
     if (other == this) return;
     if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
       InternalSwap(other);
@@ -8427,7 +14851,7 @@ class ReferenceScenarioDef final : public ::google::protobuf::Message
       ::google::protobuf::internal::GenericSwap(this, other);
     }
   }
-  void UnsafeArenaSwap(ReferenceScenarioDef* PROTOBUF_NONNULL other) {
+  void UnsafeArenaSwap(Room* PROTOBUF_NONNULL other) {
     if (other == this) return;
     ABSL_DCHECK(GetArena() == other->GetArena());
     InternalSwap(other);
@@ -8435,13 +14859,13 @@ class ReferenceScenarioDef final : public ::google::protobuf::Message
 
   // implements Message ----------------------------------------------
 
-  ReferenceScenarioDef* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<ReferenceScenarioDef>(arena);
+  Room* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<Room>(arena);
   }
   using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const ReferenceScenarioDef& from);
+  void CopyFrom(const Room& from);
   using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const ReferenceScenarioDef& from) { ReferenceScenarioDef::MergeImpl(*this, from); }
+  void MergeFrom(const Room& from) { Room::MergeImpl(*this, from); }
 
   private:
   static void MergeImpl(::google::protobuf::MessageLite& to_msg,
@@ -8477,17 +14901,17 @@ class ReferenceScenarioDef final : public ::google::protobuf::Message
   private:
   void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
   static void SharedDtor(MessageLite& self);
-  void InternalSwap(ReferenceScenarioDef* PROTOBUF_NONNULL other);
+  void InternalSwap(Room* PROTOBUF_NONNULL other);
  private:
   template <typename T>
   friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "aim.ReferenceScenarioDef"; }
+  static ::absl::string_view FullMessageName() { return "aim.Room"; }
 
-  explicit ReferenceScenarioDef(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  ReferenceScenarioDef(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ReferenceScenarioDef& from);
-  ReferenceScenarioDef(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ReferenceScenarioDef&& from) noexcept
-      : ReferenceScenarioDef(arena) {
+  explicit Room(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  Room(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Room& from);
+  Room(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, Room&& from) noexcept
+      : Room(arena) {
     *this = ::std::move(from);
   }
   const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
@@ -8504,111 +14928,104 @@ class ReferenceScenarioDef final : public ::google::protobuf::Message
 
   // accessors -------------------------------------------------------
   enum : int {
-    kScenarioNameFieldNumber = 1,
-    kDescriptionFieldNumber = 6,
-    kShotTypeFieldNumber = 2,
-    kRoomFieldNumber = 5,
-    kDurationSecondsFieldNumber = 3,
-    kNumTargetsFieldNumber = 4,
-    kExplicitTargetRadiusFieldNumber = 7,
-    kHorizontalFovFieldNumber = 8,
+    kCameraPositionFieldNumber = 1,
+    kCameraUpFieldNumber = 2,
+    kCameraFrontFieldNumber = 3,
+    kLookAtPointFieldNumber = 7,
+    kStartPitchFieldNumber = 4,
+    kStartYawFieldNumber = 5,
+    kHorizontalFovFieldNumber = 6,
+    kDrawFloorShadowsFieldNumber = 8,
+    kDrawRoofShadowsFieldNumber = 9,
+    kViewDistanceFieldNumber = 10,
+    kSimpleRoomFieldNumber = 21,
+    kCylinderRoomFieldNumber = 22,
+    kBarrelRoomFieldNumber = 23,
+    kMeshRoomFieldNumber = 24,
   };
-  // string scenario_name = 1;
-  bool has_scenario_name() const;
-  void clear_scenario_name() ;
-  const ::std::string& scenario_name() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_scenario_name(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_scenario_name();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_scenario_name();
-  void set_allocated_scenario_name(::std::string* PROTOBUF_NULLABLE value);
+  // .aim.StoredVec3 camera_position = 1;
+  bool has_camera_position() const;
+  void clear_camera_position() ;
+  const ::aim::StoredVec3& camera_position() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_camera_position();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_camera_position();
+  void set_allocated_camera_position(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_camera_position(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_camera_position();
 
   private:
-  const ::std::string& _internal_scenario_name() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_scenario_name(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_scenario_name();
+  const ::aim::StoredVec3& _internal_camera_position() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_camera_position();
 
   public:
-  // string description = 6;
-  bool has_description() const;
-  void clear_description() ;
-  const ::std::string& description() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_description(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_description();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_description();
-  void set_allocated_description(::std::string* PROTOBUF_NULLABLE value);
+  // .aim.StoredVec3 camera_up = 2;
+  bool has_camera_up() const;
+  void clear_camera_up() ;
+  const ::aim::StoredVec3& camera_up() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_camera_up();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_camera_up();
+  void set_allocated_camera_up(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_camera_up(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_camera_up();
 
   private:
-  const ::std::string& _internal_description() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_description(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_description();
+  const ::aim::StoredVec3& _internal_camera_up() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_camera_up();
 
   public:
-  // .aim.ShotType shot_type = 2;
-  bool has_shot_type() const;
-  void clear_shot_type() ;
-  const ::aim::ShotType& shot_type() const;
-  [[nodiscard]] ::aim::ShotType* PROTOBUF_NULLABLE release_shot_type();
-  ::aim::ShotType* PROTOBUF_NONNULL mutable_shot_type();
-  void set_allocated_shot_type(::aim::ShotType* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_shot_type(::aim::ShotType* PROTOBUF_NULLABLE value);
-  ::aim::ShotType* PROTOBUF_NULLABLE unsafe_arena_release_shot_type();
+  // .aim.StoredVec3 camera_front = 3;
+  bool has_camera_front() const;
+  void clear_camera_front() ;
+  const ::aim::StoredVec3& camera_front() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_camera_front();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_camera_front();
+  void set_allocated_camera_front(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_camera_front(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_camera_front();
 
   private:
-  const ::aim::ShotType& _internal_shot_type() const;
-  ::aim::ShotType* PROTOBUF_NONNULL _internal_mutable_shot_type();
+  const ::aim::StoredVec3& _internal_camera_front() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_camera_front();
 
   public:
-  // .aim.Room room = 5;
-  bool has_room() const;
-  void clear_room() ;
-  const ::aim::Room& room() const;
-  [[nodiscard]] ::aim::Room* PROTOBUF_NULLABLE release_room();
-  ::aim::Room* PROTOBUF_NONNULL mutable_room();
-  void set_allocated_room(::aim::Room* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_room(::aim::Room* PROTOBUF_NULLABLE value);
-  ::aim::Room* PROTOBUF_NULLABLE unsafe_arena_release_room();
+  // .aim.RegionVec2 look_at_point = 7;
+  bool has_look_at_point() const;
+  void clear_look_at_point() ;
+  const ::aim::RegionVec2& look_at_point() const;
+  [[nodiscard]] ::aim::RegionVec2* PROTOBUF_NULLABLE release_look_at_point();
+  ::aim::RegionVec2* PROTOBUF_NONNULL mutable_look_at_point();
+  void set_allocated_look_at_point(::aim::RegionVec2* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_look_at_point(::aim::RegionVec2* PROTOBUF_NULLABLE value);
+  ::aim::RegionVec2* PROTOBUF_NULLABLE unsafe_arena_release_look_at_point();
 
   private:
-  const ::aim::Room& _internal_room() const;
-  ::aim::Room* PROTOBUF_NONNULL _internal_mutable_room();
+  const ::aim::RegionVec2& _internal_look_at_point() const;
+  ::aim::RegionVec2* PROTOBUF_NONNULL _internal_mutable_look_at_point();
 
   public:
-  // int32 duration_seconds = 3;
-  bool has_duration_seconds() const;
-  void clear_duration_seconds() ;
-  ::int32_t duration_seconds() const;
-  void set_duration_seconds(::int32_t value);
+  // float start_pitch = 4;
+  bool has_start_pitch() const;
+  void clear_start_pitch() ;
+  float start_pitch() const;
+  void set_start_pitch(float value);
 
   private:
-  ::int32_t _internal_duration_seconds() const;
-  void _internal_set_duration_seconds(::int32_t value);
+  float _internal_start_pitch() const;
+  void _internal_set_start_pitch(float value);
 
   public:
-  // int32 num_targets = 4;
-  bool has_num_targets() const;
-  void clear_num_targets() ;
-  ::int32_t num_targets() const;
-  void set_num_targets(::int32_t value);
+  // float start_yaw = 5;
+  bool has_start_yaw() const;
+  void clear_start_yaw() ;
+  float start_yaw() const;
+  void set_start_yaw(float value);
 
   private:
-  ::int32_t _internal_num_targets() const;
-  void _internal_set_num_targets(::int32_t value);
+  float _internal_start_yaw() const;
+  void _internal_set_start_yaw(float value);
 
   public:
-  // float explicit_target_radius = 7;
-  bool has_explicit_target_radius() const;
-  void clear_explicit_target_radius() ;
-  float explicit_target_radius() const;
-  void set_explicit_target_radius(float value);
-
-  private:
-  float _internal_explicit_target_radius() const;
-  void _internal_set_explicit_target_radius(float value);
-
-  public:
-  // float horizontal_fov = 8;
+  // float horizontal_fov = 6;
   bool has_horizontal_fov() const;
   void clear_horizontal_fov() ;
   float horizontal_fov() const;
@@ -8619,12 +15036,127 @@ class ReferenceScenarioDef final : public ::google::protobuf::Message
   void _internal_set_horizontal_fov(float value);
 
   public:
-  // @@protoc_insertion_point(class_scope:aim.ReferenceScenarioDef)
+  // bool draw_floor_shadows = 8 [features = {
+  void clear_draw_floor_shadows() ;
+  bool draw_floor_shadows() const;
+  void set_draw_floor_shadows(bool value);
+
+  private:
+  bool _internal_draw_floor_shadows() const;
+  void _internal_set_draw_floor_shadows(bool value);
+
+  public:
+  // bool draw_roof_shadows = 9 [features = {
+  void clear_draw_roof_shadows() ;
+  bool draw_roof_shadows() const;
+  void set_draw_roof_shadows(bool value);
+
+  private:
+  bool _internal_draw_roof_shadows() const;
+  void _internal_set_draw_roof_shadows(bool value);
+
+  public:
+  // float view_distance = 10;
+  bool has_view_distance() const;
+  void clear_view_distance() ;
+  float view_distance() const;
+  void set_view_distance(float value);
+
+  private:
+  float _internal_view_distance() const;
+  void _internal_set_view_distance(float value);
+
+  public:
+  // .aim.SimpleRoom simple_room = 21;
+  bool has_simple_room() const;
+  private:
+  bool _internal_has_simple_room() const;
+
+  public:
+  void clear_simple_room() ;
+  const ::aim::SimpleRoom& simple_room() const;
+  [[nodiscard]] ::aim::SimpleRoom* PROTOBUF_NULLABLE release_simple_room();
+  ::aim::SimpleRoom* PROTOBUF_NONNULL mutable_simple_room();
+  void set_allocated_simple_room(::aim::SimpleRoom* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_simple_room(::aim::SimpleRoom* PROTOBUF_NULLABLE value);
+  ::aim::SimpleRoom* PROTOBUF_NULLABLE unsafe_arena_release_simple_room();
+
+  private:
+  const ::aim::SimpleRoom& _internal_simple_room() const;
+  ::aim::SimpleRoom* PROTOBUF_NONNULL _internal_mutable_simple_room();
+
+  public:
+  // .aim.CylinderRoom cylinder_room = 22;
+  bool has_cylinder_room() const;
+  private:
+  bool _internal_has_cylinder_room() const;
+
+  public:
+  void clear_cylinder_room() ;
+  const ::aim::CylinderRoom& cylinder_room() const;
+  [[nodiscard]] ::aim::CylinderRoom* PROTOBUF_NULLABLE release_cylinder_room();
+  ::aim::CylinderRoom* PROTOBUF_NONNULL mutable_cylinder_room();
+  void set_allocated_cylinder_room(::aim::CylinderRoom* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_cylinder_room(::aim::CylinderRoom* PROTOBUF_NULLABLE value);
+  ::aim::CylinderRoom* PROTOBUF_NULLABLE unsafe_arena_release_cylinder_room();
+
+  private:
+  const ::aim::CylinderRoom& _internal_cylinder_room() const;
+  ::aim::CylinderRoom* PROTOBUF_NONNULL _internal_mutable_cylinder_room();
+
+  public:
+  // .aim.BarrelRoom barrel_room = 23;
+  bool has_barrel_room() const;
+  private:
+  bool _internal_has_barrel_room() const;
+
+  public:
+  void clear_barrel_room() ;
+  const ::aim::BarrelRoom& barrel_room() const;
+  [[nodiscard]] ::aim::BarrelRoom* PROTOBUF_NULLABLE release_barrel_room();
+  ::aim::BarrelRoom* PROTOBUF_NONNULL mutable_barrel_room();
+  void set_allocated_barrel_room(::aim::BarrelRoom* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_barrel_room(::aim::BarrelRoom* PROTOBUF_NULLABLE value);
+  ::aim::BarrelRoom* PROTOBUF_NULLABLE unsafe_arena_release_barrel_room();
+
+  private:
+  const ::aim::BarrelRoom& _internal_barrel_room() const;
+  ::aim::BarrelRoom* PROTOBUF_NONNULL _internal_mutable_barrel_room();
+
+  public:
+  // .aim.MeshRoom mesh_room = 24;
+  bool has_mesh_room() const;
+  private:
+  bool _internal_has_mesh_room() const;
+
+  public:
+  void clear_mesh_room() ;
+  const ::aim::MeshRoom& mesh_room() const;
+  [[nodiscard]] ::aim::MeshRoom* PROTOBUF_NULLABLE release_mesh_room();
+  ::aim::MeshRoom* PROTOBUF_NONNULL mutable_mesh_room();
+  void set_allocated_mesh_room(::aim::MeshRoom* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_mesh_room(::aim::MeshRoom* PROTOBUF_NULLABLE value);
+  ::aim::MeshRoom* PROTOBUF_NULLABLE unsafe_arena_release_mesh_room();
+
+  private:
+  const ::aim::MeshRoom& _internal_mesh_room() const;
+  ::aim::MeshRoom* PROTOBUF_NONNULL _internal_mutable_mesh_room();
+
+  public:
+  void clear_type();
+  TypeCase type_case() const;
+  // @@protoc_insertion_point(class_scope:aim.Room)
  private:
   class _Internal;
+  void set_has_simple_room();
+  void set_has_cylinder_room();
+  void set_has_barrel_room();
+  void set_has_mesh_room();
+  inline bool has_type() const;
+  inline void clear_has_type();
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<3, 8,
-                                   2, 65,
+  static const ::google::protobuf::internal::TcParseTable<4, 14,
+                                   8, 0,
                                    2>
       _table_;
 
@@ -8642,24 +15174,332 @@ class ReferenceScenarioDef final : public ::google::protobuf::Message
     inline explicit Impl_(
         ::google::protobuf::internal::InternalVisibility visibility,
         ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const ReferenceScenarioDef& from_msg);
+        const Room& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::internal::ArenaStringPtr scenario_name_;
-    ::google::protobuf::internal::ArenaStringPtr description_;
-    ::aim::ShotType* PROTOBUF_NULLABLE shot_type_;
-    ::aim::Room* PROTOBUF_NULLABLE room_;
-    ::int32_t duration_seconds_;
-    ::int32_t num_targets_;
-    float explicit_target_radius_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE camera_position_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE camera_up_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE camera_front_;
+    ::aim::RegionVec2* PROTOBUF_NULLABLE look_at_point_;
+    float start_pitch_;
+    float start_yaw_;
     float horizontal_fov_;
+    bool draw_floor_shadows_;
+    bool draw_roof_shadows_;
+    float view_distance_;
+    union TypeUnion {
+      constexpr TypeUnion() : _constinit_{} {}
+      ::google::protobuf::internal::ConstantInitialized _constinit_;
+      ::google::protobuf::Message* PROTOBUF_NULLABLE simple_room_;
+      ::google::protobuf::Message* PROTOBUF_NULLABLE cylinder_room_;
+      ::google::protobuf::Message* PROTOBUF_NULLABLE barrel_room_;
+      ::google::protobuf::Message* PROTOBUF_NULLABLE mesh_room_;
+    } type_;
+    ::uint32_t _oneof_case_[1];
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_scenario_2eproto;
 };
 
-extern const ::google::protobuf::internal::ClassDataFull ReferenceScenarioDef_class_data_;
+extern const ::google::protobuf::internal::ClassDataFull Room_class_data_;
+// -------------------------------------------------------------------
+
+class KovaaksBot final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksBot) */ {
+ public:
+  inline KovaaksBot() : KovaaksBot(nullptr) {}
+  ~KovaaksBot() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksBot* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksBot));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksBot(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksBot(const KovaaksBot& from) : KovaaksBot(nullptr, from) {}
+  inline KovaaksBot(KovaaksBot&& from) noexcept
+      : KovaaksBot(nullptr, ::std::move(from)) {}
+  inline KovaaksBot& operator=(const KovaaksBot& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksBot& operator=(KovaaksBot&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksBot& default_instance() {
+    return *reinterpret_cast<const KovaaksBot*>(
+        &_KovaaksBot_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 27;
+  friend void swap(KovaaksBot& a, KovaaksBot& b) { a.Swap(&b); }
+  inline void Swap(KovaaksBot* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksBot* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksBot* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksBot>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksBot& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksBot& from) { KovaaksBot::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksBot* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksBot"; }
+
+  explicit KovaaksBot(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksBot(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksBot& from);
+  KovaaksBot(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksBot&& from) noexcept
+      : KovaaksBot(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kProfilesFieldNumber = 3,
+    kWeightsFieldNumber = 4,
+    kNameFieldNumber = 1,
+    kTeamFieldNumber = 2,
+    kRandomizedFieldNumber = 5,
+    kAllowRepeatEntriesFieldNumber = 6,
+    kHelperFieldNumber = 7,
+    kMaxLivesFieldNumber = 8,
+  };
+  // repeated .aim.KovaaksBotProfile profiles = 3;
+  int profiles_size() const;
+  private:
+  int _internal_profiles_size() const;
+
+  public:
+  void clear_profiles() ;
+  ::aim::KovaaksBotProfile* PROTOBUF_NONNULL mutable_profiles(int index);
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksBotProfile>* PROTOBUF_NONNULL mutable_profiles();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksBotProfile>& _internal_profiles() const;
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksBotProfile>* PROTOBUF_NONNULL _internal_mutable_profiles();
+  public:
+  const ::aim::KovaaksBotProfile& profiles(int index) const;
+  ::aim::KovaaksBotProfile* PROTOBUF_NONNULL add_profiles();
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksBotProfile>& profiles() const;
+  // repeated float weights = 4;
+  int weights_size() const;
+  private:
+  int _internal_weights_size() const;
+
+  public:
+  void clear_weights() ;
+  float weights(int index) const;
+  void set_weights(int index, float value);
+  void add_weights(float value);
+  const ::google::protobuf::RepeatedField<float>& weights() const;
+  ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL mutable_weights();
+
+  private:
+  const ::google::protobuf::RepeatedField<float>& _internal_weights() const;
+  ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL _internal_mutable_weights();
+
+  public:
+  // string name = 1;
+  bool has_name() const;
+  void clear_name() ;
+  const ::std::string& name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_name();
+  void set_allocated_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_name();
+
+  public:
+  // int32 team = 2;
+  bool has_team() const;
+  void clear_team() ;
+  ::int32_t team() const;
+  void set_team(::int32_t value);
+
+  private:
+  ::int32_t _internal_team() const;
+  void _internal_set_team(::int32_t value);
+
+  public:
+  // bool randomized = 5 [features = {
+  void clear_randomized() ;
+  bool randomized() const;
+  void set_randomized(bool value);
+
+  private:
+  bool _internal_randomized() const;
+  void _internal_set_randomized(bool value);
+
+  public:
+  // bool allow_repeat_entries = 6 [features = {
+  void clear_allow_repeat_entries() ;
+  bool allow_repeat_entries() const;
+  void set_allow_repeat_entries(bool value);
+
+  private:
+  bool _internal_allow_repeat_entries() const;
+  void _internal_set_allow_repeat_entries(bool value);
+
+  public:
+  // bool helper = 7 [features = {
+  void clear_helper() ;
+  bool helper() const;
+  void set_helper(bool value);
+
+  private:
+  bool _internal_helper() const;
+  void _internal_set_helper(bool value);
+
+  public:
+  // int32 max_lives = 8;
+  bool has_max_lives() const;
+  void clear_max_lives() ;
+  ::int32_t max_lives() const;
+  void set_max_lives(::int32_t value);
+
+  private:
+  ::int32_t _internal_max_lives() const;
+  void _internal_set_max_lives(::int32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksBot)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 8,
+                                   1, 35,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksBot& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField< ::aim::KovaaksBotProfile > profiles_;
+    ::google::protobuf::RepeatedField<float> weights_;
+    ::google::protobuf::internal::ArenaStringPtr name_;
+    ::int32_t team_;
+    bool randomized_;
+    bool allow_repeat_entries_;
+    bool helper_;
+    ::int32_t max_lives_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksBot_class_data_;
 // -------------------------------------------------------------------
 
 class WaypointScenarioDef final : public ::google::protobuf::Message
@@ -8717,7 +15557,7 @@ class WaypointScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const WaypointScenarioDef*>(
         &_WaypointScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 20;
+  static constexpr int kIndexInFileMessages = 42;
   friend void swap(WaypointScenarioDef& a, WaypointScenarioDef& b) { a.Swap(&b); }
   inline void Swap(WaypointScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -8924,7 +15764,7 @@ class WallWanderScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const WallWanderScenarioDef*>(
         &_WallWanderScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 35;
+  static constexpr int kIndexInFileMessages = 57;
   friend void swap(WallWanderScenarioDef& a, WallWanderScenarioDef& b) { a.Swap(&b); }
   inline void Swap(WallWanderScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -9155,7 +15995,7 @@ class StrafeScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const StrafeScenarioDef*>(
         &_StrafeScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 30;
+  static constexpr int kIndexInFileMessages = 52;
   friend void swap(StrafeScenarioDef& a, StrafeScenarioDef& b) { a.Swap(&b); }
   inline void Swap(StrafeScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -9531,7 +16371,7 @@ class StaticScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const StaticScenarioDef*>(
         &_StaticScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 17;
+  static constexpr int kIndexInFileMessages = 39;
   friend void swap(StaticScenarioDef& a, StaticScenarioDef& b) { a.Swap(&b); }
   inline void Swap(StaticScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -9671,6 +16511,306 @@ class StaticScenarioDef final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull StaticScenarioDef_class_data_;
 // -------------------------------------------------------------------
 
+class ReferenceScenarioDef final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.ReferenceScenarioDef) */ {
+ public:
+  inline ReferenceScenarioDef() : ReferenceScenarioDef(nullptr) {}
+  ~ReferenceScenarioDef() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(ReferenceScenarioDef* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(ReferenceScenarioDef));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR ReferenceScenarioDef(::google::protobuf::internal::ConstantInitialized);
+
+  inline ReferenceScenarioDef(const ReferenceScenarioDef& from) : ReferenceScenarioDef(nullptr, from) {}
+  inline ReferenceScenarioDef(ReferenceScenarioDef&& from) noexcept
+      : ReferenceScenarioDef(nullptr, ::std::move(from)) {}
+  inline ReferenceScenarioDef& operator=(const ReferenceScenarioDef& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ReferenceScenarioDef& operator=(ReferenceScenarioDef&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ReferenceScenarioDef& default_instance() {
+    return *reinterpret_cast<const ReferenceScenarioDef*>(
+        &_ReferenceScenarioDef_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 38;
+  friend void swap(ReferenceScenarioDef& a, ReferenceScenarioDef& b) { a.Swap(&b); }
+  inline void Swap(ReferenceScenarioDef* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ReferenceScenarioDef* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ReferenceScenarioDef* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<ReferenceScenarioDef>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const ReferenceScenarioDef& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const ReferenceScenarioDef& from) { ReferenceScenarioDef::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(ReferenceScenarioDef* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.ReferenceScenarioDef"; }
+
+  explicit ReferenceScenarioDef(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  ReferenceScenarioDef(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const ReferenceScenarioDef& from);
+  ReferenceScenarioDef(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, ReferenceScenarioDef&& from) noexcept
+      : ReferenceScenarioDef(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kScenarioNameFieldNumber = 1,
+    kDescriptionFieldNumber = 6,
+    kShotTypeFieldNumber = 2,
+    kRoomFieldNumber = 5,
+    kDurationSecondsFieldNumber = 3,
+    kNumTargetsFieldNumber = 4,
+    kExplicitTargetRadiusFieldNumber = 7,
+    kHorizontalFovFieldNumber = 8,
+  };
+  // string scenario_name = 1;
+  bool has_scenario_name() const;
+  void clear_scenario_name() ;
+  const ::std::string& scenario_name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_scenario_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_scenario_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_scenario_name();
+  void set_allocated_scenario_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_scenario_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_scenario_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_scenario_name();
+
+  public:
+  // string description = 6;
+  bool has_description() const;
+  void clear_description() ;
+  const ::std::string& description() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_description(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_description();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_description();
+  void set_allocated_description(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_description() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_description(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_description();
+
+  public:
+  // .aim.ShotType shot_type = 2;
+  bool has_shot_type() const;
+  void clear_shot_type() ;
+  const ::aim::ShotType& shot_type() const;
+  [[nodiscard]] ::aim::ShotType* PROTOBUF_NULLABLE release_shot_type();
+  ::aim::ShotType* PROTOBUF_NONNULL mutable_shot_type();
+  void set_allocated_shot_type(::aim::ShotType* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_shot_type(::aim::ShotType* PROTOBUF_NULLABLE value);
+  ::aim::ShotType* PROTOBUF_NULLABLE unsafe_arena_release_shot_type();
+
+  private:
+  const ::aim::ShotType& _internal_shot_type() const;
+  ::aim::ShotType* PROTOBUF_NONNULL _internal_mutable_shot_type();
+
+  public:
+  // .aim.Room room = 5;
+  bool has_room() const;
+  void clear_room() ;
+  const ::aim::Room& room() const;
+  [[nodiscard]] ::aim::Room* PROTOBUF_NULLABLE release_room();
+  ::aim::Room* PROTOBUF_NONNULL mutable_room();
+  void set_allocated_room(::aim::Room* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_room(::aim::Room* PROTOBUF_NULLABLE value);
+  ::aim::Room* PROTOBUF_NULLABLE unsafe_arena_release_room();
+
+  private:
+  const ::aim::Room& _internal_room() const;
+  ::aim::Room* PROTOBUF_NONNULL _internal_mutable_room();
+
+  public:
+  // int32 duration_seconds = 3;
+  bool has_duration_seconds() const;
+  void clear_duration_seconds() ;
+  ::int32_t duration_seconds() const;
+  void set_duration_seconds(::int32_t value);
+
+  private:
+  ::int32_t _internal_duration_seconds() const;
+  void _internal_set_duration_seconds(::int32_t value);
+
+  public:
+  // int32 num_targets = 4;
+  bool has_num_targets() const;
+  void clear_num_targets() ;
+  ::int32_t num_targets() const;
+  void set_num_targets(::int32_t value);
+
+  private:
+  ::int32_t _internal_num_targets() const;
+  void _internal_set_num_targets(::int32_t value);
+
+  public:
+  // float explicit_target_radius = 7;
+  bool has_explicit_target_radius() const;
+  void clear_explicit_target_radius() ;
+  float explicit_target_radius() const;
+  void set_explicit_target_radius(float value);
+
+  private:
+  float _internal_explicit_target_radius() const;
+  void _internal_set_explicit_target_radius(float value);
+
+  public:
+  // float horizontal_fov = 8;
+  bool has_horizontal_fov() const;
+  void clear_horizontal_fov() ;
+  float horizontal_fov() const;
+  void set_horizontal_fov(float value);
+
+  private:
+  float _internal_horizontal_fov() const;
+  void _internal_set_horizontal_fov(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.ReferenceScenarioDef)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 8,
+                                   2, 65,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const ReferenceScenarioDef& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr scenario_name_;
+    ::google::protobuf::internal::ArenaStringPtr description_;
+    ::aim::ShotType* PROTOBUF_NULLABLE shot_type_;
+    ::aim::Room* PROTOBUF_NULLABLE room_;
+    ::int32_t duration_seconds_;
+    ::int32_t num_targets_;
+    float explicit_target_radius_;
+    float horizontal_fov_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull ReferenceScenarioDef_class_data_;
+// -------------------------------------------------------------------
+
 class LinearScenarioDef final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:aim.LinearScenarioDef) */ {
  public:
@@ -9726,7 +16866,7 @@ class LinearScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const LinearScenarioDef*>(
         &_LinearScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 22;
+  static constexpr int kIndexInFileMessages = 44;
   friend void swap(LinearScenarioDef& a, LinearScenarioDef& b) { a.Swap(&b); }
   inline void Swap(LinearScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -9918,6 +17058,455 @@ class LinearScenarioDef final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull LinearScenarioDef_class_data_;
 // -------------------------------------------------------------------
 
+class KovaaksScenarioDef final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.KovaaksScenarioDef) */ {
+ public:
+  inline KovaaksScenarioDef() : KovaaksScenarioDef(nullptr) {}
+  ~KovaaksScenarioDef() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(KovaaksScenarioDef* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(KovaaksScenarioDef));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR KovaaksScenarioDef(::google::protobuf::internal::ConstantInitialized);
+
+  inline KovaaksScenarioDef(const KovaaksScenarioDef& from) : KovaaksScenarioDef(nullptr, from) {}
+  inline KovaaksScenarioDef(KovaaksScenarioDef&& from) noexcept
+      : KovaaksScenarioDef(nullptr, ::std::move(from)) {}
+  inline KovaaksScenarioDef& operator=(const KovaaksScenarioDef& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline KovaaksScenarioDef& operator=(KovaaksScenarioDef&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const KovaaksScenarioDef& default_instance() {
+    return *reinterpret_cast<const KovaaksScenarioDef*>(
+        &_KovaaksScenarioDef_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 36;
+  friend void swap(KovaaksScenarioDef& a, KovaaksScenarioDef& b) { a.Swap(&b); }
+  inline void Swap(KovaaksScenarioDef* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(KovaaksScenarioDef* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  KovaaksScenarioDef* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<KovaaksScenarioDef>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const KovaaksScenarioDef& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const KovaaksScenarioDef& from) { KovaaksScenarioDef::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(KovaaksScenarioDef* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.KovaaksScenarioDef"; }
+
+  explicit KovaaksScenarioDef(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  KovaaksScenarioDef(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const KovaaksScenarioDef& from);
+  KovaaksScenarioDef(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, KovaaksScenarioDef&& from) noexcept
+      : KovaaksScenarioDef(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kSpawnPointsFieldNumber = 5,
+    kBotsFieldNumber = 6,
+    kSolidsFieldNumber = 9,
+    kSourceNameFieldNumber = 1,
+    kPlayerPositionFieldNumber = 3,
+    kWeaponFieldNumber = 7,
+    kScoringFieldNumber = 8,
+    kBoundsMinFieldNumber = 10,
+    kBoundsMaxFieldNumber = 11,
+    kPlayerMovementFieldNumber = 16,
+    kPlayerKnockFieldNumber = 17,
+    kDurationSecondsFieldNumber = 2,
+    kPlayerYawDegreesFieldNumber = 4,
+    kInvincibleBotsFieldNumber = 12,
+    kTimescaleFieldNumber = 13,
+    kEndAfterKillsFieldNumber = 14,
+    kEndAfterDamageFieldNumber = 15,
+  };
+  // repeated .aim.KovaaksSpawnPoint spawn_points = 5;
+  int spawn_points_size() const;
+  private:
+  int _internal_spawn_points_size() const;
+
+  public:
+  void clear_spawn_points() ;
+  ::aim::KovaaksSpawnPoint* PROTOBUF_NONNULL mutable_spawn_points(int index);
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksSpawnPoint>* PROTOBUF_NONNULL mutable_spawn_points();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksSpawnPoint>& _internal_spawn_points() const;
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksSpawnPoint>* PROTOBUF_NONNULL _internal_mutable_spawn_points();
+  public:
+  const ::aim::KovaaksSpawnPoint& spawn_points(int index) const;
+  ::aim::KovaaksSpawnPoint* PROTOBUF_NONNULL add_spawn_points();
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksSpawnPoint>& spawn_points() const;
+  // repeated .aim.KovaaksBot bots = 6;
+  int bots_size() const;
+  private:
+  int _internal_bots_size() const;
+
+  public:
+  void clear_bots() ;
+  ::aim::KovaaksBot* PROTOBUF_NONNULL mutable_bots(int index);
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksBot>* PROTOBUF_NONNULL mutable_bots();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksBot>& _internal_bots() const;
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksBot>* PROTOBUF_NONNULL _internal_mutable_bots();
+  public:
+  const ::aim::KovaaksBot& bots(int index) const;
+  ::aim::KovaaksBot* PROTOBUF_NONNULL add_bots();
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksBot>& bots() const;
+  // repeated .aim.KovaaksSolid solids = 9;
+  int solids_size() const;
+  private:
+  int _internal_solids_size() const;
+
+  public:
+  void clear_solids() ;
+  ::aim::KovaaksSolid* PROTOBUF_NONNULL mutable_solids(int index);
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksSolid>* PROTOBUF_NONNULL mutable_solids();
+
+  private:
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksSolid>& _internal_solids() const;
+  ::google::protobuf::RepeatedPtrField<::aim::KovaaksSolid>* PROTOBUF_NONNULL _internal_mutable_solids();
+  public:
+  const ::aim::KovaaksSolid& solids(int index) const;
+  ::aim::KovaaksSolid* PROTOBUF_NONNULL add_solids();
+  const ::google::protobuf::RepeatedPtrField<::aim::KovaaksSolid>& solids() const;
+  // string source_name = 1;
+  bool has_source_name() const;
+  void clear_source_name() ;
+  const ::std::string& source_name() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_source_name(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_source_name();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_source_name();
+  void set_allocated_source_name(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_source_name() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_source_name(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_source_name();
+
+  public:
+  // .aim.StoredVec3 player_position = 3;
+  bool has_player_position() const;
+  void clear_player_position() ;
+  const ::aim::StoredVec3& player_position() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_player_position();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_player_position();
+  void set_allocated_player_position(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_player_position(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_player_position();
+
+  private:
+  const ::aim::StoredVec3& _internal_player_position() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_player_position();
+
+  public:
+  // .aim.KovaaksWeapon weapon = 7;
+  bool has_weapon() const;
+  void clear_weapon() ;
+  const ::aim::KovaaksWeapon& weapon() const;
+  [[nodiscard]] ::aim::KovaaksWeapon* PROTOBUF_NULLABLE release_weapon();
+  ::aim::KovaaksWeapon* PROTOBUF_NONNULL mutable_weapon();
+  void set_allocated_weapon(::aim::KovaaksWeapon* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_weapon(::aim::KovaaksWeapon* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksWeapon* PROTOBUF_NULLABLE unsafe_arena_release_weapon();
+
+  private:
+  const ::aim::KovaaksWeapon& _internal_weapon() const;
+  ::aim::KovaaksWeapon* PROTOBUF_NONNULL _internal_mutable_weapon();
+
+  public:
+  // .aim.KovaaksScoring scoring = 8;
+  bool has_scoring() const;
+  void clear_scoring() ;
+  const ::aim::KovaaksScoring& scoring() const;
+  [[nodiscard]] ::aim::KovaaksScoring* PROTOBUF_NULLABLE release_scoring();
+  ::aim::KovaaksScoring* PROTOBUF_NONNULL mutable_scoring();
+  void set_allocated_scoring(::aim::KovaaksScoring* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_scoring(::aim::KovaaksScoring* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksScoring* PROTOBUF_NULLABLE unsafe_arena_release_scoring();
+
+  private:
+  const ::aim::KovaaksScoring& _internal_scoring() const;
+  ::aim::KovaaksScoring* PROTOBUF_NONNULL _internal_mutable_scoring();
+
+  public:
+  // .aim.StoredVec3 bounds_min = 10;
+  bool has_bounds_min() const;
+  void clear_bounds_min() ;
+  const ::aim::StoredVec3& bounds_min() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_bounds_min();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_bounds_min();
+  void set_allocated_bounds_min(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_bounds_min(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_bounds_min();
+
+  private:
+  const ::aim::StoredVec3& _internal_bounds_min() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_bounds_min();
+
+  public:
+  // .aim.StoredVec3 bounds_max = 11;
+  bool has_bounds_max() const;
+  void clear_bounds_max() ;
+  const ::aim::StoredVec3& bounds_max() const;
+  [[nodiscard]] ::aim::StoredVec3* PROTOBUF_NULLABLE release_bounds_max();
+  ::aim::StoredVec3* PROTOBUF_NONNULL mutable_bounds_max();
+  void set_allocated_bounds_max(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_bounds_max(::aim::StoredVec3* PROTOBUF_NULLABLE value);
+  ::aim::StoredVec3* PROTOBUF_NULLABLE unsafe_arena_release_bounds_max();
+
+  private:
+  const ::aim::StoredVec3& _internal_bounds_max() const;
+  ::aim::StoredVec3* PROTOBUF_NONNULL _internal_mutable_bounds_max();
+
+  public:
+  // .aim.KovaaksPlayerMovement player_movement = 16;
+  bool has_player_movement() const;
+  void clear_player_movement() ;
+  const ::aim::KovaaksPlayerMovement& player_movement() const;
+  [[nodiscard]] ::aim::KovaaksPlayerMovement* PROTOBUF_NULLABLE release_player_movement();
+  ::aim::KovaaksPlayerMovement* PROTOBUF_NONNULL mutable_player_movement();
+  void set_allocated_player_movement(::aim::KovaaksPlayerMovement* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_player_movement(::aim::KovaaksPlayerMovement* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksPlayerMovement* PROTOBUF_NULLABLE unsafe_arena_release_player_movement();
+
+  private:
+  const ::aim::KovaaksPlayerMovement& _internal_player_movement() const;
+  ::aim::KovaaksPlayerMovement* PROTOBUF_NONNULL _internal_mutable_player_movement();
+
+  public:
+  // .aim.KovaaksPlayerKnock player_knock = 17;
+  bool has_player_knock() const;
+  void clear_player_knock() ;
+  const ::aim::KovaaksPlayerKnock& player_knock() const;
+  [[nodiscard]] ::aim::KovaaksPlayerKnock* PROTOBUF_NULLABLE release_player_knock();
+  ::aim::KovaaksPlayerKnock* PROTOBUF_NONNULL mutable_player_knock();
+  void set_allocated_player_knock(::aim::KovaaksPlayerKnock* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_player_knock(::aim::KovaaksPlayerKnock* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksPlayerKnock* PROTOBUF_NULLABLE unsafe_arena_release_player_knock();
+
+  private:
+  const ::aim::KovaaksPlayerKnock& _internal_player_knock() const;
+  ::aim::KovaaksPlayerKnock* PROTOBUF_NONNULL _internal_mutable_player_knock();
+
+  public:
+  // float duration_seconds = 2;
+  bool has_duration_seconds() const;
+  void clear_duration_seconds() ;
+  float duration_seconds() const;
+  void set_duration_seconds(float value);
+
+  private:
+  float _internal_duration_seconds() const;
+  void _internal_set_duration_seconds(float value);
+
+  public:
+  // float player_yaw_degrees = 4;
+  bool has_player_yaw_degrees() const;
+  void clear_player_yaw_degrees() ;
+  float player_yaw_degrees() const;
+  void set_player_yaw_degrees(float value);
+
+  private:
+  float _internal_player_yaw_degrees() const;
+  void _internal_set_player_yaw_degrees(float value);
+
+  public:
+  // bool invincible_bots = 12 [features = {
+  void clear_invincible_bots() ;
+  bool invincible_bots() const;
+  void set_invincible_bots(bool value);
+
+  private:
+  bool _internal_invincible_bots() const;
+  void _internal_set_invincible_bots(bool value);
+
+  public:
+  // float timescale = 13;
+  bool has_timescale() const;
+  void clear_timescale() ;
+  float timescale() const;
+  void set_timescale(float value);
+
+  private:
+  float _internal_timescale() const;
+  void _internal_set_timescale(float value);
+
+  public:
+  // int32 end_after_kills = 14;
+  bool has_end_after_kills() const;
+  void clear_end_after_kills() ;
+  ::int32_t end_after_kills() const;
+  void set_end_after_kills(::int32_t value);
+
+  private:
+  ::int32_t _internal_end_after_kills() const;
+  void _internal_set_end_after_kills(::int32_t value);
+
+  public:
+  // float end_after_damage = 15;
+  bool has_end_after_damage() const;
+  void clear_end_after_damage() ;
+  float end_after_damage() const;
+  void set_end_after_damage(float value);
+
+  private:
+  float _internal_end_after_damage() const;
+  void _internal_set_end_after_damage(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.KovaaksScenarioDef)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<5, 17,
+                                   10, 58,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const KovaaksScenarioDef& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::RepeatedPtrField< ::aim::KovaaksSpawnPoint > spawn_points_;
+    ::google::protobuf::RepeatedPtrField< ::aim::KovaaksBot > bots_;
+    ::google::protobuf::RepeatedPtrField< ::aim::KovaaksSolid > solids_;
+    ::google::protobuf::internal::ArenaStringPtr source_name_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE player_position_;
+    ::aim::KovaaksWeapon* PROTOBUF_NULLABLE weapon_;
+    ::aim::KovaaksScoring* PROTOBUF_NULLABLE scoring_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE bounds_min_;
+    ::aim::StoredVec3* PROTOBUF_NULLABLE bounds_max_;
+    ::aim::KovaaksPlayerMovement* PROTOBUF_NULLABLE player_movement_;
+    ::aim::KovaaksPlayerKnock* PROTOBUF_NULLABLE player_knock_;
+    float duration_seconds_;
+    float player_yaw_degrees_;
+    bool invincible_bots_;
+    float timescale_;
+    ::int32_t end_after_kills_;
+    float end_after_damage_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull KovaaksScenarioDef_class_data_;
+// -------------------------------------------------------------------
+
 class BounceScenarioDef final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:aim.BounceScenarioDef) */ {
  public:
@@ -9973,7 +17562,7 @@ class BounceScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const BounceScenarioDef*>(
         &_BounceScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 32;
+  static constexpr int kIndexInFileMessages = 54;
   friend void swap(BounceScenarioDef& a, BounceScenarioDef& b) { a.Swap(&b); }
   inline void Swap(BounceScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -10365,7 +17954,7 @@ class BarrelScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const BarrelScenarioDef*>(
         &_BarrelScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 21;
+  static constexpr int kIndexInFileMessages = 43;
   friend void swap(BarrelScenarioDef& a, BarrelScenarioDef& b) { a.Swap(&b); }
   inline void Swap(BarrelScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -10573,7 +18162,7 @@ class AngleStrafeScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const AngleStrafeScenarioDef*>(
         &_AngleStrafeScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 28;
+  static constexpr int kIndexInFileMessages = 50;
   friend void swap(AngleStrafeScenarioDef& a, AngleStrafeScenarioDef& b) { a.Swap(&b); }
   inline void Swap(AngleStrafeScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -10884,9 +18473,10 @@ class ScenarioDef final : public ::google::protobuf::Message
     kWaypointDef = 40,
     kStrafeDef = 41,
     kBounceDef = 42,
+    kKovaaksDef = 43,
     TYPE_NOT_SET = 0,
   };
-  static constexpr int kIndexInFileMessages = 15;
+  static constexpr int kIndexInFileMessages = 17;
   friend void swap(ScenarioDef& a, ScenarioDef& b) { a.Swap(&b); }
   inline void Swap(ScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -10994,6 +18584,7 @@ class ScenarioDef final : public ::google::protobuf::Message
     kWaypointDefFieldNumber = 40,
     kStrafeDefFieldNumber = 41,
     kBounceDefFieldNumber = 42,
+    kKovaaksDefFieldNumber = 43,
   };
   // string description = 1 [features = {
   void clear_description() ;
@@ -11358,6 +18949,25 @@ class ScenarioDef final : public ::google::protobuf::Message
   ::aim::BounceScenarioDef* PROTOBUF_NONNULL _internal_mutable_bounce_def();
 
   public:
+  // .aim.KovaaksScenarioDef kovaaks_def = 43;
+  bool has_kovaaks_def() const;
+  private:
+  bool _internal_has_kovaaks_def() const;
+
+  public:
+  void clear_kovaaks_def() ;
+  const ::aim::KovaaksScenarioDef& kovaaks_def() const;
+  [[nodiscard]] ::aim::KovaaksScenarioDef* PROTOBUF_NULLABLE release_kovaaks_def();
+  ::aim::KovaaksScenarioDef* PROTOBUF_NONNULL mutable_kovaaks_def();
+  void set_allocated_kovaaks_def(::aim::KovaaksScenarioDef* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_kovaaks_def(::aim::KovaaksScenarioDef* PROTOBUF_NULLABLE value);
+  ::aim::KovaaksScenarioDef* PROTOBUF_NULLABLE unsafe_arena_release_kovaaks_def();
+
+  private:
+  const ::aim::KovaaksScenarioDef& _internal_kovaaks_def() const;
+  ::aim::KovaaksScenarioDef* PROTOBUF_NONNULL _internal_mutable_kovaaks_def();
+
+  public:
   void clear_type();
   TypeCase type_case() const;
   // @@protoc_insertion_point(class_scope:aim.ScenarioDef)
@@ -11376,11 +18986,12 @@ class ScenarioDef final : public ::google::protobuf::Message
   void set_has_waypoint_def();
   void set_has_strafe_def();
   void set_has_bounce_def();
+  void set_has_kovaaks_def();
   inline bool has_type() const;
   inline void clear_has_type();
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 21,
-                                   19, 51,
+  static const ::google::protobuf::internal::TcParseTable<4, 22,
+                                   20, 51,
                                    7>
       _table_;
 
@@ -11425,6 +19036,7 @@ class ScenarioDef final : public ::google::protobuf::Message
       ::google::protobuf::Message* PROTOBUF_NULLABLE waypoint_def_;
       ::google::protobuf::Message* PROTOBUF_NULLABLE strafe_def_;
       ::google::protobuf::Message* PROTOBUF_NULLABLE bounce_def_;
+      ::google::protobuf::Message* PROTOBUF_NULLABLE kovaaks_def_;
     } type_;
     ::uint32_t _oneof_case_[1];
     PROTOBUF_TSAN_DECLARE_MEMBER
@@ -11747,6 +19359,378 @@ inline float BarrelRoom::_internal_radius() const {
 inline void BarrelRoom::_internal_set_radius(float value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.radius_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// MapFace
+
+// .aim.StoredVec3 origin = 1;
+inline bool MapFace::has_origin() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  PROTOBUF_ASSUME(!value || _impl_.origin_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredVec3& MapFace::_internal_origin() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredVec3* p = _impl_.origin_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredVec3&>(::aim::_StoredVec3_default_instance_);
+}
+inline const ::aim::StoredVec3& MapFace::origin() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.MapFace.origin)
+  return _internal_origin();
+}
+inline void MapFace::unsafe_arena_set_allocated_origin(
+    ::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.origin_);
+  }
+  _impl_.origin_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.MapFace.origin)
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE MapFace::release_origin() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::StoredVec3* released = _impl_.origin_;
+  _impl_.origin_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE MapFace::unsafe_arena_release_origin() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.MapFace.origin)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::StoredVec3* temp = _impl_.origin_;
+  _impl_.origin_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL MapFace::_internal_mutable_origin() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.origin_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredVec3>(GetArena());
+    _impl_.origin_ = reinterpret_cast<::aim::StoredVec3*>(p);
+  }
+  return _impl_.origin_;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL MapFace::mutable_origin()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::StoredVec3* _msg = _internal_mutable_origin();
+  // @@protoc_insertion_point(field_mutable:aim.MapFace.origin)
+  return _msg;
+}
+inline void MapFace::set_allocated_origin(::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.origin_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+
+  _impl_.origin_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.MapFace.origin)
+}
+
+// .aim.StoredVec3 u = 2;
+inline bool MapFace::has_u() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.u_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredVec3& MapFace::_internal_u() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredVec3* p = _impl_.u_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredVec3&>(::aim::_StoredVec3_default_instance_);
+}
+inline const ::aim::StoredVec3& MapFace::u() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.MapFace.u)
+  return _internal_u();
+}
+inline void MapFace::unsafe_arena_set_allocated_u(
+    ::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.u_);
+  }
+  _impl_.u_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.MapFace.u)
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE MapFace::release_u() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredVec3* released = _impl_.u_;
+  _impl_.u_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE MapFace::unsafe_arena_release_u() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.MapFace.u)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredVec3* temp = _impl_.u_;
+  _impl_.u_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL MapFace::_internal_mutable_u() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.u_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredVec3>(GetArena());
+    _impl_.u_ = reinterpret_cast<::aim::StoredVec3*>(p);
+  }
+  return _impl_.u_;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL MapFace::mutable_u()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredVec3* _msg = _internal_mutable_u();
+  // @@protoc_insertion_point(field_mutable:aim.MapFace.u)
+  return _msg;
+}
+inline void MapFace::set_allocated_u(::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.u_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.u_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.MapFace.u)
+}
+
+// .aim.StoredVec3 v = 3;
+inline bool MapFace::has_v() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  PROTOBUF_ASSUME(!value || _impl_.v_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredVec3& MapFace::_internal_v() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredVec3* p = _impl_.v_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredVec3&>(::aim::_StoredVec3_default_instance_);
+}
+inline const ::aim::StoredVec3& MapFace::v() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.MapFace.v)
+  return _internal_v();
+}
+inline void MapFace::unsafe_arena_set_allocated_v(
+    ::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.v_);
+  }
+  _impl_.v_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.MapFace.v)
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE MapFace::release_v() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::StoredVec3* released = _impl_.v_;
+  _impl_.v_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE MapFace::unsafe_arena_release_v() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.MapFace.v)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::StoredVec3* temp = _impl_.v_;
+  _impl_.v_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL MapFace::_internal_mutable_v() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.v_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredVec3>(GetArena());
+    _impl_.v_ = reinterpret_cast<::aim::StoredVec3*>(p);
+  }
+  return _impl_.v_;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL MapFace::mutable_v()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::StoredVec3* _msg = _internal_mutable_v();
+  // @@protoc_insertion_point(field_mutable:aim.MapFace.v)
+  return _msg;
+}
+inline void MapFace::set_allocated_v(::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.v_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+
+  _impl_.v_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.MapFace.v)
+}
+
+// .aim.MapSurface surface = 4;
+inline bool MapFace::has_surface() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void MapFace::clear_surface() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.surface_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline ::aim::MapSurface MapFace::surface() const {
+  // @@protoc_insertion_point(field_get:aim.MapFace.surface)
+  return _internal_surface();
+}
+inline void MapFace::set_surface(::aim::MapSurface value) {
+  _internal_set_surface(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.MapFace.surface)
+}
+inline ::aim::MapSurface MapFace::_internal_surface() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::aim::MapSurface>(_impl_.surface_);
+}
+inline void MapFace::_internal_set_surface(::aim::MapSurface value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.surface_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// MeshRoom
+
+// repeated .aim.MapFace faces = 1;
+inline int MeshRoom::_internal_faces_size() const {
+  return _internal_faces().size();
+}
+inline int MeshRoom::faces_size() const {
+  return _internal_faces_size();
+}
+inline void MeshRoom::clear_faces() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.faces_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline ::aim::MapFace* PROTOBUF_NONNULL MeshRoom::mutable_faces(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:aim.MeshRoom.faces)
+  return _internal_mutable_faces()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::MapFace>* PROTOBUF_NONNULL MeshRoom::mutable_faces()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:aim.MeshRoom.faces)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_faces();
+}
+inline const ::aim::MapFace& MeshRoom::faces(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.MeshRoom.faces)
+  return _internal_faces().Get(index);
+}
+inline ::aim::MapFace* PROTOBUF_NONNULL MeshRoom::add_faces()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::aim::MapFace* _add =
+      _internal_mutable_faces()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:aim.MeshRoom.faces)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::MapFace>& MeshRoom::faces() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.MeshRoom.faces)
+  return _internal_faces();
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::MapFace>&
+MeshRoom::_internal_faces() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.faces_;
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::MapFace>* PROTOBUF_NONNULL
+MeshRoom::_internal_mutable_faces() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.faces_;
 }
 
 // -------------------------------------------------------------------
@@ -12268,6 +20252,35 @@ inline void Room::_internal_set_draw_roof_shadows(bool value) {
   _impl_.draw_roof_shadows_ = value;
 }
 
+// float view_distance = 10;
+inline bool Room::has_view_distance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  return value;
+}
+inline void Room::clear_view_distance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.view_distance_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline float Room::view_distance() const {
+  // @@protoc_insertion_point(field_get:aim.Room.view_distance)
+  return _internal_view_distance();
+}
+inline void Room::set_view_distance(float value) {
+  _internal_set_view_distance(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:aim.Room.view_distance)
+}
+inline float Room::_internal_view_distance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.view_distance_;
+}
+inline void Room::_internal_set_view_distance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.view_distance_ = value;
+}
+
 // .aim.SimpleRoom simple_room = 21;
 inline bool Room::has_simple_room() const {
   return type_case() == kSimpleRoom;
@@ -12511,6 +20524,88 @@ inline ::aim::BarrelRoom* PROTOBUF_NONNULL Room::mutable_barrel_room()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
   ::aim::BarrelRoom* _msg = _internal_mutable_barrel_room();
   // @@protoc_insertion_point(field_mutable:aim.Room.barrel_room)
+  return _msg;
+}
+
+// .aim.MeshRoom mesh_room = 24;
+inline bool Room::has_mesh_room() const {
+  return type_case() == kMeshRoom;
+}
+inline bool Room::_internal_has_mesh_room() const {
+  return type_case() == kMeshRoom;
+}
+inline void Room::set_has_mesh_room() {
+  _impl_._oneof_case_[0] = kMeshRoom;
+}
+inline void Room::clear_mesh_room() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (type_case() == kMeshRoom) {
+    if (GetArena() == nullptr) {
+      delete _impl_.type_.mesh_room_;
+    } else if (::google::protobuf::internal::DebugHardenClearOneofMessageOnArena()) {
+      ::google::protobuf::internal::MaybePoisonAfterClear(_impl_.type_.mesh_room_);
+    }
+    clear_has_type();
+  }
+}
+inline ::aim::MeshRoom* PROTOBUF_NULLABLE Room::release_mesh_room() {
+  // @@protoc_insertion_point(field_release:aim.Room.mesh_room)
+  if (type_case() == kMeshRoom) {
+    clear_has_type();
+    auto* temp = reinterpret_cast<::aim::MeshRoom*>(_impl_.type_.mesh_room_);
+    if (GetArena() != nullptr) {
+      temp = ::google::protobuf::internal::DuplicateIfNonNull(temp);
+    }
+    _impl_.type_.mesh_room_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline const ::aim::MeshRoom& Room::_internal_mesh_room() const {
+  return type_case() == kMeshRoom ? static_cast<const ::aim::MeshRoom&>(*reinterpret_cast<::aim::MeshRoom*>(_impl_.type_.mesh_room_))
+                     : reinterpret_cast<const ::aim::MeshRoom&>(::aim::_MeshRoom_default_instance_);
+}
+inline const ::aim::MeshRoom& Room::mesh_room() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.Room.mesh_room)
+  return _internal_mesh_room();
+}
+inline ::aim::MeshRoom* PROTOBUF_NULLABLE Room::unsafe_arena_release_mesh_room() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:aim.Room.mesh_room)
+  if (type_case() == kMeshRoom) {
+    clear_has_type();
+    auto* temp = reinterpret_cast<::aim::MeshRoom*>(_impl_.type_.mesh_room_);
+    _impl_.type_.mesh_room_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline void Room::unsafe_arena_set_allocated_mesh_room(
+    ::aim::MeshRoom* PROTOBUF_NULLABLE value) {
+  // We rely on the oneof clear method to free the earlier contents
+  // of this oneof. We can directly use the pointer we're given to
+  // set the new value.
+  clear_type();
+  if (value) {
+    set_has_mesh_room();
+    _impl_.type_.mesh_room_ = reinterpret_cast<::google::protobuf::Message*>(value);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.Room.mesh_room)
+}
+inline ::aim::MeshRoom* PROTOBUF_NONNULL Room::_internal_mutable_mesh_room() {
+  if (type_case() != kMeshRoom) {
+    clear_type();
+    set_has_mesh_room();
+    _impl_.type_.mesh_room_ = reinterpret_cast<::google::protobuf::Message*>(
+        ::google::protobuf::Message::DefaultConstruct<::aim::MeshRoom>(GetArena()));
+  }
+  return reinterpret_cast<::aim::MeshRoom*>(_impl_.type_.mesh_room_);
+}
+inline ::aim::MeshRoom* PROTOBUF_NONNULL Room::mutable_mesh_room()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::aim::MeshRoom* _msg = _internal_mutable_mesh_room();
+  // @@protoc_insertion_point(field_mutable:aim.Room.mesh_room)
   return _msg;
 }
 
@@ -18073,6 +26168,88 @@ inline ::aim::BounceScenarioDef* PROTOBUF_NONNULL ScenarioDef::mutable_bounce_de
   return _msg;
 }
 
+// .aim.KovaaksScenarioDef kovaaks_def = 43;
+inline bool ScenarioDef::has_kovaaks_def() const {
+  return type_case() == kKovaaksDef;
+}
+inline bool ScenarioDef::_internal_has_kovaaks_def() const {
+  return type_case() == kKovaaksDef;
+}
+inline void ScenarioDef::set_has_kovaaks_def() {
+  _impl_._oneof_case_[0] = kKovaaksDef;
+}
+inline void ScenarioDef::clear_kovaaks_def() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (type_case() == kKovaaksDef) {
+    if (GetArena() == nullptr) {
+      delete _impl_.type_.kovaaks_def_;
+    } else if (::google::protobuf::internal::DebugHardenClearOneofMessageOnArena()) {
+      ::google::protobuf::internal::MaybePoisonAfterClear(_impl_.type_.kovaaks_def_);
+    }
+    clear_has_type();
+  }
+}
+inline ::aim::KovaaksScenarioDef* PROTOBUF_NULLABLE ScenarioDef::release_kovaaks_def() {
+  // @@protoc_insertion_point(field_release:aim.ScenarioDef.kovaaks_def)
+  if (type_case() == kKovaaksDef) {
+    clear_has_type();
+    auto* temp = reinterpret_cast<::aim::KovaaksScenarioDef*>(_impl_.type_.kovaaks_def_);
+    if (GetArena() != nullptr) {
+      temp = ::google::protobuf::internal::DuplicateIfNonNull(temp);
+    }
+    _impl_.type_.kovaaks_def_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline const ::aim::KovaaksScenarioDef& ScenarioDef::_internal_kovaaks_def() const {
+  return type_case() == kKovaaksDef ? static_cast<const ::aim::KovaaksScenarioDef&>(*reinterpret_cast<::aim::KovaaksScenarioDef*>(_impl_.type_.kovaaks_def_))
+                     : reinterpret_cast<const ::aim::KovaaksScenarioDef&>(::aim::_KovaaksScenarioDef_default_instance_);
+}
+inline const ::aim::KovaaksScenarioDef& ScenarioDef::kovaaks_def() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.ScenarioDef.kovaaks_def)
+  return _internal_kovaaks_def();
+}
+inline ::aim::KovaaksScenarioDef* PROTOBUF_NULLABLE ScenarioDef::unsafe_arena_release_kovaaks_def() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:aim.ScenarioDef.kovaaks_def)
+  if (type_case() == kKovaaksDef) {
+    clear_has_type();
+    auto* temp = reinterpret_cast<::aim::KovaaksScenarioDef*>(_impl_.type_.kovaaks_def_);
+    _impl_.type_.kovaaks_def_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline void ScenarioDef::unsafe_arena_set_allocated_kovaaks_def(
+    ::aim::KovaaksScenarioDef* PROTOBUF_NULLABLE value) {
+  // We rely on the oneof clear method to free the earlier contents
+  // of this oneof. We can directly use the pointer we're given to
+  // set the new value.
+  clear_type();
+  if (value) {
+    set_has_kovaaks_def();
+    _impl_.type_.kovaaks_def_ = reinterpret_cast<::google::protobuf::Message*>(value);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.ScenarioDef.kovaaks_def)
+}
+inline ::aim::KovaaksScenarioDef* PROTOBUF_NONNULL ScenarioDef::_internal_mutable_kovaaks_def() {
+  if (type_case() != kKovaaksDef) {
+    clear_type();
+    set_has_kovaaks_def();
+    _impl_.type_.kovaaks_def_ = reinterpret_cast<::google::protobuf::Message*>(
+        ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksScenarioDef>(GetArena()));
+  }
+  return reinterpret_cast<::aim::KovaaksScenarioDef*>(_impl_.type_.kovaaks_def_);
+}
+inline ::aim::KovaaksScenarioDef* PROTOBUF_NONNULL ScenarioDef::mutable_kovaaks_def()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::aim::KovaaksScenarioDef* _msg = _internal_mutable_kovaaks_def();
+  // @@protoc_insertion_point(field_mutable:aim.ScenarioDef.kovaaks_def)
+  return _msg;
+}
+
 inline bool ScenarioDef::has_type() const {
   return type_case() != TYPE_NOT_SET;
 }
@@ -18082,6 +26259,9343 @@ inline void ScenarioDef::clear_has_type() {
 inline ScenarioDef::TypeCase ScenarioDef::type_case() const {
   return ScenarioDef::TypeCase(_impl_._oneof_case_[0]);
 }
+// -------------------------------------------------------------------
+
+// KovaaksSpawnPoint
+
+// .aim.StoredVec3 position = 1;
+inline bool KovaaksSpawnPoint::has_position() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.position_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredVec3& KovaaksSpawnPoint::_internal_position() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredVec3* p = _impl_.position_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredVec3&>(::aim::_StoredVec3_default_instance_);
+}
+inline const ::aim::StoredVec3& KovaaksSpawnPoint::position() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSpawnPoint.position)
+  return _internal_position();
+}
+inline void KovaaksSpawnPoint::unsafe_arena_set_allocated_position(
+    ::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.position_);
+  }
+  _impl_.position_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksSpawnPoint.position)
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksSpawnPoint::release_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredVec3* released = _impl_.position_;
+  _impl_.position_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksSpawnPoint::unsafe_arena_release_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksSpawnPoint.position)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredVec3* temp = _impl_.position_;
+  _impl_.position_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksSpawnPoint::_internal_mutable_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.position_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredVec3>(GetArena());
+    _impl_.position_ = reinterpret_cast<::aim::StoredVec3*>(p);
+  }
+  return _impl_.position_;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksSpawnPoint::mutable_position()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredVec3* _msg = _internal_mutable_position();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksSpawnPoint.position)
+  return _msg;
+}
+inline void KovaaksSpawnPoint::set_allocated_position(::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.position_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.position_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksSpawnPoint.position)
+}
+
+// float yaw_degrees = 2;
+inline bool KovaaksSpawnPoint::has_yaw_degrees() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void KovaaksSpawnPoint::clear_yaw_degrees() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.yaw_degrees_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float KovaaksSpawnPoint::yaw_degrees() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSpawnPoint.yaw_degrees)
+  return _internal_yaw_degrees();
+}
+inline void KovaaksSpawnPoint::set_yaw_degrees(float value) {
+  _internal_set_yaw_degrees(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksSpawnPoint.yaw_degrees)
+}
+inline float KovaaksSpawnPoint::_internal_yaw_degrees() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.yaw_degrees_;
+}
+inline void KovaaksSpawnPoint::_internal_set_yaw_degrees(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.yaw_degrees_ = value;
+}
+
+// int32 team_mask = 3;
+inline bool KovaaksSpawnPoint::has_team_mask() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksSpawnPoint::clear_team_mask() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.team_mask_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline ::int32_t KovaaksSpawnPoint::team_mask() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSpawnPoint.team_mask)
+  return _internal_team_mask();
+}
+inline void KovaaksSpawnPoint::set_team_mask(::int32_t value) {
+  _internal_set_team_mask(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksSpawnPoint.team_mask)
+}
+inline ::int32_t KovaaksSpawnPoint::_internal_team_mask() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.team_mask_;
+}
+inline void KovaaksSpawnPoint::_internal_set_team_mask(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.team_mask_ = value;
+}
+
+// float weight = 4;
+inline bool KovaaksSpawnPoint::has_weight() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void KovaaksSpawnPoint::clear_weight() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.weight_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float KovaaksSpawnPoint::weight() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSpawnPoint.weight)
+  return _internal_weight();
+}
+inline void KovaaksSpawnPoint::set_weight(float value) {
+  _internal_set_weight(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksSpawnPoint.weight)
+}
+inline float KovaaksSpawnPoint::_internal_weight() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.weight_;
+}
+inline void KovaaksSpawnPoint::_internal_set_weight(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.weight_ = value;
+}
+
+// repeated string characters = 5;
+inline int KovaaksSpawnPoint::_internal_characters_size() const {
+  return _internal_characters().size();
+}
+inline int KovaaksSpawnPoint::characters_size() const {
+  return _internal_characters_size();
+}
+inline void KovaaksSpawnPoint::clear_characters() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.characters_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksSpawnPoint::add_characters()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::std::string* _s =
+      _internal_mutable_characters()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add_mutable:aim.KovaaksSpawnPoint.characters)
+  return _s;
+}
+inline const ::std::string& KovaaksSpawnPoint::characters(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSpawnPoint.characters)
+  return _internal_characters().Get(index);
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksSpawnPoint::mutable_characters(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksSpawnPoint.characters)
+  return _internal_mutable_characters()->Mutable(index);
+}
+template <typename Arg_, typename... Args_>
+inline void KovaaksSpawnPoint::set_characters(int index, Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::AssignToString(*_internal_mutable_characters()->Mutable(index), ::std::forward<Arg_>(value),
+                        args... );
+  // @@protoc_insertion_point(field_set:aim.KovaaksSpawnPoint.characters)
+}
+template <typename Arg_, typename... Args_>
+inline void KovaaksSpawnPoint::add_characters(Arg_&& value, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::google::protobuf::internal::AddToRepeatedPtrField(
+      ::google::protobuf::MessageLite::internal_visibility(), GetArena(),
+      *_internal_mutable_characters(), ::std::forward<Arg_>(value),
+      args... );
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksSpawnPoint.characters)
+}
+inline const ::google::protobuf::RepeatedPtrField<::std::string>& KovaaksSpawnPoint::characters()
+    const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksSpawnPoint.characters)
+  return _internal_characters();
+}
+inline ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL
+KovaaksSpawnPoint::mutable_characters() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksSpawnPoint.characters)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_characters();
+}
+inline const ::google::protobuf::RepeatedPtrField<::std::string>&
+KovaaksSpawnPoint::_internal_characters() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.characters_;
+}
+inline ::google::protobuf::RepeatedPtrField<::std::string>* PROTOBUF_NONNULL
+KovaaksSpawnPoint::_internal_mutable_characters() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.characters_;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksCharacter
+
+// string name = 1;
+inline bool KovaaksCharacter::has_name() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void KovaaksCharacter::clear_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& KovaaksCharacter::name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.name)
+  return _internal_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void KovaaksCharacter::set_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.name)
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksCharacter::mutable_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_name();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksCharacter.name)
+  return _s;
+}
+inline const ::std::string& KovaaksCharacter::_internal_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.name_.Get();
+}
+inline void KovaaksCharacter::_internal_set_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksCharacter::_internal_mutable_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.name_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE KovaaksCharacter::release_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksCharacter.name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  return released;
+}
+inline void KovaaksCharacter::set_allocated_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.name_.IsDefault()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksCharacter.name)
+}
+
+// float max_health = 2;
+inline bool KovaaksCharacter::has_max_health() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksCharacter::clear_max_health() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_health_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float KovaaksCharacter::max_health() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.max_health)
+  return _internal_max_health();
+}
+inline void KovaaksCharacter::set_max_health(float value) {
+  _internal_set_max_health(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.max_health)
+}
+inline float KovaaksCharacter::_internal_max_health() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_health_;
+}
+inline void KovaaksCharacter::_internal_set_max_health(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_health_ = value;
+}
+
+// float min_respawn_delay_seconds = 3;
+inline bool KovaaksCharacter::has_min_respawn_delay_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void KovaaksCharacter::clear_min_respawn_delay_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_respawn_delay_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float KovaaksCharacter::min_respawn_delay_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.min_respawn_delay_seconds)
+  return _internal_min_respawn_delay_seconds();
+}
+inline void KovaaksCharacter::set_min_respawn_delay_seconds(float value) {
+  _internal_set_min_respawn_delay_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.min_respawn_delay_seconds)
+}
+inline float KovaaksCharacter::_internal_min_respawn_delay_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_respawn_delay_seconds_;
+}
+inline void KovaaksCharacter::_internal_set_min_respawn_delay_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_respawn_delay_seconds_ = value;
+}
+
+// float max_respawn_delay_seconds = 4;
+inline bool KovaaksCharacter::has_max_respawn_delay_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void KovaaksCharacter::clear_max_respawn_delay_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_respawn_delay_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float KovaaksCharacter::max_respawn_delay_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.max_respawn_delay_seconds)
+  return _internal_max_respawn_delay_seconds();
+}
+inline void KovaaksCharacter::set_max_respawn_delay_seconds(float value) {
+  _internal_set_max_respawn_delay_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.max_respawn_delay_seconds)
+}
+inline float KovaaksCharacter::_internal_max_respawn_delay_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_respawn_delay_seconds_;
+}
+inline void KovaaksCharacter::_internal_set_max_respawn_delay_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_respawn_delay_seconds_ = value;
+}
+
+// float radius = 5;
+inline bool KovaaksCharacter::has_radius() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void KovaaksCharacter::clear_radius() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.radius_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline float KovaaksCharacter::radius() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.radius)
+  return _internal_radius();
+}
+inline void KovaaksCharacter::set_radius(float value) {
+  _internal_set_radius(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.radius)
+}
+inline float KovaaksCharacter::_internal_radius() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.radius_;
+}
+inline void KovaaksCharacter::_internal_set_radius(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.radius_ = value;
+}
+
+// float height = 6;
+inline bool KovaaksCharacter::has_height() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void KovaaksCharacter::clear_height() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.height_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline float KovaaksCharacter::height() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.height)
+  return _internal_height();
+}
+inline void KovaaksCharacter::set_height(float value) {
+  _internal_set_height(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.height)
+}
+inline float KovaaksCharacter::_internal_height() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.height_;
+}
+inline void KovaaksCharacter::_internal_set_height(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.height_ = value;
+}
+
+// bool is_cylinder = 7 [features = {
+inline void KovaaksCharacter::clear_is_cylinder() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_cylinder_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000800U);
+}
+inline bool KovaaksCharacter::is_cylinder() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.is_cylinder)
+  return _internal_is_cylinder();
+}
+inline void KovaaksCharacter::set_is_cylinder(bool value) {
+  _internal_set_is_cylinder(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.is_cylinder)
+}
+inline bool KovaaksCharacter::_internal_is_cylinder() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.is_cylinder_;
+}
+inline void KovaaksCharacter::_internal_set_is_cylinder(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_cylinder_ = value;
+}
+
+// .aim.StoredVec3 spawn_offset_min = 8;
+inline bool KovaaksCharacter::has_spawn_offset_min() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.spawn_offset_min_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredVec3& KovaaksCharacter::_internal_spawn_offset_min() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredVec3* p = _impl_.spawn_offset_min_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredVec3&>(::aim::_StoredVec3_default_instance_);
+}
+inline const ::aim::StoredVec3& KovaaksCharacter::spawn_offset_min() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.spawn_offset_min)
+  return _internal_spawn_offset_min();
+}
+inline void KovaaksCharacter::unsafe_arena_set_allocated_spawn_offset_min(
+    ::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.spawn_offset_min_);
+  }
+  _impl_.spawn_offset_min_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksCharacter.spawn_offset_min)
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksCharacter::release_spawn_offset_min() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredVec3* released = _impl_.spawn_offset_min_;
+  _impl_.spawn_offset_min_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksCharacter::unsafe_arena_release_spawn_offset_min() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksCharacter.spawn_offset_min)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredVec3* temp = _impl_.spawn_offset_min_;
+  _impl_.spawn_offset_min_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksCharacter::_internal_mutable_spawn_offset_min() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.spawn_offset_min_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredVec3>(GetArena());
+    _impl_.spawn_offset_min_ = reinterpret_cast<::aim::StoredVec3*>(p);
+  }
+  return _impl_.spawn_offset_min_;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksCharacter::mutable_spawn_offset_min()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredVec3* _msg = _internal_mutable_spawn_offset_min();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksCharacter.spawn_offset_min)
+  return _msg;
+}
+inline void KovaaksCharacter::set_allocated_spawn_offset_min(::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.spawn_offset_min_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.spawn_offset_min_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksCharacter.spawn_offset_min)
+}
+
+// .aim.StoredVec3 spawn_offset_max = 9;
+inline bool KovaaksCharacter::has_spawn_offset_max() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  PROTOBUF_ASSUME(!value || _impl_.spawn_offset_max_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredVec3& KovaaksCharacter::_internal_spawn_offset_max() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredVec3* p = _impl_.spawn_offset_max_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredVec3&>(::aim::_StoredVec3_default_instance_);
+}
+inline const ::aim::StoredVec3& KovaaksCharacter::spawn_offset_max() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.spawn_offset_max)
+  return _internal_spawn_offset_max();
+}
+inline void KovaaksCharacter::unsafe_arena_set_allocated_spawn_offset_max(
+    ::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.spawn_offset_max_);
+  }
+  _impl_.spawn_offset_max_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksCharacter.spawn_offset_max)
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksCharacter::release_spawn_offset_max() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::StoredVec3* released = _impl_.spawn_offset_max_;
+  _impl_.spawn_offset_max_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksCharacter::unsafe_arena_release_spawn_offset_max() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksCharacter.spawn_offset_max)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::StoredVec3* temp = _impl_.spawn_offset_max_;
+  _impl_.spawn_offset_max_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksCharacter::_internal_mutable_spawn_offset_max() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.spawn_offset_max_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredVec3>(GetArena());
+    _impl_.spawn_offset_max_ = reinterpret_cast<::aim::StoredVec3*>(p);
+  }
+  return _impl_.spawn_offset_max_;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksCharacter::mutable_spawn_offset_max()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::StoredVec3* _msg = _internal_mutable_spawn_offset_max();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksCharacter.spawn_offset_max)
+  return _msg;
+}
+inline void KovaaksCharacter::set_allocated_spawn_offset_max(::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.spawn_offset_max_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+
+  _impl_.spawn_offset_max_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksCharacter.spawn_offset_max)
+}
+
+// float blocked_spawn_radius = 10;
+inline bool KovaaksCharacter::has_blocked_spawn_radius() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
+  return value;
+}
+inline void KovaaksCharacter::clear_blocked_spawn_radius() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.blocked_spawn_radius_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline float KovaaksCharacter::blocked_spawn_radius() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.blocked_spawn_radius)
+  return _internal_blocked_spawn_radius();
+}
+inline void KovaaksCharacter::set_blocked_spawn_radius(float value) {
+  _internal_set_blocked_spawn_radius(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.blocked_spawn_radius)
+}
+inline float KovaaksCharacter::_internal_blocked_spawn_radius() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.blocked_spawn_radius_;
+}
+inline void KovaaksCharacter::_internal_set_blocked_spawn_radius(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.blocked_spawn_radius_ = value;
+}
+
+// float health_regen_per_second = 11;
+inline bool KovaaksCharacter::has_health_regen_per_second() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  return value;
+}
+inline void KovaaksCharacter::clear_health_regen_per_second() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.health_regen_per_second_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline float KovaaksCharacter::health_regen_per_second() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.health_regen_per_second)
+  return _internal_health_regen_per_second();
+}
+inline void KovaaksCharacter::set_health_regen_per_second(float value) {
+  _internal_set_health_regen_per_second(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.health_regen_per_second)
+}
+inline float KovaaksCharacter::_internal_health_regen_per_second() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.health_regen_per_second_;
+}
+inline void KovaaksCharacter::_internal_set_health_regen_per_second(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.health_regen_per_second_ = value;
+}
+
+// float health_regen_delay_seconds = 12;
+inline bool KovaaksCharacter::has_health_regen_delay_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
+  return value;
+}
+inline void KovaaksCharacter::clear_health_regen_delay_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.health_regen_delay_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline float KovaaksCharacter::health_regen_delay_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.health_regen_delay_seconds)
+  return _internal_health_regen_delay_seconds();
+}
+inline void KovaaksCharacter::set_health_regen_delay_seconds(float value) {
+  _internal_set_health_regen_delay_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.health_regen_delay_seconds)
+}
+inline float KovaaksCharacter::_internal_health_regen_delay_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.health_regen_delay_seconds_;
+}
+inline void KovaaksCharacter::_internal_set_health_regen_delay_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.health_regen_delay_seconds_ = value;
+}
+
+// float crouch_height_fraction = 13;
+inline bool KovaaksCharacter::has_crouch_height_fraction() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00004000U);
+  return value;
+}
+inline void KovaaksCharacter::clear_crouch_height_fraction() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.crouch_height_fraction_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00004000U);
+}
+inline float KovaaksCharacter::crouch_height_fraction() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.crouch_height_fraction)
+  return _internal_crouch_height_fraction();
+}
+inline void KovaaksCharacter::set_crouch_height_fraction(float value) {
+  _internal_set_crouch_height_fraction(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.crouch_height_fraction)
+}
+inline float KovaaksCharacter::_internal_crouch_height_fraction() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.crouch_height_fraction_;
+}
+inline void KovaaksCharacter::_internal_set_crouch_height_fraction(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.crouch_height_fraction_ = value;
+}
+
+// bool has_head = 14 [features = {
+inline void KovaaksCharacter::clear_has_head() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.has_head_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00001000U);
+}
+inline bool KovaaksCharacter::has_head() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.has_head)
+  return _internal_has_head();
+}
+inline void KovaaksCharacter::set_has_head(bool value) {
+  _internal_set_has_head(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.has_head)
+}
+inline bool KovaaksCharacter::_internal_has_head() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.has_head_;
+}
+inline void KovaaksCharacter::_internal_set_has_head(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.has_head_ = value;
+}
+
+// float head_radius = 15;
+inline bool KovaaksCharacter::has_head_radius() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00008000U);
+  return value;
+}
+inline void KovaaksCharacter::clear_head_radius() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.head_radius_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00008000U);
+}
+inline float KovaaksCharacter::head_radius() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.head_radius)
+  return _internal_head_radius();
+}
+inline void KovaaksCharacter::set_head_radius(float value) {
+  _internal_set_head_radius(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.head_radius)
+}
+inline float KovaaksCharacter::_internal_head_radius() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.head_radius_;
+}
+inline void KovaaksCharacter::_internal_set_head_radius(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.head_radius_ = value;
+}
+
+// float head_height = 16;
+inline bool KovaaksCharacter::has_head_height() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00010000U);
+  return value;
+}
+inline void KovaaksCharacter::clear_head_height() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.head_height_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00010000U);
+}
+inline float KovaaksCharacter::head_height() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.head_height)
+  return _internal_head_height();
+}
+inline void KovaaksCharacter::set_head_height(float value) {
+  _internal_set_head_height(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.head_height)
+}
+inline float KovaaksCharacter::_internal_head_height() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.head_height_;
+}
+inline void KovaaksCharacter::_internal_set_head_height(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.head_height_ = value;
+}
+
+// bool is_box = 17 [features = {
+inline void KovaaksCharacter::clear_is_box() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_box_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00002000U);
+}
+inline bool KovaaksCharacter::is_box() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksCharacter.is_box)
+  return _internal_is_box();
+}
+inline void KovaaksCharacter::set_is_box(bool value) {
+  _internal_set_is_box(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksCharacter.is_box)
+}
+inline bool KovaaksCharacter::_internal_is_box() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.is_box_;
+}
+inline void KovaaksCharacter::_internal_set_is_box(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_box_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksDodgeProfile
+
+// string name = 1;
+inline bool KovaaksDodgeProfile::has_name() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& KovaaksDodgeProfile::name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.name)
+  return _internal_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void KovaaksDodgeProfile::set_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.name)
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksDodgeProfile::mutable_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_name();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksDodgeProfile.name)
+  return _s;
+}
+inline const ::std::string& KovaaksDodgeProfile::_internal_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.name_.Get();
+}
+inline void KovaaksDodgeProfile::_internal_set_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksDodgeProfile::_internal_mutable_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.name_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE KovaaksDodgeProfile::release_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksDodgeProfile.name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  return released;
+}
+inline void KovaaksDodgeProfile::set_allocated_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.name_.IsDefault()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksDodgeProfile.name)
+}
+
+// float min_lr_seconds = 2;
+inline bool KovaaksDodgeProfile::has_min_lr_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_min_lr_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_lr_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float KovaaksDodgeProfile::min_lr_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.min_lr_seconds)
+  return _internal_min_lr_seconds();
+}
+inline void KovaaksDodgeProfile::set_min_lr_seconds(float value) {
+  _internal_set_min_lr_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.min_lr_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_min_lr_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_lr_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_min_lr_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_lr_seconds_ = value;
+}
+
+// float max_lr_seconds = 3;
+inline bool KovaaksDodgeProfile::has_max_lr_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_max_lr_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_lr_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float KovaaksDodgeProfile::max_lr_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.max_lr_seconds)
+  return _internal_max_lr_seconds();
+}
+inline void KovaaksDodgeProfile::set_max_lr_seconds(float value) {
+  _internal_set_max_lr_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.max_lr_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_max_lr_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_lr_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_max_lr_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_lr_seconds_ = value;
+}
+
+// float left_time_mult = 4;
+inline bool KovaaksDodgeProfile::has_left_time_mult() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_left_time_mult() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.left_time_mult_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float KovaaksDodgeProfile::left_time_mult() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.left_time_mult)
+  return _internal_left_time_mult();
+}
+inline void KovaaksDodgeProfile::set_left_time_mult(float value) {
+  _internal_set_left_time_mult(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.left_time_mult)
+}
+inline float KovaaksDodgeProfile::_internal_left_time_mult() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.left_time_mult_;
+}
+inline void KovaaksDodgeProfile::_internal_set_left_time_mult(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.left_time_mult_ = value;
+}
+
+// float right_time_mult = 5;
+inline bool KovaaksDodgeProfile::has_right_time_mult() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_right_time_mult() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.right_time_mult_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float KovaaksDodgeProfile::right_time_mult() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.right_time_mult)
+  return _internal_right_time_mult();
+}
+inline void KovaaksDodgeProfile::set_right_time_mult(float value) {
+  _internal_set_right_time_mult(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.right_time_mult)
+}
+inline float KovaaksDodgeProfile::_internal_right_time_mult() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.right_time_mult_;
+}
+inline void KovaaksDodgeProfile::_internal_set_right_time_mult(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.right_time_mult_ = value;
+}
+
+// bool toggle_left_right = 6 [features = {
+inline void KovaaksDodgeProfile::clear_toggle_left_right() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.toggle_left_right_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline bool KovaaksDodgeProfile::toggle_left_right() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.toggle_left_right)
+  return _internal_toggle_left_right();
+}
+inline void KovaaksDodgeProfile::set_toggle_left_right(bool value) {
+  _internal_set_toggle_left_right(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.toggle_left_right)
+}
+inline bool KovaaksDodgeProfile::_internal_toggle_left_right() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.toggle_left_right_;
+}
+inline void KovaaksDodgeProfile::_internal_set_toggle_left_right(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.toggle_left_right_ = value;
+}
+
+// float min_strafe_pause_seconds = 7;
+inline bool KovaaksDodgeProfile::has_min_strafe_pause_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_min_strafe_pause_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_strafe_pause_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float KovaaksDodgeProfile::min_strafe_pause_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.min_strafe_pause_seconds)
+  return _internal_min_strafe_pause_seconds();
+}
+inline void KovaaksDodgeProfile::set_min_strafe_pause_seconds(float value) {
+  _internal_set_min_strafe_pause_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.min_strafe_pause_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_min_strafe_pause_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_strafe_pause_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_min_strafe_pause_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_strafe_pause_seconds_ = value;
+}
+
+// float max_strafe_pause_seconds = 8;
+inline bool KovaaksDodgeProfile::has_max_strafe_pause_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_max_strafe_pause_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_strafe_pause_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline float KovaaksDodgeProfile::max_strafe_pause_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.max_strafe_pause_seconds)
+  return _internal_max_strafe_pause_seconds();
+}
+inline void KovaaksDodgeProfile::set_max_strafe_pause_seconds(float value) {
+  _internal_set_max_strafe_pause_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.max_strafe_pause_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_max_strafe_pause_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_strafe_pause_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_max_strafe_pause_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_strafe_pause_seconds_ = value;
+}
+
+// int32 initial_right = 9 [features = {
+inline void KovaaksDodgeProfile::clear_initial_right() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.initial_right_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline ::int32_t KovaaksDodgeProfile::initial_right() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.initial_right)
+  return _internal_initial_right();
+}
+inline void KovaaksDodgeProfile::set_initial_right(::int32_t value) {
+  _internal_set_initial_right(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.initial_right)
+}
+inline ::int32_t KovaaksDodgeProfile::_internal_initial_right() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.initial_right_;
+}
+inline void KovaaksDodgeProfile::_internal_set_initial_right(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.initial_right_ = value;
+}
+
+// bool reset_lr_on_spawn = 10 [features = {
+inline void KovaaksDodgeProfile::clear_reset_lr_on_spawn() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.reset_lr_on_spawn_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000800U);
+}
+inline bool KovaaksDodgeProfile::reset_lr_on_spawn() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.reset_lr_on_spawn)
+  return _internal_reset_lr_on_spawn();
+}
+inline void KovaaksDodgeProfile::set_reset_lr_on_spawn(bool value) {
+  _internal_set_reset_lr_on_spawn(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.reset_lr_on_spawn)
+}
+inline bool KovaaksDodgeProfile::_internal_reset_lr_on_spawn() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.reset_lr_on_spawn_;
+}
+inline void KovaaksDodgeProfile::_internal_set_reset_lr_on_spawn(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.reset_lr_on_spawn_ = value;
+}
+
+// float min_fb_seconds = 11;
+inline bool KovaaksDodgeProfile::has_min_fb_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_min_fb_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_fb_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline float KovaaksDodgeProfile::min_fb_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.min_fb_seconds)
+  return _internal_min_fb_seconds();
+}
+inline void KovaaksDodgeProfile::set_min_fb_seconds(float value) {
+  _internal_set_min_fb_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.min_fb_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_min_fb_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_fb_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_min_fb_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_fb_seconds_ = value;
+}
+
+// float max_fb_seconds = 12;
+inline bool KovaaksDodgeProfile::has_max_fb_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_max_fb_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_fb_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline float KovaaksDodgeProfile::max_fb_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.max_fb_seconds)
+  return _internal_max_fb_seconds();
+}
+inline void KovaaksDodgeProfile::set_max_fb_seconds(float value) {
+  _internal_set_max_fb_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.max_fb_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_max_fb_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_fb_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_max_fb_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_fb_seconds_ = value;
+}
+
+// float forward_time_mult = 13;
+inline bool KovaaksDodgeProfile::has_forward_time_mult() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00004000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_forward_time_mult() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.forward_time_mult_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00004000U);
+}
+inline float KovaaksDodgeProfile::forward_time_mult() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.forward_time_mult)
+  return _internal_forward_time_mult();
+}
+inline void KovaaksDodgeProfile::set_forward_time_mult(float value) {
+  _internal_set_forward_time_mult(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.forward_time_mult)
+}
+inline float KovaaksDodgeProfile::_internal_forward_time_mult() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.forward_time_mult_;
+}
+inline void KovaaksDodgeProfile::_internal_set_forward_time_mult(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.forward_time_mult_ = value;
+}
+
+// float back_time_mult = 14;
+inline bool KovaaksDodgeProfile::has_back_time_mult() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00008000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_back_time_mult() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.back_time_mult_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00008000U);
+}
+inline float KovaaksDodgeProfile::back_time_mult() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.back_time_mult)
+  return _internal_back_time_mult();
+}
+inline void KovaaksDodgeProfile::set_back_time_mult(float value) {
+  _internal_set_back_time_mult(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.back_time_mult)
+}
+inline float KovaaksDodgeProfile::_internal_back_time_mult() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.back_time_mult_;
+}
+inline void KovaaksDodgeProfile::_internal_set_back_time_mult(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.back_time_mult_ = value;
+}
+
+// bool toggle_forward_back = 15 [features = {
+inline void KovaaksDodgeProfile::clear_toggle_forward_back() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.toggle_forward_back_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00001000U);
+}
+inline bool KovaaksDodgeProfile::toggle_forward_back() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.toggle_forward_back)
+  return _internal_toggle_forward_back();
+}
+inline void KovaaksDodgeProfile::set_toggle_forward_back(bool value) {
+  _internal_set_toggle_forward_back(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.toggle_forward_back)
+}
+inline bool KovaaksDodgeProfile::_internal_toggle_forward_back() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.toggle_forward_back_;
+}
+inline void KovaaksDodgeProfile::_internal_set_toggle_forward_back(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.toggle_forward_back_ = value;
+}
+
+// int32 initial_forward = 16 [features = {
+inline void KovaaksDodgeProfile::clear_initial_forward() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.initial_forward_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00010000U);
+}
+inline ::int32_t KovaaksDodgeProfile::initial_forward() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.initial_forward)
+  return _internal_initial_forward();
+}
+inline void KovaaksDodgeProfile::set_initial_forward(::int32_t value) {
+  _internal_set_initial_forward(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.initial_forward)
+}
+inline ::int32_t KovaaksDodgeProfile::_internal_initial_forward() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.initial_forward_;
+}
+inline void KovaaksDodgeProfile::_internal_set_initial_forward(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.initial_forward_ = value;
+}
+
+// bool reset_fb_on_spawn = 17 [features = {
+inline void KovaaksDodgeProfile::clear_reset_fb_on_spawn() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.reset_fb_on_spawn_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00002000U);
+}
+inline bool KovaaksDodgeProfile::reset_fb_on_spawn() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.reset_fb_on_spawn)
+  return _internal_reset_fb_on_spawn();
+}
+inline void KovaaksDodgeProfile::set_reset_fb_on_spawn(bool value) {
+  _internal_set_reset_fb_on_spawn(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.reset_fb_on_spawn)
+}
+inline bool KovaaksDodgeProfile::_internal_reset_fb_on_spawn() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.reset_fb_on_spawn_;
+}
+inline void KovaaksDodgeProfile::_internal_set_reset_fb_on_spawn(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.reset_fb_on_spawn_ = value;
+}
+
+// float min_target_distance = 18;
+inline bool KovaaksDodgeProfile::has_min_target_distance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00020000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_min_target_distance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_target_distance_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00020000U);
+}
+inline float KovaaksDodgeProfile::min_target_distance() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.min_target_distance)
+  return _internal_min_target_distance();
+}
+inline void KovaaksDodgeProfile::set_min_target_distance(float value) {
+  _internal_set_min_target_distance(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00020000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.min_target_distance)
+}
+inline float KovaaksDodgeProfile::_internal_min_target_distance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_target_distance_;
+}
+inline void KovaaksDodgeProfile::_internal_set_min_target_distance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_target_distance_ = value;
+}
+
+// float max_target_distance = 19;
+inline bool KovaaksDodgeProfile::has_max_target_distance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00040000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_max_target_distance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_target_distance_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00040000U);
+}
+inline float KovaaksDodgeProfile::max_target_distance() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.max_target_distance)
+  return _internal_max_target_distance();
+}
+inline void KovaaksDodgeProfile::set_max_target_distance(float value) {
+  _internal_set_max_target_distance(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00040000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.max_target_distance)
+}
+inline float KovaaksDodgeProfile::_internal_max_target_distance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_target_distance_;
+}
+inline void KovaaksDodgeProfile::_internal_set_max_target_distance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_target_distance_ = value;
+}
+
+// float jump_chance = 20;
+inline bool KovaaksDodgeProfile::has_jump_chance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00080000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_jump_chance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.jump_chance_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00080000U);
+}
+inline float KovaaksDodgeProfile::jump_chance() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.jump_chance)
+  return _internal_jump_chance();
+}
+inline void KovaaksDodgeProfile::set_jump_chance(float value) {
+  _internal_set_jump_chance(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00080000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.jump_chance)
+}
+inline float KovaaksDodgeProfile::_internal_jump_chance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.jump_chance_;
+}
+inline void KovaaksDodgeProfile::_internal_set_jump_chance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.jump_chance_ = value;
+}
+
+// float min_jump_seconds = 21;
+inline bool KovaaksDodgeProfile::has_min_jump_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00100000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_min_jump_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_jump_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00100000U);
+}
+inline float KovaaksDodgeProfile::min_jump_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.min_jump_seconds)
+  return _internal_min_jump_seconds();
+}
+inline void KovaaksDodgeProfile::set_min_jump_seconds(float value) {
+  _internal_set_min_jump_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00100000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.min_jump_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_min_jump_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_jump_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_min_jump_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_jump_seconds_ = value;
+}
+
+// float max_jump_seconds = 22;
+inline bool KovaaksDodgeProfile::has_max_jump_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00200000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_max_jump_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_jump_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00200000U);
+}
+inline float KovaaksDodgeProfile::max_jump_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.max_jump_seconds)
+  return _internal_max_jump_seconds();
+}
+inline void KovaaksDodgeProfile::set_max_jump_seconds(float value) {
+  _internal_set_max_jump_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00200000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.max_jump_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_max_jump_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_jump_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_max_jump_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_jump_seconds_ = value;
+}
+
+// float min_up_down_seconds = 23;
+inline bool KovaaksDodgeProfile::has_min_up_down_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00400000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_min_up_down_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_up_down_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00400000U);
+}
+inline float KovaaksDodgeProfile::min_up_down_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.min_up_down_seconds)
+  return _internal_min_up_down_seconds();
+}
+inline void KovaaksDodgeProfile::set_min_up_down_seconds(float value) {
+  _internal_set_min_up_down_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00400000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.min_up_down_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_min_up_down_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_up_down_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_min_up_down_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_up_down_seconds_ = value;
+}
+
+// float max_up_down_seconds = 24;
+inline bool KovaaksDodgeProfile::has_max_up_down_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00800000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_max_up_down_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_up_down_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00800000U);
+}
+inline float KovaaksDodgeProfile::max_up_down_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.max_up_down_seconds)
+  return _internal_max_up_down_seconds();
+}
+inline void KovaaksDodgeProfile::set_max_up_down_seconds(float value) {
+  _internal_set_max_up_down_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00800000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.max_up_down_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_max_up_down_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_up_down_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_max_up_down_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_up_down_seconds_ = value;
+}
+
+// float min_up_down_pause_seconds = 25;
+inline bool KovaaksDodgeProfile::has_min_up_down_pause_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x01000000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_min_up_down_pause_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_up_down_pause_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x01000000U);
+}
+inline float KovaaksDodgeProfile::min_up_down_pause_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.min_up_down_pause_seconds)
+  return _internal_min_up_down_pause_seconds();
+}
+inline void KovaaksDodgeProfile::set_min_up_down_pause_seconds(float value) {
+  _internal_set_min_up_down_pause_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x01000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.min_up_down_pause_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_min_up_down_pause_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_up_down_pause_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_min_up_down_pause_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_up_down_pause_seconds_ = value;
+}
+
+// float max_up_down_pause_seconds = 26;
+inline bool KovaaksDodgeProfile::has_max_up_down_pause_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x02000000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_max_up_down_pause_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_up_down_pause_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x02000000U);
+}
+inline float KovaaksDodgeProfile::max_up_down_pause_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.max_up_down_pause_seconds)
+  return _internal_max_up_down_pause_seconds();
+}
+inline void KovaaksDodgeProfile::set_max_up_down_pause_seconds(float value) {
+  _internal_set_max_up_down_pause_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x02000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.max_up_down_pause_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_max_up_down_pause_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_up_down_pause_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_max_up_down_pause_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_up_down_pause_seconds_ = value;
+}
+
+// float blocked_reverse_chance = 27;
+inline bool KovaaksDodgeProfile::has_blocked_reverse_chance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x04000000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_blocked_reverse_chance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.blocked_reverse_chance_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x04000000U);
+}
+inline float KovaaksDodgeProfile::blocked_reverse_chance() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.blocked_reverse_chance)
+  return _internal_blocked_reverse_chance();
+}
+inline void KovaaksDodgeProfile::set_blocked_reverse_chance(float value) {
+  _internal_set_blocked_reverse_chance(value);
+  SetHasBit(_impl_._has_bits_[0], 0x04000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.blocked_reverse_chance)
+}
+inline float KovaaksDodgeProfile::_internal_blocked_reverse_chance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.blocked_reverse_chance_;
+}
+inline void KovaaksDodgeProfile::_internal_set_blocked_reverse_chance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.blocked_reverse_chance_ = value;
+}
+
+// float min_blocked_reaction_seconds = 28;
+inline bool KovaaksDodgeProfile::has_min_blocked_reaction_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x08000000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_min_blocked_reaction_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_blocked_reaction_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x08000000U);
+}
+inline float KovaaksDodgeProfile::min_blocked_reaction_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.min_blocked_reaction_seconds)
+  return _internal_min_blocked_reaction_seconds();
+}
+inline void KovaaksDodgeProfile::set_min_blocked_reaction_seconds(float value) {
+  _internal_set_min_blocked_reaction_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x08000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.min_blocked_reaction_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_min_blocked_reaction_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_blocked_reaction_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_min_blocked_reaction_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_blocked_reaction_seconds_ = value;
+}
+
+// float max_blocked_reaction_seconds = 29;
+inline bool KovaaksDodgeProfile::has_max_blocked_reaction_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x10000000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_max_blocked_reaction_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_blocked_reaction_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x10000000U);
+}
+inline float KovaaksDodgeProfile::max_blocked_reaction_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.max_blocked_reaction_seconds)
+  return _internal_max_blocked_reaction_seconds();
+}
+inline void KovaaksDodgeProfile::set_max_blocked_reaction_seconds(float value) {
+  _internal_set_max_blocked_reaction_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x10000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.max_blocked_reaction_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_max_blocked_reaction_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_blocked_reaction_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_max_blocked_reaction_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_blocked_reaction_seconds_ = value;
+}
+
+// float damage_reaction_threshold = 30;
+inline bool KovaaksDodgeProfile::has_damage_reaction_threshold() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x20000000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_damage_reaction_threshold() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_reaction_threshold_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x20000000U);
+}
+inline float KovaaksDodgeProfile::damage_reaction_threshold() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.damage_reaction_threshold)
+  return _internal_damage_reaction_threshold();
+}
+inline void KovaaksDodgeProfile::set_damage_reaction_threshold(float value) {
+  _internal_set_damage_reaction_threshold(value);
+  SetHasBit(_impl_._has_bits_[0], 0x20000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.damage_reaction_threshold)
+}
+inline float KovaaksDodgeProfile::_internal_damage_reaction_threshold() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.damage_reaction_threshold_;
+}
+inline void KovaaksDodgeProfile::_internal_set_damage_reaction_threshold(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_reaction_threshold_ = value;
+}
+
+// float damage_reaction_ignore_chance = 31;
+inline bool KovaaksDodgeProfile::has_damage_reaction_ignore_chance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x40000000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_damage_reaction_ignore_chance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_reaction_ignore_chance_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x40000000U);
+}
+inline float KovaaksDodgeProfile::damage_reaction_ignore_chance() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.damage_reaction_ignore_chance)
+  return _internal_damage_reaction_ignore_chance();
+}
+inline void KovaaksDodgeProfile::set_damage_reaction_ignore_chance(float value) {
+  _internal_set_damage_reaction_ignore_chance(value);
+  SetHasBit(_impl_._has_bits_[0], 0x40000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.damage_reaction_ignore_chance)
+}
+inline float KovaaksDodgeProfile::_internal_damage_reaction_ignore_chance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.damage_reaction_ignore_chance_;
+}
+inline void KovaaksDodgeProfile::_internal_set_damage_reaction_ignore_chance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_reaction_ignore_chance_ = value;
+}
+
+// float min_damage_reaction_delay_seconds = 32;
+inline bool KovaaksDodgeProfile::has_min_damage_reaction_delay_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[1], 0x00000001U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_min_damage_reaction_delay_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_damage_reaction_delay_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000001U);
+}
+inline float KovaaksDodgeProfile::min_damage_reaction_delay_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.min_damage_reaction_delay_seconds)
+  return _internal_min_damage_reaction_delay_seconds();
+}
+inline void KovaaksDodgeProfile::set_min_damage_reaction_delay_seconds(float value) {
+  _internal_set_min_damage_reaction_delay_seconds(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000001U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.min_damage_reaction_delay_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_min_damage_reaction_delay_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_damage_reaction_delay_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_min_damage_reaction_delay_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_damage_reaction_delay_seconds_ = value;
+}
+
+// float max_damage_reaction_delay_seconds = 33;
+inline bool KovaaksDodgeProfile::has_max_damage_reaction_delay_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[1], 0x00000002U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_max_damage_reaction_delay_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_damage_reaction_delay_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000002U);
+}
+inline float KovaaksDodgeProfile::max_damage_reaction_delay_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.max_damage_reaction_delay_seconds)
+  return _internal_max_damage_reaction_delay_seconds();
+}
+inline void KovaaksDodgeProfile::set_max_damage_reaction_delay_seconds(float value) {
+  _internal_set_max_damage_reaction_delay_seconds(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.max_damage_reaction_delay_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_max_damage_reaction_delay_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_damage_reaction_delay_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_max_damage_reaction_delay_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_damage_reaction_delay_seconds_ = value;
+}
+
+// float damage_reaction_cooldown_seconds = 34;
+inline bool KovaaksDodgeProfile::has_damage_reaction_cooldown_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[1], 0x00000004U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_damage_reaction_cooldown_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_reaction_cooldown_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000004U);
+}
+inline float KovaaksDodgeProfile::damage_reaction_cooldown_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.damage_reaction_cooldown_seconds)
+  return _internal_damage_reaction_cooldown_seconds();
+}
+inline void KovaaksDodgeProfile::set_damage_reaction_cooldown_seconds(float value) {
+  _internal_set_damage_reaction_cooldown_seconds(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.damage_reaction_cooldown_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_damage_reaction_cooldown_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.damage_reaction_cooldown_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_damage_reaction_cooldown_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_reaction_cooldown_seconds_ = value;
+}
+
+// float damage_reaction_reset_seconds = 35;
+inline bool KovaaksDodgeProfile::has_damage_reaction_reset_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[1], 0x00000008U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_damage_reaction_reset_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_reaction_reset_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000008U);
+}
+inline float KovaaksDodgeProfile::damage_reaction_reset_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.damage_reaction_reset_seconds)
+  return _internal_damage_reaction_reset_seconds();
+}
+inline void KovaaksDodgeProfile::set_damage_reaction_reset_seconds(float value) {
+  _internal_set_damage_reaction_reset_seconds(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.damage_reaction_reset_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_damage_reaction_reset_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.damage_reaction_reset_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_damage_reaction_reset_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_reaction_reset_seconds_ = value;
+}
+
+// bool damage_reaction_changes_direction = 36 [features = {
+inline void KovaaksDodgeProfile::clear_damage_reaction_changes_direction() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_reaction_changes_direction_ = false;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000040U);
+}
+inline bool KovaaksDodgeProfile::damage_reaction_changes_direction() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.damage_reaction_changes_direction)
+  return _internal_damage_reaction_changes_direction();
+}
+inline void KovaaksDodgeProfile::set_damage_reaction_changes_direction(bool value) {
+  _internal_set_damage_reaction_changes_direction(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.damage_reaction_changes_direction)
+}
+inline bool KovaaksDodgeProfile::_internal_damage_reaction_changes_direction() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.damage_reaction_changes_direction_;
+}
+inline void KovaaksDodgeProfile::_internal_set_damage_reaction_changes_direction(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_reaction_changes_direction_ = value;
+}
+
+// bool damage_reaction_changes_profile = 37 [features = {
+inline void KovaaksDodgeProfile::clear_damage_reaction_changes_profile() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_reaction_changes_profile_ = false;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000080U);
+}
+inline bool KovaaksDodgeProfile::damage_reaction_changes_profile() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.damage_reaction_changes_profile)
+  return _internal_damage_reaction_changes_profile();
+}
+inline void KovaaksDodgeProfile::set_damage_reaction_changes_profile(bool value) {
+  _internal_set_damage_reaction_changes_profile(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.damage_reaction_changes_profile)
+}
+inline bool KovaaksDodgeProfile::_internal_damage_reaction_changes_profile() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.damage_reaction_changes_profile_;
+}
+inline void KovaaksDodgeProfile::_internal_set_damage_reaction_changes_profile(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_reaction_changes_profile_ = value;
+}
+
+// float crouch_chance = 38;
+inline bool KovaaksDodgeProfile::has_crouch_chance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[1], 0x00000010U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_crouch_chance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.crouch_chance_ = 0;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000010U);
+}
+inline float KovaaksDodgeProfile::crouch_chance() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.crouch_chance)
+  return _internal_crouch_chance();
+}
+inline void KovaaksDodgeProfile::set_crouch_chance(float value) {
+  _internal_set_crouch_chance(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.crouch_chance)
+}
+inline float KovaaksDodgeProfile::_internal_crouch_chance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.crouch_chance_;
+}
+inline void KovaaksDodgeProfile::_internal_set_crouch_chance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.crouch_chance_ = value;
+}
+
+// float min_crouch_seconds = 39;
+inline bool KovaaksDodgeProfile::has_min_crouch_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[1], 0x00000020U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_min_crouch_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_crouch_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000020U);
+}
+inline float KovaaksDodgeProfile::min_crouch_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.min_crouch_seconds)
+  return _internal_min_crouch_seconds();
+}
+inline void KovaaksDodgeProfile::set_min_crouch_seconds(float value) {
+  _internal_set_min_crouch_seconds(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.min_crouch_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_min_crouch_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_crouch_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_min_crouch_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_crouch_seconds_ = value;
+}
+
+// float max_crouch_seconds = 40;
+inline bool KovaaksDodgeProfile::has_max_crouch_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[1], 0x00000200U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_max_crouch_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_crouch_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000200U);
+}
+inline float KovaaksDodgeProfile::max_crouch_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.max_crouch_seconds)
+  return _internal_max_crouch_seconds();
+}
+inline void KovaaksDodgeProfile::set_max_crouch_seconds(float value) {
+  _internal_set_max_crouch_seconds(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000200U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.max_crouch_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_max_crouch_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_crouch_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_max_crouch_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_crouch_seconds_ = value;
+}
+
+// int32 target_strafe = 41;
+inline bool KovaaksDodgeProfile::has_target_strafe() const {
+  bool value = CheckHasBit(_impl_._has_bits_[1], 0x00000400U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_target_strafe() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.target_strafe_ = 0;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000400U);
+}
+inline ::int32_t KovaaksDodgeProfile::target_strafe() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.target_strafe)
+  return _internal_target_strafe();
+}
+inline void KovaaksDodgeProfile::set_target_strafe(::int32_t value) {
+  _internal_set_target_strafe(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000400U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.target_strafe)
+}
+inline ::int32_t KovaaksDodgeProfile::_internal_target_strafe() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.target_strafe_;
+}
+inline void KovaaksDodgeProfile::_internal_set_target_strafe(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.target_strafe_ = value;
+}
+
+// float min_target_strafe_delay_seconds = 42;
+inline bool KovaaksDodgeProfile::has_min_target_strafe_delay_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[1], 0x00000800U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_min_target_strafe_delay_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_target_strafe_delay_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000800U);
+}
+inline float KovaaksDodgeProfile::min_target_strafe_delay_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.min_target_strafe_delay_seconds)
+  return _internal_min_target_strafe_delay_seconds();
+}
+inline void KovaaksDodgeProfile::set_min_target_strafe_delay_seconds(float value) {
+  _internal_set_min_target_strafe_delay_seconds(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000800U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.min_target_strafe_delay_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_min_target_strafe_delay_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_target_strafe_delay_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_min_target_strafe_delay_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_target_strafe_delay_seconds_ = value;
+}
+
+// float max_target_strafe_delay_seconds = 43;
+inline bool KovaaksDodgeProfile::has_max_target_strafe_delay_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x80000000U);
+  return value;
+}
+inline void KovaaksDodgeProfile::clear_max_target_strafe_delay_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_target_strafe_delay_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x80000000U);
+}
+inline float KovaaksDodgeProfile::max_target_strafe_delay_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.max_target_strafe_delay_seconds)
+  return _internal_max_target_strafe_delay_seconds();
+}
+inline void KovaaksDodgeProfile::set_max_target_strafe_delay_seconds(float value) {
+  _internal_set_max_target_strafe_delay_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x80000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.max_target_strafe_delay_seconds)
+}
+inline float KovaaksDodgeProfile::_internal_max_target_strafe_delay_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_target_strafe_delay_seconds_;
+}
+inline void KovaaksDodgeProfile::_internal_set_max_target_strafe_delay_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_target_strafe_delay_seconds_ = value;
+}
+
+// bool jetpack_jump_from_timer = 44 [features = {
+inline void KovaaksDodgeProfile::clear_jetpack_jump_from_timer() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.jetpack_jump_from_timer_ = false;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000100U);
+}
+inline bool KovaaksDodgeProfile::jetpack_jump_from_timer() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksDodgeProfile.jetpack_jump_from_timer)
+  return _internal_jetpack_jump_from_timer();
+}
+inline void KovaaksDodgeProfile::set_jetpack_jump_from_timer(bool value) {
+  _internal_set_jetpack_jump_from_timer(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000100U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksDodgeProfile.jetpack_jump_from_timer)
+}
+inline bool KovaaksDodgeProfile::_internal_jetpack_jump_from_timer() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.jetpack_jump_from_timer_;
+}
+inline void KovaaksDodgeProfile::_internal_set_jetpack_jump_from_timer(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.jetpack_jump_from_timer_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksMovement
+
+// float max_speed = 1;
+inline bool KovaaksMovement::has_max_speed() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void KovaaksMovement::clear_max_speed() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_speed_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float KovaaksMovement::max_speed() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.max_speed)
+  return _internal_max_speed();
+}
+inline void KovaaksMovement::set_max_speed(float value) {
+  _internal_set_max_speed(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.max_speed)
+}
+inline float KovaaksMovement::_internal_max_speed() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_speed_;
+}
+inline void KovaaksMovement::_internal_set_max_speed(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_speed_ = value;
+}
+
+// float acceleration = 2;
+inline bool KovaaksMovement::has_acceleration() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void KovaaksMovement::clear_acceleration() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.acceleration_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float KovaaksMovement::acceleration() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.acceleration)
+  return _internal_acceleration();
+}
+inline void KovaaksMovement::set_acceleration(float value) {
+  _internal_set_acceleration(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.acceleration)
+}
+inline float KovaaksMovement::_internal_acceleration() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.acceleration_;
+}
+inline void KovaaksMovement::_internal_set_acceleration(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.acceleration_ = value;
+}
+
+// float friction = 3;
+inline bool KovaaksMovement::has_friction() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void KovaaksMovement::clear_friction() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.friction_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline float KovaaksMovement::friction() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.friction)
+  return _internal_friction();
+}
+inline void KovaaksMovement::set_friction(float value) {
+  _internal_set_friction(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.friction)
+}
+inline float KovaaksMovement::_internal_friction() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.friction_;
+}
+inline void KovaaksMovement::_internal_set_friction(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.friction_ = value;
+}
+
+// float braking_deceleration = 4;
+inline bool KovaaksMovement::has_braking_deceleration() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void KovaaksMovement::clear_braking_deceleration() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.braking_deceleration_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline float KovaaksMovement::braking_deceleration() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.braking_deceleration)
+  return _internal_braking_deceleration();
+}
+inline void KovaaksMovement::set_braking_deceleration(float value) {
+  _internal_set_braking_deceleration(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.braking_deceleration)
+}
+inline float KovaaksMovement::_internal_braking_deceleration() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.braking_deceleration_;
+}
+inline void KovaaksMovement::_internal_set_braking_deceleration(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.braking_deceleration_ = value;
+}
+
+// float braking_friction_factor = 5;
+inline bool KovaaksMovement::has_braking_friction_factor() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
+  return value;
+}
+inline void KovaaksMovement::clear_braking_friction_factor() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.braking_friction_factor_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline float KovaaksMovement::braking_friction_factor() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.braking_friction_factor)
+  return _internal_braking_friction_factor();
+}
+inline void KovaaksMovement::set_braking_friction_factor(float value) {
+  _internal_set_braking_friction_factor(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.braking_friction_factor)
+}
+inline float KovaaksMovement::_internal_braking_friction_factor() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.braking_friction_factor_;
+}
+inline void KovaaksMovement::_internal_set_braking_friction_factor(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.braking_friction_factor_ = value;
+}
+
+// float gravity = 6;
+inline bool KovaaksMovement::has_gravity() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  return value;
+}
+inline void KovaaksMovement::clear_gravity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.gravity_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline float KovaaksMovement::gravity() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.gravity)
+  return _internal_gravity();
+}
+inline void KovaaksMovement::set_gravity(float value) {
+  _internal_set_gravity(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.gravity)
+}
+inline float KovaaksMovement::_internal_gravity() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.gravity_;
+}
+inline void KovaaksMovement::_internal_set_gravity(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.gravity_ = value;
+}
+
+// float air_control = 7;
+inline bool KovaaksMovement::has_air_control() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
+  return value;
+}
+inline void KovaaksMovement::clear_air_control() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.air_control_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline float KovaaksMovement::air_control() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.air_control)
+  return _internal_air_control();
+}
+inline void KovaaksMovement::set_air_control(float value) {
+  _internal_set_air_control(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.air_control)
+}
+inline float KovaaksMovement::_internal_air_control() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.air_control_;
+}
+inline void KovaaksMovement::_internal_set_air_control(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.air_control_ = value;
+}
+
+// float aerial_friction = 8;
+inline bool KovaaksMovement::has_aerial_friction() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000800U);
+  return value;
+}
+inline void KovaaksMovement::clear_aerial_friction() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.aerial_friction_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000800U);
+}
+inline float KovaaksMovement::aerial_friction() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.aerial_friction)
+  return _internal_aerial_friction();
+}
+inline void KovaaksMovement::set_aerial_friction(float value) {
+  _internal_set_aerial_friction(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.aerial_friction)
+}
+inline float KovaaksMovement::_internal_aerial_friction() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.aerial_friction_;
+}
+inline void KovaaksMovement::_internal_set_aerial_friction(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.aerial_friction_ = value;
+}
+
+// float terminal_velocity = 9;
+inline bool KovaaksMovement::has_terminal_velocity() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00001000U);
+  return value;
+}
+inline void KovaaksMovement::clear_terminal_velocity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.terminal_velocity_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00001000U);
+}
+inline float KovaaksMovement::terminal_velocity() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.terminal_velocity)
+  return _internal_terminal_velocity();
+}
+inline void KovaaksMovement::set_terminal_velocity(float value) {
+  _internal_set_terminal_velocity(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.terminal_velocity)
+}
+inline float KovaaksMovement::_internal_terminal_velocity() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.terminal_velocity_;
+}
+inline void KovaaksMovement::_internal_set_terminal_velocity(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.terminal_velocity_ = value;
+}
+
+// float jump_velocity_min = 10;
+inline bool KovaaksMovement::has_jump_velocity_min() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00002000U);
+  return value;
+}
+inline void KovaaksMovement::clear_jump_velocity_min() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.jump_velocity_min_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00002000U);
+}
+inline float KovaaksMovement::jump_velocity_min() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.jump_velocity_min)
+  return _internal_jump_velocity_min();
+}
+inline void KovaaksMovement::set_jump_velocity_min(float value) {
+  _internal_set_jump_velocity_min(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.jump_velocity_min)
+}
+inline float KovaaksMovement::_internal_jump_velocity_min() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.jump_velocity_min_;
+}
+inline void KovaaksMovement::_internal_set_jump_velocity_min(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.jump_velocity_min_ = value;
+}
+
+// float jump_velocity_max = 11;
+inline bool KovaaksMovement::has_jump_velocity_max() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00004000U);
+  return value;
+}
+inline void KovaaksMovement::clear_jump_velocity_max() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.jump_velocity_max_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00004000U);
+}
+inline float KovaaksMovement::jump_velocity_max() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.jump_velocity_max)
+  return _internal_jump_velocity_max();
+}
+inline void KovaaksMovement::set_jump_velocity_max(float value) {
+  _internal_set_jump_velocity_max(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.jump_velocity_max)
+}
+inline float KovaaksMovement::_internal_jump_velocity_max() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.jump_velocity_max_;
+}
+inline void KovaaksMovement::_internal_set_jump_velocity_max(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.jump_velocity_max_ = value;
+}
+
+// float strafe_speed_mult = 12;
+inline bool KovaaksMovement::has_strafe_speed_mult() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00008000U);
+  return value;
+}
+inline void KovaaksMovement::clear_strafe_speed_mult() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.strafe_speed_mult_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00008000U);
+}
+inline float KovaaksMovement::strafe_speed_mult() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.strafe_speed_mult)
+  return _internal_strafe_speed_mult();
+}
+inline void KovaaksMovement::set_strafe_speed_mult(float value) {
+  _internal_set_strafe_speed_mult(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.strafe_speed_mult)
+}
+inline float KovaaksMovement::_internal_strafe_speed_mult() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.strafe_speed_mult_;
+}
+inline void KovaaksMovement::_internal_set_strafe_speed_mult(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.strafe_speed_mult_ = value;
+}
+
+// float back_speed_mult = 13;
+inline bool KovaaksMovement::has_back_speed_mult() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00010000U);
+  return value;
+}
+inline void KovaaksMovement::clear_back_speed_mult() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.back_speed_mult_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00010000U);
+}
+inline float KovaaksMovement::back_speed_mult() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.back_speed_mult)
+  return _internal_back_speed_mult();
+}
+inline void KovaaksMovement::set_back_speed_mult(float value) {
+  _internal_set_back_speed_mult(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.back_speed_mult)
+}
+inline float KovaaksMovement::_internal_back_speed_mult() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.back_speed_mult_;
+}
+inline void KovaaksMovement::_internal_set_back_speed_mult(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.back_speed_mult_ = value;
+}
+
+// bool is_flyer = 14 [features = {
+inline void KovaaksMovement::clear_is_flyer() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_flyer_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00200000U);
+}
+inline bool KovaaksMovement::is_flyer() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.is_flyer)
+  return _internal_is_flyer();
+}
+inline void KovaaksMovement::set_is_flyer(bool value) {
+  _internal_set_is_flyer(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00200000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.is_flyer)
+}
+inline bool KovaaksMovement::_internal_is_flyer() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.is_flyer_;
+}
+inline void KovaaksMovement::_internal_set_is_flyer(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_flyer_ = value;
+}
+
+// float flight_velocity_up = 15;
+inline bool KovaaksMovement::has_flight_velocity_up() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00020000U);
+  return value;
+}
+inline void KovaaksMovement::clear_flight_velocity_up() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.flight_velocity_up_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00020000U);
+}
+inline float KovaaksMovement::flight_velocity_up() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.flight_velocity_up)
+  return _internal_flight_velocity_up();
+}
+inline void KovaaksMovement::set_flight_velocity_up(float value) {
+  _internal_set_flight_velocity_up(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00020000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.flight_velocity_up)
+}
+inline float KovaaksMovement::_internal_flight_velocity_up() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.flight_velocity_up_;
+}
+inline void KovaaksMovement::_internal_set_flight_velocity_up(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.flight_velocity_up_ = value;
+}
+
+// float flight_velocity_down = 16;
+inline bool KovaaksMovement::has_flight_velocity_down() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00040000U);
+  return value;
+}
+inline void KovaaksMovement::clear_flight_velocity_down() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.flight_velocity_down_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00040000U);
+}
+inline float KovaaksMovement::flight_velocity_down() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.flight_velocity_down)
+  return _internal_flight_velocity_down();
+}
+inline void KovaaksMovement::set_flight_velocity_down(float value) {
+  _internal_set_flight_velocity_down(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00040000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.flight_velocity_down)
+}
+inline float KovaaksMovement::_internal_flight_velocity_down() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.flight_velocity_down_;
+}
+inline void KovaaksMovement::_internal_set_flight_velocity_down(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.flight_velocity_down_ = value;
+}
+
+// float flight_accel_up = 17;
+inline bool KovaaksMovement::has_flight_accel_up() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00080000U);
+  return value;
+}
+inline void KovaaksMovement::clear_flight_accel_up() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.flight_accel_up_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00080000U);
+}
+inline float KovaaksMovement::flight_accel_up() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.flight_accel_up)
+  return _internal_flight_accel_up();
+}
+inline void KovaaksMovement::set_flight_accel_up(float value) {
+  _internal_set_flight_accel_up(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00080000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.flight_accel_up)
+}
+inline float KovaaksMovement::_internal_flight_accel_up() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.flight_accel_up_;
+}
+inline void KovaaksMovement::_internal_set_flight_accel_up(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.flight_accel_up_ = value;
+}
+
+// float flight_accel_down = 18;
+inline bool KovaaksMovement::has_flight_accel_down() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00100000U);
+  return value;
+}
+inline void KovaaksMovement::clear_flight_accel_down() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.flight_accel_down_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00100000U);
+}
+inline float KovaaksMovement::flight_accel_down() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.flight_accel_down)
+  return _internal_flight_accel_down();
+}
+inline void KovaaksMovement::set_flight_accel_down(float value) {
+  _internal_set_flight_accel_down(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00100000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.flight_accel_down)
+}
+inline float KovaaksMovement::_internal_flight_accel_down() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.flight_accel_down_;
+}
+inline void KovaaksMovement::_internal_set_flight_accel_down(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.flight_accel_down_ = value;
+}
+
+// bool bounce_off_walls = 19 [features = {
+inline void KovaaksMovement::clear_bounce_off_walls() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.bounce_off_walls_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00400000U);
+}
+inline bool KovaaksMovement::bounce_off_walls() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.bounce_off_walls)
+  return _internal_bounce_off_walls();
+}
+inline void KovaaksMovement::set_bounce_off_walls(bool value) {
+  _internal_set_bounce_off_walls(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00400000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.bounce_off_walls)
+}
+inline bool KovaaksMovement::_internal_bounce_off_walls() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.bounce_off_walls_;
+}
+inline void KovaaksMovement::_internal_set_bounce_off_walls(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.bounce_off_walls_ = value;
+}
+
+// bool dodges = 20 [features = {
+inline void KovaaksMovement::clear_dodges() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.dodges_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00800000U);
+}
+inline bool KovaaksMovement::dodges() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.dodges)
+  return _internal_dodges();
+}
+inline void KovaaksMovement::set_dodges(bool value) {
+  _internal_set_dodges(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00800000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.dodges)
+}
+inline bool KovaaksMovement::_internal_dodges() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.dodges_;
+}
+inline void KovaaksMovement::_internal_set_dodges(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.dodges_ = value;
+}
+
+// repeated .aim.KovaaksDodgeProfile dodge_profiles = 21;
+inline int KovaaksMovement::_internal_dodge_profiles_size() const {
+  return _internal_dodge_profiles().size();
+}
+inline int KovaaksMovement::dodge_profiles_size() const {
+  return _internal_dodge_profiles_size();
+}
+inline void KovaaksMovement::clear_dodge_profiles() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.dodge_profiles_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline ::aim::KovaaksDodgeProfile* PROTOBUF_NONNULL KovaaksMovement::mutable_dodge_profiles(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksMovement.dodge_profiles)
+  return _internal_mutable_dodge_profiles()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksDodgeProfile>* PROTOBUF_NONNULL KovaaksMovement::mutable_dodge_profiles()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksMovement.dodge_profiles)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_dodge_profiles();
+}
+inline const ::aim::KovaaksDodgeProfile& KovaaksMovement::dodge_profiles(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.dodge_profiles)
+  return _internal_dodge_profiles().Get(index);
+}
+inline ::aim::KovaaksDodgeProfile* PROTOBUF_NONNULL KovaaksMovement::add_dodge_profiles()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::aim::KovaaksDodgeProfile* _add =
+      _internal_mutable_dodge_profiles()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksMovement.dodge_profiles)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksDodgeProfile>& KovaaksMovement::dodge_profiles() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksMovement.dodge_profiles)
+  return _internal_dodge_profiles();
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksDodgeProfile>&
+KovaaksMovement::_internal_dodge_profiles() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.dodge_profiles_;
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksDodgeProfile>* PROTOBUF_NONNULL
+KovaaksMovement::_internal_mutable_dodge_profiles() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.dodge_profiles_;
+}
+
+// repeated float dodge_profile_weights = 22;
+inline int KovaaksMovement::_internal_dodge_profile_weights_size() const {
+  return _internal_dodge_profile_weights().size();
+}
+inline int KovaaksMovement::dodge_profile_weights_size() const {
+  return _internal_dodge_profile_weights_size();
+}
+inline void KovaaksMovement::clear_dodge_profile_weights() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.dodge_profile_weights_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float KovaaksMovement::dodge_profile_weights(int index) const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.dodge_profile_weights)
+  return _internal_dodge_profile_weights().Get(index);
+}
+inline void KovaaksMovement::set_dodge_profile_weights(int index, float value) {
+  _internal_mutable_dodge_profile_weights()->Set(index, value);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.dodge_profile_weights)
+}
+inline void KovaaksMovement::add_dodge_profile_weights(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_dodge_profile_weights()->Add(value);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksMovement.dodge_profile_weights)
+}
+inline const ::google::protobuf::RepeatedField<float>& KovaaksMovement::dodge_profile_weights() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksMovement.dodge_profile_weights)
+  return _internal_dodge_profile_weights();
+}
+inline ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL KovaaksMovement::mutable_dodge_profile_weights()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksMovement.dodge_profile_weights)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_dodge_profile_weights();
+}
+inline const ::google::protobuf::RepeatedField<float>&
+KovaaksMovement::_internal_dodge_profile_weights() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.dodge_profile_weights_;
+}
+inline ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL
+KovaaksMovement::_internal_mutable_dodge_profile_weights() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.dodge_profile_weights_;
+}
+
+// float min_profile_change_seconds = 23;
+inline bool KovaaksMovement::has_min_profile_change_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x02000000U);
+  return value;
+}
+inline void KovaaksMovement::clear_min_profile_change_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_profile_change_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x02000000U);
+}
+inline float KovaaksMovement::min_profile_change_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.min_profile_change_seconds)
+  return _internal_min_profile_change_seconds();
+}
+inline void KovaaksMovement::set_min_profile_change_seconds(float value) {
+  _internal_set_min_profile_change_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x02000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.min_profile_change_seconds)
+}
+inline float KovaaksMovement::_internal_min_profile_change_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_profile_change_seconds_;
+}
+inline void KovaaksMovement::_internal_set_min_profile_change_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_profile_change_seconds_ = value;
+}
+
+// float max_profile_change_seconds = 24;
+inline bool KovaaksMovement::has_max_profile_change_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x04000000U);
+  return value;
+}
+inline void KovaaksMovement::clear_max_profile_change_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_profile_change_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x04000000U);
+}
+inline float KovaaksMovement::max_profile_change_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.max_profile_change_seconds)
+  return _internal_max_profile_change_seconds();
+}
+inline void KovaaksMovement::set_max_profile_change_seconds(float value) {
+  _internal_set_max_profile_change_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x04000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.max_profile_change_seconds)
+}
+inline float KovaaksMovement::_internal_max_profile_change_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_profile_change_seconds_;
+}
+inline void KovaaksMovement::_internal_set_max_profile_change_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_profile_change_seconds_ = value;
+}
+
+// bool randomize_profiles = 25 [features = {
+inline void KovaaksMovement::clear_randomize_profiles() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.randomize_profiles_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x01000000U);
+}
+inline bool KovaaksMovement::randomize_profiles() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.randomize_profiles)
+  return _internal_randomize_profiles();
+}
+inline void KovaaksMovement::set_randomize_profiles(bool value) {
+  _internal_set_randomize_profiles(value);
+  SetHasBit(_impl_._has_bits_[0], 0x01000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.randomize_profiles)
+}
+inline bool KovaaksMovement::_internal_randomize_profiles() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.randomize_profiles_;
+}
+inline void KovaaksMovement::_internal_set_randomize_profiles(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.randomize_profiles_ = value;
+}
+
+// bool repeat_profiles = 26 [features = {
+inline void KovaaksMovement::clear_repeat_profiles() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.repeat_profiles_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x08000000U);
+}
+inline bool KovaaksMovement::repeat_profiles() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.repeat_profiles)
+  return _internal_repeat_profiles();
+}
+inline void KovaaksMovement::set_repeat_profiles(bool value) {
+  _internal_set_repeat_profiles(value);
+  SetHasBit(_impl_._has_bits_[0], 0x08000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.repeat_profiles)
+}
+inline bool KovaaksMovement::_internal_repeat_profiles() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.repeat_profiles_;
+}
+inline void KovaaksMovement::_internal_set_repeat_profiles(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.repeat_profiles_ = value;
+}
+
+// .aim.KovaaksJetpack jetpack = 27;
+inline bool KovaaksMovement::has_jetpack() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  PROTOBUF_ASSUME(!value || _impl_.jetpack_ != nullptr);
+  return value;
+}
+inline void KovaaksMovement::clear_jetpack() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.jetpack_ != nullptr) _impl_.jetpack_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline const ::aim::KovaaksJetpack& KovaaksMovement::_internal_jetpack() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksJetpack* p = _impl_.jetpack_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksJetpack&>(::aim::_KovaaksJetpack_default_instance_);
+}
+inline const ::aim::KovaaksJetpack& KovaaksMovement::jetpack() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.jetpack)
+  return _internal_jetpack();
+}
+inline void KovaaksMovement::unsafe_arena_set_allocated_jetpack(
+    ::aim::KovaaksJetpack* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.jetpack_);
+  }
+  _impl_.jetpack_ = reinterpret_cast<::aim::KovaaksJetpack*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksMovement.jetpack)
+}
+inline ::aim::KovaaksJetpack* PROTOBUF_NULLABLE KovaaksMovement::release_jetpack() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::aim::KovaaksJetpack* released = _impl_.jetpack_;
+  _impl_.jetpack_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksJetpack* PROTOBUF_NULLABLE KovaaksMovement::unsafe_arena_release_jetpack() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksMovement.jetpack)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::aim::KovaaksJetpack* temp = _impl_.jetpack_;
+  _impl_.jetpack_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksJetpack* PROTOBUF_NONNULL KovaaksMovement::_internal_mutable_jetpack() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.jetpack_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksJetpack>(GetArena());
+    _impl_.jetpack_ = reinterpret_cast<::aim::KovaaksJetpack*>(p);
+  }
+  return _impl_.jetpack_;
+}
+inline ::aim::KovaaksJetpack* PROTOBUF_NONNULL KovaaksMovement::mutable_jetpack()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::aim::KovaaksJetpack* _msg = _internal_mutable_jetpack();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksMovement.jetpack)
+  return _msg;
+}
+inline void KovaaksMovement::set_allocated_jetpack(::aim::KovaaksJetpack* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.jetpack_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+
+  _impl_.jetpack_ = reinterpret_cast<::aim::KovaaksJetpack*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksMovement.jetpack)
+}
+
+// repeated .aim.KovaaksMovementAbility abilities = 28;
+inline int KovaaksMovement::_internal_abilities_size() const {
+  return _internal_abilities().size();
+}
+inline int KovaaksMovement::abilities_size() const {
+  return _internal_abilities_size();
+}
+inline void KovaaksMovement::clear_abilities() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.abilities_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline ::aim::KovaaksMovementAbility* PROTOBUF_NONNULL KovaaksMovement::mutable_abilities(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksMovement.abilities)
+  return _internal_mutable_abilities()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksMovementAbility>* PROTOBUF_NONNULL KovaaksMovement::mutable_abilities()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksMovement.abilities)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_abilities();
+}
+inline const ::aim::KovaaksMovementAbility& KovaaksMovement::abilities(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.abilities)
+  return _internal_abilities().Get(index);
+}
+inline ::aim::KovaaksMovementAbility* PROTOBUF_NONNULL KovaaksMovement::add_abilities()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::aim::KovaaksMovementAbility* _add =
+      _internal_mutable_abilities()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksMovement.abilities)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksMovementAbility>& KovaaksMovement::abilities() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksMovement.abilities)
+  return _internal_abilities();
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksMovementAbility>&
+KovaaksMovement::_internal_abilities() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.abilities_;
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksMovementAbility>* PROTOBUF_NONNULL
+KovaaksMovement::_internal_mutable_abilities() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.abilities_;
+}
+
+// float ability_check_seconds = 29;
+inline bool KovaaksMovement::has_ability_check_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x10000000U);
+  return value;
+}
+inline void KovaaksMovement::clear_ability_check_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ability_check_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x10000000U);
+}
+inline float KovaaksMovement::ability_check_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.ability_check_seconds)
+  return _internal_ability_check_seconds();
+}
+inline void KovaaksMovement::set_ability_check_seconds(float value) {
+  _internal_set_ability_check_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x10000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.ability_check_seconds)
+}
+inline float KovaaksMovement::_internal_ability_check_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.ability_check_seconds_;
+}
+inline void KovaaksMovement::_internal_set_ability_check_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ability_check_seconds_ = value;
+}
+
+// float ability_use_chance = 30;
+inline bool KovaaksMovement::has_ability_use_chance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x20000000U);
+  return value;
+}
+inline void KovaaksMovement::clear_ability_use_chance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ability_use_chance_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x20000000U);
+}
+inline float KovaaksMovement::ability_use_chance() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.ability_use_chance)
+  return _internal_ability_use_chance();
+}
+inline void KovaaksMovement::set_ability_use_chance(float value) {
+  _internal_set_ability_use_chance(value);
+  SetHasBit(_impl_._has_bits_[0], 0x20000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.ability_use_chance)
+}
+inline float KovaaksMovement::_internal_ability_use_chance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.ability_use_chance_;
+}
+inline void KovaaksMovement::_internal_set_ability_use_chance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ability_use_chance_ = value;
+}
+
+// float crouch_max_speed = 31;
+inline bool KovaaksMovement::has_crouch_max_speed() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x40000000U);
+  return value;
+}
+inline void KovaaksMovement::clear_crouch_max_speed() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.crouch_max_speed_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x40000000U);
+}
+inline float KovaaksMovement::crouch_max_speed() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.crouch_max_speed)
+  return _internal_crouch_max_speed();
+}
+inline void KovaaksMovement::set_crouch_max_speed(float value) {
+  _internal_set_crouch_max_speed(value);
+  SetHasBit(_impl_._has_bits_[0], 0x40000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.crouch_max_speed)
+}
+inline float KovaaksMovement::_internal_crouch_max_speed() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.crouch_max_speed_;
+}
+inline void KovaaksMovement::_internal_set_crouch_max_speed(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.crouch_max_speed_ = value;
+}
+
+// float crouch_acceleration = 32;
+inline bool KovaaksMovement::has_crouch_acceleration() const {
+  bool value = CheckHasBit(_impl_._has_bits_[1], 0x00000001U);
+  return value;
+}
+inline void KovaaksMovement::clear_crouch_acceleration() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.crouch_acceleration_ = 0;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000001U);
+}
+inline float KovaaksMovement::crouch_acceleration() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.crouch_acceleration)
+  return _internal_crouch_acceleration();
+}
+inline void KovaaksMovement::set_crouch_acceleration(float value) {
+  _internal_set_crouch_acceleration(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000001U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.crouch_acceleration)
+}
+inline float KovaaksMovement::_internal_crouch_acceleration() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.crouch_acceleration_;
+}
+inline void KovaaksMovement::_internal_set_crouch_acceleration(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.crouch_acceleration_ = value;
+}
+
+// bool can_jump_from_crouch = 33 [features = {
+inline void KovaaksMovement::clear_can_jump_from_crouch() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.can_jump_from_crouch_ = false;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000002U);
+}
+inline bool KovaaksMovement::can_jump_from_crouch() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.can_jump_from_crouch)
+  return _internal_can_jump_from_crouch();
+}
+inline void KovaaksMovement::set_can_jump_from_crouch(bool value) {
+  _internal_set_can_jump_from_crouch(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.can_jump_from_crouch)
+}
+inline bool KovaaksMovement::_internal_can_jump_from_crouch() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.can_jump_from_crouch_;
+}
+inline void KovaaksMovement::_internal_set_can_jump_from_crouch(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.can_jump_from_crouch_ = value;
+}
+
+// repeated .aim.KovaaksKnock knocks = 34;
+inline int KovaaksMovement::_internal_knocks_size() const {
+  return _internal_knocks().size();
+}
+inline int KovaaksMovement::knocks_size() const {
+  return _internal_knocks_size();
+}
+inline void KovaaksMovement::clear_knocks() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.knocks_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x80000000U);
+}
+inline ::aim::KovaaksKnock* PROTOBUF_NONNULL KovaaksMovement::mutable_knocks(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksMovement.knocks)
+  return _internal_mutable_knocks()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksKnock>* PROTOBUF_NONNULL KovaaksMovement::mutable_knocks()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x80000000U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksMovement.knocks)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_knocks();
+}
+inline const ::aim::KovaaksKnock& KovaaksMovement::knocks(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.knocks)
+  return _internal_knocks().Get(index);
+}
+inline ::aim::KovaaksKnock* PROTOBUF_NONNULL KovaaksMovement::add_knocks()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::aim::KovaaksKnock* _add =
+      _internal_mutable_knocks()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x80000000U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksMovement.knocks)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksKnock>& KovaaksMovement::knocks() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksMovement.knocks)
+  return _internal_knocks();
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksKnock>&
+KovaaksMovement::_internal_knocks() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.knocks_;
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksKnock>* PROTOBUF_NONNULL
+KovaaksMovement::_internal_mutable_knocks() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.knocks_;
+}
+
+// bool seeks_target = 35 [features = {
+inline void KovaaksMovement::clear_seeks_target() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.seeks_target_ = false;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000004U);
+}
+inline bool KovaaksMovement::seeks_target() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.seeks_target)
+  return _internal_seeks_target();
+}
+inline void KovaaksMovement::set_seeks_target(bool value) {
+  _internal_set_seeks_target(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.seeks_target)
+}
+inline bool KovaaksMovement::_internal_seeks_target() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.seeks_target_;
+}
+inline void KovaaksMovement::_internal_set_seeks_target(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.seeks_target_ = value;
+}
+
+// bool aims_at_target = 36 [features = {
+inline void KovaaksMovement::clear_aims_at_target() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.aims_at_target_ = false;
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000008U);
+}
+inline bool KovaaksMovement::aims_at_target() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovement.aims_at_target)
+  return _internal_aims_at_target();
+}
+inline void KovaaksMovement::set_aims_at_target(bool value) {
+  _internal_set_aims_at_target(value);
+  SetHasBit(_impl_._has_bits_[1], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovement.aims_at_target)
+}
+inline bool KovaaksMovement::_internal_aims_at_target() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.aims_at_target_;
+}
+inline void KovaaksMovement::_internal_set_aims_at_target(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.aims_at_target_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksKnock
+
+// string name = 1;
+inline bool KovaaksKnock::has_name() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void KovaaksKnock::clear_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& KovaaksKnock::name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksKnock.name)
+  return _internal_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void KovaaksKnock::set_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:aim.KovaaksKnock.name)
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksKnock::mutable_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_name();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksKnock.name)
+  return _s;
+}
+inline const ::std::string& KovaaksKnock::_internal_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.name_.Get();
+}
+inline void KovaaksKnock::_internal_set_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksKnock::_internal_mutable_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.name_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE KovaaksKnock::release_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksKnock.name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  return released;
+}
+inline void KovaaksKnock::set_allocated_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.name_.IsDefault()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksKnock.name)
+}
+
+// float radius = 2;
+inline bool KovaaksKnock::has_radius() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void KovaaksKnock::clear_radius() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.radius_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float KovaaksKnock::radius() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksKnock.radius)
+  return _internal_radius();
+}
+inline void KovaaksKnock::set_radius(float value) {
+  _internal_set_radius(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksKnock.radius)
+}
+inline float KovaaksKnock::_internal_radius() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.radius_;
+}
+inline void KovaaksKnock::_internal_set_radius(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.radius_ = value;
+}
+
+// float min_horizontal_speed = 3;
+inline bool KovaaksKnock::has_min_horizontal_speed() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void KovaaksKnock::clear_min_horizontal_speed() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_horizontal_speed_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float KovaaksKnock::min_horizontal_speed() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksKnock.min_horizontal_speed)
+  return _internal_min_horizontal_speed();
+}
+inline void KovaaksKnock::set_min_horizontal_speed(float value) {
+  _internal_set_min_horizontal_speed(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksKnock.min_horizontal_speed)
+}
+inline float KovaaksKnock::_internal_min_horizontal_speed() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_horizontal_speed_;
+}
+inline void KovaaksKnock::_internal_set_min_horizontal_speed(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_horizontal_speed_ = value;
+}
+
+// float max_horizontal_speed = 4;
+inline bool KovaaksKnock::has_max_horizontal_speed() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksKnock::clear_max_horizontal_speed() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_horizontal_speed_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float KovaaksKnock::max_horizontal_speed() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksKnock.max_horizontal_speed)
+  return _internal_max_horizontal_speed();
+}
+inline void KovaaksKnock::set_max_horizontal_speed(float value) {
+  _internal_set_max_horizontal_speed(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksKnock.max_horizontal_speed)
+}
+inline float KovaaksKnock::_internal_max_horizontal_speed() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_horizontal_speed_;
+}
+inline void KovaaksKnock::_internal_set_max_horizontal_speed(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_horizontal_speed_ = value;
+}
+
+// float min_up_speed = 5;
+inline bool KovaaksKnock::has_min_up_speed() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void KovaaksKnock::clear_min_up_speed() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_up_speed_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float KovaaksKnock::min_up_speed() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksKnock.min_up_speed)
+  return _internal_min_up_speed();
+}
+inline void KovaaksKnock::set_min_up_speed(float value) {
+  _internal_set_min_up_speed(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksKnock.min_up_speed)
+}
+inline float KovaaksKnock::_internal_min_up_speed() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_up_speed_;
+}
+inline void KovaaksKnock::_internal_set_min_up_speed(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_up_speed_ = value;
+}
+
+// float max_up_speed = 6;
+inline bool KovaaksKnock::has_max_up_speed() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void KovaaksKnock::clear_max_up_speed() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_up_speed_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float KovaaksKnock::max_up_speed() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksKnock.max_up_speed)
+  return _internal_max_up_speed();
+}
+inline void KovaaksKnock::set_max_up_speed(float value) {
+  _internal_set_max_up_speed(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksKnock.max_up_speed)
+}
+inline float KovaaksKnock::_internal_max_up_speed() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_up_speed_;
+}
+inline void KovaaksKnock::_internal_set_max_up_speed(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_up_speed_ = value;
+}
+
+// float interval_seconds = 7;
+inline bool KovaaksKnock::has_interval_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void KovaaksKnock::clear_interval_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.interval_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline float KovaaksKnock::interval_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksKnock.interval_seconds)
+  return _internal_interval_seconds();
+}
+inline void KovaaksKnock::set_interval_seconds(float value) {
+  _internal_set_interval_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksKnock.interval_seconds)
+}
+inline float KovaaksKnock::_internal_interval_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.interval_seconds_;
+}
+inline void KovaaksKnock::_internal_set_interval_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.interval_seconds_ = value;
+}
+
+// float chance = 8;
+inline bool KovaaksKnock::has_chance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void KovaaksKnock::clear_chance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.chance_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline float KovaaksKnock::chance() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksKnock.chance)
+  return _internal_chance();
+}
+inline void KovaaksKnock::set_chance(float value) {
+  _internal_set_chance(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksKnock.chance)
+}
+inline float KovaaksKnock::_internal_chance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.chance_;
+}
+inline void KovaaksKnock::_internal_set_chance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.chance_ = value;
+}
+
+// bool see_through_walls = 9 [features = {
+inline void KovaaksKnock::clear_see_through_walls() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.see_through_walls_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline bool KovaaksKnock::see_through_walls() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksKnock.see_through_walls)
+  return _internal_see_through_walls();
+}
+inline void KovaaksKnock::set_see_through_walls(bool value) {
+  _internal_set_see_through_walls(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksKnock.see_through_walls)
+}
+inline bool KovaaksKnock::_internal_see_through_walls() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.see_through_walls_;
+}
+inline void KovaaksKnock::_internal_set_see_through_walls(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.see_through_walls_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksJetpack
+
+// float thrust = 1;
+inline bool KovaaksJetpack::has_thrust() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void KovaaksJetpack::clear_thrust() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.thrust_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline float KovaaksJetpack::thrust() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksJetpack.thrust)
+  return _internal_thrust();
+}
+inline void KovaaksJetpack::set_thrust(float value) {
+  _internal_set_thrust(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksJetpack.thrust)
+}
+inline float KovaaksJetpack::_internal_thrust() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.thrust_;
+}
+inline void KovaaksJetpack::_internal_set_thrust(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.thrust_ = value;
+}
+
+// float max_up_speed = 2;
+inline bool KovaaksJetpack::has_max_up_speed() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void KovaaksJetpack::clear_max_up_speed() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_up_speed_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float KovaaksJetpack::max_up_speed() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksJetpack.max_up_speed)
+  return _internal_max_up_speed();
+}
+inline void KovaaksJetpack::set_max_up_speed(float value) {
+  _internal_set_max_up_speed(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksJetpack.max_up_speed)
+}
+inline float KovaaksJetpack::_internal_max_up_speed() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_up_speed_;
+}
+inline void KovaaksJetpack::_internal_set_max_up_speed(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_up_speed_ = value;
+}
+
+// float activation_delay_seconds = 3;
+inline bool KovaaksJetpack::has_activation_delay_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void KovaaksJetpack::clear_activation_delay_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.activation_delay_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float KovaaksJetpack::activation_delay_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksJetpack.activation_delay_seconds)
+  return _internal_activation_delay_seconds();
+}
+inline void KovaaksJetpack::set_activation_delay_seconds(float value) {
+  _internal_set_activation_delay_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksJetpack.activation_delay_seconds)
+}
+inline float KovaaksJetpack::_internal_activation_delay_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.activation_delay_seconds_;
+}
+inline void KovaaksJetpack::_internal_set_activation_delay_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.activation_delay_seconds_ = value;
+}
+
+// float full_fuel_seconds = 4;
+inline bool KovaaksJetpack::has_full_fuel_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksJetpack::clear_full_fuel_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.full_fuel_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float KovaaksJetpack::full_fuel_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksJetpack.full_fuel_seconds)
+  return _internal_full_fuel_seconds();
+}
+inline void KovaaksJetpack::set_full_fuel_seconds(float value) {
+  _internal_set_full_fuel_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksJetpack.full_fuel_seconds)
+}
+inline float KovaaksJetpack::_internal_full_fuel_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.full_fuel_seconds_;
+}
+inline void KovaaksJetpack::_internal_set_full_fuel_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.full_fuel_seconds_ = value;
+}
+
+// float fuel_regen_per_second = 5;
+inline bool KovaaksJetpack::has_fuel_regen_per_second() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void KovaaksJetpack::clear_fuel_regen_per_second() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.fuel_regen_per_second_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float KovaaksJetpack::fuel_regen_per_second() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksJetpack.fuel_regen_per_second)
+  return _internal_fuel_regen_per_second();
+}
+inline void KovaaksJetpack::set_fuel_regen_per_second(float value) {
+  _internal_set_fuel_regen_per_second(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksJetpack.fuel_regen_per_second)
+}
+inline float KovaaksJetpack::_internal_fuel_regen_per_second() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.fuel_regen_per_second_;
+}
+inline void KovaaksJetpack::_internal_set_fuel_regen_per_second(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.fuel_regen_per_second_ = value;
+}
+
+// bool fuel_regens_in_air = 6 [features = {
+inline void KovaaksJetpack::clear_fuel_regens_in_air() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.fuel_regens_in_air_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline bool KovaaksJetpack::fuel_regens_in_air() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksJetpack.fuel_regens_in_air)
+  return _internal_fuel_regens_in_air();
+}
+inline void KovaaksJetpack::set_fuel_regens_in_air(bool value) {
+  _internal_set_fuel_regens_in_air(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksJetpack.fuel_regens_in_air)
+}
+inline bool KovaaksJetpack::_internal_fuel_regens_in_air() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.fuel_regens_in_air_;
+}
+inline void KovaaksJetpack::_internal_set_fuel_regens_in_air(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.fuel_regens_in_air_ = value;
+}
+
+// float air_control = 7;
+inline bool KovaaksJetpack::has_air_control() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void KovaaksJetpack::clear_air_control() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.air_control_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline float KovaaksJetpack::air_control() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksJetpack.air_control)
+  return _internal_air_control();
+}
+inline void KovaaksJetpack::set_air_control(float value) {
+  _internal_set_air_control(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksJetpack.air_control)
+}
+inline float KovaaksJetpack::_internal_air_control() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.air_control_;
+}
+inline void KovaaksJetpack::_internal_set_air_control(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.air_control_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksMovementAbility
+
+// string name = 1;
+inline bool KovaaksMovementAbility::has_name() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& KovaaksMovementAbility::name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.name)
+  return _internal_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void KovaaksMovementAbility::set_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.name)
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksMovementAbility::mutable_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_name();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksMovementAbility.name)
+  return _s;
+}
+inline const ::std::string& KovaaksMovementAbility::_internal_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.name_.Get();
+}
+inline void KovaaksMovementAbility::_internal_set_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksMovementAbility::_internal_mutable_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.name_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE KovaaksMovementAbility::release_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksMovementAbility.name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  return released;
+}
+inline void KovaaksMovementAbility::set_allocated_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.name_.IsDefault()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksMovementAbility.name)
+}
+
+// int32 max_charges = 2;
+inline bool KovaaksMovementAbility::has_max_charges() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_max_charges() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_charges_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline ::int32_t KovaaksMovementAbility::max_charges() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.max_charges)
+  return _internal_max_charges();
+}
+inline void KovaaksMovementAbility::set_max_charges(::int32_t value) {
+  _internal_set_max_charges(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.max_charges)
+}
+inline ::int32_t KovaaksMovementAbility::_internal_max_charges() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_charges_;
+}
+inline void KovaaksMovementAbility::_internal_set_max_charges(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_charges_ = value;
+}
+
+// int32 charges_on_spawn = 3;
+inline bool KovaaksMovementAbility::has_charges_on_spawn() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_charges_on_spawn() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.charges_on_spawn_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline ::int32_t KovaaksMovementAbility::charges_on_spawn() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.charges_on_spawn)
+  return _internal_charges_on_spawn();
+}
+inline void KovaaksMovementAbility::set_charges_on_spawn(::int32_t value) {
+  _internal_set_charges_on_spawn(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.charges_on_spawn)
+}
+inline ::int32_t KovaaksMovementAbility::_internal_charges_on_spawn() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.charges_on_spawn_;
+}
+inline void KovaaksMovementAbility::_internal_set_charges_on_spawn(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.charges_on_spawn_ = value;
+}
+
+// float recharge_seconds = 4;
+inline bool KovaaksMovementAbility::has_recharge_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_recharge_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.recharge_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float KovaaksMovementAbility::recharge_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.recharge_seconds)
+  return _internal_recharge_seconds();
+}
+inline void KovaaksMovementAbility::set_recharge_seconds(float value) {
+  _internal_set_recharge_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.recharge_seconds)
+}
+inline float KovaaksMovementAbility::_internal_recharge_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.recharge_seconds_;
+}
+inline void KovaaksMovementAbility::_internal_set_recharge_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.recharge_seconds_ = value;
+}
+
+// float delay_after_use_seconds = 5;
+inline bool KovaaksMovementAbility::has_delay_after_use_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_delay_after_use_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.delay_after_use_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float KovaaksMovementAbility::delay_after_use_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.delay_after_use_seconds)
+  return _internal_delay_after_use_seconds();
+}
+inline void KovaaksMovementAbility::set_delay_after_use_seconds(float value) {
+  _internal_set_delay_after_use_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.delay_after_use_seconds)
+}
+inline float KovaaksMovementAbility::_internal_delay_after_use_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.delay_after_use_seconds_;
+}
+inline void KovaaksMovementAbility::_internal_set_delay_after_use_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.delay_after_use_seconds_ = value;
+}
+
+// float ai_reuse_seconds = 6;
+inline bool KovaaksMovementAbility::has_ai_reuse_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_ai_reuse_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ai_reuse_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float KovaaksMovementAbility::ai_reuse_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.ai_reuse_seconds)
+  return _internal_ai_reuse_seconds();
+}
+inline void KovaaksMovementAbility::set_ai_reuse_seconds(float value) {
+  _internal_set_ai_reuse_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.ai_reuse_seconds)
+}
+inline float KovaaksMovementAbility::_internal_ai_reuse_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.ai_reuse_seconds_;
+}
+inline void KovaaksMovementAbility::_internal_set_ai_reuse_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ai_reuse_seconds_ = value;
+}
+
+// bool use_on_ground = 7 [features = {
+inline void KovaaksMovementAbility::clear_use_on_ground() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.use_on_ground_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline bool KovaaksMovementAbility::use_on_ground() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.use_on_ground)
+  return _internal_use_on_ground();
+}
+inline void KovaaksMovementAbility::set_use_on_ground(bool value) {
+  _internal_set_use_on_ground(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.use_on_ground)
+}
+inline bool KovaaksMovementAbility::_internal_use_on_ground() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.use_on_ground_;
+}
+inline void KovaaksMovementAbility::_internal_set_use_on_ground(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.use_on_ground_ = value;
+}
+
+// bool use_in_air = 8 [features = {
+inline void KovaaksMovementAbility::clear_use_in_air() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.use_in_air_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000800U);
+}
+inline bool KovaaksMovementAbility::use_in_air() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.use_in_air)
+  return _internal_use_in_air();
+}
+inline void KovaaksMovementAbility::set_use_in_air(bool value) {
+  _internal_set_use_in_air(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.use_in_air)
+}
+inline bool KovaaksMovementAbility::_internal_use_in_air() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.use_in_air_;
+}
+inline void KovaaksMovementAbility::_internal_set_use_in_air(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.use_in_air_ = value;
+}
+
+// float min_target_distance = 9;
+inline bool KovaaksMovementAbility::has_min_target_distance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_min_target_distance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_target_distance_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline float KovaaksMovementAbility::min_target_distance() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.min_target_distance)
+  return _internal_min_target_distance();
+}
+inline void KovaaksMovementAbility::set_min_target_distance(float value) {
+  _internal_set_min_target_distance(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.min_target_distance)
+}
+inline float KovaaksMovementAbility::_internal_min_target_distance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_target_distance_;
+}
+inline void KovaaksMovementAbility::_internal_set_min_target_distance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_target_distance_ = value;
+}
+
+// float max_target_distance = 10;
+inline bool KovaaksMovementAbility::has_max_target_distance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_max_target_distance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_target_distance_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline float KovaaksMovementAbility::max_target_distance() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.max_target_distance)
+  return _internal_max_target_distance();
+}
+inline void KovaaksMovementAbility::set_max_target_distance(float value) {
+  _internal_set_max_target_distance(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.max_target_distance)
+}
+inline float KovaaksMovementAbility::_internal_max_target_distance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_target_distance_;
+}
+inline void KovaaksMovementAbility::_internal_set_max_target_distance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_target_distance_ = value;
+}
+
+// float max_target_angle_degrees = 11;
+inline bool KovaaksMovementAbility::has_max_target_angle_degrees() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_max_target_angle_degrees() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_target_angle_degrees_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline float KovaaksMovementAbility::max_target_angle_degrees() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.max_target_angle_degrees)
+  return _internal_max_target_angle_degrees();
+}
+inline void KovaaksMovementAbility::set_max_target_angle_degrees(float value) {
+  _internal_set_max_target_angle_degrees(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.max_target_angle_degrees)
+}
+inline float KovaaksMovementAbility::_internal_max_target_angle_degrees() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_target_angle_degrees_;
+}
+inline void KovaaksMovementAbility::_internal_set_max_target_angle_degrees(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_target_angle_degrees_ = value;
+}
+
+// float min_health_fraction = 12;
+inline bool KovaaksMovementAbility::has_min_health_fraction() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_min_health_fraction() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_health_fraction_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline float KovaaksMovementAbility::min_health_fraction() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.min_health_fraction)
+  return _internal_min_health_fraction();
+}
+inline void KovaaksMovementAbility::set_min_health_fraction(float value) {
+  _internal_set_min_health_fraction(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.min_health_fraction)
+}
+inline float KovaaksMovementAbility::_internal_min_health_fraction() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_health_fraction_;
+}
+inline void KovaaksMovementAbility::_internal_set_min_health_fraction(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_health_fraction_ = value;
+}
+
+// float max_health_fraction = 13;
+inline bool KovaaksMovementAbility::has_max_health_fraction() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00004000U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_max_health_fraction() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_health_fraction_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00004000U);
+}
+inline float KovaaksMovementAbility::max_health_fraction() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.max_health_fraction)
+  return _internal_max_health_fraction();
+}
+inline void KovaaksMovementAbility::set_max_health_fraction(float value) {
+  _internal_set_max_health_fraction(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.max_health_fraction)
+}
+inline float KovaaksMovementAbility::_internal_max_health_fraction() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_health_fraction_;
+}
+inline void KovaaksMovementAbility::_internal_set_max_health_fraction(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_health_fraction_ = value;
+}
+
+// float duration_seconds = 14;
+inline bool KovaaksMovementAbility::has_duration_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00008000U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_duration_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.duration_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00008000U);
+}
+inline float KovaaksMovementAbility::duration_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.duration_seconds)
+  return _internal_duration_seconds();
+}
+inline void KovaaksMovementAbility::set_duration_seconds(float value) {
+  _internal_set_duration_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.duration_seconds)
+}
+inline float KovaaksMovementAbility::_internal_duration_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.duration_seconds_;
+}
+inline void KovaaksMovementAbility::_internal_set_duration_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.duration_seconds_ = value;
+}
+
+// float speed = 15;
+inline bool KovaaksMovementAbility::has_speed() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00010000U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_speed() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.speed_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00010000U);
+}
+inline float KovaaksMovementAbility::speed() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.speed)
+  return _internal_speed();
+}
+inline void KovaaksMovementAbility::set_speed(float value) {
+  _internal_set_speed(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.speed)
+}
+inline float KovaaksMovementAbility::_internal_speed() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.speed_;
+}
+inline void KovaaksMovementAbility::_internal_set_speed(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.speed_ = value;
+}
+
+// float up_speed = 16;
+inline bool KovaaksMovementAbility::has_up_speed() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00020000U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_up_speed() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.up_speed_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00020000U);
+}
+inline float KovaaksMovementAbility::up_speed() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.up_speed)
+  return _internal_up_speed();
+}
+inline void KovaaksMovementAbility::set_up_speed(float value) {
+  _internal_set_up_speed(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00020000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.up_speed)
+}
+inline float KovaaksMovementAbility::_internal_up_speed() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.up_speed_;
+}
+inline void KovaaksMovementAbility::_internal_set_up_speed(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.up_speed_ = value;
+}
+
+// bool along_movement = 17 [features = {
+inline void KovaaksMovementAbility::clear_along_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.along_movement_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00001000U);
+}
+inline bool KovaaksMovementAbility::along_movement() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.along_movement)
+  return _internal_along_movement();
+}
+inline void KovaaksMovementAbility::set_along_movement(bool value) {
+  _internal_set_along_movement(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.along_movement)
+}
+inline bool KovaaksMovementAbility::_internal_along_movement() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.along_movement_;
+}
+inline void KovaaksMovementAbility::_internal_set_along_movement(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.along_movement_ = value;
+}
+
+// bool can_go_vertical = 18 [features = {
+inline void KovaaksMovementAbility::clear_can_go_vertical() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.can_go_vertical_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00002000U);
+}
+inline bool KovaaksMovementAbility::can_go_vertical() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.can_go_vertical)
+  return _internal_can_go_vertical();
+}
+inline void KovaaksMovementAbility::set_can_go_vertical(bool value) {
+  _internal_set_can_go_vertical(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.can_go_vertical)
+}
+inline bool KovaaksMovementAbility::_internal_can_go_vertical() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.can_go_vertical_;
+}
+inline void KovaaksMovementAbility::_internal_set_can_go_vertical(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.can_go_vertical_ = value;
+}
+
+// bool lock_direction = 19 [features = {
+inline void KovaaksMovementAbility::clear_lock_direction() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.lock_direction_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00040000U);
+}
+inline bool KovaaksMovementAbility::lock_direction() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.lock_direction)
+  return _internal_lock_direction();
+}
+inline void KovaaksMovementAbility::set_lock_direction(bool value) {
+  _internal_set_lock_direction(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00040000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.lock_direction)
+}
+inline bool KovaaksMovementAbility::_internal_lock_direction() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.lock_direction_;
+}
+inline void KovaaksMovementAbility::_internal_set_lock_direction(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.lock_direction_ = value;
+}
+
+// bool negate_gravity = 20 [features = {
+inline void KovaaksMovementAbility::clear_negate_gravity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.negate_gravity_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00080000U);
+}
+inline bool KovaaksMovementAbility::negate_gravity() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.negate_gravity)
+  return _internal_negate_gravity();
+}
+inline void KovaaksMovementAbility::set_negate_gravity(bool value) {
+  _internal_set_negate_gravity(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00080000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.negate_gravity)
+}
+inline bool KovaaksMovementAbility::_internal_negate_gravity() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.negate_gravity_;
+}
+inline void KovaaksMovementAbility::_internal_set_negate_gravity(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.negate_gravity_ = value;
+}
+
+// bool blocks_movement = 21 [features = {
+inline void KovaaksMovementAbility::clear_blocks_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.blocks_movement_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00100000U);
+}
+inline bool KovaaksMovementAbility::blocks_movement() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.blocks_movement)
+  return _internal_blocks_movement();
+}
+inline void KovaaksMovementAbility::set_blocks_movement(bool value) {
+  _internal_set_blocks_movement(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00100000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.blocks_movement)
+}
+inline bool KovaaksMovementAbility::_internal_blocks_movement() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.blocks_movement_;
+}
+inline void KovaaksMovementAbility::_internal_set_blocks_movement(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.blocks_movement_ = value;
+}
+
+// float end_velocity_factor = 22;
+inline bool KovaaksMovementAbility::has_end_velocity_factor() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00400000U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_end_velocity_factor() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.end_velocity_factor_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00400000U);
+}
+inline float KovaaksMovementAbility::end_velocity_factor() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.end_velocity_factor)
+  return _internal_end_velocity_factor();
+}
+inline void KovaaksMovementAbility::set_end_velocity_factor(float value) {
+  _internal_set_end_velocity_factor(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00400000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.end_velocity_factor)
+}
+inline float KovaaksMovementAbility::_internal_end_velocity_factor() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.end_velocity_factor_;
+}
+inline void KovaaksMovementAbility::_internal_set_end_velocity_factor(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.end_velocity_factor_ = value;
+}
+
+// float health_change = 23;
+inline bool KovaaksMovementAbility::has_health_change() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00800000U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_health_change() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.health_change_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00800000U);
+}
+inline float KovaaksMovementAbility::health_change() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.health_change)
+  return _internal_health_change();
+}
+inline void KovaaksMovementAbility::set_health_change(float value) {
+  _internal_set_health_change(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00800000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.health_change)
+}
+inline float KovaaksMovementAbility::_internal_health_change() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.health_change_;
+}
+inline void KovaaksMovementAbility::_internal_set_health_change(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.health_change_ = value;
+}
+
+// bool is_weapon = 24 [features = {
+inline void KovaaksMovementAbility::clear_is_weapon() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_weapon_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00200000U);
+}
+inline bool KovaaksMovementAbility::is_weapon() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.is_weapon)
+  return _internal_is_weapon();
+}
+inline void KovaaksMovementAbility::set_is_weapon(bool value) {
+  _internal_set_is_weapon(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00200000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.is_weapon)
+}
+inline bool KovaaksMovementAbility::_internal_is_weapon() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.is_weapon_;
+}
+inline void KovaaksMovementAbility::_internal_set_is_weapon(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.is_weapon_ = value;
+}
+
+// float player_damage_center = 25;
+inline bool KovaaksMovementAbility::has_player_damage_center() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x01000000U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_player_damage_center() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.player_damage_center_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x01000000U);
+}
+inline float KovaaksMovementAbility::player_damage_center() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.player_damage_center)
+  return _internal_player_damage_center();
+}
+inline void KovaaksMovementAbility::set_player_damage_center(float value) {
+  _internal_set_player_damage_center(value);
+  SetHasBit(_impl_._has_bits_[0], 0x01000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.player_damage_center)
+}
+inline float KovaaksMovementAbility::_internal_player_damage_center() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.player_damage_center_;
+}
+inline void KovaaksMovementAbility::_internal_set_player_damage_center(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.player_damage_center_ = value;
+}
+
+// float player_damage_edge = 26;
+inline bool KovaaksMovementAbility::has_player_damage_edge() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x02000000U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_player_damage_edge() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.player_damage_edge_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x02000000U);
+}
+inline float KovaaksMovementAbility::player_damage_edge() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.player_damage_edge)
+  return _internal_player_damage_edge();
+}
+inline void KovaaksMovementAbility::set_player_damage_edge(float value) {
+  _internal_set_player_damage_edge(value);
+  SetHasBit(_impl_._has_bits_[0], 0x02000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.player_damage_edge)
+}
+inline float KovaaksMovementAbility::_internal_player_damage_edge() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.player_damage_edge_;
+}
+inline void KovaaksMovementAbility::_internal_set_player_damage_edge(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.player_damage_edge_ = value;
+}
+
+// float player_damage_radius = 27;
+inline bool KovaaksMovementAbility::has_player_damage_radius() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x04000000U);
+  return value;
+}
+inline void KovaaksMovementAbility::clear_player_damage_radius() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.player_damage_radius_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x04000000U);
+}
+inline float KovaaksMovementAbility::player_damage_radius() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementAbility.player_damage_radius)
+  return _internal_player_damage_radius();
+}
+inline void KovaaksMovementAbility::set_player_damage_radius(float value) {
+  _internal_set_player_damage_radius(value);
+  SetHasBit(_impl_._has_bits_[0], 0x04000000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementAbility.player_damage_radius)
+}
+inline float KovaaksMovementAbility::_internal_player_damage_radius() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.player_damage_radius_;
+}
+inline void KovaaksMovementAbility::_internal_set_player_damage_radius(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.player_damage_radius_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksBotProfile
+
+// string name = 1;
+inline bool KovaaksBotProfile::has_name() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void KovaaksBotProfile::clear_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& KovaaksBotProfile::name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksBotProfile.name)
+  return _internal_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void KovaaksBotProfile::set_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:aim.KovaaksBotProfile.name)
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksBotProfile::mutable_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_name();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksBotProfile.name)
+  return _s;
+}
+inline const ::std::string& KovaaksBotProfile::_internal_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.name_.Get();
+}
+inline void KovaaksBotProfile::_internal_set_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksBotProfile::_internal_mutable_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.name_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE KovaaksBotProfile::release_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksBotProfile.name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  return released;
+}
+inline void KovaaksBotProfile::set_allocated_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.name_.IsDefault()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksBotProfile.name)
+}
+
+// .aim.KovaaksCharacter character = 2;
+inline bool KovaaksBotProfile::has_character() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.character_ != nullptr);
+  return value;
+}
+inline void KovaaksBotProfile::clear_character() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.character_ != nullptr) _impl_.character_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline const ::aim::KovaaksCharacter& KovaaksBotProfile::_internal_character() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksCharacter* p = _impl_.character_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksCharacter&>(::aim::_KovaaksCharacter_default_instance_);
+}
+inline const ::aim::KovaaksCharacter& KovaaksBotProfile::character() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksBotProfile.character)
+  return _internal_character();
+}
+inline void KovaaksBotProfile::unsafe_arena_set_allocated_character(
+    ::aim::KovaaksCharacter* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.character_);
+  }
+  _impl_.character_ = reinterpret_cast<::aim::KovaaksCharacter*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksBotProfile.character)
+}
+inline ::aim::KovaaksCharacter* PROTOBUF_NULLABLE KovaaksBotProfile::release_character() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::KovaaksCharacter* released = _impl_.character_;
+  _impl_.character_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksCharacter* PROTOBUF_NULLABLE KovaaksBotProfile::unsafe_arena_release_character() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksBotProfile.character)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::KovaaksCharacter* temp = _impl_.character_;
+  _impl_.character_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksCharacter* PROTOBUF_NONNULL KovaaksBotProfile::_internal_mutable_character() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.character_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksCharacter>(GetArena());
+    _impl_.character_ = reinterpret_cast<::aim::KovaaksCharacter*>(p);
+  }
+  return _impl_.character_;
+}
+inline ::aim::KovaaksCharacter* PROTOBUF_NONNULL KovaaksBotProfile::mutable_character()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::KovaaksCharacter* _msg = _internal_mutable_character();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksBotProfile.character)
+  return _msg;
+}
+inline void KovaaksBotProfile::set_allocated_character(::aim::KovaaksCharacter* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.character_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.character_ = reinterpret_cast<::aim::KovaaksCharacter*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksBotProfile.character)
+}
+
+// .aim.KovaaksMovement movement = 3;
+inline bool KovaaksBotProfile::has_movement() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  PROTOBUF_ASSUME(!value || _impl_.movement_ != nullptr);
+  return value;
+}
+inline void KovaaksBotProfile::clear_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.movement_ != nullptr) _impl_.movement_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline const ::aim::KovaaksMovement& KovaaksBotProfile::_internal_movement() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksMovement* p = _impl_.movement_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksMovement&>(::aim::_KovaaksMovement_default_instance_);
+}
+inline const ::aim::KovaaksMovement& KovaaksBotProfile::movement() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksBotProfile.movement)
+  return _internal_movement();
+}
+inline void KovaaksBotProfile::unsafe_arena_set_allocated_movement(
+    ::aim::KovaaksMovement* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.movement_);
+  }
+  _impl_.movement_ = reinterpret_cast<::aim::KovaaksMovement*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksBotProfile.movement)
+}
+inline ::aim::KovaaksMovement* PROTOBUF_NULLABLE KovaaksBotProfile::release_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::KovaaksMovement* released = _impl_.movement_;
+  _impl_.movement_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksMovement* PROTOBUF_NULLABLE KovaaksBotProfile::unsafe_arena_release_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksBotProfile.movement)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::KovaaksMovement* temp = _impl_.movement_;
+  _impl_.movement_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksMovement* PROTOBUF_NONNULL KovaaksBotProfile::_internal_mutable_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.movement_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksMovement>(GetArena());
+    _impl_.movement_ = reinterpret_cast<::aim::KovaaksMovement*>(p);
+  }
+  return _impl_.movement_;
+}
+inline ::aim::KovaaksMovement* PROTOBUF_NONNULL KovaaksBotProfile::mutable_movement()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::KovaaksMovement* _msg = _internal_mutable_movement();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksBotProfile.movement)
+  return _msg;
+}
+inline void KovaaksBotProfile::set_allocated_movement(::aim::KovaaksMovement* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.movement_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+
+  _impl_.movement_ = reinterpret_cast<::aim::KovaaksMovement*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksBotProfile.movement)
+}
+
+// .aim.KovaaksSelfDamage self_damage = 4;
+inline bool KovaaksBotProfile::has_self_damage() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  PROTOBUF_ASSUME(!value || _impl_.self_damage_ != nullptr);
+  return value;
+}
+inline void KovaaksBotProfile::clear_self_damage() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.self_damage_ != nullptr) _impl_.self_damage_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline const ::aim::KovaaksSelfDamage& KovaaksBotProfile::_internal_self_damage() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksSelfDamage* p = _impl_.self_damage_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksSelfDamage&>(::aim::_KovaaksSelfDamage_default_instance_);
+}
+inline const ::aim::KovaaksSelfDamage& KovaaksBotProfile::self_damage() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksBotProfile.self_damage)
+  return _internal_self_damage();
+}
+inline void KovaaksBotProfile::unsafe_arena_set_allocated_self_damage(
+    ::aim::KovaaksSelfDamage* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.self_damage_);
+  }
+  _impl_.self_damage_ = reinterpret_cast<::aim::KovaaksSelfDamage*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksBotProfile.self_damage)
+}
+inline ::aim::KovaaksSelfDamage* PROTOBUF_NULLABLE KovaaksBotProfile::release_self_damage() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::aim::KovaaksSelfDamage* released = _impl_.self_damage_;
+  _impl_.self_damage_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksSelfDamage* PROTOBUF_NULLABLE KovaaksBotProfile::unsafe_arena_release_self_damage() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksBotProfile.self_damage)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::aim::KovaaksSelfDamage* temp = _impl_.self_damage_;
+  _impl_.self_damage_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksSelfDamage* PROTOBUF_NONNULL KovaaksBotProfile::_internal_mutable_self_damage() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.self_damage_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksSelfDamage>(GetArena());
+    _impl_.self_damage_ = reinterpret_cast<::aim::KovaaksSelfDamage*>(p);
+  }
+  return _impl_.self_damage_;
+}
+inline ::aim::KovaaksSelfDamage* PROTOBUF_NONNULL KovaaksBotProfile::mutable_self_damage()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::aim::KovaaksSelfDamage* _msg = _internal_mutable_self_damage();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksBotProfile.self_damage)
+  return _msg;
+}
+inline void KovaaksBotProfile::set_allocated_self_damage(::aim::KovaaksSelfDamage* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.self_damage_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+
+  _impl_.self_damage_ = reinterpret_cast<::aim::KovaaksSelfDamage*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksBotProfile.self_damage)
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksSelfDamage
+
+// float damage = 1;
+inline bool KovaaksSelfDamage::has_damage() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void KovaaksSelfDamage::clear_damage() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline float KovaaksSelfDamage::damage() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSelfDamage.damage)
+  return _internal_damage();
+}
+inline void KovaaksSelfDamage::set_damage(float value) {
+  _internal_set_damage(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksSelfDamage.damage)
+}
+inline float KovaaksSelfDamage::_internal_damage() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.damage_;
+}
+inline void KovaaksSelfDamage::_internal_set_damage(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_ = value;
+}
+
+// float first_seconds = 2;
+inline bool KovaaksSelfDamage::has_first_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void KovaaksSelfDamage::clear_first_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.first_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float KovaaksSelfDamage::first_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSelfDamage.first_seconds)
+  return _internal_first_seconds();
+}
+inline void KovaaksSelfDamage::set_first_seconds(float value) {
+  _internal_set_first_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksSelfDamage.first_seconds)
+}
+inline float KovaaksSelfDamage::_internal_first_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.first_seconds_;
+}
+inline void KovaaksSelfDamage::_internal_set_first_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.first_seconds_ = value;
+}
+
+// float interval_seconds = 3;
+inline bool KovaaksSelfDamage::has_interval_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void KovaaksSelfDamage::clear_interval_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.interval_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float KovaaksSelfDamage::interval_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSelfDamage.interval_seconds)
+  return _internal_interval_seconds();
+}
+inline void KovaaksSelfDamage::set_interval_seconds(float value) {
+  _internal_set_interval_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksSelfDamage.interval_seconds)
+}
+inline float KovaaksSelfDamage::_internal_interval_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.interval_seconds_;
+}
+inline void KovaaksSelfDamage::_internal_set_interval_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.interval_seconds_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksBot
+
+// string name = 1;
+inline bool KovaaksBot::has_name() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void KovaaksBot::clear_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline const ::std::string& KovaaksBot::name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksBot.name)
+  return _internal_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void KovaaksBot::set_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  _impl_.name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:aim.KovaaksBot.name)
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksBot::mutable_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::std::string* _s = _internal_mutable_name();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksBot.name)
+  return _s;
+}
+inline const ::std::string& KovaaksBot::_internal_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.name_.Get();
+}
+inline void KovaaksBot::_internal_set_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksBot::_internal_mutable_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.name_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE KovaaksBot::release_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksBot.name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  auto* released = _impl_.name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  return released;
+}
+inline void KovaaksBot::set_allocated_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  _impl_.name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.name_.IsDefault()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksBot.name)
+}
+
+// int32 team = 2;
+inline bool KovaaksBot::has_team() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksBot::clear_team() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.team_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline ::int32_t KovaaksBot::team() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksBot.team)
+  return _internal_team();
+}
+inline void KovaaksBot::set_team(::int32_t value) {
+  _internal_set_team(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksBot.team)
+}
+inline ::int32_t KovaaksBot::_internal_team() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.team_;
+}
+inline void KovaaksBot::_internal_set_team(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.team_ = value;
+}
+
+// repeated .aim.KovaaksBotProfile profiles = 3;
+inline int KovaaksBot::_internal_profiles_size() const {
+  return _internal_profiles().size();
+}
+inline int KovaaksBot::profiles_size() const {
+  return _internal_profiles_size();
+}
+inline void KovaaksBot::clear_profiles() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.profiles_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline ::aim::KovaaksBotProfile* PROTOBUF_NONNULL KovaaksBot::mutable_profiles(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksBot.profiles)
+  return _internal_mutable_profiles()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksBotProfile>* PROTOBUF_NONNULL KovaaksBot::mutable_profiles()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksBot.profiles)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_profiles();
+}
+inline const ::aim::KovaaksBotProfile& KovaaksBot::profiles(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksBot.profiles)
+  return _internal_profiles().Get(index);
+}
+inline ::aim::KovaaksBotProfile* PROTOBUF_NONNULL KovaaksBot::add_profiles()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::aim::KovaaksBotProfile* _add =
+      _internal_mutable_profiles()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksBot.profiles)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksBotProfile>& KovaaksBot::profiles() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksBot.profiles)
+  return _internal_profiles();
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksBotProfile>&
+KovaaksBot::_internal_profiles() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.profiles_;
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksBotProfile>* PROTOBUF_NONNULL
+KovaaksBot::_internal_mutable_profiles() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.profiles_;
+}
+
+// repeated float weights = 4;
+inline int KovaaksBot::_internal_weights_size() const {
+  return _internal_weights().size();
+}
+inline int KovaaksBot::weights_size() const {
+  return _internal_weights_size();
+}
+inline void KovaaksBot::clear_weights() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.weights_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float KovaaksBot::weights(int index) const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksBot.weights)
+  return _internal_weights().Get(index);
+}
+inline void KovaaksBot::set_weights(int index, float value) {
+  _internal_mutable_weights()->Set(index, value);
+  // @@protoc_insertion_point(field_set:aim.KovaaksBot.weights)
+}
+inline void KovaaksBot::add_weights(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_weights()->Add(value);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksBot.weights)
+}
+inline const ::google::protobuf::RepeatedField<float>& KovaaksBot::weights() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksBot.weights)
+  return _internal_weights();
+}
+inline ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL KovaaksBot::mutable_weights()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksBot.weights)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_weights();
+}
+inline const ::google::protobuf::RepeatedField<float>&
+KovaaksBot::_internal_weights() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.weights_;
+}
+inline ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL
+KovaaksBot::_internal_mutable_weights() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.weights_;
+}
+
+// bool randomized = 5 [features = {
+inline void KovaaksBot::clear_randomized() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.randomized_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline bool KovaaksBot::randomized() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksBot.randomized)
+  return _internal_randomized();
+}
+inline void KovaaksBot::set_randomized(bool value) {
+  _internal_set_randomized(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksBot.randomized)
+}
+inline bool KovaaksBot::_internal_randomized() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.randomized_;
+}
+inline void KovaaksBot::_internal_set_randomized(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.randomized_ = value;
+}
+
+// bool allow_repeat_entries = 6 [features = {
+inline void KovaaksBot::clear_allow_repeat_entries() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.allow_repeat_entries_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline bool KovaaksBot::allow_repeat_entries() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksBot.allow_repeat_entries)
+  return _internal_allow_repeat_entries();
+}
+inline void KovaaksBot::set_allow_repeat_entries(bool value) {
+  _internal_set_allow_repeat_entries(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksBot.allow_repeat_entries)
+}
+inline bool KovaaksBot::_internal_allow_repeat_entries() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.allow_repeat_entries_;
+}
+inline void KovaaksBot::_internal_set_allow_repeat_entries(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.allow_repeat_entries_ = value;
+}
+
+// bool helper = 7 [features = {
+inline void KovaaksBot::clear_helper() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.helper_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline bool KovaaksBot::helper() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksBot.helper)
+  return _internal_helper();
+}
+inline void KovaaksBot::set_helper(bool value) {
+  _internal_set_helper(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksBot.helper)
+}
+inline bool KovaaksBot::_internal_helper() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.helper_;
+}
+inline void KovaaksBot::_internal_set_helper(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.helper_ = value;
+}
+
+// int32 max_lives = 8;
+inline bool KovaaksBot::has_max_lives() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void KovaaksBot::clear_max_lives() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_lives_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline ::int32_t KovaaksBot::max_lives() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksBot.max_lives)
+  return _internal_max_lives();
+}
+inline void KovaaksBot::set_max_lives(::int32_t value) {
+  _internal_set_max_lives(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksBot.max_lives)
+}
+inline ::int32_t KovaaksBot::_internal_max_lives() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_lives_;
+}
+inline void KovaaksBot::_internal_set_max_lives(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_lives_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksPlane
+
+// .aim.StoredVec3 normal = 1;
+inline bool KovaaksPlane::has_normal() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  PROTOBUF_ASSUME(!value || _impl_.normal_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredVec3& KovaaksPlane::_internal_normal() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredVec3* p = _impl_.normal_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredVec3&>(::aim::_StoredVec3_default_instance_);
+}
+inline const ::aim::StoredVec3& KovaaksPlane::normal() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksPlane.normal)
+  return _internal_normal();
+}
+inline void KovaaksPlane::unsafe_arena_set_allocated_normal(
+    ::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.normal_);
+  }
+  _impl_.normal_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksPlane.normal)
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksPlane::release_normal() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::StoredVec3* released = _impl_.normal_;
+  _impl_.normal_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksPlane::unsafe_arena_release_normal() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksPlane.normal)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::StoredVec3* temp = _impl_.normal_;
+  _impl_.normal_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksPlane::_internal_mutable_normal() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.normal_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredVec3>(GetArena());
+    _impl_.normal_ = reinterpret_cast<::aim::StoredVec3*>(p);
+  }
+  return _impl_.normal_;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksPlane::mutable_normal()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::StoredVec3* _msg = _internal_mutable_normal();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksPlane.normal)
+  return _msg;
+}
+inline void KovaaksPlane::set_allocated_normal(::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.normal_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+
+  _impl_.normal_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksPlane.normal)
+}
+
+// float distance = 2;
+inline bool KovaaksPlane::has_distance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void KovaaksPlane::clear_distance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.distance_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float KovaaksPlane::distance() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksPlane.distance)
+  return _internal_distance();
+}
+inline void KovaaksPlane::set_distance(float value) {
+  _internal_set_distance(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksPlane.distance)
+}
+inline float KovaaksPlane::_internal_distance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.distance_;
+}
+inline void KovaaksPlane::_internal_set_distance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.distance_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksSolid
+
+// repeated .aim.KovaaksPlane planes = 1;
+inline int KovaaksSolid::_internal_planes_size() const {
+  return _internal_planes().size();
+}
+inline int KovaaksSolid::planes_size() const {
+  return _internal_planes_size();
+}
+inline void KovaaksSolid::clear_planes() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.planes_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline ::aim::KovaaksPlane* PROTOBUF_NONNULL KovaaksSolid::mutable_planes(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksSolid.planes)
+  return _internal_mutable_planes()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksPlane>* PROTOBUF_NONNULL KovaaksSolid::mutable_planes()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksSolid.planes)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_planes();
+}
+inline const ::aim::KovaaksPlane& KovaaksSolid::planes(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSolid.planes)
+  return _internal_planes().Get(index);
+}
+inline ::aim::KovaaksPlane* PROTOBUF_NONNULL KovaaksSolid::add_planes()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::aim::KovaaksPlane* _add =
+      _internal_mutable_planes()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksSolid.planes)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksPlane>& KovaaksSolid::planes() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksSolid.planes)
+  return _internal_planes();
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksPlane>&
+KovaaksSolid::_internal_planes() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.planes_;
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksPlane>* PROTOBUF_NONNULL
+KovaaksSolid::_internal_mutable_planes() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.planes_;
+}
+
+// bool see_through = 2 [features = {
+inline void KovaaksSolid::clear_see_through() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.see_through_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline bool KovaaksSolid::see_through() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSolid.see_through)
+  return _internal_see_through();
+}
+inline void KovaaksSolid::set_see_through(bool value) {
+  _internal_set_see_through(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksSolid.see_through)
+}
+inline bool KovaaksSolid::_internal_see_through() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.see_through_;
+}
+inline void KovaaksSolid::_internal_set_see_through(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.see_through_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksWeapon
+
+// string name = 1;
+inline bool KovaaksWeapon::has_name() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void KovaaksWeapon::clear_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& KovaaksWeapon::name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.name)
+  return _internal_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void KovaaksWeapon::set_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.name)
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksWeapon::mutable_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_name();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksWeapon.name)
+  return _s;
+}
+inline const ::std::string& KovaaksWeapon::_internal_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.name_.Get();
+}
+inline void KovaaksWeapon::_internal_set_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksWeapon::_internal_mutable_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.name_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE KovaaksWeapon::release_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksWeapon.name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  return released;
+}
+inline void KovaaksWeapon::set_allocated_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.name_.IsDefault()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksWeapon.name)
+}
+
+// bool full_auto = 2 [features = {
+inline void KovaaksWeapon::clear_full_auto() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.full_auto_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00002000U);
+}
+inline bool KovaaksWeapon::full_auto() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.full_auto)
+  return _internal_full_auto();
+}
+inline void KovaaksWeapon::set_full_auto(bool value) {
+  _internal_set_full_auto(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.full_auto)
+}
+inline bool KovaaksWeapon::_internal_full_auto() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.full_auto_;
+}
+inline void KovaaksWeapon::_internal_set_full_auto(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.full_auto_ = value;
+}
+
+// float time_between_shots_seconds = 3;
+inline bool KovaaksWeapon::has_time_between_shots_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void KovaaksWeapon::clear_time_between_shots_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.time_between_shots_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float KovaaksWeapon::time_between_shots_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.time_between_shots_seconds)
+  return _internal_time_between_shots_seconds();
+}
+inline void KovaaksWeapon::set_time_between_shots_seconds(float value) {
+  _internal_set_time_between_shots_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.time_between_shots_seconds)
+}
+inline float KovaaksWeapon::_internal_time_between_shots_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.time_between_shots_seconds_;
+}
+inline void KovaaksWeapon::_internal_set_time_between_shots_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.time_between_shots_seconds_ = value;
+}
+
+// float damage_per_shot = 4;
+inline bool KovaaksWeapon::has_damage_per_shot() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void KovaaksWeapon::clear_damage_per_shot() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_per_shot_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float KovaaksWeapon::damage_per_shot() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.damage_per_shot)
+  return _internal_damage_per_shot();
+}
+inline void KovaaksWeapon::set_damage_per_shot(float value) {
+  _internal_set_damage_per_shot(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.damage_per_shot)
+}
+inline float KovaaksWeapon::_internal_damage_per_shot() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.damage_per_shot_;
+}
+inline void KovaaksWeapon::_internal_set_damage_per_shot(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_per_shot_ = value;
+}
+
+// int32 shots_per_click = 5;
+inline bool KovaaksWeapon::has_shots_per_click() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void KovaaksWeapon::clear_shots_per_click() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.shots_per_click_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline ::int32_t KovaaksWeapon::shots_per_click() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.shots_per_click)
+  return _internal_shots_per_click();
+}
+inline void KovaaksWeapon::set_shots_per_click(::int32_t value) {
+  _internal_set_shots_per_click(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.shots_per_click)
+}
+inline ::int32_t KovaaksWeapon::_internal_shots_per_click() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.shots_per_click_;
+}
+inline void KovaaksWeapon::_internal_set_shots_per_click(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.shots_per_click_ = value;
+}
+
+// int32 magazine_size = 6;
+inline bool KovaaksWeapon::has_magazine_size() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void KovaaksWeapon::clear_magazine_size() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.magazine_size_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline ::int32_t KovaaksWeapon::magazine_size() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.magazine_size)
+  return _internal_magazine_size();
+}
+inline void KovaaksWeapon::set_magazine_size(::int32_t value) {
+  _internal_set_magazine_size(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.magazine_size)
+}
+inline ::int32_t KovaaksWeapon::_internal_magazine_size() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.magazine_size_;
+}
+inline void KovaaksWeapon::_internal_set_magazine_size(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.magazine_size_ = value;
+}
+
+// float reload_seconds = 7;
+inline bool KovaaksWeapon::has_reload_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
+  return value;
+}
+inline void KovaaksWeapon::clear_reload_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.reload_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline float KovaaksWeapon::reload_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.reload_seconds)
+  return _internal_reload_seconds();
+}
+inline void KovaaksWeapon::set_reload_seconds(float value) {
+  _internal_set_reload_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.reload_seconds)
+}
+inline float KovaaksWeapon::_internal_reload_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.reload_seconds_;
+}
+inline void KovaaksWeapon::_internal_set_reload_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.reload_seconds_ = value;
+}
+
+// float max_range = 8;
+inline bool KovaaksWeapon::has_max_range() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  return value;
+}
+inline void KovaaksWeapon::clear_max_range() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_range_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline float KovaaksWeapon::max_range() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.max_range)
+  return _internal_max_range();
+}
+inline void KovaaksWeapon::set_max_range(float value) {
+  _internal_set_max_range(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.max_range)
+}
+inline float KovaaksWeapon::_internal_max_range() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_range_;
+}
+inline void KovaaksWeapon::_internal_set_max_range(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_range_ = value;
+}
+
+// bool pierces = 9 [features = {
+inline void KovaaksWeapon::clear_pierces() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.pierces_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00004000U);
+}
+inline bool KovaaksWeapon::pierces() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.pierces)
+  return _internal_pierces();
+}
+inline void KovaaksWeapon::set_pierces(bool value) {
+  _internal_set_pierces(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.pierces)
+}
+inline bool KovaaksWeapon::_internal_pierces() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.pierces_;
+}
+inline void KovaaksWeapon::_internal_set_pierces(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.pierces_ = value;
+}
+
+// float head_multiplier = 10;
+inline bool KovaaksWeapon::has_head_multiplier() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
+  return value;
+}
+inline void KovaaksWeapon::clear_head_multiplier() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.head_multiplier_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline float KovaaksWeapon::head_multiplier() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.head_multiplier)
+  return _internal_head_multiplier();
+}
+inline void KovaaksWeapon::set_head_multiplier(float value) {
+  _internal_set_head_multiplier(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.head_multiplier)
+}
+inline float KovaaksWeapon::_internal_head_multiplier() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.head_multiplier_;
+}
+inline void KovaaksWeapon::_internal_set_head_multiplier(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.head_multiplier_ = value;
+}
+
+// float falloff_start = 11;
+inline bool KovaaksWeapon::has_falloff_start() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000800U);
+  return value;
+}
+inline void KovaaksWeapon::clear_falloff_start() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.falloff_start_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000800U);
+}
+inline float KovaaksWeapon::falloff_start() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.falloff_start)
+  return _internal_falloff_start();
+}
+inline void KovaaksWeapon::set_falloff_start(float value) {
+  _internal_set_falloff_start(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.falloff_start)
+}
+inline float KovaaksWeapon::_internal_falloff_start() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.falloff_start_;
+}
+inline void KovaaksWeapon::_internal_set_falloff_start(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.falloff_start_ = value;
+}
+
+// float falloff_end = 12;
+inline bool KovaaksWeapon::has_falloff_end() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00001000U);
+  return value;
+}
+inline void KovaaksWeapon::clear_falloff_end() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.falloff_end_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00001000U);
+}
+inline float KovaaksWeapon::falloff_end() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.falloff_end)
+  return _internal_falloff_end();
+}
+inline void KovaaksWeapon::set_falloff_end(float value) {
+  _internal_set_falloff_end(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.falloff_end)
+}
+inline float KovaaksWeapon::_internal_falloff_end() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.falloff_end_;
+}
+inline void KovaaksWeapon::_internal_set_falloff_end(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.falloff_end_ = value;
+}
+
+// float damage_at_max_range = 13;
+inline bool KovaaksWeapon::has_damage_at_max_range() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00020000U);
+  return value;
+}
+inline void KovaaksWeapon::clear_damage_at_max_range() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_at_max_range_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00020000U);
+}
+inline float KovaaksWeapon::damage_at_max_range() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.damage_at_max_range)
+  return _internal_damage_at_max_range();
+}
+inline void KovaaksWeapon::set_damage_at_max_range(float value) {
+  _internal_set_damage_at_max_range(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00020000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.damage_at_max_range)
+}
+inline float KovaaksWeapon::_internal_damage_at_max_range() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.damage_at_max_range_;
+}
+inline void KovaaksWeapon::_internal_set_damage_at_max_range(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.damage_at_max_range_ = value;
+}
+
+// .aim.KovaaksSpread spread_still = 14;
+inline bool KovaaksWeapon::has_spread_still() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.spread_still_ != nullptr);
+  return value;
+}
+inline void KovaaksWeapon::clear_spread_still() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.spread_still_ != nullptr) _impl_.spread_still_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline const ::aim::KovaaksSpread& KovaaksWeapon::_internal_spread_still() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksSpread* p = _impl_.spread_still_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksSpread&>(::aim::_KovaaksSpread_default_instance_);
+}
+inline const ::aim::KovaaksSpread& KovaaksWeapon::spread_still() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.spread_still)
+  return _internal_spread_still();
+}
+inline void KovaaksWeapon::unsafe_arena_set_allocated_spread_still(
+    ::aim::KovaaksSpread* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.spread_still_);
+  }
+  _impl_.spread_still_ = reinterpret_cast<::aim::KovaaksSpread*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksWeapon.spread_still)
+}
+inline ::aim::KovaaksSpread* PROTOBUF_NULLABLE KovaaksWeapon::release_spread_still() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::KovaaksSpread* released = _impl_.spread_still_;
+  _impl_.spread_still_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksSpread* PROTOBUF_NULLABLE KovaaksWeapon::unsafe_arena_release_spread_still() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksWeapon.spread_still)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::KovaaksSpread* temp = _impl_.spread_still_;
+  _impl_.spread_still_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksSpread* PROTOBUF_NONNULL KovaaksWeapon::_internal_mutable_spread_still() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.spread_still_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksSpread>(GetArena());
+    _impl_.spread_still_ = reinterpret_cast<::aim::KovaaksSpread*>(p);
+  }
+  return _impl_.spread_still_;
+}
+inline ::aim::KovaaksSpread* PROTOBUF_NONNULL KovaaksWeapon::mutable_spread_still()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::KovaaksSpread* _msg = _internal_mutable_spread_still();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksWeapon.spread_still)
+  return _msg;
+}
+inline void KovaaksWeapon::set_allocated_spread_still(::aim::KovaaksSpread* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.spread_still_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.spread_still_ = reinterpret_cast<::aim::KovaaksSpread*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksWeapon.spread_still)
+}
+
+// .aim.KovaaksSpread spread_moving = 15;
+inline bool KovaaksWeapon::has_spread_moving() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  PROTOBUF_ASSUME(!value || _impl_.spread_moving_ != nullptr);
+  return value;
+}
+inline void KovaaksWeapon::clear_spread_moving() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.spread_moving_ != nullptr) _impl_.spread_moving_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline const ::aim::KovaaksSpread& KovaaksWeapon::_internal_spread_moving() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksSpread* p = _impl_.spread_moving_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksSpread&>(::aim::_KovaaksSpread_default_instance_);
+}
+inline const ::aim::KovaaksSpread& KovaaksWeapon::spread_moving() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.spread_moving)
+  return _internal_spread_moving();
+}
+inline void KovaaksWeapon::unsafe_arena_set_allocated_spread_moving(
+    ::aim::KovaaksSpread* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.spread_moving_);
+  }
+  _impl_.spread_moving_ = reinterpret_cast<::aim::KovaaksSpread*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksWeapon.spread_moving)
+}
+inline ::aim::KovaaksSpread* PROTOBUF_NULLABLE KovaaksWeapon::release_spread_moving() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::KovaaksSpread* released = _impl_.spread_moving_;
+  _impl_.spread_moving_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksSpread* PROTOBUF_NULLABLE KovaaksWeapon::unsafe_arena_release_spread_moving() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksWeapon.spread_moving)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::KovaaksSpread* temp = _impl_.spread_moving_;
+  _impl_.spread_moving_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksSpread* PROTOBUF_NONNULL KovaaksWeapon::_internal_mutable_spread_moving() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.spread_moving_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksSpread>(GetArena());
+    _impl_.spread_moving_ = reinterpret_cast<::aim::KovaaksSpread*>(p);
+  }
+  return _impl_.spread_moving_;
+}
+inline ::aim::KovaaksSpread* PROTOBUF_NONNULL KovaaksWeapon::mutable_spread_moving()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  ::aim::KovaaksSpread* _msg = _internal_mutable_spread_moving();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksWeapon.spread_moving)
+  return _msg;
+}
+inline void KovaaksWeapon::set_allocated_spread_moving(::aim::KovaaksSpread* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.spread_moving_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
+  }
+
+  _impl_.spread_moving_ = reinterpret_cast<::aim::KovaaksSpread*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksWeapon.spread_moving)
+}
+
+// float spread_stationary_speed = 16;
+inline bool KovaaksWeapon::has_spread_stationary_speed() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00040000U);
+  return value;
+}
+inline void KovaaksWeapon::clear_spread_stationary_speed() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.spread_stationary_speed_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00040000U);
+}
+inline float KovaaksWeapon::spread_stationary_speed() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.spread_stationary_speed)
+  return _internal_spread_stationary_speed();
+}
+inline void KovaaksWeapon::set_spread_stationary_speed(float value) {
+  _internal_set_spread_stationary_speed(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00040000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.spread_stationary_speed)
+}
+inline float KovaaksWeapon::_internal_spread_stationary_speed() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.spread_stationary_speed_;
+}
+inline void KovaaksWeapon::_internal_set_spread_stationary_speed(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.spread_stationary_speed_ = value;
+}
+
+// bool square_spread = 17 [features = {
+inline void KovaaksWeapon::clear_square_spread() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.square_spread_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00008000U);
+}
+inline bool KovaaksWeapon::square_spread() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.square_spread)
+  return _internal_square_spread();
+}
+inline void KovaaksWeapon::set_square_spread(bool value) {
+  _internal_set_square_spread(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.square_spread)
+}
+inline bool KovaaksWeapon::_internal_square_spread() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.square_spread_;
+}
+inline void KovaaksWeapon::_internal_set_square_spread(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.square_spread_ = value;
+}
+
+// .aim.KovaaksProjectile projectile = 18;
+inline bool KovaaksWeapon::has_projectile() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  PROTOBUF_ASSUME(!value || _impl_.projectile_ != nullptr);
+  return value;
+}
+inline void KovaaksWeapon::clear_projectile() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.projectile_ != nullptr) _impl_.projectile_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline const ::aim::KovaaksProjectile& KovaaksWeapon::_internal_projectile() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksProjectile* p = _impl_.projectile_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksProjectile&>(::aim::_KovaaksProjectile_default_instance_);
+}
+inline const ::aim::KovaaksProjectile& KovaaksWeapon::projectile() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.projectile)
+  return _internal_projectile();
+}
+inline void KovaaksWeapon::unsafe_arena_set_allocated_projectile(
+    ::aim::KovaaksProjectile* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.projectile_);
+  }
+  _impl_.projectile_ = reinterpret_cast<::aim::KovaaksProjectile*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksWeapon.projectile)
+}
+inline ::aim::KovaaksProjectile* PROTOBUF_NULLABLE KovaaksWeapon::release_projectile() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::aim::KovaaksProjectile* released = _impl_.projectile_;
+  _impl_.projectile_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksProjectile* PROTOBUF_NULLABLE KovaaksWeapon::unsafe_arena_release_projectile() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksWeapon.projectile)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::aim::KovaaksProjectile* temp = _impl_.projectile_;
+  _impl_.projectile_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksProjectile* PROTOBUF_NONNULL KovaaksWeapon::_internal_mutable_projectile() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.projectile_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksProjectile>(GetArena());
+    _impl_.projectile_ = reinterpret_cast<::aim::KovaaksProjectile*>(p);
+  }
+  return _impl_.projectile_;
+}
+inline ::aim::KovaaksProjectile* PROTOBUF_NONNULL KovaaksWeapon::mutable_projectile()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::aim::KovaaksProjectile* _msg = _internal_mutable_projectile();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksWeapon.projectile)
+  return _msg;
+}
+inline void KovaaksWeapon::set_allocated_projectile(::aim::KovaaksProjectile* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.projectile_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+
+  _impl_.projectile_ = reinterpret_cast<::aim::KovaaksProjectile*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksWeapon.projectile)
+}
+
+// float min_recoil_up = 19;
+inline bool KovaaksWeapon::has_min_recoil_up() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00080000U);
+  return value;
+}
+inline void KovaaksWeapon::clear_min_recoil_up() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_recoil_up_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00080000U);
+}
+inline float KovaaksWeapon::min_recoil_up() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.min_recoil_up)
+  return _internal_min_recoil_up();
+}
+inline void KovaaksWeapon::set_min_recoil_up(float value) {
+  _internal_set_min_recoil_up(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00080000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.min_recoil_up)
+}
+inline float KovaaksWeapon::_internal_min_recoil_up() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_recoil_up_;
+}
+inline void KovaaksWeapon::_internal_set_min_recoil_up(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_recoil_up_ = value;
+}
+
+// float max_recoil_up = 20;
+inline bool KovaaksWeapon::has_max_recoil_up() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00100000U);
+  return value;
+}
+inline void KovaaksWeapon::clear_max_recoil_up() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_recoil_up_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00100000U);
+}
+inline float KovaaksWeapon::max_recoil_up() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.max_recoil_up)
+  return _internal_max_recoil_up();
+}
+inline void KovaaksWeapon::set_max_recoil_up(float value) {
+  _internal_set_max_recoil_up(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00100000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.max_recoil_up)
+}
+inline float KovaaksWeapon::_internal_max_recoil_up() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_recoil_up_;
+}
+inline void KovaaksWeapon::_internal_set_max_recoil_up(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_recoil_up_ = value;
+}
+
+// float min_recoil_horizontal = 21;
+inline bool KovaaksWeapon::has_min_recoil_horizontal() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00200000U);
+  return value;
+}
+inline void KovaaksWeapon::clear_min_recoil_horizontal() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_recoil_horizontal_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00200000U);
+}
+inline float KovaaksWeapon::min_recoil_horizontal() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.min_recoil_horizontal)
+  return _internal_min_recoil_horizontal();
+}
+inline void KovaaksWeapon::set_min_recoil_horizontal(float value) {
+  _internal_set_min_recoil_horizontal(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00200000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.min_recoil_horizontal)
+}
+inline float KovaaksWeapon::_internal_min_recoil_horizontal() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_recoil_horizontal_;
+}
+inline void KovaaksWeapon::_internal_set_min_recoil_horizontal(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_recoil_horizontal_ = value;
+}
+
+// float max_recoil_horizontal = 22;
+inline bool KovaaksWeapon::has_max_recoil_horizontal() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00400000U);
+  return value;
+}
+inline void KovaaksWeapon::clear_max_recoil_horizontal() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_recoil_horizontal_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00400000U);
+}
+inline float KovaaksWeapon::max_recoil_horizontal() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.max_recoil_horizontal)
+  return _internal_max_recoil_horizontal();
+}
+inline void KovaaksWeapon::set_max_recoil_horizontal(float value) {
+  _internal_set_max_recoil_horizontal(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00400000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.max_recoil_horizontal)
+}
+inline float KovaaksWeapon::_internal_max_recoil_horizontal() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_recoil_horizontal_;
+}
+inline void KovaaksWeapon::_internal_set_max_recoil_horizontal(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_recoil_horizontal_ = value;
+}
+
+// bool recoil_auto_reset = 23 [features = {
+inline void KovaaksWeapon::clear_recoil_auto_reset() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.recoil_auto_reset_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00010000U);
+}
+inline bool KovaaksWeapon::recoil_auto_reset() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.recoil_auto_reset)
+  return _internal_recoil_auto_reset();
+}
+inline void KovaaksWeapon::set_recoil_auto_reset(bool value) {
+  _internal_set_recoil_auto_reset(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.recoil_auto_reset)
+}
+inline bool KovaaksWeapon::_internal_recoil_auto_reset() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.recoil_auto_reset_;
+}
+inline void KovaaksWeapon::_internal_set_recoil_auto_reset(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.recoil_auto_reset_ = value;
+}
+
+// float recoil_reset_seconds = 24;
+inline bool KovaaksWeapon::has_recoil_reset_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00800000U);
+  return value;
+}
+inline void KovaaksWeapon::clear_recoil_reset_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.recoil_reset_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00800000U);
+}
+inline float KovaaksWeapon::recoil_reset_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksWeapon.recoil_reset_seconds)
+  return _internal_recoil_reset_seconds();
+}
+inline void KovaaksWeapon::set_recoil_reset_seconds(float value) {
+  _internal_set_recoil_reset_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00800000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksWeapon.recoil_reset_seconds)
+}
+inline float KovaaksWeapon::_internal_recoil_reset_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.recoil_reset_seconds_;
+}
+inline void KovaaksWeapon::_internal_set_recoil_reset_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.recoil_reset_seconds_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksSpread
+
+// float min_degrees = 1;
+inline bool KovaaksSpread::has_min_degrees() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void KovaaksSpread::clear_min_degrees() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_degrees_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline float KovaaksSpread::min_degrees() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSpread.min_degrees)
+  return _internal_min_degrees();
+}
+inline void KovaaksSpread::set_min_degrees(float value) {
+  _internal_set_min_degrees(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksSpread.min_degrees)
+}
+inline float KovaaksSpread::_internal_min_degrees() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_degrees_;
+}
+inline void KovaaksSpread::_internal_set_min_degrees(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_degrees_ = value;
+}
+
+// float max_degrees = 2;
+inline bool KovaaksSpread::has_max_degrees() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void KovaaksSpread::clear_max_degrees() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_degrees_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float KovaaksSpread::max_degrees() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSpread.max_degrees)
+  return _internal_max_degrees();
+}
+inline void KovaaksSpread::set_max_degrees(float value) {
+  _internal_set_max_degrees(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksSpread.max_degrees)
+}
+inline float KovaaksSpread::_internal_max_degrees() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_degrees_;
+}
+inline void KovaaksSpread::_internal_set_max_degrees(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_degrees_ = value;
+}
+
+// float increase_per_shot = 3;
+inline bool KovaaksSpread::has_increase_per_shot() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void KovaaksSpread::clear_increase_per_shot() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.increase_per_shot_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float KovaaksSpread::increase_per_shot() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSpread.increase_per_shot)
+  return _internal_increase_per_shot();
+}
+inline void KovaaksSpread::set_increase_per_shot(float value) {
+  _internal_set_increase_per_shot(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksSpread.increase_per_shot)
+}
+inline float KovaaksSpread::_internal_increase_per_shot() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.increase_per_shot_;
+}
+inline void KovaaksSpread::_internal_set_increase_per_shot(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.increase_per_shot_ = value;
+}
+
+// float recovery_per_second = 4;
+inline bool KovaaksSpread::has_recovery_per_second() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksSpread::clear_recovery_per_second() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.recovery_per_second_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float KovaaksSpread::recovery_per_second() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksSpread.recovery_per_second)
+  return _internal_recovery_per_second();
+}
+inline void KovaaksSpread::set_recovery_per_second(float value) {
+  _internal_set_recovery_per_second(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksSpread.recovery_per_second)
+}
+inline float KovaaksSpread::_internal_recovery_per_second() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.recovery_per_second_;
+}
+inline void KovaaksSpread::_internal_set_recovery_per_second(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.recovery_per_second_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksProjectile
+
+// float speed = 1;
+inline bool KovaaksProjectile::has_speed() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void KovaaksProjectile::clear_speed() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.speed_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline float KovaaksProjectile::speed() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksProjectile.speed)
+  return _internal_speed();
+}
+inline void KovaaksProjectile::set_speed(float value) {
+  _internal_set_speed(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksProjectile.speed)
+}
+inline float KovaaksProjectile::_internal_speed() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.speed_;
+}
+inline void KovaaksProjectile::_internal_set_speed(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.speed_ = value;
+}
+
+// float gravity = 2;
+inline bool KovaaksProjectile::has_gravity() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void KovaaksProjectile::clear_gravity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.gravity_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float KovaaksProjectile::gravity() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksProjectile.gravity)
+  return _internal_gravity();
+}
+inline void KovaaksProjectile::set_gravity(float value) {
+  _internal_set_gravity(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksProjectile.gravity)
+}
+inline float KovaaksProjectile::_internal_gravity() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.gravity_;
+}
+inline void KovaaksProjectile::_internal_set_gravity(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.gravity_ = value;
+}
+
+// float hit_radius = 3;
+inline bool KovaaksProjectile::has_hit_radius() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void KovaaksProjectile::clear_hit_radius() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hit_radius_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float KovaaksProjectile::hit_radius() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksProjectile.hit_radius)
+  return _internal_hit_radius();
+}
+inline void KovaaksProjectile::set_hit_radius(float value) {
+  _internal_set_hit_radius(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksProjectile.hit_radius)
+}
+inline float KovaaksProjectile::_internal_hit_radius() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.hit_radius_;
+}
+inline void KovaaksProjectile::_internal_set_hit_radius(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hit_radius_ = value;
+}
+
+// float lifetime_seconds = 4;
+inline bool KovaaksProjectile::has_lifetime_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksProjectile::clear_lifetime_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.lifetime_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float KovaaksProjectile::lifetime_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksProjectile.lifetime_seconds)
+  return _internal_lifetime_seconds();
+}
+inline void KovaaksProjectile::set_lifetime_seconds(float value) {
+  _internal_set_lifetime_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksProjectile.lifetime_seconds)
+}
+inline float KovaaksProjectile::_internal_lifetime_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.lifetime_seconds_;
+}
+inline void KovaaksProjectile::_internal_set_lifetime_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.lifetime_seconds_ = value;
+}
+
+// float explosion_radius = 5;
+inline bool KovaaksProjectile::has_explosion_radius() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void KovaaksProjectile::clear_explosion_radius() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.explosion_radius_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float KovaaksProjectile::explosion_radius() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksProjectile.explosion_radius)
+  return _internal_explosion_radius();
+}
+inline void KovaaksProjectile::set_explosion_radius(float value) {
+  _internal_set_explosion_radius(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksProjectile.explosion_radius)
+}
+inline float KovaaksProjectile::_internal_explosion_radius() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.explosion_radius_;
+}
+inline void KovaaksProjectile::_internal_set_explosion_radius(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.explosion_radius_ = value;
+}
+
+// float explosion_damage_center = 6;
+inline bool KovaaksProjectile::has_explosion_damage_center() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void KovaaksProjectile::clear_explosion_damage_center() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.explosion_damage_center_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float KovaaksProjectile::explosion_damage_center() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksProjectile.explosion_damage_center)
+  return _internal_explosion_damage_center();
+}
+inline void KovaaksProjectile::set_explosion_damage_center(float value) {
+  _internal_set_explosion_damage_center(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksProjectile.explosion_damage_center)
+}
+inline float KovaaksProjectile::_internal_explosion_damage_center() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.explosion_damage_center_;
+}
+inline void KovaaksProjectile::_internal_set_explosion_damage_center(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.explosion_damage_center_ = value;
+}
+
+// float explosion_damage_edge = 7;
+inline bool KovaaksProjectile::has_explosion_damage_edge() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  return value;
+}
+inline void KovaaksProjectile::clear_explosion_damage_edge() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.explosion_damage_edge_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline float KovaaksProjectile::explosion_damage_edge() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksProjectile.explosion_damage_edge)
+  return _internal_explosion_damage_edge();
+}
+inline void KovaaksProjectile::set_explosion_damage_edge(float value) {
+  _internal_set_explosion_damage_edge(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksProjectile.explosion_damage_edge)
+}
+inline float KovaaksProjectile::_internal_explosion_damage_edge() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.explosion_damage_edge_;
+}
+inline void KovaaksProjectile::_internal_set_explosion_damage_edge(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.explosion_damage_edge_ = value;
+}
+
+// float knockback_per_damage = 8;
+inline bool KovaaksProjectile::has_knockback_per_damage() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  return value;
+}
+inline void KovaaksProjectile::clear_knockback_per_damage() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.knockback_per_damage_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline float KovaaksProjectile::knockback_per_damage() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksProjectile.knockback_per_damage)
+  return _internal_knockback_per_damage();
+}
+inline void KovaaksProjectile::set_knockback_per_damage(float value) {
+  _internal_set_knockback_per_damage(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksProjectile.knockback_per_damage)
+}
+inline float KovaaksProjectile::_internal_knockback_per_damage() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.knockback_per_damage_;
+}
+inline void KovaaksProjectile::_internal_set_knockback_per_damage(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.knockback_per_damage_ = value;
+}
+
+// bool explodes_on_world = 9 [features = {
+inline void KovaaksProjectile::clear_explodes_on_world() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.explodes_on_world_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline bool KovaaksProjectile::explodes_on_world() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksProjectile.explodes_on_world)
+  return _internal_explodes_on_world();
+}
+inline void KovaaksProjectile::set_explodes_on_world(bool value) {
+  _internal_set_explodes_on_world(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksProjectile.explodes_on_world)
+}
+inline bool KovaaksProjectile::_internal_explodes_on_world() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.explodes_on_world_;
+}
+inline void KovaaksProjectile::_internal_set_explodes_on_world(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.explodes_on_world_ = value;
+}
+
+// bool passes_through_world = 10 [features = {
+inline void KovaaksProjectile::clear_passes_through_world() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.passes_through_world_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline bool KovaaksProjectile::passes_through_world() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksProjectile.passes_through_world)
+  return _internal_passes_through_world();
+}
+inline void KovaaksProjectile::set_passes_through_world(bool value) {
+  _internal_set_passes_through_world(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksProjectile.passes_through_world)
+}
+inline bool KovaaksProjectile::_internal_passes_through_world() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.passes_through_world_;
+}
+inline void KovaaksProjectile::_internal_set_passes_through_world(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.passes_through_world_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksPlayerKnock
+
+// string name = 1;
+inline bool KovaaksPlayerKnock::has_name() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void KovaaksPlayerKnock::clear_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& KovaaksPlayerKnock::name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksPlayerKnock.name)
+  return _internal_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void KovaaksPlayerKnock::set_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:aim.KovaaksPlayerKnock.name)
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksPlayerKnock::mutable_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_name();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksPlayerKnock.name)
+  return _s;
+}
+inline const ::std::string& KovaaksPlayerKnock::_internal_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.name_.Get();
+}
+inline void KovaaksPlayerKnock::_internal_set_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.name_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksPlayerKnock::_internal_mutable_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.name_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE KovaaksPlayerKnock::release_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksPlayerKnock.name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  return released;
+}
+inline void KovaaksPlayerKnock::set_allocated_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.name_.IsDefault()) {
+    _impl_.name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksPlayerKnock.name)
+}
+
+// .aim.KovaaksKnock knock = 2;
+inline bool KovaaksPlayerKnock::has_knock() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.knock_ != nullptr);
+  return value;
+}
+inline void KovaaksPlayerKnock::clear_knock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.knock_ != nullptr) _impl_.knock_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline const ::aim::KovaaksKnock& KovaaksPlayerKnock::_internal_knock() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksKnock* p = _impl_.knock_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksKnock&>(::aim::_KovaaksKnock_default_instance_);
+}
+inline const ::aim::KovaaksKnock& KovaaksPlayerKnock::knock() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksPlayerKnock.knock)
+  return _internal_knock();
+}
+inline void KovaaksPlayerKnock::unsafe_arena_set_allocated_knock(
+    ::aim::KovaaksKnock* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.knock_);
+  }
+  _impl_.knock_ = reinterpret_cast<::aim::KovaaksKnock*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksPlayerKnock.knock)
+}
+inline ::aim::KovaaksKnock* PROTOBUF_NULLABLE KovaaksPlayerKnock::release_knock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::KovaaksKnock* released = _impl_.knock_;
+  _impl_.knock_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksKnock* PROTOBUF_NULLABLE KovaaksPlayerKnock::unsafe_arena_release_knock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksPlayerKnock.knock)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::KovaaksKnock* temp = _impl_.knock_;
+  _impl_.knock_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksKnock* PROTOBUF_NONNULL KovaaksPlayerKnock::_internal_mutable_knock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.knock_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksKnock>(GetArena());
+    _impl_.knock_ = reinterpret_cast<::aim::KovaaksKnock*>(p);
+  }
+  return _impl_.knock_;
+}
+inline ::aim::KovaaksKnock* PROTOBUF_NONNULL KovaaksPlayerKnock::mutable_knock()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::KovaaksKnock* _msg = _internal_mutable_knock();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksPlayerKnock.knock)
+  return _msg;
+}
+inline void KovaaksPlayerKnock::set_allocated_knock(::aim::KovaaksKnock* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.knock_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.knock_ = reinterpret_cast<::aim::KovaaksKnock*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksPlayerKnock.knock)
+}
+
+// int32 max_charges = 3;
+inline bool KovaaksPlayerKnock::has_max_charges() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void KovaaksPlayerKnock::clear_max_charges() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_charges_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline ::int32_t KovaaksPlayerKnock::max_charges() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksPlayerKnock.max_charges)
+  return _internal_max_charges();
+}
+inline void KovaaksPlayerKnock::set_max_charges(::int32_t value) {
+  _internal_set_max_charges(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksPlayerKnock.max_charges)
+}
+inline ::int32_t KovaaksPlayerKnock::_internal_max_charges() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_charges_;
+}
+inline void KovaaksPlayerKnock::_internal_set_max_charges(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_charges_ = value;
+}
+
+// float recharge_seconds = 4;
+inline bool KovaaksPlayerKnock::has_recharge_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksPlayerKnock::clear_recharge_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.recharge_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float KovaaksPlayerKnock::recharge_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksPlayerKnock.recharge_seconds)
+  return _internal_recharge_seconds();
+}
+inline void KovaaksPlayerKnock::set_recharge_seconds(float value) {
+  _internal_set_recharge_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksPlayerKnock.recharge_seconds)
+}
+inline float KovaaksPlayerKnock::_internal_recharge_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.recharge_seconds_;
+}
+inline void KovaaksPlayerKnock::_internal_set_recharge_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.recharge_seconds_ = value;
+}
+
+// int32 charges_refunded_on_kill = 5;
+inline bool KovaaksPlayerKnock::has_charges_refunded_on_kill() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void KovaaksPlayerKnock::clear_charges_refunded_on_kill() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.charges_refunded_on_kill_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline ::int32_t KovaaksPlayerKnock::charges_refunded_on_kill() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksPlayerKnock.charges_refunded_on_kill)
+  return _internal_charges_refunded_on_kill();
+}
+inline void KovaaksPlayerKnock::set_charges_refunded_on_kill(::int32_t value) {
+  _internal_set_charges_refunded_on_kill(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksPlayerKnock.charges_refunded_on_kill)
+}
+inline ::int32_t KovaaksPlayerKnock::_internal_charges_refunded_on_kill() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.charges_refunded_on_kill_;
+}
+inline void KovaaksPlayerKnock::_internal_set_charges_refunded_on_kill(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.charges_refunded_on_kill_ = value;
+}
+
+// float delay_after_use_seconds = 6;
+inline bool KovaaksPlayerKnock::has_delay_after_use_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void KovaaksPlayerKnock::clear_delay_after_use_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.delay_after_use_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float KovaaksPlayerKnock::delay_after_use_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksPlayerKnock.delay_after_use_seconds)
+  return _internal_delay_after_use_seconds();
+}
+inline void KovaaksPlayerKnock::set_delay_after_use_seconds(float value) {
+  _internal_set_delay_after_use_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksPlayerKnock.delay_after_use_seconds)
+}
+inline float KovaaksPlayerKnock::_internal_delay_after_use_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.delay_after_use_seconds_;
+}
+inline void KovaaksPlayerKnock::_internal_set_delay_after_use_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.delay_after_use_seconds_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksScoring
+
+// float per_kill = 1;
+inline bool KovaaksScoring::has_per_kill() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void KovaaksScoring::clear_per_kill() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.per_kill_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float KovaaksScoring::per_kill() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.per_kill)
+  return _internal_per_kill();
+}
+inline void KovaaksScoring::set_per_kill(float value) {
+  _internal_set_per_kill(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.per_kill)
+}
+inline float KovaaksScoring::_internal_per_kill() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.per_kill_;
+}
+inline void KovaaksScoring::_internal_set_per_kill(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.per_kill_ = value;
+}
+
+// float per_hit = 2;
+inline bool KovaaksScoring::has_per_hit() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void KovaaksScoring::clear_per_hit() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.per_hit_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float KovaaksScoring::per_hit() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.per_hit)
+  return _internal_per_hit();
+}
+inline void KovaaksScoring::set_per_hit(float value) {
+  _internal_set_per_hit(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.per_hit)
+}
+inline float KovaaksScoring::_internal_per_hit() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.per_hit_;
+}
+inline void KovaaksScoring::_internal_set_per_hit(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.per_hit_ = value;
+}
+
+// float per_damage = 3;
+inline bool KovaaksScoring::has_per_damage() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksScoring::clear_per_damage() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.per_damage_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float KovaaksScoring::per_damage() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.per_damage)
+  return _internal_per_damage();
+}
+inline void KovaaksScoring::set_per_damage(float value) {
+  _internal_set_per_damage(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.per_damage)
+}
+inline float KovaaksScoring::_internal_per_damage() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.per_damage_;
+}
+inline void KovaaksScoring::_internal_set_per_damage(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.per_damage_ = value;
+}
+
+// float per_second = 4;
+inline bool KovaaksScoring::has_per_second() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void KovaaksScoring::clear_per_second() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.per_second_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float KovaaksScoring::per_second() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.per_second)
+  return _internal_per_second();
+}
+inline void KovaaksScoring::set_per_second(float value) {
+  _internal_set_per_second(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.per_second)
+}
+inline float KovaaksScoring::_internal_per_second() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.per_second_;
+}
+inline void KovaaksScoring::_internal_set_per_second(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.per_second_ = value;
+}
+
+// float loss_per_miss = 5;
+inline bool KovaaksScoring::has_loss_per_miss() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  return value;
+}
+inline void KovaaksScoring::clear_loss_per_miss() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.loss_per_miss_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline float KovaaksScoring::loss_per_miss() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.loss_per_miss)
+  return _internal_loss_per_miss();
+}
+inline void KovaaksScoring::set_loss_per_miss(float value) {
+  _internal_set_loss_per_miss(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.loss_per_miss)
+}
+inline float KovaaksScoring::_internal_loss_per_miss() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.loss_per_miss_;
+}
+inline void KovaaksScoring::_internal_set_loss_per_miss(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.loss_per_miss_ = value;
+}
+
+// bool multiply_by_accuracy = 6 [features = {
+inline void KovaaksScoring::clear_multiply_by_accuracy() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.multiply_by_accuracy_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline bool KovaaksScoring::multiply_by_accuracy() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.multiply_by_accuracy)
+  return _internal_multiply_by_accuracy();
+}
+inline void KovaaksScoring::set_multiply_by_accuracy(bool value) {
+  _internal_set_multiply_by_accuracy(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.multiply_by_accuracy)
+}
+inline bool KovaaksScoring::_internal_multiply_by_accuracy() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.multiply_by_accuracy_;
+}
+inline void KovaaksScoring::_internal_set_multiply_by_accuracy(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.multiply_by_accuracy_ = value;
+}
+
+// bool sqrt_accuracy = 7 [features = {
+inline void KovaaksScoring::clear_sqrt_accuracy() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.sqrt_accuracy_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000080U);
+}
+inline bool KovaaksScoring::sqrt_accuracy() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.sqrt_accuracy)
+  return _internal_sqrt_accuracy();
+}
+inline void KovaaksScoring::set_sqrt_accuracy(bool value) {
+  _internal_set_sqrt_accuracy(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.sqrt_accuracy)
+}
+inline bool KovaaksScoring::_internal_sqrt_accuracy() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.sqrt_accuracy_;
+}
+inline void KovaaksScoring::_internal_set_sqrt_accuracy(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.sqrt_accuracy_ = value;
+}
+
+// bool count_over_damage = 8 [features = {
+inline void KovaaksScoring::clear_count_over_damage() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.count_over_damage_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000100U);
+}
+inline bool KovaaksScoring::count_over_damage() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.count_over_damage)
+  return _internal_count_over_damage();
+}
+inline void KovaaksScoring::set_count_over_damage(bool value) {
+  _internal_set_count_over_damage(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.count_over_damage)
+}
+inline bool KovaaksScoring::_internal_count_over_damage() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.count_over_damage_;
+}
+inline void KovaaksScoring::_internal_set_count_over_damage(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.count_over_damage_ = value;
+}
+
+// bool multiply_by_damage_efficiency = 9 [features = {
+inline void KovaaksScoring::clear_multiply_by_damage_efficiency() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.multiply_by_damage_efficiency_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline bool KovaaksScoring::multiply_by_damage_efficiency() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.multiply_by_damage_efficiency)
+  return _internal_multiply_by_damage_efficiency();
+}
+inline void KovaaksScoring::set_multiply_by_damage_efficiency(bool value) {
+  _internal_set_multiply_by_damage_efficiency(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.multiply_by_damage_efficiency)
+}
+inline bool KovaaksScoring::_internal_multiply_by_damage_efficiency() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.multiply_by_damage_efficiency_;
+}
+inline void KovaaksScoring::_internal_set_multiply_by_damage_efficiency(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.multiply_by_damage_efficiency_ = value;
+}
+
+// float loss_per_damage_taken = 10;
+inline bool KovaaksScoring::has_loss_per_damage_taken() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
+  return value;
+}
+inline void KovaaksScoring::clear_loss_per_damage_taken() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.loss_per_damage_taken_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline float KovaaksScoring::loss_per_damage_taken() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.loss_per_damage_taken)
+  return _internal_loss_per_damage_taken();
+}
+inline void KovaaksScoring::set_loss_per_damage_taken(float value) {
+  _internal_set_loss_per_damage_taken(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.loss_per_damage_taken)
+}
+inline float KovaaksScoring::_internal_loss_per_damage_taken() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.loss_per_damage_taken_;
+}
+inline void KovaaksScoring::_internal_set_loss_per_damage_taken(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.loss_per_damage_taken_ = value;
+}
+
+// .aim.KovaaksMovementScoring movement = 11;
+inline bool KovaaksScoring::has_movement() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  PROTOBUF_ASSUME(!value || _impl_.movement_ != nullptr);
+  return value;
+}
+inline void KovaaksScoring::clear_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.movement_ != nullptr) _impl_.movement_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::aim::KovaaksMovementScoring& KovaaksScoring::_internal_movement() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksMovementScoring* p = _impl_.movement_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksMovementScoring&>(::aim::_KovaaksMovementScoring_default_instance_);
+}
+inline const ::aim::KovaaksMovementScoring& KovaaksScoring::movement() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.movement)
+  return _internal_movement();
+}
+inline void KovaaksScoring::unsafe_arena_set_allocated_movement(
+    ::aim::KovaaksMovementScoring* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.movement_);
+  }
+  _impl_.movement_ = reinterpret_cast<::aim::KovaaksMovementScoring*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksScoring.movement)
+}
+inline ::aim::KovaaksMovementScoring* PROTOBUF_NULLABLE KovaaksScoring::release_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::KovaaksMovementScoring* released = _impl_.movement_;
+  _impl_.movement_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksMovementScoring* PROTOBUF_NULLABLE KovaaksScoring::unsafe_arena_release_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksScoring.movement)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::KovaaksMovementScoring* temp = _impl_.movement_;
+  _impl_.movement_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksMovementScoring* PROTOBUF_NONNULL KovaaksScoring::_internal_mutable_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.movement_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksMovementScoring>(GetArena());
+    _impl_.movement_ = reinterpret_cast<::aim::KovaaksMovementScoring*>(p);
+  }
+  return _impl_.movement_;
+}
+inline ::aim::KovaaksMovementScoring* PROTOBUF_NONNULL KovaaksScoring::mutable_movement()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::KovaaksMovementScoring* _msg = _internal_mutable_movement();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksScoring.movement)
+  return _msg;
+}
+inline void KovaaksScoring::set_allocated_movement(::aim::KovaaksMovementScoring* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.movement_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+
+  _impl_.movement_ = reinterpret_cast<::aim::KovaaksMovementScoring*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksScoring.movement)
+}
+
+// float per_distance = 12;
+inline bool KovaaksScoring::has_per_distance() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000800U);
+  return value;
+}
+inline void KovaaksScoring::clear_per_distance() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.per_distance_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000800U);
+}
+inline float KovaaksScoring::per_distance() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.per_distance)
+  return _internal_per_distance();
+}
+inline void KovaaksScoring::set_per_distance(float value) {
+  _internal_set_per_distance(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.per_distance)
+}
+inline float KovaaksScoring::_internal_per_distance() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.per_distance_;
+}
+inline void KovaaksScoring::_internal_set_per_distance(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.per_distance_ = value;
+}
+
+// float max_distance_score = 13;
+inline bool KovaaksScoring::has_max_distance_score() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00001000U);
+  return value;
+}
+inline void KovaaksScoring::clear_max_distance_score() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_distance_score_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00001000U);
+}
+inline float KovaaksScoring::max_distance_score() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.max_distance_score)
+  return _internal_max_distance_score();
+}
+inline void KovaaksScoring::set_max_distance_score(float value) {
+  _internal_set_max_distance_score(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.max_distance_score)
+}
+inline float KovaaksScoring::_internal_max_distance_score() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_distance_score_;
+}
+inline void KovaaksScoring::_internal_set_max_distance_score(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_distance_score_ = value;
+}
+
+// int32 distance_condition = 14;
+inline bool KovaaksScoring::has_distance_condition() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00002000U);
+  return value;
+}
+inline void KovaaksScoring::clear_distance_condition() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.distance_condition_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00002000U);
+}
+inline ::int32_t KovaaksScoring::distance_condition() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.distance_condition)
+  return _internal_distance_condition();
+}
+inline void KovaaksScoring::set_distance_condition(::int32_t value) {
+  _internal_set_distance_condition(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.distance_condition)
+}
+inline ::int32_t KovaaksScoring::_internal_distance_condition() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.distance_condition_;
+}
+inline void KovaaksScoring::_internal_set_distance_condition(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.distance_condition_ = value;
+}
+
+// float distance_accept_seconds = 15;
+inline bool KovaaksScoring::has_distance_accept_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00004000U);
+  return value;
+}
+inline void KovaaksScoring::clear_distance_accept_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.distance_accept_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00004000U);
+}
+inline float KovaaksScoring::distance_accept_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.distance_accept_seconds)
+  return _internal_distance_accept_seconds();
+}
+inline void KovaaksScoring::set_distance_accept_seconds(float value) {
+  _internal_set_distance_accept_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.distance_accept_seconds)
+}
+inline float KovaaksScoring::_internal_distance_accept_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.distance_accept_seconds_;
+}
+inline void KovaaksScoring::_internal_set_distance_accept_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.distance_accept_seconds_ = value;
+}
+
+// float per_midair_direct = 16;
+inline bool KovaaksScoring::has_per_midair_direct() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00008000U);
+  return value;
+}
+inline void KovaaksScoring::clear_per_midair_direct() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.per_midair_direct_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00008000U);
+}
+inline float KovaaksScoring::per_midair_direct() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScoring.per_midair_direct)
+  return _internal_per_midair_direct();
+}
+inline void KovaaksScoring::set_per_midair_direct(float value) {
+  _internal_set_per_midair_direct(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScoring.per_midair_direct)
+}
+inline float KovaaksScoring::_internal_per_midair_direct() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.per_midair_direct_;
+}
+inline void KovaaksScoring::_internal_set_per_midair_direct(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.per_midair_direct_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksMovementScoring
+
+// repeated float hold_seconds = 1;
+inline int KovaaksMovementScoring::_internal_hold_seconds_size() const {
+  return _internal_hold_seconds().size();
+}
+inline int KovaaksMovementScoring::hold_seconds_size() const {
+  return _internal_hold_seconds_size();
+}
+inline void KovaaksMovementScoring::clear_hold_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.hold_seconds_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline float KovaaksMovementScoring::hold_seconds(int index) const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementScoring.hold_seconds)
+  return _internal_hold_seconds().Get(index);
+}
+inline void KovaaksMovementScoring::set_hold_seconds(int index, float value) {
+  _internal_mutable_hold_seconds()->Set(index, value);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementScoring.hold_seconds)
+}
+inline void KovaaksMovementScoring::add_hold_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_hold_seconds()->Add(value);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksMovementScoring.hold_seconds)
+}
+inline const ::google::protobuf::RepeatedField<float>& KovaaksMovementScoring::hold_seconds() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksMovementScoring.hold_seconds)
+  return _internal_hold_seconds();
+}
+inline ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL KovaaksMovementScoring::mutable_hold_seconds()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksMovementScoring.hold_seconds)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_hold_seconds();
+}
+inline const ::google::protobuf::RepeatedField<float>&
+KovaaksMovementScoring::_internal_hold_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.hold_seconds_;
+}
+inline ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL
+KovaaksMovementScoring::_internal_mutable_hold_seconds() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.hold_seconds_;
+}
+
+// repeated float points = 2;
+inline int KovaaksMovementScoring::_internal_points_size() const {
+  return _internal_points().size();
+}
+inline int KovaaksMovementScoring::points_size() const {
+  return _internal_points_size();
+}
+inline void KovaaksMovementScoring::clear_points() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.points_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float KovaaksMovementScoring::points(int index) const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementScoring.points)
+  return _internal_points().Get(index);
+}
+inline void KovaaksMovementScoring::set_points(int index, float value) {
+  _internal_mutable_points()->Set(index, value);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementScoring.points)
+}
+inline void KovaaksMovementScoring::add_points(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _internal_mutable_points()->Add(value);
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksMovementScoring.points)
+}
+inline const ::google::protobuf::RepeatedField<float>& KovaaksMovementScoring::points() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksMovementScoring.points)
+  return _internal_points();
+}
+inline ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL KovaaksMovementScoring::mutable_points()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksMovementScoring.points)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_points();
+}
+inline const ::google::protobuf::RepeatedField<float>&
+KovaaksMovementScoring::_internal_points() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.points_;
+}
+inline ::google::protobuf::RepeatedField<float>* PROTOBUF_NONNULL
+KovaaksMovementScoring::_internal_mutable_points() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.points_;
+}
+
+// bool forward_back = 3 [features = {
+inline void KovaaksMovementScoring::clear_forward_back() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.forward_back_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline bool KovaaksMovementScoring::forward_back() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementScoring.forward_back)
+  return _internal_forward_back();
+}
+inline void KovaaksMovementScoring::set_forward_back(bool value) {
+  _internal_set_forward_back(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementScoring.forward_back)
+}
+inline bool KovaaksMovementScoring::_internal_forward_back() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.forward_back_;
+}
+inline void KovaaksMovementScoring::_internal_set_forward_back(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.forward_back_ = value;
+}
+
+// bool require_bot_alive = 4 [features = {
+inline void KovaaksMovementScoring::clear_require_bot_alive() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.require_bot_alive_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline bool KovaaksMovementScoring::require_bot_alive() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementScoring.require_bot_alive)
+  return _internal_require_bot_alive();
+}
+inline void KovaaksMovementScoring::set_require_bot_alive(bool value) {
+  _internal_set_require_bot_alive(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementScoring.require_bot_alive)
+}
+inline bool KovaaksMovementScoring::_internal_require_bot_alive() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.require_bot_alive_;
+}
+inline void KovaaksMovementScoring::_internal_set_require_bot_alive(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.require_bot_alive_ = value;
+}
+
+// float max_score = 5;
+inline bool KovaaksMovementScoring::has_max_score() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  return value;
+}
+inline void KovaaksMovementScoring::clear_max_score() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_score_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline float KovaaksMovementScoring::max_score() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksMovementScoring.max_score)
+  return _internal_max_score();
+}
+inline void KovaaksMovementScoring::set_max_score(float value) {
+  _internal_set_max_score(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksMovementScoring.max_score)
+}
+inline float KovaaksMovementScoring::_internal_max_score() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_score_;
+}
+inline void KovaaksMovementScoring::_internal_set_max_score(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_score_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksScenarioDef
+
+// string source_name = 1;
+inline bool KovaaksScenarioDef::has_source_name() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksScenarioDef::clear_source_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.source_name_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline const ::std::string& KovaaksScenarioDef::source_name() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.source_name)
+  return _internal_source_name();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void KovaaksScenarioDef::set_source_name(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  _impl_.source_name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:aim.KovaaksScenarioDef.source_name)
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_source_name()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  ::std::string* _s = _internal_mutable_source_name();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksScenarioDef.source_name)
+  return _s;
+}
+inline const ::std::string& KovaaksScenarioDef::_internal_source_name() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.source_name_.Get();
+}
+inline void KovaaksScenarioDef::_internal_set_source_name(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.source_name_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL KovaaksScenarioDef::_internal_mutable_source_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.source_name_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE KovaaksScenarioDef::release_source_name() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksScenarioDef.source_name)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000008U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  auto* released = _impl_.source_name_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.source_name_.Set("", GetArena());
+  }
+  return released;
+}
+inline void KovaaksScenarioDef::set_allocated_source_name(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000008U);
+  }
+  _impl_.source_name_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.source_name_.IsDefault()) {
+    _impl_.source_name_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksScenarioDef.source_name)
+}
+
+// float duration_seconds = 2;
+inline bool KovaaksScenarioDef::has_duration_seconds() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000800U);
+  return value;
+}
+inline void KovaaksScenarioDef::clear_duration_seconds() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.duration_seconds_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000800U);
+}
+inline float KovaaksScenarioDef::duration_seconds() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.duration_seconds)
+  return _internal_duration_seconds();
+}
+inline void KovaaksScenarioDef::set_duration_seconds(float value) {
+  _internal_set_duration_seconds(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000800U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScenarioDef.duration_seconds)
+}
+inline float KovaaksScenarioDef::_internal_duration_seconds() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.duration_seconds_;
+}
+inline void KovaaksScenarioDef::_internal_set_duration_seconds(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.duration_seconds_ = value;
+}
+
+// .aim.StoredVec3 player_position = 3;
+inline bool KovaaksScenarioDef::has_player_position() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  PROTOBUF_ASSUME(!value || _impl_.player_position_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredVec3& KovaaksScenarioDef::_internal_player_position() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredVec3* p = _impl_.player_position_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredVec3&>(::aim::_StoredVec3_default_instance_);
+}
+inline const ::aim::StoredVec3& KovaaksScenarioDef::player_position() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.player_position)
+  return _internal_player_position();
+}
+inline void KovaaksScenarioDef::unsafe_arena_set_allocated_player_position(
+    ::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.player_position_);
+  }
+  _impl_.player_position_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksScenarioDef.player_position)
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksScenarioDef::release_player_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::aim::StoredVec3* released = _impl_.player_position_;
+  _impl_.player_position_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksScenarioDef::unsafe_arena_release_player_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksScenarioDef.player_position)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::aim::StoredVec3* temp = _impl_.player_position_;
+  _impl_.player_position_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksScenarioDef::_internal_mutable_player_position() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.player_position_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredVec3>(GetArena());
+    _impl_.player_position_ = reinterpret_cast<::aim::StoredVec3*>(p);
+  }
+  return _impl_.player_position_;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_player_position()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::aim::StoredVec3* _msg = _internal_mutable_player_position();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksScenarioDef.player_position)
+  return _msg;
+}
+inline void KovaaksScenarioDef::set_allocated_player_position(::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.player_position_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  }
+
+  _impl_.player_position_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksScenarioDef.player_position)
+}
+
+// float player_yaw_degrees = 4;
+inline bool KovaaksScenarioDef::has_player_yaw_degrees() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00001000U);
+  return value;
+}
+inline void KovaaksScenarioDef::clear_player_yaw_degrees() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.player_yaw_degrees_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00001000U);
+}
+inline float KovaaksScenarioDef::player_yaw_degrees() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.player_yaw_degrees)
+  return _internal_player_yaw_degrees();
+}
+inline void KovaaksScenarioDef::set_player_yaw_degrees(float value) {
+  _internal_set_player_yaw_degrees(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00001000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScenarioDef.player_yaw_degrees)
+}
+inline float KovaaksScenarioDef::_internal_player_yaw_degrees() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.player_yaw_degrees_;
+}
+inline void KovaaksScenarioDef::_internal_set_player_yaw_degrees(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.player_yaw_degrees_ = value;
+}
+
+// repeated .aim.KovaaksSpawnPoint spawn_points = 5;
+inline int KovaaksScenarioDef::_internal_spawn_points_size() const {
+  return _internal_spawn_points().size();
+}
+inline int KovaaksScenarioDef::spawn_points_size() const {
+  return _internal_spawn_points_size();
+}
+inline void KovaaksScenarioDef::clear_spawn_points() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.spawn_points_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline ::aim::KovaaksSpawnPoint* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_spawn_points(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksScenarioDef.spawn_points)
+  return _internal_mutable_spawn_points()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksSpawnPoint>* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_spawn_points()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksScenarioDef.spawn_points)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_spawn_points();
+}
+inline const ::aim::KovaaksSpawnPoint& KovaaksScenarioDef::spawn_points(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.spawn_points)
+  return _internal_spawn_points().Get(index);
+}
+inline ::aim::KovaaksSpawnPoint* PROTOBUF_NONNULL KovaaksScenarioDef::add_spawn_points()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::aim::KovaaksSpawnPoint* _add =
+      _internal_mutable_spawn_points()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksScenarioDef.spawn_points)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksSpawnPoint>& KovaaksScenarioDef::spawn_points() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksScenarioDef.spawn_points)
+  return _internal_spawn_points();
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksSpawnPoint>&
+KovaaksScenarioDef::_internal_spawn_points() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.spawn_points_;
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksSpawnPoint>* PROTOBUF_NONNULL
+KovaaksScenarioDef::_internal_mutable_spawn_points() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.spawn_points_;
+}
+
+// repeated .aim.KovaaksBot bots = 6;
+inline int KovaaksScenarioDef::_internal_bots_size() const {
+  return _internal_bots().size();
+}
+inline int KovaaksScenarioDef::bots_size() const {
+  return _internal_bots_size();
+}
+inline void KovaaksScenarioDef::clear_bots() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.bots_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline ::aim::KovaaksBot* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_bots(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksScenarioDef.bots)
+  return _internal_mutable_bots()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksBot>* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_bots()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksScenarioDef.bots)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_bots();
+}
+inline const ::aim::KovaaksBot& KovaaksScenarioDef::bots(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.bots)
+  return _internal_bots().Get(index);
+}
+inline ::aim::KovaaksBot* PROTOBUF_NONNULL KovaaksScenarioDef::add_bots()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::aim::KovaaksBot* _add =
+      _internal_mutable_bots()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksScenarioDef.bots)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksBot>& KovaaksScenarioDef::bots() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksScenarioDef.bots)
+  return _internal_bots();
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksBot>&
+KovaaksScenarioDef::_internal_bots() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.bots_;
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksBot>* PROTOBUF_NONNULL
+KovaaksScenarioDef::_internal_mutable_bots() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.bots_;
+}
+
+// .aim.KovaaksWeapon weapon = 7;
+inline bool KovaaksScenarioDef::has_weapon() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  PROTOBUF_ASSUME(!value || _impl_.weapon_ != nullptr);
+  return value;
+}
+inline void KovaaksScenarioDef::clear_weapon() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.weapon_ != nullptr) _impl_.weapon_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000020U);
+}
+inline const ::aim::KovaaksWeapon& KovaaksScenarioDef::_internal_weapon() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksWeapon* p = _impl_.weapon_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksWeapon&>(::aim::_KovaaksWeapon_default_instance_);
+}
+inline const ::aim::KovaaksWeapon& KovaaksScenarioDef::weapon() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.weapon)
+  return _internal_weapon();
+}
+inline void KovaaksScenarioDef::unsafe_arena_set_allocated_weapon(
+    ::aim::KovaaksWeapon* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.weapon_);
+  }
+  _impl_.weapon_ = reinterpret_cast<::aim::KovaaksWeapon*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksScenarioDef.weapon)
+}
+inline ::aim::KovaaksWeapon* PROTOBUF_NULLABLE KovaaksScenarioDef::release_weapon() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ::aim::KovaaksWeapon* released = _impl_.weapon_;
+  _impl_.weapon_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksWeapon* PROTOBUF_NULLABLE KovaaksScenarioDef::unsafe_arena_release_weapon() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksScenarioDef.weapon)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ::aim::KovaaksWeapon* temp = _impl_.weapon_;
+  _impl_.weapon_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksWeapon* PROTOBUF_NONNULL KovaaksScenarioDef::_internal_mutable_weapon() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.weapon_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksWeapon>(GetArena());
+    _impl_.weapon_ = reinterpret_cast<::aim::KovaaksWeapon*>(p);
+  }
+  return _impl_.weapon_;
+}
+inline ::aim::KovaaksWeapon* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_weapon()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  ::aim::KovaaksWeapon* _msg = _internal_mutable_weapon();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksScenarioDef.weapon)
+  return _msg;
+}
+inline void KovaaksScenarioDef::set_allocated_weapon(::aim::KovaaksWeapon* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.weapon_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000020U);
+  }
+
+  _impl_.weapon_ = reinterpret_cast<::aim::KovaaksWeapon*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksScenarioDef.weapon)
+}
+
+// .aim.KovaaksScoring scoring = 8;
+inline bool KovaaksScenarioDef::has_scoring() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  PROTOBUF_ASSUME(!value || _impl_.scoring_ != nullptr);
+  return value;
+}
+inline void KovaaksScenarioDef::clear_scoring() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.scoring_ != nullptr) _impl_.scoring_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000040U);
+}
+inline const ::aim::KovaaksScoring& KovaaksScenarioDef::_internal_scoring() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksScoring* p = _impl_.scoring_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksScoring&>(::aim::_KovaaksScoring_default_instance_);
+}
+inline const ::aim::KovaaksScoring& KovaaksScenarioDef::scoring() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.scoring)
+  return _internal_scoring();
+}
+inline void KovaaksScenarioDef::unsafe_arena_set_allocated_scoring(
+    ::aim::KovaaksScoring* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.scoring_);
+  }
+  _impl_.scoring_ = reinterpret_cast<::aim::KovaaksScoring*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksScenarioDef.scoring)
+}
+inline ::aim::KovaaksScoring* PROTOBUF_NULLABLE KovaaksScenarioDef::release_scoring() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ::aim::KovaaksScoring* released = _impl_.scoring_;
+  _impl_.scoring_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksScoring* PROTOBUF_NULLABLE KovaaksScenarioDef::unsafe_arena_release_scoring() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksScenarioDef.scoring)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ::aim::KovaaksScoring* temp = _impl_.scoring_;
+  _impl_.scoring_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksScoring* PROTOBUF_NONNULL KovaaksScenarioDef::_internal_mutable_scoring() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.scoring_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksScoring>(GetArena());
+    _impl_.scoring_ = reinterpret_cast<::aim::KovaaksScoring*>(p);
+  }
+  return _impl_.scoring_;
+}
+inline ::aim::KovaaksScoring* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_scoring()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  ::aim::KovaaksScoring* _msg = _internal_mutable_scoring();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksScenarioDef.scoring)
+  return _msg;
+}
+inline void KovaaksScenarioDef::set_allocated_scoring(::aim::KovaaksScoring* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.scoring_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000040U);
+  }
+
+  _impl_.scoring_ = reinterpret_cast<::aim::KovaaksScoring*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksScenarioDef.scoring)
+}
+
+// repeated .aim.KovaaksSolid solids = 9;
+inline int KovaaksScenarioDef::_internal_solids_size() const {
+  return _internal_solids().size();
+}
+inline int KovaaksScenarioDef::solids_size() const {
+  return _internal_solids_size();
+}
+inline void KovaaksScenarioDef::clear_solids() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.solids_.Clear();
+  ClearHasBitForRepeated(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline ::aim::KovaaksSolid* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_solids(int index)
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksScenarioDef.solids)
+  return _internal_mutable_solids()->Mutable(index);
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksSolid>* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_solids()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_mutable_list:aim.KovaaksScenarioDef.solids)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _internal_mutable_solids();
+}
+inline const ::aim::KovaaksSolid& KovaaksScenarioDef::solids(int index) const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.solids)
+  return _internal_solids().Get(index);
+}
+inline ::aim::KovaaksSolid* PROTOBUF_NONNULL KovaaksScenarioDef::add_solids()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::aim::KovaaksSolid* _add =
+      _internal_mutable_solids()->InternalAddWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
+  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_add:aim.KovaaksScenarioDef.solids)
+  return _add;
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksSolid>& KovaaksScenarioDef::solids() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_list:aim.KovaaksScenarioDef.solids)
+  return _internal_solids();
+}
+inline const ::google::protobuf::RepeatedPtrField<::aim::KovaaksSolid>&
+KovaaksScenarioDef::_internal_solids() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.solids_;
+}
+inline ::google::protobuf::RepeatedPtrField<::aim::KovaaksSolid>* PROTOBUF_NONNULL
+KovaaksScenarioDef::_internal_mutable_solids() {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return &_impl_.solids_;
+}
+
+// .aim.StoredVec3 bounds_min = 10;
+inline bool KovaaksScenarioDef::has_bounds_min() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
+  PROTOBUF_ASSUME(!value || _impl_.bounds_min_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredVec3& KovaaksScenarioDef::_internal_bounds_min() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredVec3* p = _impl_.bounds_min_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredVec3&>(::aim::_StoredVec3_default_instance_);
+}
+inline const ::aim::StoredVec3& KovaaksScenarioDef::bounds_min() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.bounds_min)
+  return _internal_bounds_min();
+}
+inline void KovaaksScenarioDef::unsafe_arena_set_allocated_bounds_min(
+    ::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.bounds_min_);
+  }
+  _impl_.bounds_min_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksScenarioDef.bounds_min)
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksScenarioDef::release_bounds_min() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ::aim::StoredVec3* released = _impl_.bounds_min_;
+  _impl_.bounds_min_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksScenarioDef::unsafe_arena_release_bounds_min() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksScenarioDef.bounds_min)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ::aim::StoredVec3* temp = _impl_.bounds_min_;
+  _impl_.bounds_min_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksScenarioDef::_internal_mutable_bounds_min() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.bounds_min_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredVec3>(GetArena());
+    _impl_.bounds_min_ = reinterpret_cast<::aim::StoredVec3*>(p);
+  }
+  return _impl_.bounds_min_;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_bounds_min()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  ::aim::StoredVec3* _msg = _internal_mutable_bounds_min();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksScenarioDef.bounds_min)
+  return _msg;
+}
+inline void KovaaksScenarioDef::set_allocated_bounds_min(::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.bounds_min_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000080U);
+  }
+
+  _impl_.bounds_min_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksScenarioDef.bounds_min)
+}
+
+// .aim.StoredVec3 bounds_max = 11;
+inline bool KovaaksScenarioDef::has_bounds_max() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000100U);
+  PROTOBUF_ASSUME(!value || _impl_.bounds_max_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredVec3& KovaaksScenarioDef::_internal_bounds_max() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredVec3* p = _impl_.bounds_max_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredVec3&>(::aim::_StoredVec3_default_instance_);
+}
+inline const ::aim::StoredVec3& KovaaksScenarioDef::bounds_max() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.bounds_max)
+  return _internal_bounds_max();
+}
+inline void KovaaksScenarioDef::unsafe_arena_set_allocated_bounds_max(
+    ::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.bounds_max_);
+  }
+  _impl_.bounds_max_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksScenarioDef.bounds_max)
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksScenarioDef::release_bounds_max() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ::aim::StoredVec3* released = _impl_.bounds_max_;
+  _impl_.bounds_max_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksScenarioDef::unsafe_arena_release_bounds_max() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksScenarioDef.bounds_max)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ::aim::StoredVec3* temp = _impl_.bounds_max_;
+  _impl_.bounds_max_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksScenarioDef::_internal_mutable_bounds_max() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.bounds_max_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredVec3>(GetArena());
+    _impl_.bounds_max_ = reinterpret_cast<::aim::StoredVec3*>(p);
+  }
+  return _impl_.bounds_max_;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_bounds_max()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  ::aim::StoredVec3* _msg = _internal_mutable_bounds_max();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksScenarioDef.bounds_max)
+  return _msg;
+}
+inline void KovaaksScenarioDef::set_allocated_bounds_max(::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.bounds_max_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000100U);
+  }
+
+  _impl_.bounds_max_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksScenarioDef.bounds_max)
+}
+
+// bool invincible_bots = 12 [features = {
+inline void KovaaksScenarioDef::clear_invincible_bots() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.invincible_bots_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00002000U);
+}
+inline bool KovaaksScenarioDef::invincible_bots() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.invincible_bots)
+  return _internal_invincible_bots();
+}
+inline void KovaaksScenarioDef::set_invincible_bots(bool value) {
+  _internal_set_invincible_bots(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00002000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScenarioDef.invincible_bots)
+}
+inline bool KovaaksScenarioDef::_internal_invincible_bots() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.invincible_bots_;
+}
+inline void KovaaksScenarioDef::_internal_set_invincible_bots(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.invincible_bots_ = value;
+}
+
+// float timescale = 13;
+inline bool KovaaksScenarioDef::has_timescale() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00004000U);
+  return value;
+}
+inline void KovaaksScenarioDef::clear_timescale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timescale_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00004000U);
+}
+inline float KovaaksScenarioDef::timescale() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.timescale)
+  return _internal_timescale();
+}
+inline void KovaaksScenarioDef::set_timescale(float value) {
+  _internal_set_timescale(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00004000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScenarioDef.timescale)
+}
+inline float KovaaksScenarioDef::_internal_timescale() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.timescale_;
+}
+inline void KovaaksScenarioDef::_internal_set_timescale(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timescale_ = value;
+}
+
+// int32 end_after_kills = 14;
+inline bool KovaaksScenarioDef::has_end_after_kills() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00008000U);
+  return value;
+}
+inline void KovaaksScenarioDef::clear_end_after_kills() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.end_after_kills_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00008000U);
+}
+inline ::int32_t KovaaksScenarioDef::end_after_kills() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.end_after_kills)
+  return _internal_end_after_kills();
+}
+inline void KovaaksScenarioDef::set_end_after_kills(::int32_t value) {
+  _internal_set_end_after_kills(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00008000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScenarioDef.end_after_kills)
+}
+inline ::int32_t KovaaksScenarioDef::_internal_end_after_kills() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.end_after_kills_;
+}
+inline void KovaaksScenarioDef::_internal_set_end_after_kills(::int32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.end_after_kills_ = value;
+}
+
+// float end_after_damage = 15;
+inline bool KovaaksScenarioDef::has_end_after_damage() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00010000U);
+  return value;
+}
+inline void KovaaksScenarioDef::clear_end_after_damage() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.end_after_damage_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00010000U);
+}
+inline float KovaaksScenarioDef::end_after_damage() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.end_after_damage)
+  return _internal_end_after_damage();
+}
+inline void KovaaksScenarioDef::set_end_after_damage(float value) {
+  _internal_set_end_after_damage(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00010000U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksScenarioDef.end_after_damage)
+}
+inline float KovaaksScenarioDef::_internal_end_after_damage() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.end_after_damage_;
+}
+inline void KovaaksScenarioDef::_internal_set_end_after_damage(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.end_after_damage_ = value;
+}
+
+// .aim.KovaaksPlayerMovement player_movement = 16;
+inline bool KovaaksScenarioDef::has_player_movement() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  PROTOBUF_ASSUME(!value || _impl_.player_movement_ != nullptr);
+  return value;
+}
+inline void KovaaksScenarioDef::clear_player_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.player_movement_ != nullptr) _impl_.player_movement_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline const ::aim::KovaaksPlayerMovement& KovaaksScenarioDef::_internal_player_movement() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksPlayerMovement* p = _impl_.player_movement_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksPlayerMovement&>(::aim::_KovaaksPlayerMovement_default_instance_);
+}
+inline const ::aim::KovaaksPlayerMovement& KovaaksScenarioDef::player_movement() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.player_movement)
+  return _internal_player_movement();
+}
+inline void KovaaksScenarioDef::unsafe_arena_set_allocated_player_movement(
+    ::aim::KovaaksPlayerMovement* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.player_movement_);
+  }
+  _impl_.player_movement_ = reinterpret_cast<::aim::KovaaksPlayerMovement*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksScenarioDef.player_movement)
+}
+inline ::aim::KovaaksPlayerMovement* PROTOBUF_NULLABLE KovaaksScenarioDef::release_player_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+  ::aim::KovaaksPlayerMovement* released = _impl_.player_movement_;
+  _impl_.player_movement_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksPlayerMovement* PROTOBUF_NULLABLE KovaaksScenarioDef::unsafe_arena_release_player_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksScenarioDef.player_movement)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+  ::aim::KovaaksPlayerMovement* temp = _impl_.player_movement_;
+  _impl_.player_movement_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksPlayerMovement* PROTOBUF_NONNULL KovaaksScenarioDef::_internal_mutable_player_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.player_movement_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksPlayerMovement>(GetArena());
+    _impl_.player_movement_ = reinterpret_cast<::aim::KovaaksPlayerMovement*>(p);
+  }
+  return _impl_.player_movement_;
+}
+inline ::aim::KovaaksPlayerMovement* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_player_movement()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  ::aim::KovaaksPlayerMovement* _msg = _internal_mutable_player_movement();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksScenarioDef.player_movement)
+  return _msg;
+}
+inline void KovaaksScenarioDef::set_allocated_player_movement(::aim::KovaaksPlayerMovement* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.player_movement_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000200U);
+  }
+
+  _impl_.player_movement_ = reinterpret_cast<::aim::KovaaksPlayerMovement*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksScenarioDef.player_movement)
+}
+
+// .aim.KovaaksPlayerKnock player_knock = 17;
+inline bool KovaaksScenarioDef::has_player_knock() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
+  PROTOBUF_ASSUME(!value || _impl_.player_knock_ != nullptr);
+  return value;
+}
+inline void KovaaksScenarioDef::clear_player_knock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.player_knock_ != nullptr) _impl_.player_knock_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000400U);
+}
+inline const ::aim::KovaaksPlayerKnock& KovaaksScenarioDef::_internal_player_knock() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksPlayerKnock* p = _impl_.player_knock_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksPlayerKnock&>(::aim::_KovaaksPlayerKnock_default_instance_);
+}
+inline const ::aim::KovaaksPlayerKnock& KovaaksScenarioDef::player_knock() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksScenarioDef.player_knock)
+  return _internal_player_knock();
+}
+inline void KovaaksScenarioDef::unsafe_arena_set_allocated_player_knock(
+    ::aim::KovaaksPlayerKnock* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.player_knock_);
+  }
+  _impl_.player_knock_ = reinterpret_cast<::aim::KovaaksPlayerKnock*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksScenarioDef.player_knock)
+}
+inline ::aim::KovaaksPlayerKnock* PROTOBUF_NULLABLE KovaaksScenarioDef::release_player_knock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ::aim::KovaaksPlayerKnock* released = _impl_.player_knock_;
+  _impl_.player_knock_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksPlayerKnock* PROTOBUF_NULLABLE KovaaksScenarioDef::unsafe_arena_release_player_knock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksScenarioDef.player_knock)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ::aim::KovaaksPlayerKnock* temp = _impl_.player_knock_;
+  _impl_.player_knock_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksPlayerKnock* PROTOBUF_NONNULL KovaaksScenarioDef::_internal_mutable_player_knock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.player_knock_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksPlayerKnock>(GetArena());
+    _impl_.player_knock_ = reinterpret_cast<::aim::KovaaksPlayerKnock*>(p);
+  }
+  return _impl_.player_knock_;
+}
+inline ::aim::KovaaksPlayerKnock* PROTOBUF_NONNULL KovaaksScenarioDef::mutable_player_knock()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  ::aim::KovaaksPlayerKnock* _msg = _internal_mutable_player_knock();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksScenarioDef.player_knock)
+  return _msg;
+}
+inline void KovaaksScenarioDef::set_allocated_player_knock(::aim::KovaaksPlayerKnock* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.player_knock_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000400U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000400U);
+  }
+
+  _impl_.player_knock_ = reinterpret_cast<::aim::KovaaksPlayerKnock*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksScenarioDef.player_knock)
+}
+
+// -------------------------------------------------------------------
+
+// KovaaksPlayerMovement
+
+// .aim.KovaaksMovement movement = 1;
+inline bool KovaaksPlayerMovement::has_movement() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  PROTOBUF_ASSUME(!value || _impl_.movement_ != nullptr);
+  return value;
+}
+inline void KovaaksPlayerMovement::clear_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.movement_ != nullptr) _impl_.movement_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::aim::KovaaksMovement& KovaaksPlayerMovement::_internal_movement() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::KovaaksMovement* p = _impl_.movement_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::KovaaksMovement&>(::aim::_KovaaksMovement_default_instance_);
+}
+inline const ::aim::KovaaksMovement& KovaaksPlayerMovement::movement() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksPlayerMovement.movement)
+  return _internal_movement();
+}
+inline void KovaaksPlayerMovement::unsafe_arena_set_allocated_movement(
+    ::aim::KovaaksMovement* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.movement_);
+  }
+  _impl_.movement_ = reinterpret_cast<::aim::KovaaksMovement*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksPlayerMovement.movement)
+}
+inline ::aim::KovaaksMovement* PROTOBUF_NULLABLE KovaaksPlayerMovement::release_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::KovaaksMovement* released = _impl_.movement_;
+  _impl_.movement_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::KovaaksMovement* PROTOBUF_NULLABLE KovaaksPlayerMovement::unsafe_arena_release_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksPlayerMovement.movement)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::KovaaksMovement* temp = _impl_.movement_;
+  _impl_.movement_ = nullptr;
+  return temp;
+}
+inline ::aim::KovaaksMovement* PROTOBUF_NONNULL KovaaksPlayerMovement::_internal_mutable_movement() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.movement_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::KovaaksMovement>(GetArena());
+    _impl_.movement_ = reinterpret_cast<::aim::KovaaksMovement*>(p);
+  }
+  return _impl_.movement_;
+}
+inline ::aim::KovaaksMovement* PROTOBUF_NONNULL KovaaksPlayerMovement::mutable_movement()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::aim::KovaaksMovement* _msg = _internal_mutable_movement();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksPlayerMovement.movement)
+  return _msg;
+}
+inline void KovaaksPlayerMovement::set_allocated_movement(::aim::KovaaksMovement* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.movement_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+
+  _impl_.movement_ = reinterpret_cast<::aim::KovaaksMovement*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksPlayerMovement.movement)
+}
+
+// float radius = 2;
+inline bool KovaaksPlayerMovement::has_radius() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void KovaaksPlayerMovement::clear_radius() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.radius_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float KovaaksPlayerMovement::radius() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksPlayerMovement.radius)
+  return _internal_radius();
+}
+inline void KovaaksPlayerMovement::set_radius(float value) {
+  _internal_set_radius(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksPlayerMovement.radius)
+}
+inline float KovaaksPlayerMovement::_internal_radius() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.radius_;
+}
+inline void KovaaksPlayerMovement::_internal_set_radius(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.radius_ = value;
+}
+
+// float height = 3;
+inline bool KovaaksPlayerMovement::has_height() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void KovaaksPlayerMovement::clear_height() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.height_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline float KovaaksPlayerMovement::height() const {
+  // @@protoc_insertion_point(field_get:aim.KovaaksPlayerMovement.height)
+  return _internal_height();
+}
+inline void KovaaksPlayerMovement::set_height(float value) {
+  _internal_set_height(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.KovaaksPlayerMovement.height)
+}
+inline float KovaaksPlayerMovement::_internal_height() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.height_;
+}
+inline void KovaaksPlayerMovement::_internal_set_height(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.height_ = value;
+}
+
+// .aim.StoredVec3 eye_offset = 4;
+inline bool KovaaksPlayerMovement::has_eye_offset() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  PROTOBUF_ASSUME(!value || _impl_.eye_offset_ != nullptr);
+  return value;
+}
+inline const ::aim::StoredVec3& KovaaksPlayerMovement::_internal_eye_offset() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::StoredVec3* p = _impl_.eye_offset_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::StoredVec3&>(::aim::_StoredVec3_default_instance_);
+}
+inline const ::aim::StoredVec3& KovaaksPlayerMovement::eye_offset() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.KovaaksPlayerMovement.eye_offset)
+  return _internal_eye_offset();
+}
+inline void KovaaksPlayerMovement::unsafe_arena_set_allocated_eye_offset(
+    ::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.eye_offset_);
+  }
+  _impl_.eye_offset_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.KovaaksPlayerMovement.eye_offset)
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksPlayerMovement::release_eye_offset() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredVec3* released = _impl_.eye_offset_;
+  _impl_.eye_offset_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::StoredVec3* PROTOBUF_NULLABLE KovaaksPlayerMovement::unsafe_arena_release_eye_offset() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.KovaaksPlayerMovement.eye_offset)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredVec3* temp = _impl_.eye_offset_;
+  _impl_.eye_offset_ = nullptr;
+  return temp;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksPlayerMovement::_internal_mutable_eye_offset() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.eye_offset_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::StoredVec3>(GetArena());
+    _impl_.eye_offset_ = reinterpret_cast<::aim::StoredVec3*>(p);
+  }
+  return _impl_.eye_offset_;
+}
+inline ::aim::StoredVec3* PROTOBUF_NONNULL KovaaksPlayerMovement::mutable_eye_offset()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  ::aim::StoredVec3* _msg = _internal_mutable_eye_offset();
+  // @@protoc_insertion_point(field_mutable:aim.KovaaksPlayerMovement.eye_offset)
+  return _msg;
+}
+inline void KovaaksPlayerMovement::set_allocated_eye_offset(::aim::StoredVec3* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.eye_offset_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = reinterpret_cast<::google::protobuf::Message*>(value)->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
+  }
+
+  _impl_.eye_offset_ = reinterpret_cast<::aim::StoredVec3*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.KovaaksPlayerMovement.eye_offset)
+}
+
 // -------------------------------------------------------------------
 
 // ReferenceScenarioDef
@@ -26674,6 +44188,12 @@ inline TargetProfile::TypeCase TargetProfile::type_case() const {
 namespace google {
 namespace protobuf {
 
+template <>
+struct is_proto_enum<::aim::MapSurface> : std::true_type {};
+template <>
+inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::aim::MapSurface>() {
+  return ::aim::MapSurface_descriptor();
+}
 template <>
 struct is_proto_enum<::aim::AccuracyPenalty> : std::true_type {};
 template <>

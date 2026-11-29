@@ -6,6 +6,8 @@ package aim;
 
 message DotCrosshair {
   float outline_thickness = 4;
+  // A square instead of a circle.
+  bool square = 5;
 }
 
 message PlusCrosshair {
@@ -20,11 +22,20 @@ message PlusCrosshair {
 
   float vertical_gap_size = 6;
   float horizontal_gap_size = 7;
+
+  // No top arm, like a T.
+  bool t_style = 8;
 }
 
 message CircleCrosshair {
   float thickness = 1;
   bool use_outline_color = 2;
+  // Split into this many arcs (0 or 1 is a full circle).
+  int32 segments = 3;
+  // Space between arcs, in degrees. Unset is 20.
+  float segment_gap_degrees = 4;
+  // Starting angle of the first arc, in degrees clockwise from the top.
+  float segment_offset_degrees = 5;
 }
 
 message DiamondCrosshair {
@@ -46,6 +57,12 @@ message CrosshairLayer {
   float alpha = 4;
 
   bool use_outline_color = 5;
+
+  // Turns the layer around the centre, in degrees clockwise (45 turns a plus into an X).
+  float rotation = 6;
+  // Moves the layer from the centre, in crosshair sizes.
+  float offset_x = 7;
+  float offset_y = 8;
 
   oneof type {
     DotCrosshair dot = 10;
