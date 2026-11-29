@@ -1,20 +1,23 @@
-## FspAimForge
+# gyar — get your aim right
 
-FpsAimForge is an open source aim trainer focused on simplicity and self improvement.
+gyar is an open source aim trainer focused on fast, honest practice and self improvement.
 
-* Play on [Steam](https://store.steampowered.com/app/5165380/FpsAimForge/)
-* [All releases](https://github.com/mjohns/FpsAimForge/releases)
-* [Reddit](https://www.reddit.com/r/FpsAimForge/)
-* [Discord](https://discord.gg/R8Bsf8y8T)
-* [YouTube](https://www.youtube.com/@FpsAimForge)
+gyar is a hard fork of [FpsAimForge](https://github.com/mjohns/FpsAimForge) by mjohns and is developed independently from it. See [Credits](#credits).
+
+Since the fork, gyar adds among other things:
+* A rebuilt UI: app shell, home dashboard, create and customize pages, new themes, crosshairs and fonts.
+* Import of KovaaK's and Voltaic benchmark scenarios (from your own KovaaK's install), with bot movement, weapon rules and rank thresholds.
+* A sample-accurate audio engine with WAV support and per-sound volume.
+* Frame pacing, present timing and time-based motion blur.
+* Run analysis, insights and benchmark screens.
+
+The code, build targets and data folders still use the FpsAimForge name for now.
 
 Major goals:
 * Creating and editing scenarios is actually simple.
 * Easy to play scenarios at varying difficulty levels and sensitivities while tracking/comparing progress. (progressive overload)
 * Amazing performance due to custom "engine" and local first (offline) design.
 * Small app download while still including playlists annd scenarios. You can download the full exe and a large selection of scenarios in just a 5mb download. No additional runtime downloads required.
-
-Prebuilt binaries can be found under the [releases](https://github.com/mjohns/FpsAimForge/releases) tab.
 
 # Features
 * Settings like sensitivity, theme, and crosshair are saved per scenario (optional)
@@ -61,3 +64,11 @@ cmake --build build --target FpsAimForgeTests
 cd build
 ctest
 ```
+
+# Credits
+gyar is built on [FpsAimForge](https://github.com/mjohns/FpsAimForge), created by mjohns. The original project is on [Steam](https://store.steampowered.com/app/5165380/FpsAimForge/), [Reddit](https://www.reddit.com/r/FpsAimForge/), [Discord](https://discord.gg/R8Bsf8y8T) and [YouTube](https://www.youtube.com/@FpsAimForge). Those channels belong to FpsAimForge, not gyar.
+
+KovaaK's scenario files are not included. gyar reads them from your own KovaaK's install.
+
+# License
+gyar is licensed under the GNU General Public License v3.0, like FpsAimForge. See [LICENSE](LICENSE).
