@@ -66,6 +66,10 @@ class Application {
 
   virtual void RequestExit() = 0;
   virtual void RequestRestart() = 0;
+  // Saves everything that has to outlive the process (play time of a running scenario, pending
+  // settings, the databases, the log) so the caller can end the process at once instead of
+  // tearing down the GPU, window, audio device and SDL by hand.
+  virtual void SaveForExit() = 0;
 
   virtual Random& rand() = 0;
   virtual SoundManager& sound_manager() = 0;

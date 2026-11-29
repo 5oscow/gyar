@@ -57,16 +57,35 @@ bool WriteJsonMessageToFile(const std::filesystem::path& path,
 
 bool WriteBinaryMessageToFile(const std::filesystem::path& path,
                               const google::protobuf::Message& message) {
-  std::ofstream outfile(path, std::ios::out | std::ios::trunc | std::ios::binary);
-  if (!outfile.is_open()) {
-    Logger::get()->warn("Unable to open file for writing: {}", path.string());
-    return false;
-  }
-  if (!message.SerializeToOstream(&outfile)) {
-    Logger::get()->warn("Unable to write content to file: {}", path.string());
-    return false;
+  // Written next to the target and then renamed over it, so the old file stays whole if the app
+  // quits (or crashes) partway through, for example during a background bundle update.
+  std::filesystem::path temp_path = path;
+  temp_path += ".partial";
+  {
+    std::ofstream outfile(temp_path, std::ios::out | std::ios::trunc | std::ios::binary);
+    if (!outfile.is_open()) {
+      Logger::get()->warn("Unable to open file for writing: {}", temp_path.string());
+      return false;
+    }
+    if (!message.SerializeToOstream(&outfile)) {
+      Logger::get()->warn("Unable to write content to file: {}", temp_path.string());
+      return false;
+    }
+    outfile.close();
+    if (!outfile) {
+      Logger::get()->warn("Unable to finish writing file: {}", temp_path.string());
+      return false;
+    }
   }
 
+  std::error_code ec;
+  std::filesystem::rename(temp_path, path, ec);
+  if (ec) {
+    Logger::get()->warn(
+        "Unable to replace {} with {}: {}", path.string(), temp_path.string(), ec.message());
+    std::filesystem::remove(temp_path, ec);
+    return false;
+  }
   return true;
 }
 

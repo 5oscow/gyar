@@ -23,7 +23,9 @@ void UiScreen::OnTick() {
   if (has_rendered_ && (!app_.HasInputFocus() || is_idle)) {
     // Checking has_rendered_ ensures that the UI renders the first time and that the app gets focus
     // on the initial loading.
-    SDL_Delay(250);
+    // Sleeps until the next event (up to 250 ms) rather than a fixed 250 ms, so quitting from the
+    // Dock or with Cmd+Q, or coming back to the window, is handled at once.
+    SDL_WaitEventTimeout(nullptr, 250);
     return;
   }
   has_rendered_ = true;

@@ -1,6 +1,10 @@
+#include <cstdio>
+#include <cstdlib>
+
 #include "SDL3/SDL.h"  // IWYU pragma: keep
 #include "absl/cleanup/cleanup.h"
 #include "absl/flags/parse.h"
+#include "aim/common/boot_trace.h"
 #include "aim/core/application.h"
 #include "aim/core/process_lock.h"
 #include "aim/ui/home_screen.h"
@@ -14,6 +18,8 @@
 using namespace aim;
 
 int main(int argc, char* argv[]) {
+  BootTraceStart();
+  BootTrace("main");
   absl::ParseCommandLine(argc, argv);
   std::locale::global(std::locale("en_US.UTF-8"));
 
@@ -37,9 +43,11 @@ int main(int argc, char* argv[]) {
     return 0;
   }
   auto pid_cleanup = absl::MakeCleanup([&]() { process_lock->ReleaseLockFile(); });
+  BootTrace("process lock");
 
   while (true) {
     auto app = CreateNewApplication();
+    BootTrace("application created");
     if (!app) {
       break;
     }
@@ -48,7 +56,14 @@ int main(int argc, char* argv[]) {
     app->PushScreenInternal(CreateHomeScreen());
     bool should_exit = app->RunMainLoop();
     if (should_exit) {
-      break;
+      // Quit at once: save what has to persist, then end the process. Tearing down the GPU,
+      // window, audio device, SDL and every static object by hand takes 30-300 ms, and waits on
+      // any network request still running; the OS reclaims all of it instantly.
+      app->SaveForExit();
+      process_lock->ReleaseLockFile();
+      BootTrace("exit");
+      std::fflush(nullptr);
+      std::_Exit(0);
     }
 
     // Continue to next loop iteration.

@@ -7,6 +7,7 @@
 #include <set>
 #include <fstream>
 #include <functional>
+#include <future>
 #include <list>
 #include <typeinfo>
 #include <memory>
@@ -25,6 +26,7 @@
 #include "absl/cleanup/cleanup.h"
 #include "absl/log/log_sink.h"
 #include "absl/log/log_sink_registry.h"
+#include "aim/common/boot_trace.h"
 #include "aim/common/backup.h"
 #include "aim/common/files.h"
 #include "aim/common/http.h"
@@ -305,6 +307,7 @@ std::optional<std::string> InitializeUserFolder(FileSystem* fs) {
 class ApplicationImpl : public Application {
  public:
   ApplicationImpl() {
+    BootTrace("ctor start");
     application_start_time_micros_ = GetNowEpochMicros();
     state_ = std::make_unique<ApplicationState>();
     file_system_ = std::make_unique<FileSystem>();
@@ -315,6 +318,7 @@ class ApplicationImpl : public Application {
     scenario_manager_ = CreateScenarioManager();
     playlist_manager_ = CreatePlaylistManager();
     guide_manager_ = CreateGuideManager();
+    BootTrace("ctor managers");
     settings_path_ = file_system_->GetUserDataPath("settings.json");
 
     {
@@ -334,15 +338,23 @@ class ApplicationImpl : public Application {
 
       absl_log_sink_ = std::make_unique<AimAbslLogSink>(logger_);
       absl::AddLogSink(absl_log_sink_.get());
+      BootTrace("ctor logger");
     }
   }
 
   ~ApplicationImpl() override {
+    BootTrace("dtor start");
+    // Startup can fail before the audio device worker is joined. Wait for it so the mixer is not
+    // shut down while it is still being opened.
+    if (mixer_device_open_.valid()) {
+      sdl_mixer_ = mixer_device_open_.get();
+    }
     // Clear anything holding onto screens before shutting down SDL.
     screen_stack_.clear();
     if (scenario_manager_) {
       // Ensure that the currently running scenario is cleared so the shared_ptr can be released.
       scenario_manager_->ClearCurrentScenario();
+      BootTrace("dtor screens+scenario");
     }
     if (logo_texture_) {
       logo_texture_ = {};
@@ -356,6 +368,7 @@ class ApplicationImpl : public Application {
     }
     if (gpu_device_ != nullptr) {
       SDL_WaitForGPUIdle(gpu_device_);
+      BootTrace("dtor gpu idle");
     }
 
     auto implot_ctx = ImPlot::GetCurrentContext();
@@ -366,6 +379,7 @@ class ApplicationImpl : public Application {
       ImGui_ImplSDLGPU3_Shutdown();
       ImGui_ImplSDL3_Shutdown();
       ImGui::DestroyContext();
+      BootTrace("dtor imgui");
     }
 
     if (gpu_device_ != nullptr) {
@@ -379,9 +393,11 @@ class ApplicationImpl : public Application {
         SDL_ReleaseWindowFromGPUDevice(gpu_device_, sdl_window_);
       }
       SDL_DestroyGPUDevice(gpu_device_);
+      BootTrace("dtor gpu device");
     }
     if (sdl_window_ != nullptr) {
       SDL_DestroyWindow(sdl_window_);
+      BootTrace("dtor window");
     }
     if (icon_ != nullptr) {
       SDL_DestroySurface(icon_);
@@ -389,11 +405,15 @@ class ApplicationImpl : public Application {
 
     // Detaches the audio engine from the mixer, so it must go before the mixer does.
     sound_manager_ = {};
+    BootTrace("dtor sound manager");
     MIX_Quit();
+    BootTrace("dtor MIX_Quit");
     SDL_Quit();
+    BootTrace("dtor SDL_Quit");
 
     if (http_initialized_) {
       GlobalCleanupHttp();
+      BootTrace("dtor http");
     }
 
     Logger::getInstance().ResetToDefault();
@@ -576,13 +596,32 @@ class ApplicationImpl : public Application {
     should_restart_ = true;
   }
 
+  void SaveForExit() override {
+    BootTrace("save for exit");
+    // Destroying the screens and the running scenario saves its play time.
+    screen_stack_.clear();
+    if (scenario_manager_) {
+      scenario_manager_->ClearCurrentScenario();
+    }
+    // Writes any settings change that is still pending. Uses the database, so it goes first.
+    settings_manager_ = {};
+    local_store_ = {};
+    db_ = {};
+    if (logger_) {
+      logger_->flush();
+    }
+    BootTrace("saved");
+  }
+
   // Returns whether the program should exit.
   bool RunMainLoop() override {
     std::vector<SDL_Event> events;
     events.resize(kMaxEventsToProcessPerFrame);
 
+    BootTrace("main loop start");
     while (true) {
       if (should_exit_) {
+        BootTrace("exit requested, leaving main loop");
         return true;
       }
       if (should_restart_) {
@@ -637,6 +676,7 @@ class ApplicationImpl : public Application {
 #endif
 
       if (should_exit_) {
+        BootTrace("exit requested, leaving main loop");
         return true;
       }
 
@@ -646,6 +686,16 @@ class ApplicationImpl : public Application {
 
       current_screen->UpdateScreenStack();
       TickCapture();
+      if (BootTraceEnabled() && boot_trace_frames_ < 3) {
+        ++boot_trace_frames_;
+        BootTrace(std::format("frame {} done", boot_trace_frames_).c_str());
+      }
+      if (!gamepads_initialized_) {
+        // Deferred from startup so finding gamepads never holds up the first frame.
+        gamepads_initialized_ = true;
+        SDL_InitSubSystem(SDL_INIT_GAMEPAD);
+        BootTrace("gamepads ready");
+      }
     }
 
     return true;
@@ -1373,18 +1423,27 @@ class ApplicationImpl : public Application {
       // Never take focus or show in the Dock while taking headless screenshots.
       SDL_SetHint(SDL_HINT_MAC_BACKGROUND_APP, "1");
     }
-    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_GAMEPAD)) {
+    // Gamepads are set up after the first frame (see RunMainLoop): finding them takes ~12 ms and
+    // nothing on the first screen needs them.
+    if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO)) {
       return std::format("SDL initialization failed: {}", SDL_GetError());
     }
 
+    BootTrace("SDL_Init");
     state_->initialization_times.audio.start = stopwatch.GetElapsedMicros();
     trace.Add("MIX_Init");
     if (!MIX_Init()) {
       return std::format("SDL audio initialization failed: {}", SDL_GetError());
     }
 
+    // Opening the audio device can take tens of milliseconds (more for Bluetooth), so it opens on a
+    // worker while the window, GPU device and ImGui are created. The SDL audio subsystem is
+    // already up on this thread, and window creation never touches it. Joined in
+    // InitializeCritical before anything uses the mixer.
     trace.Add("MIX_CreateMixerDevice");
-    sdl_mixer_ = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, nullptr);
+    mixer_device_open_ = std::async(std::launch::async, []() {
+      return MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, nullptr);
+    });
 
     state_->initialization_times.audio.end = stopwatch.GetElapsedMicros();
 
@@ -1393,6 +1452,7 @@ class ApplicationImpl : public Application {
       return std::format("Settings file is invalid: {}", settings_path_.string());
     }
 
+    BootTrace("read settings");
     {
       auto display = SelectDisplay(settings_from_file);
       if (!display) {
@@ -1438,6 +1498,7 @@ class ApplicationImpl : public Application {
         return std::format("Failed to create window: {}", SDL_GetError());
       }
       SDL_SetWindowMinimumSize(sdl_window_, 320, 240);
+      BootTrace("create window");
     }
 
     trace.Add("SDL_CreateGPUDevice");
@@ -1459,6 +1520,7 @@ class ApplicationImpl : public Application {
     if (gpu_device_ == nullptr) {
       return std::format("Failed to create GPU device: {}", SDL_GetError());
     }
+    BootTrace("create gpu device");
     const char* gpu_driver_name = SDL_GetGPUDeviceDriver(gpu_device_);
     is_metal_ = gpu_driver_name != nullptr && SDL_strcmp(gpu_driver_name, "metal") == 0;
 
@@ -1467,6 +1529,7 @@ class ApplicationImpl : public Application {
       return std::format("Failed to claim window for GPU device: {}", SDL_GetError());
     }
     EnableVsync();
+    BootTrace("claim window + vsync");
 
     trace.Add("SDL_GetWindowSize");
     UpdateWindowSize();
@@ -1474,7 +1537,9 @@ class ApplicationImpl : public Application {
     state_->initialization_times.sdl.end = stopwatch.GetElapsedMicros();
 
     bool set_icon = true;
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__APPLE__)
+    // On macOS the app bundle's icon is what the Dock shows. Setting one here would cost ~5 ms at
+    // startup and swap the Dock icon for the smaller PNG.
     set_icon = false;
 #endif
     if (set_icon) {
@@ -1489,15 +1554,18 @@ class ApplicationImpl : public Application {
       }
     }
 
+    BootTrace("icon");
     auto msaa_level = MsaaLevel::MSAA_LEVEL_UNKNOWN;
     if (settings_from_file) {
       msaa_level = settings_from_file->msaa_level();
     }
     msaa_sample_count_ = GetMsaaSampleCount(sdl_window_, gpu_device_, msaa_level);
+    BootTrace("msaa");
 
     imgui_ini_filename_ = file_system_->GetUserDataPath(kImguiIniFile).string();
     InitializeImGui(imgui_ini_filename_, sdl_window_, gpu_device_, msaa_sample_count_);
     imgui_initialized_ = true;
+    BootTrace("imgui");
 
     trace.Add("InitDone");
     return {};
@@ -1508,15 +1576,18 @@ class ApplicationImpl : public Application {
   std::optional<std::string> InitializeCritical(const Stopwatch& stopwatch) {
     GlobalInitializeHttp();
     http_initialized_ = true;
+    BootTrace("http init");
 
     bool is_new_user = !std::filesystem::exists(file_system_->GetUserDataPath());
 
     auto maybe_error = InitializeUserFolder(file_system_.get());
+    BootTrace("user folder");
     if (maybe_error) {
       logger_->warn("Failed to initialize the user folder. {}", *maybe_error);
       return maybe_error;
     }
     db_ = CreateAimDb(file_system_->GetUserDataPath("db/aim.db"));
+    BootTrace("aim db");
     maybe_error = db_->GetInitializationError();
     if (maybe_error) {
       return maybe_error;
@@ -1535,15 +1606,22 @@ class ApplicationImpl : public Application {
                                               file_system_->GetUserDataPath("resources/crosshairs"),
                                               db_.get(),
                                               history_manager_.get());
+                                              BootTrace("managers");
     std::vector<std::filesystem::path> sound_dirs = {
         file_system_->GetUserDataPath("resources/sounds"),
         file_system_->GetBasePath("resources/sounds"),
     };
+    if (mixer_device_open_.valid()) {
+      sdl_mixer_ = mixer_device_open_.get();
+      BootTrace("audio device ready");
+    }
     sound_manager_ = std::make_unique<SoundManager>(sdl_mixer_, sound_dirs);
+    BootTrace("sound manager");
     bundle_pack_update_manager_ = CreateBundlePackUpdateManager(
         file_system_.get(), bundle_manager_.get(), local_store_.get());
 
     auto settings_status = settings_manager_->Initialize();
+    BootTrace("settings manager init");
     if (!settings_status.ok()) {
       return "Unable to load settings.json";
     }
@@ -1562,12 +1640,15 @@ class ApplicationImpl : public Application {
       return "Failed to initialize renderer.";
     }
     renderer_->SetHeadless(IsCapturing());
+    BootTrace("renderer");
 
     crosshair_renderer_ = std::make_unique<CrosshairRenderer>(
         file_system_->GetUserDataPath("resources/crosshairs"), gpu_device_);
+        BootTrace("crosshair renderer");
 
     logo_texture_ = std::make_unique<Texture>(
         file_system_->GetBasePath("resources/images/logo.png"), gpu_device_);
+        BootTrace("logo texture");
 
     auto fonts_path = file_system_->GetBasePath("resources/fonts");
     font_manager_ = std::make_unique<FontManager>(fonts_path);
@@ -1575,8 +1656,10 @@ class ApplicationImpl : public Application {
       return std::format("Unable to load fonts from \"{}\"", fonts_path.string());
     }
 
+    BootTrace("fonts");
     MaybeBackupAimDb(settings_manager_->GetCurrentSettings().db_backups());
 
+    BootTrace("db backup");
     return {};
   }
 
@@ -1634,11 +1717,14 @@ class ApplicationImpl : public Application {
     }
 
     sound_manager_->LoadSounds(settings_manager_->GetCurrentSettings());
+    BootTrace("load sounds");
 
     state_->initialization_times.load_bundles.start = stopwatch.GetElapsedMicros();
     ImportKovaaksScenarios();
+    BootTrace("kovaaks import");
     // TODO: Show error messages in dialog.
     bundle_manager_->LoadBundlesFromDisk();
+    BootTrace("load bundles");
     state_->initialization_times.load_bundles.end = stopwatch.GetElapsedMicros();
 
     playlist_manager_->RegisterDependencies(settings_manager_.get(), scenario_manager_.get());
@@ -1662,6 +1748,7 @@ class ApplicationImpl : public Application {
     guide_manager_->RegisterRenameListener(clear_caches_on_rename);
 
     bool no_recent_playlist = history_manager_->GetCachedRecentNames(ObjectType::PLAYLIST)->empty();
+    BootTrace("recents");
     if (no_recent_playlist) {
       // Initialize first startup to have a playlist selected and in recents.
       history_manager_->UpdateRecentView(ObjectType::PLAYLIST, "VDIM Intermediate S5 - Clicking I");
@@ -1849,6 +1936,7 @@ class ApplicationImpl : public Application {
   SDL_Surface* icon_ = nullptr;
   SDL_GPUDevice* gpu_device_ = nullptr;
   MIX_Mixer* sdl_mixer_ = nullptr;
+  std::future<MIX_Mixer*> mixer_device_open_;
   SDL_GPUSampleCount msaa_sample_count_;
   DisplayInfo display_;
 
@@ -1888,6 +1976,8 @@ class ApplicationImpl : public Application {
   std::unique_ptr<ApplicationState> state_;
 
   bool should_exit_ = false;
+  int boot_trace_frames_ = 0;
+  bool gamepads_initialized_ = false;
   std::vector<std::string> capture_steps_;
   std::vector<std::string> script_;
   int script_index_ = 0;
