@@ -4,6 +4,7 @@
 
 #include <filesystem>
 #include <memory>
+#include <optional>
 #include <vector>
 
 #include "aim/common/times.h"
@@ -45,6 +46,14 @@ struct OffscreenTarget {
   int sample_count = 0;
 };
 
+// Textures a blur is drawn through and into (see Renderer::BlurTexture).
+struct BlurTarget {
+  SDL_GPUTexture* a = nullptr;
+  SDL_GPUTexture* b = nullptr;
+  u32 width = 0;
+  u32 height = 0;
+};
+
 class Renderer {
  public:
   Renderer() {}
@@ -83,6 +92,17 @@ class Renderer {
     return nullptr;
   }
   virtual void ReleaseOffscreenTarget(OffscreenTarget* target) {}
+  // A soft copy of source (width x height): a Gaussian blur with this sigma in source pixels,
+  // made at half the size in target's textures. Returns the texture to show, or null when blurring
+  // isn't available (show source then).
+  virtual SDL_GPUTexture* BlurTexture(SDL_GPUTexture* source,
+                                      u32 width,
+                                      u32 height,
+                                      float sigma_pixels,
+                                      BlurTarget* target) {
+    return nullptr;
+  }
+  virtual void ReleaseBlurTarget(BlurTarget* target) {}
   // A copy of a target's finished image in a texture of its own (for keeping a still, e.g. a
   // thumbnail, without holding the target). Release it with ReleaseTexture.
   virtual SDL_GPUTexture* CopyOffscreenImage(const OffscreenTarget& target) {
@@ -98,7 +118,31 @@ class Renderer {
     return false;
   }
 
+  // The refresh grid frames are timed on, in HostSeconds (present_timing.h): a refresh time, the
+  // refresh period and how long before its slot a frame starts. Paced: the pacer's (the next
+  // refresh, its margin); otherwise the display clock's. Empty when unknown.
+  struct FrameGrid {
+    double refresh = 0;
+    double period = 0;
+    double lead = 0;
+  };
+  virtual std::optional<FrameGrid> GetFrameGrid(double now) {
+    return std::nullopt;
+  }
+
   virtual void SetPacedPresentation(bool paced) {}
+  // Writes timing traces requested by the environment (GYAR_PACER_TRACE).
+  virtual void DumpTraces() {}
+
+  // Whether the paced vsync pacer may measure the display now (its frames are paced unevenly
+  // meanwhile, so only while the player isn't aiming).
+  virtual void SetPacerCalibrationAllowed(bool allowed) {}
+
+  // The paced vsync pacer is measuring the display: the loop should run without sleeping.
+  virtual bool IsCalibratingPacer() const {
+    return false;
+  }
+
   virtual bool IsPacedPresentation() const {
     return false;
   }

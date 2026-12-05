@@ -139,8 +139,11 @@ std::optional<AppScreen> ToAppScreen(ShellPage page) {
   return {};
 }
 
-// Where the power menu drops from (under its button). Kept between frames.
-ImVec2 g_power_menu_anchor(0, 0);
+
+std::string FormatSecondsLeft(float seconds) {
+  int s = std::max(0, (int)std::ceil(seconds));
+  return s >= 60 ? std::format("{}:{:02}", s / 60, s % 60) : std::format("{}s", s);
+}
 
 std::string FormatScore(double score) {
   // The same rule as every other score in the app (see MaybeIntToString), so one score never
@@ -184,36 +187,51 @@ class AppShellImpl : public AppShell {
     ImDrawList* bg = ImGui::GetWindowDrawList();
     ui::DrawBackdrop(bg, window_pos, ImVec2(window_pos.x + window_size.x, window_pos.y + window_size.y));
 
+    // Floating glass over the live background: the navigation rail down the left, and to its
+    // right the page heading, the page, and the play dock along the bottom.
     float font = ImGui::GetFontSize();
-    float top_height = std::round(font * 3.2f);
+    float gap = std::round(font * 0.75f);
+    bool rail_collapsed = window_size.x < font * 58;
+    float rail_w = std::round(rail_collapsed ? font * 3.5f : font * 11.5f);
+    float dock_h = std::round(font * 4.4f);
     auto current_scenario = app_.scenario_manager().GetCurrentScenario();
-    float player_height = std::round(font * 4.6f);
 
-    ImGui::SetCursorPos(ImVec2(0, 0));
-    DrawTopBar(top_height);
+    ImVec2 rail_min(window_pos.x + gap, window_pos.y + gap);
+    ImVec2 rail_max(rail_min.x + rail_w, window_pos.y + window_size.y - gap);
+    DrawRail(rail_min, rail_max, rail_collapsed);
 
-    float content_height = window_size.y - top_height - player_height;
-    ImGui::SetCursorPos(ImVec2(0, top_height));
-    float gutter = std::round(ui::PageGutter() * 1.3f);
-    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(gutter, gutter * 0.8f));
+    float column_x = rail_max.x + gap;
+    float column_right = window_pos.x + window_size.x - gap;
+    float header_h = DrawHeader(ImVec2(column_x, rail_min.y), column_right);
+
+    ImVec2 dock_min(column_x, rail_max.y - dock_h);
+    ImVec2 dock_max(column_right, rail_max.y);
+    float content_top = rail_min.y + header_h;
+    float content_bottom = options.show_dock ? dock_min.y - std::round(gap * 0.75f) : rail_max.y;
+    float content_h = content_bottom - content_top;
+    ImVec2 panel_pad(std::round(font * 0.3f), std::round(font * 0.25f));
+    if (options.page_panel) {
+      ui::GlassPanel(bg, ImVec2(column_x, content_top), ImVec2(column_right, content_bottom), 0.72f,
+                     ui::kCutPanel);
+      panel_pad = ImVec2(std::round(font * 0.95f), std::round(font * 0.8f));
+    }
+    ImGui::SetCursorScreenPos(ImVec2(column_x, content_top));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, panel_pad);
     ImGui::BeginChild("Main",
-                      ImVec2(window_size.x, std::max(1.0f, content_height)),
+                      ImVec2(column_right - column_x, std::max(1.0f, content_h)),
                       ImGuiChildFlags_AlwaysUseWindowPadding,
                       ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse |
                           ImGuiWindowFlags_NoBackground);
     ImGui::PopStyleVar();
-    if (!options.hide_title) {
-      DrawPageHeader();
-      ImGui::Dummy(ImVec2(0, std::round(font * 0.35f)));
-    }
     draw_content();
     ImGui::EndChild();
 
-    ImGui::SetCursorPos(ImVec2(0, window_size.y - player_height));
-    DrawPlayerBar(player_height, current_scenario);
+    if (options.show_dock) {
+      DrawPlayerBar(dock_min, dock_max, current_scenario);
+    }
+    DrawPauseMenu();
 
     DrawCommandPalette();
-    DrawPowerMenu();
   }
 
  private:
@@ -275,24 +293,163 @@ class AppShellImpl : public AppShell {
     app_.ReturnToHomeScreen();
   }
 
+  void ResumeRun() {
+    app_.state().scenario_run_option = ScenarioRunOption::RESUME_CURRENT;
+    app_.ReturnToHomeScreen();
+  }
+
   // ------------------------------------------------------------------------------------------
-  // Top bar.
+  // Pause menu: what Esc (or leaving the window) in the middle of a run brings up, over whichever
+  // page is open. "Menus" puts it away and leaves the run paused, to resume from the dock.
 
-  void DrawTopBar(float height) {
-    float width = ImGui::GetWindowWidth();
-    ImVec2 origin = ImGui::GetCursorScreenPos();
-    ImDrawList* dl = ImGui::GetWindowDrawList();
-    dl->AddRectFilled(origin, ImVec2(origin.x + width, origin.y + height), ui::ToU32(kChrome, 0.92f));
-    ui::BrandStrip(dl, ImVec2(origin.x, origin.y + height - 2),
-                   ImVec2(origin.x + width, origin.y + height), 0.9f);
-
+  bool PauseRow(const char* icon, const std::string& label, const std::string& key, float width) {
     float font = ImGui::GetFontSize();
-    float pad = std::round(font * 1.2f);
+    float height = std::round(font * 2.3f);
+    ImVec2 pos = ImGui::GetCursorScreenPos();
+    bool clicked = ImGui::InvisibleButton(label.c_str(), ImVec2(width, height));
+    bool hovered = ImGui::IsItemHovered();
+    bool held = ImGui::IsItemActive();
+    if (hovered) {
+      ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+    }
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    ImVec2 max(pos.x + width, pos.y + height);
+    float cut = ui::ChamferCut(height);
+    ui::ChamferRectFilled(dl, pos, max, ui::ToU32(kWhite, held ? 0.16f : hovered ? 0.12f : 0.06f),
+                          cut, ui::kCutButton);
+    ui::ChamferRect(dl, pos, max, ui::ToU32(kWhite, hovered ? 0.22f : 0.10f), cut, ui::kCutButton);
+    float x = pos.x + std::round(font * 1.0f);
+    float ty = std::round(pos.y + (height - font) * 0.5f);
+    dl->AddText(ImVec2(x, ty + 1), ui::ToU32(hovered ? kAccent : kTextMuted), icon);
+    float label_size = std::round(font * 1.0f);
+    std::string upper = label;
+    std::transform(upper.begin(), upper.end(), upper.begin(), [](unsigned char c) {
+      return (char)std::toupper(c);
+    });
+    ui::DrawTrackedText(dl, ImVec2(x + std::round(font * 1.7f), ty), upper,
+                        ui::ToU32(hovered ? kText : ui::Mix(kTextMuted, kText, 0.6f)), label_size,
+                        0.06f);
+    if (!key.empty()) {
+      auto small = app_.font_manager().UseSize(app_.font_manager().small_font_size() - 1.0f);
+      ImVec2 ks = ImGui::CalcTextSize(key.c_str());
+      ImVec2 kp(max.x - ks.x - std::round(font * 1.1f), std::round(pos.y + (height - ks.y) * 0.5f));
+      dl->AddRectFilled(ImVec2(kp.x - 6, kp.y - 2), ImVec2(kp.x + ks.x + 6, kp.y + ks.y + 2),
+                        ui::ToU32(kWhite, 0.09f), 3);
+      dl->AddText(kp, ui::ToU32(kTextMuted), key.c_str());
+    }
+    return clicked;
+  }
+
+  void DrawPauseMenu() {
+    auto* run = dynamic_cast<Scenario*>(app_.scenario_manager().GetCurrentRunningScenario().get());
+    int pause_count = app_.state().pause_count;
+    bool want = options_.is_home_screen && run != nullptr && run->is_running() &&
+                pause_count != pause_menu_closed_at_;
+    const char* id = "PauseMenu";
+    if (want && !ImGui::IsPopupOpen(id)) {
+      ImGui::OpenPopup(id);
+    }
+    float font = ImGui::GetFontSize();
+    float width = std::round(font * 24);
+    float pad = std::round(font * 1.6f);
+    ImGuiViewport* viewport = ImGui::GetMainViewport();
+    ImGui::SetNextWindowPos(viewport->GetCenter(), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
+    ImGui::SetNextWindowSize(ImVec2(width, 0));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(pad, pad));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(8, std::round(font * 0.45f)));
+    ImGui::PushStyleColor(ImGuiCol_ModalWindowDimBg, ImVec4(0.02f, 0.01f, 0.04f, 0.66f));
+    if (ImGui::BeginPopupModal(id,
+                               nullptr,
+                               ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove |
+                                   ImGuiWindowFlags_NoSavedSettings |
+                                   ImGuiWindowFlags_NoBackground)) {
+      if (!want) {
+        ImGui::CloseCurrentPopup();
+      } else {
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        ImVec2 wmin = ImGui::GetWindowPos();
+        ImVec2 wmax(wmin.x + ImGui::GetWindowSize().x, wmin.y + ImGui::GetWindowSize().y);
+        ui::GlassPanel(dl, wmin, wmax, 1.6f, ui::kCutPanel);
+        ui::BrandStrip(dl, wmin, ImVec2(wmax.x, wmin.y + 3), 1.0f);
+        float inner = width - pad * 2;
+
+        ui::Caption("Paused", kAccent);
+        {
+          auto f = app_.font_manager().UseDisplay(std::round(font * 1.6f));
+          ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + inner);
+          ImGui::TextUnformatted(run->scenario_name().c_str());
+          ImGui::PopTextWrapPos();
+        }
+        // How far in, and the score so far.
+        float duration = run->RunDurationSeconds();
+        float elapsed = std::clamp(run->RunElapsedSeconds(), 0.0f, std::max(duration, 0.0f));
+        if (duration > 0) {
+          ImGui::Dummy(ImVec2(0, 2));
+          ui::ProgressBar(elapsed / duration, ImVec2(inner, 4));
+          ui::MutedText(std::format("{} left  ·  score {}",
+                                    FormatSecondsLeft(duration - elapsed),
+                                    FormatScore(run->hud_score())));
+        }
+        ImGui::Dummy(ImVec2(0, std::round(font * 0.5f)));
+
+        Settings settings = app_.settings_manager().PeekSettingsForScenario(run->scenario_name());
+        std::string restart_key = settings.keybinds().restart_scenario().mapping1();
+        if (ui::PlayButton("PauseResume", "Resume", ImVec2(inner, std::round(font * 2.9f)))) {
+          ImGui::CloseCurrentPopup();
+          ResumeRun();
+        }
+        ImGui::Dummy(ImVec2(0, std::round(font * 0.35f)));
+        if (PauseRow(icons::kRefresh, "Restart", restart_key, inner)) {
+          ImGui::CloseCurrentPopup();
+          app_.scenario_manager().SetCurrentScenario(run->scenario_name());
+          StartCurrentScenario();
+        }
+        if (PauseRow(icons::kSettings, "Settings", "", inner)) {
+          ImGui::CloseCurrentPopup();
+          app_.PushNextScreen(CreateSettingsScreen(run->scenario_name()));
+        }
+        if (PauseRow(icons::kMenu, "Menus", "", inner)) {
+          pause_menu_closed_at_ = pause_count;
+          ImGui::CloseCurrentPopup();
+        }
+        ImGui::Dummy(ImVec2(0, 2));
+        {
+          auto f = app_.font_manager().UseSmall();
+          ui::MutedText("Esc resumes. From the menus, Resume is in the bar at the bottom.");
+        }
+      }
+      ImGui::EndPopup();
+    }
+    ImGui::PopStyleColor();
+    ImGui::PopStyleVar(3);
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // Navigation rail.
+
+  void DrawRail(const ImVec2& min, const ImVec2& max, bool collapsed) {
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    ui::GlassPanel(dl, min, max, 1.15f, ui::kCutPanel);
+    float font = ImGui::GetFontSize();
+    float width = max.x - min.x;
+    float pad = std::round(font * (collapsed ? 0.5f : 0.95f));
     float frame_h = ImGui::GetFrameHeight();
 
+    ImGui::SetCursorScreenPos(min);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(4, 2));
+    ImGui::BeginChild("Rail",
+                      ImVec2(width, max.y - min.y),
+                      0,
+                      ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoScrollbar |
+                          ImGuiWindowFlags_NoScrollWithMouse);
+    ImDrawList* rdl = ImGui::GetWindowDrawList();
+
     // Brand.
-    float logo = std::round(font * 1.55f);
-    ImVec2 logo_pos(origin.x + pad, std::round(origin.y + (height - logo) * 0.5f));
+    float logo = std::round(font * 1.85f);
+    float top = min.y + std::round(font * 1.0f);
+    ImVec2 logo_pos(collapsed ? std::round(min.x + (width - logo) * 0.5f) : min.x + pad, top);
     ImGui::SetCursorScreenPos(logo_pos);
     if (app_.logo_texture().is_loaded()) {
       ImGui::Image(app_.logo_texture().GetImTextureId(), ImVec2(logo, logo));
@@ -302,118 +459,123 @@ class AppShellImpl : public AppShell {
     if (ImGui::IsItemClicked()) {
       Navigate(ShellPage::HOME);
     }
-    float x = logo_pos.x + logo + 10;
-    float brand_width = 0;
-    {
-      auto f = app_.font_manager().UseSemiBold(std::round(font * 1.05f));
-      const char* brand = "gyar";
-      brand_width = ImGui::CalcTextSize(brand).x;
-      dl->AddText(ImVec2(x, std::round(origin.y + (height - ImGui::GetFontSize()) * 0.5f)),
-                  ui::ToU32(kText),
-                  brand);
+    if (!collapsed) {
+      float size = std::round(font * 1.4f);
+      ui::DrawTrackedText(rdl,
+                          ImVec2(logo_pos.x + logo + std::round(font * 0.6f),
+                                 std::round(top + (logo - size) * 0.5f - size * 0.04f)),
+                          "GYAR",
+                          ui::ToU32(kText),
+                          size,
+                          0.16f);
     }
-    x += brand_width + std::round(font * 1.6f);
+    float y = top + logo + std::round(font * 0.9f);
+    ui::BrandTick(rdl, ImVec2(min.x + pad, y), width - pad * 2, 2);
+    y += std::round(font * 1.1f);
 
-    // Right side controls, measured first so the tabs know how much room they have.
-    float search_width = std::round(font * 12.5f);
-    float icon_gap = 4;
-    float right_width = search_width + 12 + (frame_h + icon_gap) * 4;
-    float right_x = origin.x + width - pad - right_width;
-
-    // Tabs, with labels when they fit and icons alone otherwise.
-    float tabs_width = 0;
-    float label_pad = std::round(font * 0.75f) * 2;
-    {
-      auto f = app_.font_manager().UseSemiBold();
-      for (const PageInfo& info : kPages) {
-        if (info.in_top_bar) {
-          tabs_width += ImGui::CalcTextSize(info.title).x + ImGui::CalcTextSize(info.icon).x + 7 +
-                        label_pad;
-        }
-      }
-    }
-    bool icons_only = x + tabs_width > right_x - 12;
-    bool labels_only = !icons_only && x + tabs_width + 0 > right_x - font * 4;
-    ImGui::SetCursorScreenPos(ImVec2(x, origin.y));
-    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(2, 0));
-    bool first = true;
+    // Pages.
+    ImGui::SetCursorScreenPos(ImVec2(min.x, y));
     for (const PageInfo& info : kPages) {
       if (!info.in_top_bar) {
         continue;
       }
-      if (!first) {
-        ImGui::SameLine();
-      }
-      first = false;
-      bool selected = options_.page == info.page;
-      std::string label = icons_only ? "" : info.title;
-      const char* icon = labels_only ? nullptr : info.icon;
-      if (ui::TopNavTab(icon, label, selected, height)) {
+      std::string tip = collapsed ? std::format("{}   {}", info.title, ShortcutLabel(info.shortcut_key))
+                                  : ShortcutLabel(info.shortcut_key);
+      if (ui::RailNavItem(info.icon, info.title, options_.page == info.page, collapsed, tip)) {
         Navigate(info.page);
       }
-      if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayNormal)) {
-        ImGui::SetTooltip("%s   %s", info.title, ShortcutLabel(info.shortcut_key).c_str());
-      }
     }
-    ImGui::PopStyleVar();
 
-    // Search (opens the palette).
-    float y = std::round(origin.y + (height - frame_h) * 0.5f);
-    ImGui::SetCursorScreenPos(ImVec2(right_x, y));
+    // Under the pages, from the bottom up: quit, settings, tools. Always in the same place; a
+    // notice (an update, no audio device) sits above them when there is one.
+    float row_h = std::round(font * 1.9f) + 2;
+    float y_actions = max.y - std::round(font * 0.6f) - row_h * 3;
+    rdl->AddRectFilled(ImVec2(min.x + pad, y_actions - std::round(font * 0.45f)),
+                       ImVec2(max.x - pad, y_actions - std::round(font * 0.45f) + 1),
+                       ui::ToU32(kWhite, 0.08f));
+    if (options_.update_available) {
+      ImGui::SetCursorScreenPos(ImVec2(min.x, y_actions - std::round(font * 0.9f) - row_h));
+      if (ui::RailAction(icons::kDownload, "Update", collapsed, "Bundle pack updates are available",
+                         &kAccent)) {
+        result_->do_update_clicked = true;
+      }
+    } else if (!app_.is_audio_available()) {
+      ImGui::SetCursorScreenPos(ImVec2(min.x, y_actions - std::round(font * 0.9f) - row_h));
+      ui::RailAction(icons::kVolumeOff, "No audio", collapsed,
+                     "No audio device available. Plug one in and restart the app to fix.",
+                     &kHighlight);
+    }
+    ImGui::SetCursorScreenPos(ImVec2(min.x, y_actions));
+    if (ui::RailAction(icons::kApps, "Tools", collapsed,
+                       "Reaction test, play time, editors and bundles")) {
+      ImGui::OpenPopup("ToolsMenu");
+    }
+    // Menus open beside the rail, level with their row.
+    ImGui::SetNextWindowPos(ImVec2(max.x + 6, ImGui::GetItemRectMax().y), ImGuiCond_Always,
+                            ImVec2(0.0f, 1.0f));
+    DrawToolsMenu();
+    if (ui::RailAction(icons::kSettings, "Settings", collapsed,
+                       std::format("{}+,", ui::PrimaryModifierName()))) {
+      OpenSettings();
+    }
+    if (ui::RailAction(icons::kPowerSettingsNew, "Quit", collapsed, "Quit or restart gyar")) {
+      ImGui::OpenPopup("PowerMenu");
+    }
+    ImGui::SetNextWindowPos(ImVec2(max.x + 6, ImGui::GetItemRectMax().y), ImGuiCond_Always,
+                            ImVec2(0.0f, 1.0f));
+    DrawPowerMenu();
+    ImGui::EndChild();
+    ImGui::PopStyleVar(2);
+  }
+
+  // ------------------------------------------------------------------------------------------
+  // Heading and search. Returns the height used.
+
+  float DrawHeader(const ImVec2& origin, float right) {
+    float font = ImGui::GetFontSize();
+    float frame_h = ImGui::GetFrameHeight();
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+
+    float search_w = std::round(std::min(font * 19.0f, (right - origin.x) * 0.42f));
+    float search_h = std::round(frame_h * 1.12f);
+    ImVec2 search_pos(right - search_w, origin.y);
+    ImGui::SetCursorScreenPos(search_pos);
     {
-      ImVec2 pos = ImGui::GetCursorScreenPos();
-      bool clicked = ImGui::InvisibleButton("##OpenPalette", ImVec2(search_width, frame_h));
+      bool clicked = ImGui::InvisibleButton("##OpenPalette", ImVec2(search_w, search_h));
       bool hovered = ImGui::IsItemHovered();
-      ImVec2 max(pos.x + search_width, pos.y + frame_h);
-      dl->AddRectFilled(pos, max, ui::ToU32(kWhite, hovered ? 0.08f : 0.05f), ui::FrameRounding());
-      dl->AddRect(pos, max, ui::ToU32(kWhite, 0.06f), ui::FrameRounding());
-      float tx = pos.x + 10;
-      float ty = pos.y + (frame_h - font) * 0.5f;
-      dl->AddText(ImVec2(tx, ty), ui::ToU32(kTextFaint), icons::kSearch);
-      dl->AddText(ImVec2(tx + font + 8, ty), ui::ToU32(kTextMuted), "Search...");
+      if (hovered) {
+        ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+      }
+      ImVec2 max(search_pos.x + search_w, search_pos.y + search_h);
+      ui::GlassPanel(dl, search_pos, max, hovered ? 1.5f : 1.0f, ui::kCutButton);
+      float tx = search_pos.x + std::round(font * 0.75f);
+      float ty = std::round(search_pos.y + (search_h - font) * 0.5f);
+      dl->AddText(ImVec2(tx, ty), ui::ToU32(hovered ? kAccent : kTextMuted), icons::kSearch);
+      dl->AddText(ImVec2(tx + font + 8, ty), ui::ToU32(kTextMuted), "Search scenarios, playlists, actions");
       std::string keys = std::format("{} K", ui::PrimaryModifierName());
       auto small = app_.font_manager().UseSize(app_.font_manager().small_font_size() - 1.0f);
       ImVec2 ks = ImGui::CalcTextSize(keys.c_str());
-      ImVec2 kp(max.x - ks.x - 14, pos.y + (frame_h - ks.y) * 0.5f);
+      ImVec2 kp(max.x - ks.x - std::round(font * 0.9f), std::round(search_pos.y + (search_h - ks.y) * 0.5f));
       dl->AddRectFilled(ImVec2(kp.x - 5, kp.y - 2), ImVec2(kp.x + ks.x + 5, kp.y + ks.y + 2),
-                        ui::ToU32(kWhite, 0.06f), 4);
-      dl->AddText(kp, ui::ToU32(kTextFaint), keys.c_str());
+                        ui::ToU32(kWhite, 0.08f), 3);
+      dl->AddText(kp, ui::ToU32(kTextMuted), keys.c_str());
       if (clicked) {
         OpenPalette();
       }
     }
 
-    float ix = right_x + search_width + 12;
-    ImGui::SetCursorScreenPos(ImVec2(ix, y));
-    if (ui::IconButton(icons::kApps, "Tools")) {
-      ImGui::OpenPopup("ToolsMenu");
+    float height = search_h + std::round(font * 0.55f);
+    if (options_.hide_title) {
+      return height;
     }
-    // Menus drop down from their button's right edge instead of covering the buttons.
-    ImGui::SetNextWindowPos(ImVec2(ImGui::GetItemRectMax().x, ImGui::GetItemRectMax().y + 6),
-                            ImGuiCond_Always,
-                            ImVec2(1.0f, 0.0f));
-    DrawToolsMenu();
-    ImGui::SameLine(0, icon_gap);
-    bool show_update = options_.update_available;
-    if (show_update) {
-      if (ui::IconButton(icons::kDownload, "Bundle pack updates are available", true)) {
-        result_->do_update_clicked = true;
-      }
-      ImGui::SameLine(0, icon_gap);
-    } else if (!app_.is_audio_available()) {
-      ui::IconButton(icons::kVolumeOff,
-                     "No audio device available. Plug one in and restart the app to fix.");
-      ImGui::SameLine(0, icon_gap);
-    }
-    if (ui::IconButton(icons::kSettings,
-                       std::format("Settings   {}+,", ui::PrimaryModifierName()).c_str())) {
-      OpenSettings();
-    }
-    ImGui::SameLine(0, icon_gap);
-    if (ui::IconButton(icons::kPowerSettingsNew, "Quit or restart")) {
-      ImGui::OpenPopup("PowerMenu");
-    }
-    g_power_menu_anchor = ImVec2(ImGui::GetItemRectMax().x, ImGui::GetItemRectMax().y + 6);
+    const PageInfo& info = GetPageInfo(options_.page);
+    std::string title = options_.title_override.empty() ? info.title : options_.title_override;
+    std::string subtitle =
+        options_.subtitle_override.empty() ? info.subtitle : options_.subtitle_override;
+    float x = origin.x + std::round(font * 0.3f);
+    float h = ui::DrawPageHeading(dl, ImVec2(x, origin.y), title, subtitle, search_pos.x - x - font,
+                                  right - x);
+    return std::max(height, h + std::round(font * 0.9f));
   }
 
   bool MenuRow(const char* icon, const std::string& label, const std::string& hint = "") {
@@ -432,6 +594,7 @@ class AppShellImpl : public AppShell {
   }
 
   void DrawToolsMenu() {
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(10, 7));
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(8, 8));
     if (ImGui::BeginPopup("ToolsMenu")) {
       ImGui::SetCursorPosX(ImGui::GetCursorPosX() + 6);
@@ -466,11 +629,12 @@ class AppShellImpl : public AppShell {
       }
       ImGui::EndPopup();
     }
-    ImGui::PopStyleVar();
+    ImGui::PopStyleVar(2);
   }
 
   void DrawPowerMenu() {
-    ImGui::SetNextWindowPos(g_power_menu_anchor, ImGuiCond_Always, ImVec2(1.0f, 0.0f));
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(10, 7));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(8, 8));
     if (ImGui::BeginPopup("PowerMenu")) {
       if (MenuRow(icons::kRefresh, "Restart")) {
         app_.RequestRestart();
@@ -480,22 +644,7 @@ class AppShellImpl : public AppShell {
       }
       ImGui::EndPopup();
     }
-  }
-
-  void DrawPageHeader() {
-    const PageInfo& info = GetPageInfo(options_.page);
-    std::string title = options_.title_override.empty() ? info.title : options_.title_override;
-    std::string subtitle =
-        options_.subtitle_override.empty() ? info.subtitle : options_.subtitle_override;
-    {
-      auto f = app_.font_manager().UseSemiBold(std::round(ImGui::GetFontSize() * 1.55f));
-      ImGui::TextUnformatted(title.c_str());
-    }
-    if (!subtitle.empty()) {
-      ImGui::PushStyleColor(ImGuiCol_Text, kTextMuted);
-      ImGui::TextUnformatted(subtitle.c_str());
-      ImGui::PopStyleColor();
-    }
+    ImGui::PopStyleVar(2);
   }
 
   // ------------------------------------------------------------------------------------------
@@ -532,13 +681,15 @@ class AppShellImpl : public AppShell {
     return cached_stats_;
   }
 
-  void DrawPlayerBar(float height, const std::optional<ScenarioItem>& current_scenario) {
-    float width = ImGui::GetWindowWidth();
-    ImVec2 origin = ImGui::GetCursorScreenPos();
+  void DrawPlayerBar(const ImVec2& dock_min,
+                     const ImVec2& dock_max,
+                     const std::optional<ScenarioItem>& current_scenario) {
+    ImVec2 origin = dock_min;
+    float width = dock_max.x - dock_min.x;
+    float height = dock_max.y - dock_min.y;
     ImDrawList* dl = ImGui::GetWindowDrawList();
-    ImVec2 max(origin.x + width, origin.y + height);
-    dl->AddRectFilled(origin, max, ui::ToU32(kChrome, 0.96f));
-    dl->AddRectFilled(origin, ImVec2(max.x, origin.y + 1), ui::ToU32(kWhite, 0.06f));
+    ImVec2 max = dock_max;
+    ui::GlassPanel(dl, origin, max, 1.3f, ui::kCutPanel);
 
     float font = ImGui::GetFontSize();
     float pad = std::round(font * 1.2f);
@@ -563,8 +714,10 @@ class AppShellImpl : public AppShell {
     // Nothing plays while the menus are open: this is the scenario Play starts, or a paused run.
     auto* run_in_progress =
         dynamic_cast<Scenario*>(app_.scenario_manager().GetCurrentRunningScenario().get());
-    std::string caption =
-        run_in_progress != nullptr && !run_in_progress->is_done() ? "Paused" : "Selected";
+    std::string caption = run_in_progress != nullptr && run_in_progress->is_running() &&
+                                  run_in_progress->scenario_name() == name
+                              ? "Paused"
+                              : "Selected";
     auto playlist_run = app_.playlist_manager().GetCurrentRun();
     bool in_playlist = playlist_run && playlist_run->current_index >= 0 &&
                        playlist_run->current_index < (int)playlist_run->progress_list.size() &&
@@ -599,48 +752,71 @@ class AppShellImpl : public AppShell {
       ImGui::SetTooltip("Show in Scenarios");
     }
 
-    // Right side: [stats] [variation] [edit] [resume] [Play].
-    float play_w = std::round(font * 8.5f);
+    // Right side: [stats] [variation] [edit] [resume] [Play]. On the results of a run of this
+    // scenario, Play is "again".
+    bool again = options_.page == ShellPage::RESULTS && options_.subtitle_override == name;
+    float play_w = std::round(font * (again ? 10.5f : 8.5f));
     float play_h = std::round(height - inner_pad * 2.3f);
     float right = origin.x + width - pad;
     float play_x = right - play_w;
+    auto settings = app_.settings_manager().PeekSettingsForScenario(name);
+    std::string restart_key = settings.keybinds().restart_scenario().mapping1();
+    auto* paused_run =
+        dynamic_cast<Scenario*>(app_.scenario_manager().GetCurrentRunningScenario().get());
+    // A finished run has nothing to resume, and one that never started is just a new run.
+    bool can_resume = paused_run != nullptr && paused_run->is_running();
+    // While this scenario's run is paused, the main button carries on with it.
+    bool resume_is_main = can_resume && paused_run->scenario_name() == name;
     ImGui::SetCursorScreenPos(ImVec2(play_x, origin.y + (height - play_h) * 0.5f));
-    if (ui::PlayButton("Play", "Play", ImVec2(play_w, play_h))) {
-      StartCurrentScenario();
+    if (ui::PlayButton("Play", resume_is_main ? "Resume" : again ? "Play again" : "Play",
+                       ImVec2(play_w, play_h))) {
+      if (resume_is_main) {
+        ResumeRun();
+      } else {
+        StartCurrentScenario();
+      }
     }
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
-      auto settings = app_.settings_manager().PeekSettingsForScenario(name);
-      std::string key = settings.keybinds().restart_scenario().mapping1();
-      ImGui::SetTooltip("%s", key.empty() ? "Start scenario"
-                                          : std::format("Start scenario   {}", key).c_str());
+      if (resume_is_main) {
+        ImGui::SetTooltip("Carry on with the paused run   Esc");
+      } else {
+        ImGui::SetTooltip("%s", restart_key.empty()
+                                    ? "Start scenario"
+                                    : std::format("Start scenario   {}", restart_key).c_str());
+      }
     }
 
     float frame_h = ImGui::GetFrameHeight();
     float cx = play_x - 14;
     float cy = origin.y + (height - frame_h) * 0.5f;
-    auto* paused_run =
-        dynamic_cast<Scenario*>(app_.scenario_manager().GetCurrentRunningScenario().get());
-    // A finished run has nothing to resume.
-    if (paused_run != nullptr && !paused_run->is_done()) {
-      std::string label = "Resume";
-      float label_w = ImGui::CalcTextSize(label.c_str()).x;
-      float keycap_w = ImGui::CalcTextSize("Esc").x * 0.85f + 20;
-      float resume_w = std::round(label_w + ImGui::GetStyle().FramePadding.x * 2 + keycap_w);
-      cx -= resume_w;
+    if (can_resume) {
+      // Beside it: start over, or (with another scenario selected) go back to the paused run.
+      std::string label = resume_is_main ? std::format("{}  Restart", icons::kRefresh)
+                                         : std::format("{}  Resume paused run", icons::kPlayArrow);
+      float w = std::round(ImGui::CalcTextSize(label.c_str()).x +
+                           ImGui::GetStyle().FramePadding.x * 2);
+      cx -= w;
       ImGui::SetCursorScreenPos(ImVec2(cx, cy));
-      ImVec2 button_pos = ImGui::GetCursorScreenPos();
-      ImGui::PushStyleVar(ImGuiStyleVar_ButtonTextAlign, ImVec2(0.0f, 0.5f));
-      ImGui::PushStyleColor(ImGuiCol_Button, ui::WithAlpha(kWhite, 0.06f));
-      bool resume = ImGui::Button("Resume##ResumeScenario", ImVec2(resume_w, 0));
+      ImGui::PushStyleColor(ImGuiCol_Button, ui::WithAlpha(kWhite, 0.08f));
+      bool clicked = ImGui::Button((label + "##DockSecondary").c_str(), ImVec2(w, 0));
       ImGui::PopStyleColor();
-      ImGui::PopStyleVar();
-      if (resume) {
-        app_.state().scenario_run_option = ScenarioRunOption::RESUME_CURRENT;
-        app_.ReturnToHomeScreen();
+      if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+        if (resume_is_main) {
+          ImGui::SetTooltip("%s", restart_key.empty()
+                                      ? "Start this scenario over"
+                                      : std::format("Start this scenario over   {}", restart_key)
+                                            .c_str());
+        } else {
+          ImGui::SetTooltip("%s   Esc", paused_run->scenario_name().c_str());
+        }
       }
-      ImGui::SetCursorScreenPos(ImVec2(button_pos.x + resume_w - keycap_w + 6,
-                                       button_pos.y + (frame_h - font) * 0.5f));
-      ui::KeyCap("Esc");
+      if (clicked) {
+        if (resume_is_main) {
+          StartCurrentScenario();
+        } else {
+          ResumeRun();
+        }
+      }
       cx -= 10;
     }
     cx -= frame_h;
@@ -1016,6 +1192,8 @@ class AppShellImpl : public AppShell {
 
   Application& app_ = GetUiApp();
   Options options_;
+  // The pause count the pause menu was last put away at (see DrawPauseMenu).
+  int pause_menu_closed_at_ = -1;
   Result* result_ = nullptr;
   SelectVariationDialog select_variation_dialog_{"ShellSelectScenarioVariation",
                                                  ObjectType::SCENARIO};

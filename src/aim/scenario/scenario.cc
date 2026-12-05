@@ -1,9 +1,11 @@
 #include "scenario.h"
 
+#include <numbers>
 #include <algorithm>
 #include <cassert>
 #include <chrono>
 #include <format>
+#include <limits>
 #include <memory>
 
 #include "SDL3/SDL.h"  // IWYU pragma: keep
@@ -13,10 +15,14 @@
 #include "aim/common/name_util.h"
 #include "aim/common/times.h"
 #include "aim/common/util.h"
+#include "aim/core/frame_trace.h"
+#include "aim/graphics/present_timing.h"
 #include "aim/core/application.h"
 #include "aim/core/stats_manager.h"
 #include "aim/ui/run_hud.h"
 #include "aim/ui/test_hooks.h"
+#include "absl/flags/declare.h"
+#include "absl/flags/flag.h"
 #include "aim/ui/ui_style.h"
 #include "aim/core/camera.h"
 #include "aim/core/play_time_manager.h"
@@ -44,6 +50,8 @@
 #include "glm/vec2.hpp"    // IWYU pragma: keep
 #include "glm/vec3.hpp"    // IWYU pragma: keep
 #include "imgui.h"
+
+ABSL_DECLARE_FLAG(std::string, gyar_capture_dir);
 
 namespace aim {
 namespace {
@@ -145,13 +153,17 @@ Scenario::Scenario(const CreateScenarioParams& params)
     }
   }
 
+  UpdateProjection();
   bool requires_per_frame_target_data = RequiresPerFrameTargetData(def_);
   u16 replay_fps = requires_per_frame_target_data ? kReplayFps : kStaticReplayFps;
   timer_ = ScenarioTimer(replay_fps);
   if (!from_scenario_editor_ && !params.preview &&
       ShouldRecordReplay(def_, requires_per_frame_target_data, settings_)) {
+    // Replays are drawn at the field of view the run was played at.
+    Room played_room = def_.room();
+    played_room.set_horizontal_fov((float)view_.horizontal);
     replay_ = std::make_unique<ReplayRecorder>(scenario_name_,
-                                               def_.room(),
+                                               played_room,
                                                def_.shot_type().type_case(),
                                                replay_fps,
                                                static_cast<i32>(def_.duration_seconds()),
@@ -177,15 +189,49 @@ bool Scenario::movement_enabled() {
 
 bool Scenario::ShouldRenderFrame(bool force) {
   Renderer& renderer = app_.renderer();
+  // The pacer measures the display only while nothing is being aimed ("click to start").
+  renderer.SetPacerCalibrationAllowed(!is_running() && !is_start_countdown());
+  // Frames are timed on the display's refreshes when they are known, so the frame rate is an
+  // exact multiple of the refresh rate and never drifts against it (see RefreshLockedCadence).
+  std::optional<Renderer::FrameGrid> grid = renderer.GetFrameGrid(HostSeconds());
+  auto slot_due = [&](bool centered) {
+    int frames_per_refresh = RefreshLockedCadence::FramesPerRefresh(render_fps_, grid->period);
+    // Read now, not before asking the renderer: a present it just granted is at or after its slot.
+    return cadence_.ShouldStart(
+        HostSeconds(), grid->refresh, grid->period, frames_per_refresh, grid->lead, centered);
+  };
   if (!renderer.IsPacedPresentation()) {
+    if (grid) {
+      return slot_due(/*centered=*/true) || force;
+    }
     return force || timer_.LastFrameRenderStartedMicrosAgo() > max_render_age_micros_;
   }
   // A forced render would only queue an extra frame for the same refresh, adding latency.
   if (renderer.ShouldPresentFrame()) {
+    if (grid) {
+      // The presented frame takes the slot it starts in.
+      slot_due(/*centered=*/false);
+    }
     return true;
   }
+  if (settings_.motion_blur() <= 0.001f) {
+    return false;
+  }
   i64 now_micros = GetNowEpochMicros();
-  if (settings_.motion_blur() > 0.001f && now_micros - last_accumulate_micros_ > max_render_age_micros_) {
+  bool accumulate = false;
+  if (grid) {
+    // The slot just before each refresh belongs to the presented frame (the pacer starts it
+    // exactly then, possibly a few microseconds after this check).
+    if (slot_due(/*centered=*/false)) {
+      double x = (cadence_.last_slot() + grid->lead - grid->refresh) / grid->period;
+      int frames_per_refresh = RefreshLockedCadence::FramesPerRefresh(render_fps_, grid->period);
+      accumulate = std::abs(x - std::round(x)) > 0.25 / frames_per_refresh;
+    }
+  } else {
+    accumulate = now_micros - last_accumulate_micros_ > max_render_age_micros_;
+  }
+  if (accumulate) {
+    trace::SetAccumulated();
     last_accumulate_micros_ = now_micros;
     UpdateProjection();
     renderer.AccumulateScenario(projection_,
@@ -201,7 +247,63 @@ bool Scenario::ShouldRenderFrame(bool force) {
 }
 
 void Scenario::UpdateProjection() {
-  projection_ = GetPerspectiveTransformation(app_.screen_info(), def_.room());
+  const ScreenInfo& screen = app_.screen_info();
+  double aspect = screen.height > 0 ? (double)screen.width / screen.height : 16.0 / 9.0;
+  view_ = GetEffectiveView(def_.room(), settings_.fov(), aspect);
+  projection_ = GetPerspectiveTransformation(view_, def_.room().view_distance());
+}
+
+void Scenario::ReconcileFireHeld() {
+  // Only for a person playing: scripted runs and the bot press buttons with synthetic events.
+  static const bool scripted = !absl::GetFlag(FLAGS_gyar_capture_dir).empty();
+  if (scripted || testing::Autoplay() || !is_running()) {
+    return;
+  }
+  u64 now = SDL_GetTicksNS();
+  if (now - fire_poll_ns_ < 4'000'000) {
+    return;
+  }
+  fire_poll_ns_ = now;
+  if ((SDL_GetWindowFlags(app_.sdl_window()) & SDL_WINDOW_INPUT_FOCUS) == 0) {
+    return;
+  }
+  const KeyMapping& fire = settings_.keybinds().fire();
+  SDL_MouseButtonFlags buttons = SDL_GetGlobalMouseState(nullptr, nullptr);
+  int num_keys = 0;
+  const bool* keys = SDL_GetKeyboardState(&num_keys);
+  bool any_mapping = false;
+  bool held = false;
+  for (const std::string& name : {fire.mapping1(), fire.mapping2(), fire.mapping3(), fire.mapping4()}) {
+    if (name.empty()) {
+      continue;
+    }
+    any_mapping = true;
+    std::optional<bool> down;
+    for (u8 button : {SDL_BUTTON_LEFT, SDL_BUTTON_MIDDLE, SDL_BUTTON_RIGHT, SDL_BUTTON_X1, SDL_BUTTON_X2}) {
+      if (absl::AsciiStrToLower(GetMouseButtonName(button)) == absl::AsciiStrToLower(name)) {
+        down = (buttons & SDL_BUTTON_MASK(button)) != 0;
+      }
+    }
+    if (!down) {
+      SDL_Scancode scancode = SDL_GetScancodeFromKey(SDL_GetKeyFromName(name.c_str()), nullptr);
+      if (scancode == SDL_SCANCODE_UNKNOWN || scancode >= num_keys) {
+        return;  // Not a button this can check: trust the events.
+      }
+      down = keys[scancode];
+    }
+    held = held || *down;
+  }
+  if (!any_mapping) {
+    return;
+  }
+  if (held && !is_click_held_) {
+    is_click_held_ = true;
+    fire_held_from_poll_ = true;
+    fire_down_time_ns_ = now;
+  } else if (!held && is_click_held_ && fire_held_from_poll_) {
+    is_click_held_ = false;
+    fire_held_from_poll_ = false;
+  }
 }
 
 void Scenario::RefreshState() {
@@ -211,6 +313,7 @@ void Scenario::RefreshState() {
   app_.sound_manager().LoadSounds(settings_);
   float render_fps = FirstGreaterThanZero(settings_.max_render_fps(), kDefaultTargetRenderFps);
   max_render_age_micros_ = (1 / (float)(render_fps + 1)) * 1000 * 1000;
+  render_fps_ = render_fps;
   UpdateProjection();
 
   float dpi = app_.settings_manager().GetDpi();
@@ -230,9 +333,11 @@ void Scenario::RefreshState() {
   if (effective_cm_per_360_ <= 0) {
     effective_cm_per_360_ = 0.1;
   }
-  radians_per_dot_ = CmPer360ToRadiansPerDot(effective_cm_per_360_, dpi);
+  turn_rates_ = GetTurnRates(settings_, effective_cm_per_360_, dpi);
+  UpdateAimProbe();
 
   is_click_held_ = false;
+  fire_held_from_poll_ = false;
   crosshair_ = app_.settings_manager().GetCrosshair(settings_.current_crosshair_name());
   crosshair_size_ = settings_.crosshair_size();
   theme_ = app_.settings_manager().GetTheme(settings_.theme_name());
@@ -266,21 +371,65 @@ void Scenario::RefreshState() {
 
 void Scenario::OnEvents(std::span<SDL_Event> events) {
   current_times_.events_count = events.size();
-  float xrel = 0;
-  float yrel = 0;
-  bool has_mouse_move = false;
+  bool aiming = is_running() || is_start_countdown();
+  frame_motion_.clear();
+  // Raw mouse counts when available (macOS), otherwise SDL's motion events.
+  bool use_raw = DrainRawMouseMotion(&frame_motion_);
   for (const SDL_Event& event : events) {
-    if (event.type == SDL_EVENT_MOUSE_MOTION && (is_running() || is_start_countdown())) {
-      current_times_.mouse_events_count++;
-      xrel += event.motion.xrel;
-      yrel += event.motion.yrel;
-      has_mouse_move = true;
+    if (event.type == SDL_EVENT_MOUSE_MOTION && aiming && !use_raw) {
+      frame_motion_.push_back({event.common.timestamp, event.motion.xrel, event.motion.yrel});
     }
     OnEvent(event);
   }
-  if (has_mouse_move) {
-    camera_.Update(xrel, yrel, radians_per_dot_);
+  if (!aiming || frame_motion_.empty()) {
+    return;
   }
+  current_times_.mouse_events_count += frame_motion_.size();
+
+  double xrel = 0;
+  double yrel = 0;
+  double click_xrel = 0;
+  double click_yrel = 0;
+  bool score_click_here = update_data_.has_click && is_running();
+  for (const MouseMotion& motion : frame_motion_) {
+    trace::NoteInput(motion.timestamp_ns);
+    xrel += motion.dx;
+    yrel += motion.dy;
+    if (score_click_here && motion.timestamp_ns <= update_data_.click_time_ns) {
+      click_xrel += motion.dx;
+      click_yrel += motion.dy;
+    }
+  }
+  if (score_click_here) {
+    // The shot goes where the crosshair was when the button went down, not where the rest of
+    // this frame's movement (the end of a flick) takes it.
+    Camera at_click = camera_;
+    at_click.Update(click_xrel, click_yrel, turn_rates_.x, turn_rates_.y);
+    update_data_.click_front = at_click.GetLookAt().front;
+  }
+  camera_.Update(xrel, yrel, turn_rates_.x, turn_rates_.y);
+  aim_probe_counts_x_ += xrel;
+  aim_probe_counts_y_ += yrel;
+  aim_probe_reports_ += (long long)frame_motion_.size();
+  UpdateAimProbe();
+}
+
+void Scenario::UpdateAimProbe() {
+  testing::AimProbe probe;
+  probe.valid = true;
+  probe.scenario = scenario_name_;
+  probe.yaw_degrees = camera_.GetYawPrecise() * 180.0 / std::numbers::pi;
+  probe.pitch_degrees = camera_.GetPitchPrecise() * 180.0 / std::numbers::pi;
+  probe.x_degrees_per_count = turn_rates_.x * 180.0 / std::numbers::pi;
+  probe.y_degrees_per_count = turn_rates_.y * 180.0 / std::numbers::pi;
+  probe.cm_per_360 = effective_cm_per_360_;
+  probe.dpi = app_.settings_manager().GetDpi();
+  probe.view_horizontal = view_.horizontal;
+  probe.view_vertical = view_.vertical;
+  probe.motion_reports = aim_probe_reports_;
+  probe.total_x_counts = aim_probe_counts_x_;
+  probe.total_y_counts = aim_probe_counts_y_;
+  testing::SetAimProbe(probe);
 }
 
 void Scenario::OnEvent(const SDL_Event& event) {
@@ -309,6 +458,7 @@ void Scenario::OnEvent(const SDL_Event& event) {
 
     if (KeyMappingMatchesEvent(event_name, settings_.keybinds().fire())) {
       is_click_held_ = true;
+      fire_held_from_poll_ = false;
       fire_down_time_ns_ = event.common.timestamp;
       if (is_running()) {
         if (KeyMappingMatchesEvent(event_name, settings_.keybinds().fire())) {
@@ -377,6 +527,7 @@ void Scenario::OnEvent(const SDL_Event& event) {
     }
     if (KeyMappingMatchesEvent(event_name, settings_.keybinds().fire())) {
       is_click_held_ = false;
+      fire_held_from_poll_ = false;
     }
   }
 
@@ -411,6 +562,9 @@ void Scenario::OnAttach() {
 }
 
 void Scenario::OnDetach() {
+  if (is_running() && !is_preview() && !from_scenario_editor_) {
+    ++app_.state().pause_count;
+  }
   timer_.PauseRun();
   if (metronome_) {
     metronome_->Stop();
@@ -669,6 +823,7 @@ void Scenario::OnRunningTick() {
   }
 
   // Update state
+  trace::Mark(trace::kPreUpdate);
   current_times_.update_start = timer_.GetElapsedMicros();
   if (metronome_) {
     metronome_->DoTick();
@@ -696,16 +851,24 @@ void Scenario::OnRunningTick() {
       autoplay_next_stray_ = now + 1.0;
     }
   }
+  ReconcileFireHeld();
   update_data_.is_click_held =
       bot_holds_fire || is_click_held_ || settings_.auto_hold_tracking();
+  if (testing::Autoplay()) {
+    testing::AutoplayCounters& counters = testing::GetAutoplayCounters();
+    counters.updates++;
+    counters.held += update_data_.is_click_held ? 1 : 0;
+  }
   RunDueDelayedTasks();
   UpdateState(&update_data_);
   num_state_updates_++;
   current_times_.update_end = timer_.GetElapsedMicros();
+  trace::Mark(trace::kUpdate);
 
   // Render if forced or if the last render was over ~1ms ago (or, paced, when the display wants
   // its next frame).
   bool do_render = ShouldRenderFrame(update_data_.force_render);
+  trace::Mark(trace::kShouldRender);
   if (!do_render) {
     current_times_.render.start = 0;
     current_times_.render.end = 0;
@@ -714,6 +877,7 @@ void Scenario::OnRunningTick() {
   }
 
   timer_.OnStartRender();
+  trace::SetRendered();
   current_times_.render.start = timer_.GetElapsedMicros();
   auto end_render_guard = absl::MakeCleanup([&] { timer_.OnEndRender(); });
 
@@ -727,6 +891,7 @@ void Scenario::OnRunningTick() {
   DrawRunHudAndFeedback();
 
   ImGui::End();
+  trace::Mark(trace::kHud);
 
   RenderContext ctx;
   ctx.stopwatch = &timer_.run_stopwatch();
@@ -1146,6 +1311,287 @@ void Scenario::RecordKill(u16 target_id) {
 
 namespace {
 
+// A shape as drawn, seen from the eye looking along a direction: a polygon on the plane one unit in
+// front of the eye, where the crosshair is the origin.
+struct DrawnOutline {
+  std::vector<glm::vec2> points;
+  float depth = 0;
+  // The drawn radius on that plane, to judge distances in target sizes.
+  float scale = 1;
+};
+
+// How far inside (positive) or outside (negative) the origin is, in units of the outline's scale.
+float CrosshairInset(const DrawnOutline& outline) {
+  bool inside = false;
+  float nearest = std::numeric_limits<float>::max();
+  const auto& p = outline.points;
+  for (size_t i = 0, j = p.size() - 1; i < p.size(); j = i++) {
+    const glm::vec2& a = p[j];
+    const glm::vec2& b = p[i];
+    if ((a.y > 0) != (b.y > 0) && 0 < (b.x - a.x) * (0 - a.y) / (b.y - a.y) + a.x) {
+      inside = !inside;
+    }
+    glm::vec2 ab = b - a;
+    float t = glm::clamp(glm::dot(-a, ab) / std::max(glm::dot(ab, ab), 1e-20f), 0.0f, 1.0f);
+    nearest = std::min(nearest, glm::length(a + ab * t));
+  }
+  float inset = nearest / std::max(outline.scale, 1e-9f);
+  return inside ? inset : -inset;
+}
+
+struct DrawnView {
+  glm::vec3 eye{0};
+  glm::vec3 forward{0, 1, 0};
+  glm::vec3 right{1, 0, 0};
+  glm::vec3 up{0, 0, 1};
+
+  // Where a world point lands on the plane one unit in front, if in front of the eye.
+  std::optional<glm::vec2> Project(const glm::vec3& p) const {
+    glm::vec3 v = p - eye;
+    float z = glm::dot(v, forward);
+    if (z <= 1e-4f) {
+      return {};
+    }
+    return glm::vec2(glm::dot(v, right) / z, glm::dot(v, up) / z);
+  }
+
+  // A disc of radius r at center, turned to face the eye (AddDrawSphereCircle).
+  std::optional<DrawnOutline> Disc(const glm::vec3& center, float r) const {
+    glm::vec3 n = eye - center;
+    if (glm::length(n) < 1e-4f) {
+      return {};
+    }
+    n = glm::normalize(n);
+    glm::vec3 a = glm::cross(n, glm::vec3(0, 0, 1));
+    a = glm::length(a) < 1e-4f ? glm::vec3(1, 0, 0) : glm::normalize(a);
+    glm::vec3 b = glm::cross(n, a);
+    DrawnOutline outline;
+    constexpr int kPoints = 96;
+    for (int i = 0; i < kPoints; ++i) {
+      float t = 2 * std::numbers::pi_v<float> * i / kPoints;
+      std::optional<glm::vec2> q = Project(center + r * (std::cos(t) * a + std::sin(t) * b));
+      if (!q) {
+        return {};
+      }
+      outline.points.push_back(*q);
+    }
+    // The disc's plane faces the eye: the crosshair ray meets it this far along.
+    float along = glm::dot(forward, glm::normalize(center - eye));
+    if (along <= 1e-6f) {
+      return {};
+    }
+    outline.depth = glm::length(center - eye) / along;
+    outline.scale = r / glm::dot(center - eye, forward);
+    return outline;
+  }
+
+  // A real sphere (targets with health): its outline as seen from the eye, and where the crosshair
+  // ray enters it.
+  std::optional<DrawnOutline> Sphere(const glm::vec3& center, float r) const {
+    glm::vec3 v = center - eye;
+    float d = glm::length(v);
+    if (d <= r * 1.001f) {
+      return {};
+    }
+    glm::vec3 n = v / d;
+    glm::vec3 rim_center = eye + v * (1 - r * r / (d * d));
+    float rim_radius = r * std::sqrt(d * d - r * r) / d;
+    glm::vec3 a = glm::cross(n, glm::vec3(0, 0, 1));
+    a = glm::length(a) < 1e-4f ? glm::vec3(1, 0, 0) : glm::normalize(a);
+    glm::vec3 b = glm::cross(n, a);
+    DrawnOutline outline;
+    constexpr int kPoints = 96;
+    for (int i = 0; i < kPoints; ++i) {
+      float t = 2 * std::numbers::pi_v<float> * i / kPoints;
+      std::optional<glm::vec2> q =
+          Project(rim_center + rim_radius * (std::cos(t) * a + std::sin(t) * b));
+      if (!q) {
+        return {};
+      }
+      outline.points.push_back(*q);
+    }
+    float along = glm::dot(v, forward);
+    float under_root = along * along - (d * d - r * r);
+    outline.depth = under_root >= 0 ? along - std::sqrt(under_root) : along;
+    outline.scale = r / along;
+    return outline;
+  }
+
+  // The flat middle of an upright pill, turned about its axis to face the eye
+  // (AddDrawCylinderQuad).
+  std::optional<DrawnOutline> PillMiddle(const glm::vec3& center, float r, float half_height) const {
+    glm::vec3 n = eye - center;
+    n.z = 0;
+    if (glm::length(n) < 1e-4f) {
+      return {};
+    }
+    glm::vec3 side = glm::normalize(glm::cross(glm::vec3(0, 0, 1), glm::normalize(n)));
+    glm::vec3 vertical(0, 0, half_height);
+    DrawnOutline outline;
+    for (const glm::vec3& corner : {center - side * r - vertical, center + side * r - vertical,
+                                    center + side * r + vertical, center - side * r + vertical}) {
+      std::optional<glm::vec2> q = Project(corner);
+      if (!q) {
+        return {};
+      }
+      outline.points.push_back(*q);
+    }
+    // The quad's plane faces the eye horizontally: the crosshair ray meets it this far along.
+    glm::vec3 normal = -glm::normalize(n);
+    float along = glm::dot(forward, normal);
+    if (along <= 1e-6f) {
+      return {};
+    }
+    outline.depth = glm::dot(center - eye, normal) / along;
+    outline.scale = r / glm::dot(center - eye, forward);
+    return outline;
+  }
+};
+
+// Within this many target radii of an outline it is too close to call.
+constexpr float kAuditEdge = 0.04f;
+
+}  // namespace
+
+void Scenario::AuditShot(const glm::vec3& direction, std::optional<u16> hit_target_id) {
+  if (!testing::Autoplay() || glm::length(direction) < 1e-6f) {
+    return;
+  }
+  testing::ShotAudit& audit = testing::GetShotAudit();
+  audit.checks++;
+
+  DrawnView view;
+  view.eye = camera_.GetPosition();
+  view.forward = glm::normalize(direction);
+  glm::vec3 right = glm::cross(view.forward, glm::vec3(0, 0, 1));
+  view.right = glm::length(right) < 1e-4f ? glm::vec3(1, 0, 0) : glm::normalize(right);
+  view.up = glm::cross(view.right, view.forward);
+
+  // The nearest drawn target under the crosshair, and the nearest live one.
+  struct Drawn {
+    const Target* target = nullptr;
+    float depth = 0;
+  };
+  std::optional<Drawn> front;
+  std::optional<Drawn> front_live;
+  bool edge = false;
+  float hit_inset = -1;
+  float hit_depth = 0;
+  int drawn_count = 0;
+  for (const Target& t : target_manager_.GetTargets()) {
+    if (!t.ShouldDraw()) {
+      continue;
+    }
+    if (t.box_half_extents != glm::vec3(0) || t.head_radius > 0 || t.vertical_scale != 1 ||
+        (t.is_pill && t.height >= 2 * t.radius && t.pill_up != glm::vec3(0, 0, 1) &&
+         t.pill_up != glm::vec3(0, 0, -1))) {
+      audit.unmodeled++;
+      return;
+    }
+    std::vector<DrawnOutline> outlines;
+    if (t.HasHealth() && !(t.is_pill && t.height >= 2 * t.radius)) {
+      if (std::optional<DrawnOutline> o = view.Sphere(t.position, t.radius)) {
+        outlines.push_back(*o);
+      }
+    } else if (t.is_pill && t.height >= 2 * t.radius) {
+      float half_middle = 0.5f * (t.height - 2 * t.radius);
+      for (std::optional<DrawnOutline> o :
+           {view.PillMiddle(t.position, t.radius, half_middle),
+            view.Disc(t.position + glm::vec3(0, 0, half_middle), t.radius),
+            view.Disc(t.position - glm::vec3(0, 0, half_middle), t.radius)}) {
+        if (o) {
+          outlines.push_back(*o);
+        }
+      }
+    } else if (std::optional<DrawnOutline> o = view.Disc(t.position, t.radius)) {
+      outlines.push_back(*o);
+    }
+    // A pill is drawn as several parts: the one nearest along the ray among those the crosshair is
+    // in is what shows.
+    float best_inset = -std::numeric_limits<float>::max();
+    float depth = std::numeric_limits<float>::max();
+    for (const DrawnOutline& o : outlines) {
+      float inset = CrosshairInset(o);
+      best_inset = std::max(best_inset, inset);
+      if (inset >= kAuditEdge) {
+        depth = std::min(depth, o.depth);
+      }
+    }
+    if (hit_target_id && *hit_target_id == t.id) {
+      hit_inset = best_inset;
+      hit_depth = depth;
+    }
+    if (outlines.empty() || best_inset < -kAuditEdge) {
+      continue;
+    }
+    if (best_inset < kAuditEdge) {
+      edge = true;
+      continue;
+    }
+    // Two parts of the drawn shapes nearly as deep as each other are too close to call as well.
+    for (const std::optional<Drawn>& other : {front, front_live}) {
+      if (other && other->target != &t && std::abs(other->depth - depth) < 1e-3f * depth) {
+        edge = true;
+      }
+    }
+    drawn_count++;
+    if (!front || depth < front->depth) {
+      front = Drawn{&t, depth};
+    }
+    if (t.CanHit() && (!front_live || depth < front_live->depth)) {
+      front_live = Drawn{&t, depth};
+    }
+  }
+  if (edge) {
+    audit.edge++;
+    return;
+  }
+  if (drawn_count > 1) {
+    audit.overlap++;
+  }
+
+  auto problem = [&](long long& counter, const std::string& what) {
+    counter++;
+    if (audit.first_problem.empty()) {
+      audit.first_problem = std::format("{:.2f}s {}", timer_.GetElapsedSeconds(), what);
+    }
+  };
+  if (!front) {
+    audit.on_nothing++;
+    if (hit_target_id) {
+      problem(audit.phantom_hit, std::format("hit target {} with nothing drawn there", *hit_target_id));
+    }
+    return;
+  }
+  if (front->target->is_ghost) {
+    audit.on_ghost++;
+  } else {
+    audit.on_live++;
+  }
+  if (!front_live) {
+    if (hit_target_id) {
+      problem(audit.phantom_hit, std::format("hit target {} with only a ghost drawn there",
+                                             *hit_target_id));
+    }
+    return;
+  }
+  if (front->target != front_live->target) {
+    audit.through_ghost++;
+  }
+  if (!hit_target_id) {
+    problem(audit.missed_drawn,
+            std::format("missed target {} drawn under the crosshair", front_live->target->id));
+  } else if (*hit_target_id != front_live->target->id) {
+    problem(audit.wrong_target,
+            std::format("hit target {} ({} its edge, at {:.3f}) but target {} was drawn in front "
+                        "(at {:.3f})",
+                        *hit_target_id, hit_inset >= 0 ? "inside" : "outside", hit_depth,
+                        front_live->target->id, front_live->depth));
+  }
+}
+
+namespace {
+
 // Input timestamps older than this are not trusted for scheduling sounds.
 constexpr u64 kMaxInputAgeNs = 50'000'000;
 
@@ -1319,6 +1765,28 @@ void Scenario::PreviewAdvance(double seconds) {
   }
 }
 
+void Scenario::BackdropTick(double degrees_per_second) {
+  StartPreview();
+  double wall_seconds = std::chrono::duration<double>(preview_wall_clock_.GetElapsed()).count();
+  preview_unsimulated_seconds_ +=
+      std::clamp(wall_seconds - preview_last_wall_seconds_, 0.0, kPreviewMaxFrameSeconds);
+  preview_last_wall_seconds_ = wall_seconds;
+  // Coarser steps than a preview: nothing is aimed or shot, so only the target motion needs them.
+  constexpr double kStep = 0.004;
+  const float turn = static_cast<float>(degrees_per_second * std::numbers::pi / 180.0 * kStep);
+  while (preview_unsimulated_seconds_ >= kStep) {
+    preview_unsimulated_seconds_ -= kStep;
+    timer_.AdvanceManualRun(static_cast<float>(kStep));
+    timer_.OnStartFrame();
+    update_data_ = {};
+    camera_.UpdatePitchYaw(
+        {camera_.GetPitch(), std::remainder(camera_.GetYaw() + turn, 2 * std::numbers::pi_v<float>)});
+    look_at_ = camera_.GetLookAt();
+    RunDueDelayedTasks();
+    UpdateState(&update_data_);
+  }
+}
+
 bool Scenario::PreviewTick() {
   StartPreview();
   // The UI draws at most ~100 times a second (and far less when idle), while a real run updates
@@ -1356,12 +1824,35 @@ void Scenario::PreviewAim(double now, double dt) {
   const bool poke = shot_type == ShotType::kPoke || shot_type == ShotType::kPokeInstant;
   update_data_.is_click_held = tracking;
 
+  // GYAR_AUTOPLAY_AUDIT=1 (scripted tests only): the bot also aims at ghosts, and at points on and
+  // around each target's outline rather than its middle, snapping straight to them, so the shot
+  // audit (AuditShot) sees shots land wherever what is drawn and what is hit could disagree.
+  static const bool audit_env = std::getenv("GYAR_AUTOPLAY_AUDIT") != nullptr;
+  const bool audit = audit_env && testing::Autoplay();
+  auto audit_random = [this]() {
+    audit_random_ = audit_random_ * 1664525u + 1013904223u;
+    return (float)(audit_random_ >> 8) / (float)(1u << 24);
+  };
+
   Target* target =
       preview_target_id_ ? target_manager_.GetMutableTarget(*preview_target_id_) : nullptr;
-  if (target == nullptr || !target->CanHit()) {
+  bool keep = target != nullptr &&
+              (target->CanHit() || (audit && target->ShouldDraw() && target->is_ghost &&
+                                    now - preview_target_since_ < 0.5));
+  if (!keep) {
     // The next target: the one nearest the crosshair, or any if none is in front.
     target = nullptr;
-    if (std::optional<AimTarget> aim = FindAimTarget(look_at_.front, look_at_, nullptr)) {
+    if (audit && audit_random() < 0.3f) {
+      for (Target& t : target_manager_.GetMutableTargets()) {
+        if (t.ShouldDraw() && t.is_ghost) {
+          target = &t;
+          break;
+        }
+      }
+    }
+    if (target != nullptr) {
+      // A ghost to aim at.
+    } else if (std::optional<AimTarget> aim = FindAimTarget(look_at_.front, look_at_, nullptr)) {
       target = aim->target;
     } else {
       std::optional<std::vector<u16>> candidates = GetAimCandidateIds();
@@ -1376,15 +1867,39 @@ void Scenario::PreviewAim(double now, double dt) {
     }
     preview_target_id_ = target ? std::optional<u16>(target->id) : std::nullopt;
     preview_target_since_ = now;
+    audit_aim_since_ = -1;
   }
   if (target == nullptr) {
     return;
   }
 
-  if (tracking || now - preview_target_since_ >= kPreviewReactionSeconds) {
-    PitchYaw goal = camera_.GetPitchYawLookingAt(target->position);
+  glm::vec3 aim_point = target->position;
+  if (audit) {
+    if (audit_aim_since_ < 0 || ((tracking || poke) && now - audit_aim_since_ > 0.25)) {
+      // Anywhere within 1.6 radii of the middle, so about 60% of shots land on the target and the
+      // rest around it, many close to the outline.
+      float angle = audit_random() * 2 * std::numbers::pi_v<float>;
+      float distance = 1.6f * std::sqrt(audit_random());
+      audit_aim_offset_ = distance * glm::vec2(std::cos(angle), std::sin(angle));
+      audit_aim_since_ = now;
+    }
+    // Pills over their whole height, ends included.
+    float vertical =
+        target->is_pill ? std::max(1.0f, 0.5f * target->height / target->radius) : 1.0f;
+    aim_point += target->radius * (audit_aim_offset_.x * look_at_.right +
+                                   audit_aim_offset_.y * vertical * look_at_.up);
+  }
+
+  if (audit || tracking || now - preview_target_since_ >= kPreviewReactionSeconds) {
+    PitchYaw goal = camera_.GetPitchYawLookingAt(aim_point);
     float rate = tracking ? kPreviewTrackRate : kPreviewFlickRate;
     float f = 1 - std::exp(-rate * static_cast<float>(dt));
+    // GYAR_AUTOPLAY_SNAP=1 (scripted tests only): the bot aims exactly at the target every update,
+    // so any miss it hears is the game's hit detection, not the bot lagging behind.
+    static const bool snap = std::getenv("GYAR_AUTOPLAY_SNAP") != nullptr;
+    if ((snap && testing::Autoplay()) || audit) {
+      f = 1;
+    }
     float yaw_step = std::remainder(goal.yaw - camera_.GetYaw(), 2 * static_cast<float>(M_PI));
     float pitch_step = goal.pitch - camera_.GetPitch();
     camera_.UpdatePitchYaw({camera_.GetPitch() + pitch_step * f, camera_.GetYaw() + yaw_step * f});
@@ -1393,11 +1908,22 @@ void Scenario::PreviewAim(double now, double dt) {
   if (tracking || poke) {
     return;
   }
-  std::optional<glm::vec2> offset = GetShotOffset(
-      camera_.GetPosition(), look_at_.front, look_at_.right, look_at_.up, GetAimShape(*target));
   // Like a player, it waits out the scenario's own fire rate limit.
   double shot_interval =
       std::max<double>(kPreviewShotInterval, def_.shot_type().click_rate_seconds());
+  if (audit) {
+    // On the chosen point already (it snapped there): fire as fast as the scenario allows, then
+    // choose again.
+    if (now - preview_last_shot_ >=
+        std::max<double>(0.05, def_.shot_type().click_rate_seconds())) {
+      update_data_.has_click = true;
+      preview_last_shot_ = now;
+      preview_target_id_.reset();
+    }
+    return;
+  }
+  std::optional<glm::vec2> offset = GetShotOffset(
+      camera_.GetPosition(), look_at_.front, look_at_.right, look_at_.up, GetAimShape(*target));
   if (offset && glm::length(*offset) < kPreviewFireOffset &&
       now - preview_last_shot_ >= shot_interval) {
     update_data_.has_click = true;

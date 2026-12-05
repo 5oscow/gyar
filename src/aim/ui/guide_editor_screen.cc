@@ -134,7 +134,7 @@ class SectionEditor {
         const char* item_menu = "PlaylistItemMenu";
         if (ImGui::BeginPopupContextItem(item_menu)) {
           list_updater.DrawCopyMenuItem(i);
-          if (ImGui::Selectable(std::format("{} Select variation", icons::kTune))) {
+          if (ImGui::Selectable(std::format("{} Choose a variation", icons::kTune))) {
             editing_variation_i_ = i;
             select_variation_dialog_.NotifyOpen(playlist_name);
           }

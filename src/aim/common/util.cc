@@ -2,6 +2,8 @@
 
 #include <stdlib.h>
 
+#include <cmath>
+
 #include <string>
 
 #include "absl/strings/ascii.h"
@@ -196,6 +198,100 @@ StoredColor FloatToStoredColor(float r, float g, float b) {
 
 StoredRgb FloatToStoredRgb(float r, float g, float b) {
   return ToStoredRgb(FloatToStoredColor(r, g, b));
+}
+
+namespace {
+
+// sRGB <-> CIELAB (D65 white).
+constexpr float kLabWhiteX = 0.95047f;
+constexpr float kLabWhiteZ = 1.08883f;
+
+float SrgbToLinear(float u) {
+  u = glm::clamp(u, 0.0f, 1.0f);
+  return u <= 0.04045f ? u / 12.92f : std::pow((u + 0.055f) / 1.055f, 2.4f);
+}
+
+float LinearToSrgb(float u) {
+  u = glm::clamp(u, 0.0f, 1.0f);
+  return u <= 0.0031308f ? u * 12.92f : 1.055f * std::pow(u, 1 / 2.4f) - 0.055f;
+}
+
+float LabF(float t) {
+  return t > 0.008856f ? std::cbrt(t) : 7.787f * t + 16.0f / 116.0f;
+}
+
+float LabFInverse(float f) {
+  float cubed = f * f * f;
+  return cubed > 0.008856f ? cubed : (f - 16.0f / 116.0f) / 7.787f;
+}
+
+glm::vec3 SrgbToLab(const glm::vec3& c) {
+  float r = SrgbToLinear(c.r);
+  float g = SrgbToLinear(c.g);
+  float b = SrgbToLinear(c.b);
+  float fx = LabF((0.4124f * r + 0.3576f * g + 0.1805f * b) / kLabWhiteX);
+  float fy = LabF(0.2126f * r + 0.7152f * g + 0.0722f * b);
+  float fz = LabF((0.0193f * r + 0.1192f * g + 0.9505f * b) / kLabWhiteZ);
+  return glm::vec3(116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz));
+}
+
+// Colours outside sRGB are clipped to it.
+glm::vec3 LabToSrgb(const glm::vec3& lab) {
+  float fy = (lab.x + 16) / 116;
+  float x = LabFInverse(fy + lab.y / 500) * kLabWhiteX;
+  float y = LabFInverse(fy);
+  float z = LabFInverse(fy - lab.z / 200) * kLabWhiteZ;
+  return glm::vec3(LinearToSrgb(3.2406f * x - 1.5372f * y - 0.4986f * z),
+                   LinearToSrgb(-0.9689f * x + 1.8758f * y + 0.0415f * z),
+                   LinearToSrgb(0.0557f * x - 0.2040f * y + 1.0570f * z));
+}
+
+}  // namespace
+
+float ColorDifference(const glm::vec3& a, const glm::vec3& b) {
+  glm::vec3 d = SrgbToLab(a) - SrgbToLab(b);
+  return std::sqrt(d.x * d.x + d.y * d.y + d.z * d.z);
+}
+
+glm::vec3 DistinctGhostColor(const glm::vec3& target_color, const glm::vec3& ghost_color) {
+  float difference = ColorDifference(target_color, ghost_color);
+  if (difference >= kMinGhostColorDifference) {
+    return ghost_color;
+  }
+  glm::vec3 target = SrgbToLab(target_color);
+  glm::vec3 ghost = SrgbToLab(ghost_color);
+  // Away from the target's lightness; when the two are as light as each other, toward the side
+  // with more room.
+  float away = std::abs(ghost.x - target.x) > 0.5f ? (ghost.x > target.x ? 1.0f : -1.0f)
+                                                    : (target.x < 50 ? 1.0f : -1.0f);
+  glm::vec3 best = ghost_color;
+  float best_difference = difference;
+  // Black comes out of the conversion a hair below 0, so start inside the range.
+  float start = glm::clamp(ghost.x, 0.0f, 100.0f);
+  // The ghost's own hue first. A saturated colour can run out of sRGB before it is light or dark
+  // enough, so then less of it, and last a grey, which always gets there: its lightness can be at
+  // least 50 from any target's.
+  for (float saturation : {1.0f, 0.5f, 0.0f}) {
+    for (float direction : {away, -away}) {
+      for (int step = 0; step <= 200; ++step) {
+        float lightness = start + direction * 0.5f * step;
+        if (lightness < 0 || lightness > 100) {
+          break;
+        }
+        glm::vec3 candidate =
+            LabToSrgb(glm::vec3(lightness, ghost.y * saturation, ghost.z * saturation));
+        float candidate_difference = ColorDifference(target_color, candidate);
+        if (candidate_difference >= kMinGhostColorDifference) {
+          return candidate;
+        }
+        if (candidate_difference > best_difference) {
+          best = candidate;
+          best_difference = candidate_difference;
+        }
+      }
+    }
+  }
+  return best;
 }
 
 }  // namespace aim

@@ -10,6 +10,7 @@
 #include "aim/common/mat_icons.h"
 #include "aim/common/proto_util.h"
 #include "aim/common/util.h"
+#include "aim/core/sensitivity.h"
 #include "aim/core/settings_manager.h"
 #include "aim/ui/settings_screen.h"
 #include "aim/ui/theme_editor_screen.h"
@@ -157,6 +158,27 @@ class QuickSettingsScreen : public UiScreen {
         set_value(value + 1);
       }
       ImGui::SetCursorScreenPos(ImVec2(x0, ry + nd.y + font * 0.8f));
+    }
+
+    // The same turn rate in the player's sensitivity scale.
+    if (!metronome) {
+      const SensScale& scale = GetSensScales().SensScaleFor(updater_.settings.sensitivity());
+      if (scale.name != kCmPer360ScaleName && updater_.settings.cm_per_360() > 0) {
+        float dpi = app_.settings_manager().GetDpi();
+        std::optional<double> sens = scale.SensForDegreesPerCount(
+            GetDegreesPerCount(updater_.settings, updater_.settings.cm_per_360(), dpi),
+            GetSensContext(updater_.settings, dpi));
+        std::string text = sens.has_value()
+                               ? std::format("{} {}", FormatSens(*sens, 4), scale.name)
+                               : std::format("Out of {}'s range", scale.name);
+        float tw = ImGui::CalcTextSize(text.c_str()).x;
+        ImVec2 pos = ImGui::GetCursorScreenPos();
+        ImGui::SetCursorScreenPos(ImVec2(std::round(x0 + (card_w - tw) * 0.5f), pos.y - font * 0.4f));
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::ToU32(kTextMuted));
+        ImGui::TextUnformatted(text.c_str());
+        ImGui::PopStyleColor();
+        ImGui::SetCursorScreenPos(ImVec2(x0, ImGui::GetCursorScreenPos().y + font * 0.4f));
+      }
     }
 
     // Common values.

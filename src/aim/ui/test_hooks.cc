@@ -55,6 +55,28 @@ bool Autoplay() {
   return g_autoplay;
 }
 
+AutoplayCounters& GetAutoplayCounters() {
+  static AutoplayCounters counters;
+  return counters;
+}
+
+ShotAudit& GetShotAudit() {
+  static ShotAudit audit;
+  return audit;
+}
+
+namespace {
+AimProbe g_aim_probe;
+}  // namespace
+
+void SetAimProbe(const AimProbe& probe) {
+  g_aim_probe = probe;
+}
+
+const AimProbe& GetAimProbe() {
+  return g_aim_probe;
+}
+
 void LabelLastItem(const std::string& label) {
   if (!R().enabled) {
     return;

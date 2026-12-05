@@ -62,6 +62,12 @@ TEST(KovaaksGunTest, FullAutoFiresOnScheduleIndependentOfFrames) {
   EXPECT_THAT(gun.Update(0.55, 0.55, true), ElementsAre(0.55));
 }
 
+TEST(KovaaksGunTest, FullAutoWithNoFireRateStillReturns) {
+  KovaaksGun gun(MakeWeapon(true, 0.0f));
+  EXPECT_THAT(gun.Update(0.0, 0.0, true), SizeIs(1));
+  EXPECT_THAT(gun.Update(0.01, std::nullopt, true), SizeIs(10));
+}
+
 TEST(KovaaksGunTest, FullAutoTapShorterThanFrameFiresOnce) {
   KovaaksGun gun(MakeWeapon(true, 0.1f));
   EXPECT_THAT(gun.Update(0.016, 0.01, false), ElementsAre(0.01));

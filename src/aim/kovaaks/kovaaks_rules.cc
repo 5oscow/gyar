@@ -54,7 +54,9 @@ void KovaaksGun::Fire(double time, std::vector<double>* shots) {
 
 std::vector<double> KovaaksGun::Update(double now, std::optional<double> click_time, bool is_held) {
   std::vector<double> shots;
-  double interval = weapon_.time_between_shots_seconds();
+  // A weapon with no fire rate (only possible in a hand written scenario: imports refuse one)
+  // would otherwise fire forever within one update.
+  double interval = std::max<double>(weapon_.time_between_shots_seconds(), 0.001);
   if (!weapon_.full_auto()) {
     if (click_time && CanFireAt(*click_time)) {
       Fire(*click_time, &shots);

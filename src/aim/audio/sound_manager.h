@@ -82,6 +82,11 @@ class SoundManager {
     return engine_.get();
   }
 
+  // Null if there is no audio device.
+  AudioOutput* output() {
+    return output_.get();
+  }
+
   // Whether the file for this item is loaded and can be played.
   bool IsLoaded(const SoundItem& item) {
     return FindClip(item) != nullptr;
@@ -106,6 +111,8 @@ class SoundManager {
   std::vector<std::filesystem::path> sound_dirs_;
   MIX_Mixer* mixer_;
   std::unique_ptr<AudioEngine> engine_;
+  // What the mixer calls: feeds the engine to the output in whatever format it currently has.
+  std::unique_ptr<AudioOutput> output_;
   std::array<SoundTypeStats, kNumSoundTypes> stats_{};
   // Files already reported as missing, so the log has one line per file.
   std::unordered_set<std::string> reported_missing_;

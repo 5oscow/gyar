@@ -105,6 +105,44 @@ message Settings {
 
   // Raised when stored settings need a one-time fix-up on load (see SettingsManager::Initialize).
   int32 settings_version = 32 [features.field_presence = IMPLICIT];
+
+  // How sensitivity is entered and applied. cm_per_360 stays the stored turn rate.
+  SensitivitySettings sensitivity = 33;
+
+  // The field of view scenarios are played at.
+  FovSettings fov = 34;
+}
+
+message SensitivitySettings {
+  // The sensitivity scale cm_per_360 is shown and entered in (a KovaaK's style scale name such
+  // as "Valorant"). Empty means "cm/360".
+  string scale = 1;
+
+  // Vertical turn rate as a fraction of the horizontal one. Unset or 0 means 1 (the same).
+  double vertical_ratio = 2;
+
+  bool invert_y = 3 [features.field_presence = IMPLICIT];
+
+  // Degrees turned per mouse count at sensitivity 1, for the "Custom yaw" scale.
+  double custom_yaw = 4;
+
+  // The number last typed in `scale`, kept in full precision (cm_per_360 is a float). Used for
+  // the turn rate while it still gives the saved cm_per_360; anything that changes cm_per_360
+  // another way (quick settings, per scenario values) makes it stale and it is ignored.
+  double value = 5;
+}
+
+message FovSettings {
+  // When on, scenarios are played at this field of view instead of their own. Scenarios that
+  // lock their field of view to a range clamp it.
+  bool use_custom = 1 [features.field_presence = IMPLICIT];
+
+  // The field of view in degrees, measured the way `scale` says. Defaults to 103.
+  float value = 2;
+
+  // The FOV scale `value` is measured in (a KovaaK's style scale name such as "Overwatch" or
+  // "Horizontal (4:3)"). Empty means "Clamped Horizontal": the horizontal field of view.
+  string scale = 3;
 }
 
 enum InterfaceTone {
@@ -121,6 +159,14 @@ enum InterfacePattern {
   INTERFACE_PATTERN_GRID = 1;
   INTERFACE_PATTERN_NONE = 2;
   INTERFACE_PATTERN_GLOW = 3;
+}
+
+// What is behind the menus.
+enum InterfaceBackground {
+  // A scenario from the library playing behind frosted glass, changing every ten minutes.
+  INTERFACE_BACKGROUND_LIVE = 0;
+  // The tone's flat colour, with the pattern.
+  INTERFACE_BACKGROUND_FLAT = 1;
 }
 
 enum InterfaceDensity {
@@ -145,6 +191,7 @@ message InterfaceSettings {
   StoredColor highlight_color = 8;
   // Live previews of scenarios in lists and cards.
   bool disable_previews = 9;
+  InterfaceBackground background = 10;
 }
 
 enum HudPosition {

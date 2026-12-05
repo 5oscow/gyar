@@ -1,5 +1,8 @@
 #include "geometry.h"
 
+#include <cmath>
+#include <limits>
+
 #include "glm/geometric.hpp"
 #include "glm/glm.hpp"                   // IWYU pragma: keep
 #include "glm/gtc/matrix_transform.hpp"  // IWYU pragma: keep
@@ -127,34 +130,32 @@ bool IntersectRayCylinder(const glm::vec3& mid_point,
                           const glm::vec3& direction,
                           float* intersection_distance,
                           float* intersection_height) {
-  glm::vec3 cylinder_front = glm::normalize(mid_point - origin);
-  glm::vec3 cylinder_x = glm::normalize(glm::cross(cylinder_front, cylinder_up));
-
-  glm::mat4 rotation = MakeCoordinateSystemTransform(cylinder_x, cylinder_front, cylinder_up);
-  glm::mat4 transform(1.f);
-  transform = glm::translate(transform, mid_point * -1.0f);
-  transform = rotation * transform;
-
-  glm::vec3 transformed_origin = transform * glm::vec4(origin, 1.0f);
-  glm::vec3 transformed_direction = rotation * glm::vec4(direction, 1.0f);
-
-  float plane_distance;
-  bool has_plane_intersection = glm::intersectRayPlane(transformed_origin,
-                                                       transformed_direction,
-                                                       glm::vec3(0, 0, 0),
-                                                       glm::vec3(0, -1, 0),
-                                                       plane_distance);
-  if (!has_plane_intersection) {
+  // Where the ray meets the flat middle of a pill as it is drawn (AddDrawCylinderQuad): the plane
+  // through the axis, turned about the axis to face the eye. This used to be a plane facing the eye
+  // outright, tilted back for a pill above or below the eye, which stretched the middle's height
+  // past the drawn ends (by 1/cos^2 of the angle above or below), so shots over the top of a tall
+  // pill seen from below registered as hits. In doubles for small, far pills.
+  glm::dvec3 up = glm::normalize(glm::dvec3(cylinder_up));
+  glm::dvec3 dir = glm::dvec3(direction);
+  glm::dvec3 to_mid = glm::dvec3(mid_point) - glm::dvec3(origin);
+  glm::dvec3 facing = to_mid - up * glm::dot(to_mid, up);
+  if (glm::length(facing) < 1e-6) {
+    // Looking along the axis.
     return false;
   }
-
-  glm::vec3 intersection_point = transformed_origin + transformed_direction * plane_distance;
-  if (abs(intersection_point.x) > radius) {
+  facing = glm::normalize(facing);
+  double along = glm::dot(dir, facing);
+  if (along <= 1e-9) {
     return false;
   }
-  *intersection_height = intersection_point.z;
+  double distance = glm::dot(to_mid, facing) / along;
+  glm::dvec3 offset = dir * distance - to_mid;
+  if (std::abs(glm::dot(offset, glm::cross(up, facing))) > radius) {
+    return false;
+  }
+  *intersection_height = static_cast<float>(glm::dot(offset, up));
   // TODO: Calculate actual distance on the cylinder.
-  *intersection_distance = plane_distance;
+  *intersection_distance = static_cast<float>(distance * glm::length(dir));
   return true;
 }
 
@@ -205,14 +206,33 @@ bool IntersectRaySphere(const glm::vec3& position,
                         const glm::vec3& origin,
                         const glm::vec3& direction,
                         float* intersection_distance) {
-  glm::vec3 intersection_point;
-  glm::vec3 intersection_normal;
-  bool is_hit = glm::intersectRaySphere(
-      origin, direction, position, radius, intersection_point, intersection_normal);
-  if (is_hit) {
-    *intersection_distance = glm::length(intersection_point - origin);
+  // As glm::intersectRaySphere, but without its rounding: it finds how far the ray passes from the
+  // centre as |to centre|^2 - along^2, two nearly equal large numbers, which in floats is off by
+  // a sizeable part of a small, far target's radius (a third of it for the smallest ones), so
+  // shots registered outside the drawn target or missed inside it. In doubles, from the offset
+  // itself.
+  glm::dvec3 to_center = glm::dvec3(position) - glm::dvec3(origin);
+  double direction_length = glm::length(glm::dvec3(direction));
+  if (direction_length <= 0) {
+    return false;
   }
-  return is_hit;
+  glm::dvec3 dir = glm::dvec3(direction) / direction_length;
+  double along = glm::dot(to_center, dir);
+  glm::dvec3 offset = to_center - dir * along;
+  double offset_squared = glm::dot(offset, offset);
+  double radius_squared = static_cast<double>(radius) * radius;
+  if (offset_squared > radius_squared) {
+    return false;
+  }
+  double half_chord = std::sqrt(radius_squared - offset_squared);
+  // Where the ray enters, or leaves when it starts inside.
+  double distance = along > half_chord + std::numeric_limits<float>::epsilon() ? along - half_chord
+                                                                              : along + half_chord;
+  if (distance <= std::numeric_limits<float>::epsilon()) {
+    return false;
+  }
+  *intersection_distance = static_cast<float>(distance);
+  return true;
 }
 
 // Axes must be normalized.

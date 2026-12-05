@@ -9,6 +9,7 @@
 #include "aim/common/util.h"
 #include "aim/proto/settings.pb.h"
 #include "aim/core/application.h"
+#include "aim/ui/scenario_preview.h"
 #include "aim/ui/test_hooks.h"
 #include "aim/ui/ui_app.h"
 #include "imgui.h"
@@ -27,6 +28,8 @@ FontManager& Fonts() {
 ImVec2 Add(const ImVec2& a, const ImVec2& b) {
   return ImVec2(a.x + b.x, a.y + b.y);
 }
+
+std::string Upper(const std::string& text);
 
 }  // namespace
 
@@ -136,12 +139,14 @@ const InterfaceSettings& GetInterfaceSettings() {
   return CurrentInterface();
 }
 
+// gyar's shapes are near-square with cut corners (see ChamferRect); what rounding there is stays
+// small.
 float CardRounding() {
-  return 12.0f * RoundingScale();
+  return 4.0f * RoundingScale();
 }
 
 float FrameRounding() {
-  return 8.0f * RoundingScale();
+  return 4.0f * RoundingScale();
 }
 
 void SelectedBadge(ImDrawList* dl, const ImVec2& tile_min, const ImVec2& tile_max) {
@@ -294,6 +299,13 @@ void ApplyInterfaceSettings(const InterfaceSettings& settings) {
   kSidebarBg = kChrome;
   kSurface = Hex(tone.surface);
   kSurfaceHigh = Hex(tone.surface_high);
+  if (settings.background() == INTERFACE_BACKGROUND_LIVE) {
+    // Surfaces are glass over the live background.
+    kChrome = WithAlpha(kChrome, 0.82f);
+    kSidebarBg = kChrome;
+    kSurface = WithAlpha(Mix(kSurface, Hex(0x0A0710), 0.25f), 0.66f);
+    kSurfaceHigh = WithAlpha(kSurfaceHigh, 0.78f);
+  }
 
   ImVec4 accent = Hex(0xC6FF00);
   if (settings.has_accent_color()) {
@@ -339,14 +351,14 @@ void ApplyStyleInternal() {
   style.Alpha = 1.0f;
   style.DisabledAlpha = 0.40f;
   style.WindowPadding = ImVec2(16, 14);
-  style.WindowRounding = 12.0f;
+  style.WindowRounding = 6.0f;
   style.WindowBorderSize = 1.0f;
-  style.ChildRounding = 10.0f;
+  style.ChildRounding = 4.0f;
   style.ChildBorderSize = 1.0f;
-  style.PopupRounding = 10.0f;
+  style.PopupRounding = 5.0f;
   style.PopupBorderSize = 1.0f;
   style.FramePadding = ImVec2(11, 7);
-  style.FrameRounding = 7.0f;
+  style.FrameRounding = 4.0f;
   // A hairline round inputs, checkboxes and buttons so they read on the dark background.
   style.FrameBorderSize = 1.0f;
   style.ItemSpacing = ImVec2(10, 8);
@@ -354,19 +366,19 @@ void ApplyStyleInternal() {
   style.CellPadding = ImVec2(10, 5);
   style.IndentSpacing = 20.0f;
   style.ScrollbarSize = 12.0f;
-  style.ScrollbarRounding = 6.0f;
+  style.ScrollbarRounding = 2.0f;
   style.ScrollbarPadding = 2.0f;
   style.GrabMinSize = 12.0f;
-  style.GrabRounding = 7.0f;
-  style.ImageRounding = 4.0f;
-  style.TabRounding = 7.0f;
+  style.GrabRounding = 3.0f;
+  style.ImageRounding = 2.0f;
+  style.TabRounding = 3.0f;
   style.TabBorderSize = 0.0f;
   style.TabBarBorderSize = 1.0f;
   style.TabBarOverlineSize = 0.0f;
   style.TreeLinesSize = 1.0f;
-  style.TreeLinesRounding = 4.0f;
-  style.MenuItemRounding = 6.0f;
-  style.SelectableRounding = 6.0f;
+  style.TreeLinesRounding = 2.0f;
+  style.MenuItemRounding = 3.0f;
+  style.SelectableRounding = 3.0f;
   style.SeparatorSize = 1.0f;
   style.SeparatorTextBorderSize = 1.0f;
   style.SeparatorTextPadding = ImVec2(0, 4);
@@ -485,25 +497,33 @@ void BrandStrip(ImDrawList* dl, const ImVec2& min, const ImVec2& max, float alph
   }
 }
 
-bool PrimaryButton(const std::string& label, const ImVec2& size) {
-  // A hard offset edge in the highlight colour, like a sticker's shadow.
-  {
-    const ImGuiStyle& style = ImGui::GetStyle();
-    ImVec2 label_size = ImGui::CalcTextSize(label.c_str(), nullptr, true);
-    ImVec2 item = ImGui::CalcItemSize(size, label_size.x + style.FramePadding.x * 2,
-                                      label_size.y + style.FramePadding.y * 2);
-    ImVec2 pos = ImGui::GetCursorScreenPos();
-    float edge = std::max(2.0f, std::round(ImGui::GetFontSize() * 0.16f));
-    ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(pos.x + edge, pos.y + edge),
-                                              ImVec2(pos.x + item.x + edge, pos.y + item.y + edge),
-                                              ToU32(kHighlight, style.Alpha), style.FrameRounding);
+bool PrimaryButton(const std::string& label, const ImVec2& size_in) {
+  // Cut corners, with a hard offset edge in the highlight colour like a sticker's shadow.
+  const ImGuiStyle& style = ImGui::GetStyle();
+  const char* text_end = ImGui::FindRenderedTextEnd(label.c_str());
+  ImVec2 label_size = ImGui::CalcTextSize(label.c_str(), text_end);
+  ImVec2 size = ImGui::CalcItemSize(size_in, label_size.x + style.FramePadding.x * 2.4f,
+                                    label_size.y + style.FramePadding.y * 2);
+  size = ImVec2(std::round(size.x), std::round(size.y));
+  ImVec2 pos = ImGui::GetCursorScreenPos();
+  bool clicked = ImGui::InvisibleButton(label.c_str(), size);
+  testing::LabelLastItem(std::string(label.c_str(), text_end));
+  bool hovered = ImGui::IsItemHovered();
+  bool held = ImGui::IsItemActive();
+  if (hovered) {
+    ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
   }
-  ImGui::PushStyleColor(ImGuiCol_Button, kPrimary);
-  ImGui::PushStyleColor(ImGuiCol_ButtonHovered, kPrimaryHover);
-  ImGui::PushStyleColor(ImGuiCol_ButtonActive, kPrimaryActive);
-  ImGui::PushStyleColor(ImGuiCol_Text, kOnPrimary);
-  bool clicked = ImGui::Button(label.c_str(), size);
-  ImGui::PopStyleColor(4);
+  ImDrawList* dl = ImGui::GetWindowDrawList();
+  ImVec2 max(pos.x + size.x, pos.y + size.y);
+  float cut = ChamferCut(size.y);
+  float edge = held ? 1.0f : std::max(2.0f, std::round(ImGui::GetFontSize() * 0.16f));
+  ChamferRectFilled(dl, ImVec2(pos.x + edge, pos.y + edge), ImVec2(max.x + edge, max.y + edge),
+                    ToU32(kHighlight), cut, kCutButton);
+  ChamferRectFilled(dl, pos, max, ToU32(held ? kPrimaryActive : hovered ? kPrimaryHover : kPrimary),
+                    cut, kCutButton);
+  dl->AddText(ImVec2(std::round(pos.x + (size.x - label_size.x) * 0.5f),
+                     std::round(pos.y + (size.y - label_size.y) * 0.5f)),
+              ToU32(kOnPrimary), label.c_str(), text_end);
   return clicked;
 }
 
@@ -622,16 +642,55 @@ void SectionLabel(const std::string& text) {
   Caption(text);
 }
 
-void PageTitle(const std::string& title, const std::string& subtitle) {
-  {
-    auto font = Fonts().UseDisplay(std::round(ImGui::GetFontSize() * 1.45f));
-    ImGui::TextUnformatted(title.c_str());
+float DrawPageHeading(ImDrawList* dl,
+                      const ImVec2& pos,
+                      const std::string& title,
+                      const std::string& subtitle,
+                      float title_width,
+                      float subtitle_width) {
+  float font = ImGui::GetFontSize();
+  float title_size = std::round(font * 2.0f);
+  std::string upper = Upper(title);
+  float title_y = pos.y - std::round(title_size * 0.12f);
+  if (title_width > 0) {
+    dl->PushClipRect(ImVec2(pos.x, pos.y - title_size),
+                     ImVec2(pos.x + title_width, pos.y + title_size * 1.5f), true);
   }
+  DrawTrackedText(dl, ImVec2(pos.x, title_y), upper, ToU32(kText), title_size, 0.03f);
+  if (title_width > 0) {
+    dl->PopClipRect();
+  }
+  float line_y = title_y + std::round(title_size * 1.18f);
+  float tick_w = std::round(font * 2.2f);
+  BrandTick(dl, ImVec2(pos.x + 1, std::round(line_y + font * 0.5f - 1)), tick_w, 3);
   if (!subtitle.empty()) {
-    ImGui::PushStyleColor(ImGuiCol_Text, kTextMuted);
-    ImGui::TextUnformatted(subtitle.c_str());
-    ImGui::PopStyleColor();
+    float sx = pos.x + tick_w + std::round(font * 0.6f);
+    std::string shown = subtitle_width > 0
+                            ? Ellipsize(subtitle, std::max(10.0f, pos.x + subtitle_width - sx))
+                            : subtitle;
+    dl->AddText(ImVec2(sx, line_y), ToU32(kTextMuted), shown.c_str());
   }
+  return line_y + font - pos.y;
+}
+
+void PageTitle(const std::string& title, const std::string& subtitle) {
+  ImVec2 pos = ImGui::GetCursorScreenPos();
+  float avail = ImGui::GetContentRegionAvail().x;
+  float h = DrawPageHeading(ImGui::GetWindowDrawList(), pos, title, subtitle, 0, avail);
+  float font = ImGui::GetFontSize();
+  float w = std::max(TrackedTextWidth(Upper(title), std::round(font * 2.0f), 0.03f),
+                     font * 2.8f + (subtitle.empty() ? 0 : ImGui::CalcTextSize(subtitle.c_str()).x));
+  ImGui::Dummy(ImVec2(std::min(w, avail), std::round(h)));
+}
+
+void DrawFocusScrim() {
+  if (!HasLiveBackground()) {
+    return;
+  }
+  ImGuiViewport* viewport = ImGui::GetMainViewport();
+  ImGui::GetBackgroundDrawList()->AddRectFilled(
+      viewport->Pos, ImVec2(viewport->Pos.x + viewport->Size.x, viewport->Pos.y + viewport->Size.y),
+      ToU32(Mix(kBrandInk, kSurface, 0.3f), 0.50f));
 }
 
 bool SegmentedControl(const char* id, int* selected_index, const std::vector<std::string>& labels) {
@@ -859,8 +918,9 @@ void Tag(const std::string& text, bool plain) {
   ImVec2 size(text_size.x + pad.x * 2, text_size.y + pad.y * 2);
   ImVec2 pos = ImGui::GetCursorScreenPos();
   ImDrawList* draw_list = ImGui::GetWindowDrawList();
-  draw_list->AddRectFilled(
-      pos, Add(pos, size), plain ? ToU32(kWhite, 0.06f) : ToU32(kAccent, 0.12f), size.y * 0.5f);
+  ChamferRectFilled(draw_list, pos, Add(pos, size),
+                    plain ? ToU32(kWhite, 0.08f) : ToU32(kAccent, 0.14f), ChamferCut(size.y) * 0.7f,
+                    kCutButton);
   draw_list->AddText(Add(pos, pad), plain ? ToU32(kTextMuted) : ToU32(kAccentSoft), text.c_str());
   ImGui::Dummy(size);
 }
@@ -906,8 +966,9 @@ bool StatTile(const char* id,
 
   ImDrawList* draw_list = ImGui::GetWindowDrawList();
   ImVec2 max = Add(pos, ImVec2(width, height));
-  draw_list->AddRectFilled(pos, max, ToU32(kWhite, hovered ? 0.075f : 0.04f), 10.0f);
-  draw_list->AddRect(pos, max, ToU32(kWhite, hovered ? 0.12f : 0.06f), 10.0f);
+  float cut = ChamferCut(height);
+  ChamferRectFilled(draw_list, pos, max, ToU32(kWhite, hovered ? 0.085f : 0.05f), cut);
+  ChamferRect(draw_list, pos, max, ToU32(kWhite, hovered ? 0.14f : 0.08f), cut);
   float y = pos.y + pad_y;
   DrawCaption(draw_list, ImVec2(pos.x + pad_x, y), caption, ToU32(kTextFaint), caption_size);
   y += caption_size + 4;
@@ -947,7 +1008,7 @@ void MutedText(const std::string& text) {
 
 bool BeginCard(const char* id, const ImVec2& size) {
   ImGui::PushStyleColor(ImGuiCol_ChildBg, kSurface);
-  ImGui::PushStyleColor(ImGuiCol_Border, WithAlpha(Mix(kWhite, kBrandPurple, 0.6f), 0.16f));
+  ImGui::PushStyleColor(ImGuiCol_Border, WithAlpha(kWhite, 0.10f));
   ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(18, 16));
   bool open = ImGui::BeginChild(id,
                                 size,
@@ -1072,10 +1133,17 @@ void Caption(const std::string& text, const ImVec4& color, float size) {
 bool SectionHeader(const std::string& title, const std::string& action) {
   ImVec2 start = ImGui::GetCursorScreenPos();
   float avail = ImGui::GetContentRegionAvail().x;
-  float title_size = std::round(ImGui::GetFontSize() * 1.12f);
+  float title_size = std::round(ImGui::GetFontSize() * 1.05f);
   {
-    auto font = Fonts().UseDisplay(title_size);
-    ImGui::TextUnformatted(title.c_str());
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    float tick_h = std::round(title_size * 0.78f);
+    float tick_y = std::round(start.y + (title_size * 1.2f - tick_h) * 0.5f);
+    dl->AddRectFilled(ImVec2(start.x, tick_y), ImVec2(start.x + 3, tick_y + tick_h), ToU32(kAccent));
+    std::string upper = Upper(title);
+    float x = start.x + std::round(title_size * 0.55f);
+    DrawTrackedText(dl, ImVec2(x, start.y), upper, ToU32(kText), title_size, 0.06f);
+    ImGui::Dummy(ImVec2(x - start.x + TrackedTextWidth(upper, title_size, 0.06f),
+                        std::round(title_size * 1.2f)));
   }
   bool clicked = false;
   if (!action.empty()) {
@@ -1221,12 +1289,19 @@ TileState BeginTile(const char* id,
   state.max = ImVec2(pos.x + size.x, pos.y + size.y);
   float h = Animate(ImGui::GetID("hover"), state.hovered ? 1.0f : 0.0f, 16.0f);
   ImDrawList* dl = ImGui::GetWindowDrawList();
-  float rounding = CardRounding();
-  dl->AddRectFilled(state.min, state.max, ToU32(Mix(kSurface, kSurfaceHigh, h * 0.8f)), rounding);
+  float cut = ChamferCut(std::min(size.y, 56.0f));
+  ChamferRectFilled(dl, state.min, state.max, ToU32(Mix(kSurface, kSurfaceHigh, h * 0.8f)), cut);
+  dl->AddLine(ImVec2(state.min.x + 1, state.min.y + 0.5f), ImVec2(state.max.x - 1, state.min.y + 0.5f),
+              ToU32(kWhite, 0.10f + 0.06f * h));
   if (selected) {
-    SelectionOutline(dl, state.min, state.max, rounding);
+    ChamferRect(dl, state.min, state.max, ToU32(kAccent), cut, kCutPanel, 2.0f);
   } else {
-    dl->AddRect(state.min, state.max, ToU32(kWhite, 0.055f + 0.06f * h), rounding);
+    ChamferRect(dl, state.min, state.max, ToU32(kWhite, 0.07f + 0.08f * h), cut);
+  }
+  if (cut > 3 && (h > 0.01f || selected)) {
+    dl->AddLine(ImVec2(state.max.x - cut - 0.5f, state.max.y - 1.5f),
+                ImVec2(state.max.x - 1.5f, state.max.y - cut - 0.5f),
+                ToU32(kAccent, selected ? 1.0f : h), 2.0f);
   }
   if (padding < 0) {
     padding = std::round(ImGui::GetFontSize() * 0.95f);
@@ -1336,12 +1411,12 @@ bool Chip(const std::string& label, bool selected, const char* icon) {
   ImGui::PopID();
   ImDrawList* dl = ImGui::GetWindowDrawList();
   ImVec2 max(pos.x + size.x, pos.y + size.y);
-  float rounding = size.y * 0.5f * std::min(1.0f, RoundingScale());
+  float cut = ChamferCut(size.y);
   if (selected) {
-    dl->AddRectFilled(pos, max, ToU32(kAccent, hovered ? 0.24f : 0.18f), rounding);
-    dl->AddRect(pos, max, ToU32(kAccent, 0.55f), rounding);
+    ChamferRectFilled(dl, pos, max, ToU32(kAccent, hovered ? 0.24f : 0.18f), cut, kCutButton);
+    ChamferRect(dl, pos, max, ToU32(kAccent, 0.6f), cut, kCutButton);
   } else {
-    dl->AddRectFilled(pos, max, ToU32(kWhite, hovered ? 0.085f : 0.05f), rounding);
+    ChamferRectFilled(dl, pos, max, ToU32(kWhite, hovered ? 0.10f : 0.06f), cut, kCutButton);
   }
   dl->AddText(ImVec2(pos.x + pad.x, pos.y + pad.y),
               selected ? ToU32(kAccentSoft) : hovered ? ToU32(kText) : ToU32(kTextMuted),
@@ -1370,10 +1445,56 @@ void BigStat(const std::string& caption,
   ImGui::EndGroup();
 }
 
+namespace {
+int g_live_background_frame = -1;
+}  // namespace
+
+bool HasLiveBackground() {
+  return g_live_background_frame == ImGui::GetFrameCount();
+}
+
+bool DrawLiveBackground() {
+  const InterfaceSettings& settings = CurrentInterface();
+  ImGuiViewport* viewport = ImGui::GetMainViewport();
+  ImVec2 min = viewport->Pos;
+  ImVec2 max(min.x + viewport->Size.x, min.y + viewport->Size.y);
+  ImDrawList* dl = ImGui::GetBackgroundDrawList();
+  if (settings.background() != INTERFACE_BACKGROUND_LIVE || max.x - min.x < 2 ||
+      max.y - min.y < 2 ||
+      !GetMenuBackdrop().Draw(dl, min, max, !settings.reduce_motion())) {
+    return false;
+  }
+  g_live_background_frame = ImGui::GetFrameCount();
+  float w = max.x - min.x;
+  float h = max.y - min.y;
+  // The scene stays recognisable through the frost; this keeps text on it readable. An ink wash
+  // over everything, deeper behind the navigation rail on the left and toward the bottom, and the
+  // logo's colours glowing faintly in from two corners.
+  dl->AddRectFilled(min, max, ToU32(kBrandInk, 0.46f));
+  ImVec2 rail_max(min.x + w * 0.42f, max.y);
+  dl->AddRectFilledMultiColor(min, rail_max, ToU32(kBrandInk, 0.42f), ToU32(kBrandInk, 0.0f),
+                              ToU32(kBrandInk, 0.0f), ToU32(kBrandInk, 0.42f));
+  ImVec2 low_min(min.x, min.y + h * 0.62f);
+  dl->AddRectFilledMultiColor(low_min, max, ToU32(kBrandInk, 0.0f), ToU32(kBrandInk, 0.0f),
+                              ToU32(kBrandInk, 0.38f), ToU32(kBrandInk, 0.38f));
+  dl->AddRectFilledMultiColor(min, ImVec2(max.x, min.y + h * 0.5f), ToU32(kBrandPink, 0.10f),
+                              ToU32(kBrandPurple, 0.06f), ToU32(kBrandPurple, 0.0f),
+                              ToU32(kBrandPink, 0.0f));
+  dl->AddRectFilledMultiColor(ImVec2(min.x, min.y + h * 0.5f), max, ToU32(kBrandPurple, 0.0f),
+                              ToU32(kBrandCyan, 0.0f), ToU32(kBrandCyan, 0.07f),
+                              ToU32(kBrandPurple, 0.05f));
+  return true;
+}
+
 void DrawBackdrop(ImDrawList* dl, const ImVec2& min, const ImVec2& max) {
-  dl->AddRectFilled(min, max, ToU32(kAppBg));
   InterfacePattern pattern = CurrentInterface().pattern();
-  if (pattern != INTERFACE_PATTERN_NONE) {
+  if (HasLiveBackground()) {
+    // The live background is already behind everything, and a pattern on it reads as dirt on
+    // glass.
+    return;
+  }
+  dl->AddRectFilled(min, max, ToU32(kAppBg));
+  if (!HasLiveBackground() && pattern != INTERFACE_PATTERN_NONE) {
     // The logo's acid wash, kept faint: pink from the top left, purple across the top, a little
     // of the accent from the bottom right.
     float w = max.x - min.x;
@@ -1386,7 +1507,7 @@ void DrawBackdrop(ImDrawList* dl, const ImVec2& min, const ImVec2& max) {
                                 ToU32(kAccent, 0.07f), ToU32(kBrandPurple, 0.06f));
     (void)w;
   }
-  if (pattern == INTERFACE_PATTERN_GLOW) {
+  if (!HasLiveBackground() && pattern == INTERFACE_PATTERN_GLOW) {
     // A soft wash of the accent from the top, fading out by a third of the way down.
     float h = (max.y - min.y) * 0.45f;
     dl->AddRectFilledMultiColor(min,
@@ -1399,7 +1520,8 @@ void DrawBackdrop(ImDrawList* dl, const ImVec2& min, const ImVec2& max) {
   const ImVec2 fb = ImGui::GetIO().DisplayFramebufferScale;
   auto snap_x = [&](float v) { return std::round(v * fb.x) / fb.x; };
   auto snap_y = [&](float v) { return std::round(v * fb.y) / fb.y; };
-  if (pattern == INTERFACE_PATTERN_DOTS || pattern == INTERFACE_PATTERN_GLOW) {
+  if (!HasLiveBackground() &&
+      (pattern == INTERFACE_PATTERN_DOTS || pattern == INTERFACE_PATTERN_GLOW)) {
     float spacing = std::round(ImGui::GetFontSize() * 1.6f);
     // Halftone: dots grow toward the bottom right, like the logo's.
     float px = 1.0f / std::max(0.5f, fb.x);
@@ -1444,39 +1566,265 @@ bool PlayButton(const char* id, const std::string& label, const ImVec2& size_in)
   }
   ImDrawList* dl = ImGui::GetWindowDrawList();
   ImVec2 max(pos.x + size.x, pos.y + size.y);
-  float rounding = FrameRounding() + 2;
-  // Soft glow around the button.
-  for (int i = 1; i <= 4; ++i) {
-    float grow = i * 2.0f;
-    dl->AddRect(ImVec2(pos.x - grow, pos.y - grow),
-                ImVec2(max.x + grow, max.y + grow),
-                ToU32(kAccent, (0.05f + 0.05f * h) / i),
-                rounding + grow,
-                0,
-                2.0f);
+  float cut = ChamferCut(size.y) * 1.2f;
+  // A glow in the accent that brightens on hover.
+  for (int i = 1; i <= 3; ++i) {
+    float grow = i * 2.5f;
+    ChamferRect(dl, ImVec2(pos.x - grow, pos.y - grow), ImVec2(max.x + grow, max.y + grow),
+                ToU32(kAccent, (0.06f + 0.08f * h) / i), cut + grow * 0.6f, kCutButton, 2.0f);
   }
   ImVec4 fill = held ? kPrimaryActive : Mix(kPrimary, kPrimaryHover, h);
   float edge = held ? 1.0f : std::round(ImGui::GetFontSize() * (0.2f + 0.08f * h));
-  dl->AddRectFilled(ImVec2(pos.x + edge, pos.y + edge), ImVec2(max.x + edge, max.y + edge),
-                    ToU32(kHighlight), rounding);
-  dl->AddRectFilled(pos, max, ToU32(fill), rounding);
-  // Faint top sheen.
-  dl->AddRectFilledMultiColor(ImVec2(pos.x + rounding * 0.5f, pos.y + 1),
-                              ImVec2(max.x - rounding * 0.5f, pos.y + size.y * 0.5f),
-                              ToU32(kWhite, 0.10f),
-                              ToU32(kWhite, 0.10f),
-                              ToU32(kWhite, 0.0f),
+  ChamferRectFilled(dl, ImVec2(pos.x + edge, pos.y + edge), ImVec2(max.x + edge, max.y + edge),
+                    ToU32(kHighlight), cut, kCutButton);
+  ChamferRectFilled(dl, pos, max, ToU32(fill), cut, kCutButton);
+  // Diagonal sheen across the face.
+  dl->AddRectFilledMultiColor(ImVec2(pos.x + cut, pos.y + 1), ImVec2(max.x - 1, pos.y + size.y * 0.5f),
+                              ToU32(kWhite, 0.14f), ToU32(kWhite, 0.04f), ToU32(kWhite, 0.0f),
                               ToU32(kWhite, 0.0f));
-  float font_size = std::round(ImGui::GetFontSize() * 1.08f);
-  auto font = Fonts().UseSemiBold(font_size);
-  std::string text = std::string(icons::kPlayArrow) + " " + label;
-  ImVec2 text_size = ImGui::CalcTextSize(text.c_str());
-  dl->AddText(ImVec2(std::round(pos.x + (size.x - text_size.x) * 0.5f),
-                     std::round(pos.y + (size.y - text_size.y) * 0.5f)),
-              ToU32(kOnPrimary),
-              text.c_str());
+  float font_size = std::round(ImGui::GetFontSize() * 1.1f);
+  std::string text = Upper(label);
+  float icon_w;
+  {
+    auto font = Fonts().UseSize(font_size);
+    icon_w = ImGui::CalcTextSize(icons::kPlayArrow).x;
+  }
+  float gap = std::round(font_size * 0.3f);
+  float text_w = TrackedTextWidth(text, font_size, 0.08f);
+  float x = std::round(pos.x + (size.x - icon_w - gap - text_w) * 0.5f);
+  float y = std::round(pos.y + (size.y - font_size) * 0.5f);
+  {
+    auto font = Fonts().UseSize(font_size);
+    dl->AddText(ImVec2(x, y + 1), ToU32(kOnPrimary), icons::kPlayArrow);
+  }
+  DrawTrackedText(dl, ImVec2(x + icon_w + gap, y - std::round(font_size * 0.04f)), text,
+                  ToU32(kOnPrimary), font_size, 0.08f);
   return clicked;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Shapes.
+
+float ChamferCut(float height) {
+  return std::round(std::min(height * 0.3f, 16.0f) * std::min(RoundingScale(), 1.6f));
+}
+
+namespace {
+
+int ChamferPoints(const ImVec2& a, const ImVec2& b, float cut, int corners, ImVec2* out) {
+  cut = std::max(0.0f, std::min(cut, std::min(b.x - a.x, b.y - a.y) * 0.5f));
+  int n = 0;
+  auto corner = [&](bool on, ImVec2 p, ImVec2 first, ImVec2 second) {
+    if (on && cut > 0.5f) {
+      out[n++] = first;
+      out[n++] = second;
+    } else {
+      out[n++] = p;
+    }
+  };
+  // Clockwise from the top left (screen space).
+  corner(corners & kCutTopLeft, a, ImVec2(a.x, a.y + cut), ImVec2(a.x + cut, a.y));
+  corner(corners & kCutTopRight, ImVec2(b.x, a.y), ImVec2(b.x - cut, a.y), ImVec2(b.x, a.y + cut));
+  corner(corners & kCutBottomRight, b, ImVec2(b.x, b.y - cut), ImVec2(b.x - cut, b.y));
+  corner(corners & kCutBottomLeft, ImVec2(a.x, b.y), ImVec2(a.x + cut, b.y), ImVec2(a.x, b.y - cut));
+  return n;
+}
+
+}  // namespace
+
+void ChamferRectFilled(ImDrawList* dl,
+                       const ImVec2& min,
+                       const ImVec2& max,
+                       ImU32 color,
+                       float cut,
+                       int corners) {
+  if (cut <= 0.5f || corners == 0) {
+    dl->AddRectFilled(min, max, color);
+    return;
+  }
+  ImVec2 points[8];
+  int n = ChamferPoints(min, max, cut, corners, points);
+  dl->AddConvexPolyFilled(points, n, color);
+}
+
+void ChamferRect(ImDrawList* dl,
+                 const ImVec2& min,
+                 const ImVec2& max,
+                 ImU32 color,
+                 float cut,
+                 int corners,
+                 float thickness) {
+  float inset = thickness * 0.5f;
+  ImVec2 a(min.x + inset, min.y + inset);
+  ImVec2 b(max.x - inset, max.y - inset);
+  if (cut <= 0.5f || corners == 0) {
+    dl->AddRect(a, b, color, 0, 0, thickness);
+    return;
+  }
+  ImVec2 points[8];
+  int n = ChamferPoints(a, b, std::max(0.0f, cut - inset * 0.4f), corners, points);
+  dl->AddPolyline(points, n, color, ImDrawFlags_Closed, thickness);
+}
+
+void GlassPanel(ImDrawList* dl, const ImVec2& min, const ImVec2& max, float strength, int corners) {
+  float h = max.y - min.y;
+  float cut = ChamferCut(std::min(h, 64.0f));
+  bool live = HasLiveBackground();
+  // Over the live background the glass is a darker, cooler pane; on a flat background it is the
+  // tone's surface colour.
+  ImVec4 base = live ? Mix(kBrandInk, kSurface, 0.35f) : kSurface;
+  float alpha = live ? std::clamp(0.58f * strength, 0.0f, 0.95f) : 1.0f;
+  ChamferRectFilled(dl, min, max, ToU32(base, alpha), cut, corners);
+  // Light catching the top of the pane.
+  float sheen_h = std::min(h * 0.5f, std::round(ImGui::GetFontSize() * 3.0f));
+  dl->AddRectFilledMultiColor(ImVec2(min.x + ((corners & kCutTopLeft) ? cut : 0), min.y),
+                              ImVec2(max.x - ((corners & kCutTopRight) ? cut : 0), min.y + sheen_h),
+                              ToU32(kWhite, 0.045f * strength), ToU32(kWhite, 0.045f * strength),
+                              ToU32(kWhite, 0.0f), ToU32(kWhite, 0.0f));
+  ChamferRect(dl, min, max, ToU32(kWhite, 0.085f + 0.03f * strength), cut, corners);
+  dl->AddLine(ImVec2(min.x + ((corners & kCutTopLeft) ? cut : 1), min.y + 0.5f),
+              ImVec2(max.x - ((corners & kCutTopRight) ? cut : 1), min.y + 0.5f),
+              ToU32(kWhite, 0.14f * strength));
+  // An accent notch along the cut corner.
+  if ((corners & kCutBottomRight) && cut > 3) {
+    dl->AddLine(ImVec2(max.x - cut - 0.5f, max.y - 1.5f), ImVec2(max.x - 1.5f, max.y - cut - 0.5f),
+                ToU32(kAccent, 0.75f * std::min(strength, 1.0f)), 2.0f);
+  }
+}
+
+void BrandTick(ImDrawList* dl, const ImVec2& pos, float width, float height) {
+  BrandStrip(dl, pos, ImVec2(pos.x + width, pos.y + height), 1.0f);
+}
+
+float TrackedTextWidth(const std::string& text, float size, float tracking) {
+  ImFont* font = Fonts().display_font();
+  float width = 0;
+  int count = 0;
+  const char* p = text.c_str();
+  const char* end = p + text.size();
+  while (p < end) {
+    unsigned int c = 0;
+    int len = ImTextCharFromUtf8(&c, p, end);
+    if (len <= 0) {
+      break;
+    }
+    width += font->CalcTextSizeA(size, FLT_MAX, 0, p, p + len).x;
+    p += len;
+    ++count;
+  }
+  return std::round(width + std::max(0, count - 1) * size * tracking);
+}
+
+void DrawTrackedText(ImDrawList* dl,
+                     const ImVec2& pos,
+                     const std::string& text,
+                     ImU32 color,
+                     float size,
+                     float tracking,
+                     ImFont* font) {
+  if (font == nullptr) {
+    font = Fonts().display_font();
+  }
+  float x = pos.x;
+  const char* p = text.c_str();
+  const char* end = p + text.size();
+  while (p < end) {
+    unsigned int c = 0;
+    int len = ImTextCharFromUtf8(&c, p, end);
+    if (len <= 0) {
+      break;
+    }
+    dl->AddText(font, size, ImVec2(std::round(x), pos.y), color, p, p + len);
+    x += font->CalcTextSizeA(size, FLT_MAX, 0, p, p + len).x + size * tracking;
+    p += len;
+  }
+}
+
+namespace {
+bool RailItem(const char* icon,
+              const std::string& label,
+              bool selected,
+              bool collapsed,
+              const std::string& tooltip,
+              bool compact,
+              const ImVec4* tint);
+}  // namespace
+
+bool RailNavItem(const char* icon,
+                 const std::string& label,
+                 bool selected,
+                 bool collapsed,
+                 const std::string& tooltip) {
+  return RailItem(icon, label, selected, collapsed, tooltip, false, nullptr);
+}
+
+bool RailAction(const char* icon,
+                const std::string& label,
+                bool collapsed,
+                const std::string& tooltip,
+                const ImVec4* tint) {
+  return RailItem(icon, label, false, collapsed, tooltip, true, tint);
+}
+
+namespace {
+bool RailItem(const char* icon,
+              const std::string& label,
+              bool selected,
+              bool collapsed,
+              const std::string& tooltip,
+              bool compact,
+              const ImVec4* tint) {
+  float font = ImGui::GetFontSize();
+  float height = std::round(font * (compact ? 1.9f : 2.25f));
+  float width = ImGui::GetContentRegionAvail().x;
+  ImVec2 pos = ImGui::GetCursorScreenPos();
+  ImGui::PushID(label.c_str());
+  bool clicked = ImGui::InvisibleButton("##Rail", ImVec2(width, height));
+  testing::LabelLastItem(label);
+  bool hovered = ImGui::IsItemHovered();
+  bool held = ImGui::IsItemActive();
+  ImGuiID anim = ImGui::GetID("anim");
+  ImGui::PopID();
+  if (hovered) {
+    ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+  }
+  float t = Animate(anim, selected ? 1.0f : 0.0f, 16.0f);
+  float hv = Animate(anim + 1, hovered ? 1.0f : 0.0f, 20.0f);
+  ImDrawList* dl = ImGui::GetWindowDrawList();
+  ImVec2 max(pos.x + width, pos.y + height);
+  if (t > 0.01f) {
+    dl->AddRectFilledMultiColor(pos, max, ToU32(kAccent, 0.20f * t), ToU32(kAccent, 0.0f),
+                                ToU32(kAccent, 0.0f), ToU32(kAccent, 0.20f * t));
+    dl->AddRectFilled(pos, ImVec2(pos.x + 4, max.y), ToU32(kAccent, t));
+  }
+  if (hv > 0.01f && !selected) {
+    dl->AddRectFilledMultiColor(pos, max, ToU32(kWhite, (held ? 0.10f : 0.07f) * hv),
+                                ToU32(kWhite, 0.0f), ToU32(kWhite, 0.0f),
+                                ToU32(kWhite, (held ? 0.10f : 0.07f) * hv));
+  }
+  ImVec4 text = Mix(Mix(tint != nullptr ? *tint : kTextMuted, kText, hv), kText, t);
+  float pad = std::round(font * 1.0f) + 4 * t + 3 * hv * (1 - t);
+  float icon_size = std::round(font * (compact ? 0.98f : 1.05f));
+  float label_size = std::round(font * (compact ? 0.9f : 1.02f));
+  if (icon != nullptr && icon[0] != 0) {
+    auto f = Fonts().UseSize(icon_size);
+    ImVec2 is = ImGui::CalcTextSize(icon);
+    float ix = collapsed ? pos.x + (width - is.x) * 0.5f + 2 * t : pos.x + pad;
+    dl->AddText(ImVec2(std::round(ix), std::round(pos.y + (height - is.y) * 0.5f + 1)),
+                ToU32(Mix(text, kAccent, t)), icon);
+    pad += is.x + std::round(font * 0.7f);
+  }
+  if (!collapsed) {
+    DrawTrackedText(dl,
+                    ImVec2(std::round(pos.x + pad), std::round(pos.y + (height - label_size) * 0.5f)),
+                    Upper(label), ToU32(text), label_size, 0.05f);
+  }
+  if (!tooltip.empty() && ImGui::IsItemHovered(ImGuiHoveredFlags_DelayNormal)) {
+    ImGui::SetTooltip("%s", tooltip.c_str());
+  }
+  return clicked;
+}
+}  // namespace
 
 void Hairline(float alpha) {
   ImVec2 pos = ImGui::GetCursorScreenPos();

@@ -22,10 +22,11 @@ int FontManager::medium_font_size() {
 }
 
 bool FontManager::LoadFonts() {
-  // gyar uses one typeface everywhere: Chakra Petch (SIL OFL). SemiBold is the regular text weight
-  // and Bold is used for bold text and emphasis. Material Icons is merged in for the symbols only.
-  auto font_path = fonts_path_ / "ChakraPetch-SemiBold.ttf";
-  auto bold_font_path = fonts_path_ / "ChakraPetch-Bold.ttf";
+  // gyar uses one typeface everywhere: Barlow (SIL OFL). Medium is the text weight, SemiBold is for
+  // navigation and emphasis, Bold for bold text and ExtraBold for titles and big numbers. Material
+  // Icons is merged in for the symbols only.
+  auto font_path = fonts_path_ / "Barlow-Medium.ttf";
+  auto bold_font_path = fonts_path_ / "Barlow-Bold.ttf";
   auto material_icons_path = fonts_path_ / "MaterialIcons-Regular.ttf";
   // auto material_icons_path = fonts_path_ / "MaterialSymbolsOutlined.ttf";
 
@@ -99,7 +100,7 @@ bool FontManager::LoadFonts() {
     return false;
   }
 
-  auto semibold_font_path = fonts_path_ / "ChakraPetch-Bold.ttf";
+  auto semibold_font_path = fonts_path_ / "Barlow-SemiBold.ttf";
   semibold_font_ =
       io.Fonts->AddFontFromFileTTF(semibold_font_path.string().c_str(), default_font_size(), &text_config);
   if (semibold_font_ == nullptr) {
@@ -110,7 +111,7 @@ bool FontManager::LoadFonts() {
   io.Fonts->AddFontFromFileTTF(
       material_icons_path.string().c_str(), default_font_size(), &icons_config, icons_ranges);
 
-  auto display_font_path = fonts_path_ / "ChakraPetch-SemiBold.ttf";
+  auto display_font_path = fonts_path_ / "Barlow-ExtraBold.ttf";
   display_font_ = io.Fonts->AddFontFromFileTTF(display_font_path.string().c_str(),
                                                default_font_size(), &text_config);
   if (display_font_ == nullptr) {

@@ -1,0 +1,35 @@
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+// One direction of a separable Gaussian blur (see Renderer::BlurTexture).
+// Direction.xy: step between taps in uv, Direction.z: sigma in taps. Size.xy: 1 / target size.
+struct type_UniformBlock
+{
+    float4 Direction;
+    float4 Size;
+};
+
+struct main0_out
+{
+    float4 out_var_SV_Target0 [[color(0)]];
+};
+
+fragment main0_out main0(constant type_UniformBlock& UniformBlock [[buffer(0)]], texture2d<float> Source [[texture(0)]], sampler SourceSampler [[sampler(0)]], float4 gl_FragCoord [[position]])
+{
+    main0_out out = {};
+    float2 uv = gl_FragCoord.xy * UniformBlock.Size.xy;
+    float sigma = max(UniformBlock.Direction.z, 0.5);
+    float4 acc = Source.sample(SourceSampler, uv, level(0.0));
+    float total = 1.0;
+    for (int i = 1; i <= 12; ++i)
+    {
+        float w = exp(-float(i * i) / (2.0 * sigma * sigma));
+        float2 o = UniformBlock.Direction.xy * float(i);
+        acc += w * (Source.sample(SourceSampler, uv + o, level(0.0)) + Source.sample(SourceSampler, uv - o, level(0.0)));
+        total += 2.0 * w;
+    }
+    out.out_var_SV_Target0 = float4(acc.rgb / total, 1.0);
+    return out;
+}

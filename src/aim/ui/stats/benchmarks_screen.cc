@@ -94,6 +94,11 @@ class BenchmarksScreen : public UiScreen {
     Load();
   }
 
+  // The content is on glass panels of its own.
+  bool WantsFocusScrim() override {
+    return false;
+  }
+
   void DrawScreen() override {
     ImGui::IdGuard cid("BenchmarksScreen");
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));

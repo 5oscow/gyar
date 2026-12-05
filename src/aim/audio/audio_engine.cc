@@ -31,6 +31,10 @@ constexpr double kMinIntervalSeconds = 0.001;
 // Output above this counts as audible in the stats (-60 dBFS).
 constexpr float kAudibleLevel = 0.001f;
 
+// A callback this much later than the audio produced since the previous one means the device
+// stalled (a route change, a stuck audio thread), not jitter.
+constexpr double kStallNs = 150'000'000;
+
 float MaxAbsInFrame(const AudioClip& clip, i64 frame) {
   float value = 0;
   for (int c = 0; c < clip.channels; ++c) {
@@ -215,10 +219,25 @@ AudioEngineStats AudioEngine::GetStats() const {
   stats.voices_started = stat_voices_started_.load(std::memory_order_relaxed);
   stats.audible_frames = stat_audible_frames_.load(std::memory_order_relaxed);
   stats.peak = stat_peak_.load(std::memory_order_relaxed);
+  stats.clock_resets = stat_clock_resets_.load(std::memory_order_relaxed);
   return stats;
 }
 
 void AudioEngine::UpdateClock(int frames, u64 now_ns) {
+  if (last_clock_now_ns_ != 0 && now_ns > last_clock_now_ns_) {
+    double produced_ns = (double)(frame_position_ - last_clock_frame_) * 1e9 / sample_rate_;
+    if ((double)(now_ns - last_clock_now_ns_) > produced_ns + kStallNs) {
+      // The callbacks before the stall no longer describe where the device is. Kept, they would
+      // hold the mapping for a couple of seconds and every new sound would play late by the
+      // length of the stall.
+      clock_count_ = 0;
+      clock_next_ = 0;
+      stat_clock_resets_.fetch_add(1, std::memory_order_relaxed);
+    }
+  }
+  last_clock_now_ns_ = now_ns;
+  last_clock_frame_ = frame_position_;
+
   double candidate = (double)frame_position_ - (double)now_ns * sample_rate_ * 1e-9;
   clock_candidates_[clock_next_] = candidate;
   clock_times_[clock_next_] = now_ns;
@@ -445,6 +464,133 @@ void AudioEngine::Render(float* out, int frames, u64 now_ns) {
   }
 
   frame_position_ = buffer_end;
+}
+
+}  // namespace aim
+
+namespace aim {
+namespace {
+
+// Catmull-Rom interpolation between p1 (t = 0) and p2 (t = 1).
+float Cubic(float p0, float p1, float p2, float p3, float t) {
+  return p1 + 0.5f * t *
+                  (p2 - p0 + t * (2 * p0 - 5 * p1 + 4 * p2 - p3 + t * (3 * (p1 - p2) + p3 - p0)));
+}
+
+}  // namespace
+
+AudioOutput::AudioOutput(AudioEngine* engine)
+    : engine_(engine),
+      engine_channels_(engine->channels()),
+      engine_rate_(engine->sample_rate()),
+      fifo_((size_t)kFifoFrames * engine->channels(), 0.0f) {
+  ResetConversion();
+}
+
+void AudioOutput::ResetConversion() {
+  // One silent history frame before the read position.
+  std::fill(fifo_.begin(), fifo_.begin() + engine_channels_, 0.0f);
+  fifo_frames_ = 1;
+  phase_ = 1;
+}
+
+AudioOutputStats AudioOutput::GetStats() const {
+  AudioOutputStats stats;
+  stats.format_changes = stat_format_changes_.load(std::memory_order_relaxed);
+  stats.converted_callbacks = stat_converted_callbacks_.load(std::memory_order_relaxed);
+  stats.channels = stat_channels_.load(std::memory_order_relaxed);
+  stats.sample_rate = stat_rate_.load(std::memory_order_relaxed);
+  return stats;
+}
+
+void AudioOutput::Render(float* out, int frames, int channels, int sample_rate, u64 now_ns) {
+  if (out == nullptr || frames <= 0 || channels <= 0 || sample_rate <= 0) {
+    return;
+  }
+  if (channels != last_channels_ || sample_rate != last_rate_) {
+    if (last_channels_ != 0) {
+      stat_format_changes_.fetch_add(1, std::memory_order_relaxed);
+    }
+    last_channels_ = channels;
+    last_rate_ = sample_rate;
+    stat_channels_.store(channels, std::memory_order_relaxed);
+    stat_rate_.store(sample_rate, std::memory_order_relaxed);
+    ResetConversion();
+  }
+  if (channels == engine_channels_ && sample_rate == engine_rate_) {
+    engine_->Render(out, frames, now_ns);
+    return;
+  }
+  stat_converted_callbacks_.fetch_add(1, std::memory_order_relaxed);
+  RenderConverted(out, frames, channels, sample_rate, now_ns);
+}
+
+void AudioOutput::RenderConverted(
+    float* out, int frames, int channels, int sample_rate, u64 now_ns) {
+  const int ec = engine_channels_;
+  const double ratio = (double)engine_rate_ / sample_rate;
+  // Engine frames rendered during this callback, to give each chunk the time its first frame is
+  // for, as one callback of that size would have been given.
+  i64 rendered = 0;
+  float sample[8];
+  float* frame_out = out;
+  int remaining = frames;
+  while (remaining > 0) {
+    // Output frames this chunk, so the frames it reads (up to index floor(last position) + 2) fit.
+    double room = (kFifoFrames - 3 - phase_) / ratio + 1;
+    int chunk = (int)std::min<double>(remaining, std::floor(room));
+    if (chunk <= 0) {
+      return;  // An absurd rate ratio: stay silent rather than read past the buffer.
+    }
+    i64 needed = (i64)(phase_ + (chunk - 1) * ratio) + 3;
+    if (needed > fifo_frames_) {
+      i64 add = needed - fifo_frames_;
+      float* dst = fifo_.data() + fifo_frames_ * ec;
+      std::fill(dst, dst + add * ec, 0.0f);
+      engine_->Render(dst, (int)add, now_ns + (u64)std::llround(rendered * 1e9 / engine_rate_));
+      rendered += add;
+      fifo_frames_ += add;
+    }
+    for (int k = 0; k < chunk; ++k) {
+      double position = phase_ + k * ratio;
+      i64 i = (i64)position;
+      float t = (float)(position - i);
+      const float* f0 = fifo_.data() + (i - 1) * ec;
+      const float* f1 = f0 + ec;
+      const float* f2 = f1 + ec;
+      const float* f3 = f2 + ec;
+      int used = std::min(ec, 8);
+      for (int c = 0; c < used; ++c) {
+        sample[c] = Cubic(f0[c], f1[c], f2[c], f3[c], t);
+      }
+      if (channels == 1) {
+        float sum = 0;
+        for (int c = 0; c < used; ++c) {
+          sum += sample[c];
+        }
+        frame_out[0] += sum / used;
+      } else if (used == 1) {
+        frame_out[0] += sample[0];
+        frame_out[1] += sample[0];
+      } else {
+        for (int c = 0; c < std::min(used, channels); ++c) {
+          frame_out[c] += sample[c];
+        }
+      }
+      frame_out += channels;
+    }
+    phase_ += chunk * ratio;
+    remaining -= chunk;
+    // Keep the frame before the read position as history; drop everything older.
+    // Downsampling by more than 2 can move the read position past what was rendered; those
+    // frames are rendered (the engine's time must pass) before the next chunk reads.
+    i64 drop = std::min<i64>((i64)phase_ - 1, fifo_frames_ - 1);
+    if (drop > 0) {
+      std::copy(fifo_.begin() + drop * ec, fifo_.begin() + fifo_frames_ * ec, fifo_.begin());
+      fifo_frames_ -= drop;
+      phase_ -= drop;
+    }
+  }
 }
 
 }  // namespace aim

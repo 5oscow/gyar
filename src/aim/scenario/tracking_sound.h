@@ -23,7 +23,7 @@ constexpr const float kDefaultFastHitSoundsPerSecond = 15;
 class CadencePlayer {
  public:
   CadencePlayer(const CadenceParams& params, u64 start_ns, float initial_distance)
-      : engine_(GetUiApp().sound_manager().engine()) {
+      : engine_(GetUiApp().sound_manager().engine()), params_(params) {
     if (engine_ != nullptr) {
       id_ = engine_->StartCadence(params, start_ns == 0 ? SDL_GetTicksNS() : start_ns);
       engine_->SetCadenceState(id_, initial_distance);
@@ -41,9 +41,15 @@ class CadencePlayer {
 
   // distance: 0 = center of the target, 1 = edge, negative = off target.
   void SetState(float distance) {
-    if (engine_ != nullptr) {
-      engine_->SetCadenceState(id_, distance);
+    if (engine_ == nullptr) {
+      return;
     }
+    if (id_ == 0) {
+      // The start did not get through (the engine's queue was full while the device stalled):
+      // try again rather than stay silent for the rest of the hold.
+      id_ = engine_->StartCadence(params_, SDL_GetTicksNS());
+    }
+    engine_->SetCadenceState(id_, distance);
   }
 
   // Records the ticks the audio thread played into the replay at the times they were due.
@@ -65,6 +71,7 @@ class CadencePlayer {
 
  private:
   AudioEngine* engine_ = nullptr;
+  CadenceParams params_;
   u32 id_ = 0;
 };
 

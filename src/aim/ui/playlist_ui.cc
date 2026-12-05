@@ -90,7 +90,7 @@ class PlaylistComponentImpl : public PlaylistComponent {
         app_.playlist_manager().ClearRun(run->playlist.name);
         run = app_.playlist_manager().GetCurrentRun();
       }
-      if (ImGui::Selectable(std::format("{} Select variation", icons::kTune))) {
+      if (ImGui::Selectable(std::format("{} Choose a variation", icons::kTune))) {
         select_variation_dialog_.NotifyOpen(run->playlist.name);
       }
       if (ImGui::Selectable(std::format("{} Clear variation", icons::kClear))) {
@@ -220,7 +220,9 @@ class PlaylistComponentImpl : public PlaylistComponent {
     const ImGuiStyle& style = ImGui::GetStyle();
     std::string continue_label =
         std::format("{}  {}", icons::kPlayArrow, done == 0 ? "Start playlist" : "Continue");
-    float button_width = ImGui::CalcTextSize(continue_label.c_str()).x + style.FramePadding.x * 2;
+    // The page's main action, so it looks like one.
+    float button_width =
+        std::round(ImGui::CalcTextSize(continue_label.c_str()).x + style.FramePadding.x * 3.4f);
     float available = std::min(ImGui::GetContentRegionAvail().x, ImGui::GetDefaultCharSizeX() * 60);
 
     float line_start_x = ImGui::GetCursorPosX();
@@ -255,7 +257,7 @@ class PlaylistComponentImpl : public PlaylistComponent {
       }
     }
     ImGui::SetCursorPosX(line_start_x + available - button_width);
-    if (done < total && ImGui::Button(continue_label)) {
+    if (done < total && ui::PrimaryButton(continue_label, ImVec2(button_width, 0))) {
       app_.state().scenario_run_option = ScenarioRunOption::PLAYLIST_NEXT;
       app_.ReturnToHomeScreen();
     }

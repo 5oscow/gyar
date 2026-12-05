@@ -234,6 +234,9 @@ class HomeScreen : public UiScreen {
   }
 
   void OnAttachUi() override {}
+  bool WantsFocusScrim() override {
+    return false;
+  }
 
   void DrawScreenInternal() {
     ImGui::IdGuard cid("HomePage");
@@ -259,9 +262,11 @@ class HomeScreen : public UiScreen {
     shell_options.page = ToShellPage(app_screen_);
     shell_options.is_home_screen = true;
     shell_options.update_available = needs_update;
-    shell_options.hide_title =
-        app_screen_ == AppScreen::HOME || app_screen_ == AppScreen::CUSTOMIZE ||
-        app_screen_ == AppScreen::CREATE;
+    // Home greets you itself and is all tiles, with its own Play.
+    shell_options.hide_title = app_screen_ == AppScreen::HOME;
+    shell_options.page_panel = app_screen_ != AppScreen::HOME;
+    // The create page plays what it builds, not the selected scenario.
+    shell_options.show_dock = app_screen_ != AppScreen::HOME && app_screen_ != AppScreen::CREATE;
     AppShell::Result shell_result;
     app_shell_->Draw(shell_options, &shell_result, [&]() { DrawPageContent(); });
 

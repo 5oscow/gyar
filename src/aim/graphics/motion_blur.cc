@@ -107,8 +107,28 @@ MotionBlurTimeline::FramePlan MotionBlurTimeline::AddFrame(double now_seconds,
   } else {
     // Only the part of the interval inside the window is exposed. Split it at cell boundaries.
     const double exposure_start = std::max(previous_frame_seconds, now_seconds - shutter_seconds);
-    const long long first_cell = CellAt(exposure_start);
+    long long first_cell = CellAt(exposure_start);
     const long long last_cell = CellAt(now_seconds);
+    if (frame_seconds >= kWholeWindowFraction * shutter_seconds) {
+      // The frame alone covers (nearly) the whole window, as with one frame per refresh: the
+      // windows of the next frames only reach back into it by timing jitter, so splitting it
+      // into cells buys nothing. One piece, one slot: one full screen pass instead of one per
+      // cell, a large share of the GPU time at high refresh rates.
+      Slot* slot = &slots_[current_slot_];
+      if (slot->valid) {
+        current_slot_ = (current_slot_ + 1) % kNumSlots;
+        slot = &slots_[current_slot_];
+      }
+      *slot = {true, exposure_start, now_seconds};
+      current_cell_ = last_cell;
+      Segment& segment = plan.segments[plan.num_segments++];
+      segment.slot = current_slot_;
+      segment.clear_slot = true;
+      segment.weight = static_cast<float>((now_seconds - exposure_start) / shutter_seconds);
+      segment.begin = static_cast<float>((exposure_start - previous_frame_seconds) / frame_seconds);
+      segment.end = 1.0f;
+      first_cell = last_cell + 1;
+    }
     for (long long cell = first_cell; cell <= last_cell; ++cell) {
       const double cell_start = grid_offset_seconds_ + static_cast<double>(cell) * cell_seconds_;
       const double start = std::max(exposure_start, cell_start);

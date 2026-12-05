@@ -1,5 +1,7 @@
 #include "sce_converter.h"
 
+#include "aim/core/sensitivity.h"
+
 #include <algorithm>
 #include <cmath>
 #include <format>
@@ -1227,10 +1229,22 @@ class Converter {
     *room->mutable_camera_up() = ToStoredVec3(glm::vec3(0, 0, 1));
     float fov = kDefaultHorizontalFov;
     if (scenario_.GetBool("LockFOVRange", false)) {
-      fov = std::clamp(fov,
-                       scenario_.GetFloat("LockedFOVMin", fov),
-                       std::max(scenario_.GetFloat("LockedFOVMin", fov),
-                                scenario_.GetFloat("LockedFOVMax", fov)));
+      float lock_min = scenario_.GetFloat("LockedFOVMin", fov);
+      float lock_max = std::max(lock_min, scenario_.GetFloat("LockedFOVMax", fov));
+      std::string lock_scale = scenario_.GetString("LockedFOVScale", "");
+      FovLock* lock = room->mutable_fov_lock();
+      lock->set_min(lock_min);
+      lock->set_max(lock_max);
+      lock->set_scale(lock_scale);
+      // KovaaK's default view (103 horizontal) clamped to the range, in the range's own scale.
+      std::optional<double> default_in_scale =
+          FovForHorizontal(GetSensScales().FovScaleFor(lock_scale).films, fov, 16.0 / 9.0);
+      float clamped = std::clamp(default_in_scale.has_value() ? (float)*default_in_scale : fov,
+                                 lock_min,
+                                 lock_max);
+      std::optional<FovView> view =
+          ViewForFov(GetSensScales().FovScaleFor(lock_scale).films, clamped, 16.0 / 9.0);
+      fov = view.has_value() ? (float)view->horizontal : std::clamp(fov, lock_min, lock_max);
     }
     room->set_horizontal_fov(fov);
     for (const KovaaksSolid& solid : map.solids) {

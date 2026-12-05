@@ -3,6 +3,7 @@
 #include <optional>
 
 #include "aim/common/simple_types.h"
+#include "aim/core/sensitivity.h"
 #include "aim/proto/scenario.pb.h"
 #include "glm/mat4x4.hpp"  // IWYU pragma: keep
 #include "glm/vec3.hpp"    // IWYU pragma: keep
@@ -25,6 +26,10 @@ struct LookAtInfo {
 glm::mat4 GetPerspectiveTransformation(const ScreenInfo& screen,
                                        float horizontal_fov_degrees = 0,
                                        float view_distance = 0);
+
+// Perspective drawing exactly `view` (horizontal and vertical angles, which may not match the
+// screen's aspect ratio when a game stretches its view).
+glm::mat4 GetPerspectiveTransformation(const FovView& view, float view_distance = 0);
 
 // Perspective for viewing the room, using its field of view and view distance.
 glm::mat4 GetPerspectiveTransformation(const ScreenInfo& screen, const Room& room);
@@ -54,10 +59,18 @@ class Camera {
   }
 
   float GetPitch() {
-    return pitch_;
+    return (float)pitch_;
   }
 
   float GetYaw() {
+    return (float)yaw_;
+  }
+
+  double GetPitchPrecise() const {
+    return pitch_;
+  }
+
+  double GetYawPrecise() const {
     return yaw_;
   }
 
@@ -65,7 +78,9 @@ class Camera {
   // The pitch and yaw that would look at point (in the same terms as GetPitch() / GetYaw()).
   PitchYaw GetPitchYawLookingAt(const glm::vec3& point) const;
 
-  void Update(int xrel, int yrel, float radians_per_dot);
+  // Turns by mouse movement: x_radians_per_count and y_radians_per_count are the turn per count on
+  // each axis (y negative to invert).
+  void Update(double xrel, double yrel, double x_radians_per_count, double y_radians_per_count);
   void UpdatePitch(float pitch);
   void UpdateYaw(float yaw);
   void UpdatePitchYaw(const PitchYaw& pitch_yaw);
@@ -76,8 +91,9 @@ class Camera {
   glm::vec3 up_;
   glm::vec3 front_;
   glm::vec3 right_;
-  float pitch_ = 0;
-  float yaw_ = 0;
+  // Kept in double so small mouse movements are not lost to rounding as the yaw grows.
+  double pitch_ = 0;
+  double yaw_ = 0;
   bool is_default_orientation_;
 };
 

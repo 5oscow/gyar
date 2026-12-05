@@ -100,6 +100,9 @@ TextureManager::TextureManager(std::vector<std::filesystem::path> texture_folder
     : texture_folders_(std::move(texture_folders)), gpu_device_(device) {}
 
 Texture* TextureManager::GetTexture(const std::string& name) {
+  if (name.empty()) {
+    return nullptr;  // No texture chosen: the folder itself is not an image.
+  }
   auto it = texture_cache_.find(name);
   if (it != texture_cache_.end()) {
     return it->second.get();
@@ -108,7 +111,8 @@ Texture* TextureManager::GetTexture(const std::string& name) {
   // Need to load the texture
   for (auto& folder : texture_folders_) {
     auto path = folder / name;
-    if (!std::filesystem::exists(path)) {
+    std::error_code error;
+    if (!std::filesystem::is_regular_file(path, error)) {
       continue;
     }
     auto texture = std::make_unique<Texture>(path, gpu_device_);

@@ -2,6 +2,8 @@
 
 #include <deque>
 #include <optional>
+#include <utility>
+#include <vector>
 
 #include "aim/common/simple_types.h"
 
@@ -11,26 +13,76 @@ namespace aim {
 //
 // With vsync the display only ever shows whole frames, swapped between refreshes, so it can't
 // tear. The cost of plain vsync is latency: frames queue up and each one waits up to a refresh.
-// The pacer instead presents one frame per refresh, rendered as late as it can be while still
-// making that refresh: `margin` seconds before it. Input and game state keep updating in between.
+// The pacer instead starts one frame per refresh, as late as it can be while still reaching the
+// screen on its refresh: `lead` seconds before it. Input and game state keep updating in between.
 //
-// It learns when refreshes happen from the times frames actually reached the display, and adapts
-// the margin: a frame that misses its refresh raises it, a long run of frames on time lowers it.
-// Without display times (other platforms, or until the first ones arrive) it presents once per
-// refresh period, at whatever phase.
+// The lead has two parts, measured separately so one doesn't distort the other:
+//  - the frame's cost: from starting it until the GPU is done, not counting time spent waiting
+//    for a drawable (a high percentile over the last second, so it follows the scene: a menu is
+//    cheaper than a scenario);
+//  - the display's part: how long before its refresh a finished frame has to be done. macOS often
+//    shows a frame a whole refresh after the one it was presented for (the compositor takes it at
+//    one refresh and shows it at the next), so this can be longer than a refresh.
+//
+// The display's part is measured first (and again when the refresh rate changes): for a short
+// calibration the pacer starts frames a little slower than the refresh rate, so they sweep across
+// it, and the display shows each at the first refresh at least the display's part after it was
+// done. The shortest gaps between done and shown are that part. It runs at startup, in the menu,
+// where it can't be seen.
+//
+// The lead stays under two refreshes: one frame on screen, one waiting for its refresh and one
+// being rendered are all the drawables macOS has, and a longer lead would wait for them.
+//
+// When frames still reach the screen late:
+//  - a frame whose own GPU work ran over (a slow frame) says nothing about the display;
+//  - a late frame can leave the frames behind it queued, each shown a refresh late for good. When
+//    frames keep arriving late, the pacer first leaves as many refreshes without a new frame as
+//    they were late, so the queue drains; only when they are still late after that does it raise the display's part,
+//    by a small step, then drain again;
+//  - a lone frame that was done on schedule and still missed nudges it up a little.
+// Only frames started after the last adjustment count, so frames already in flight don't make it
+// overreact. It is never lowered on its own: lowering it would mean probing for the point where
+// frames start to miss, and every probe that finds it is a visible hitch.
+//
+// It learns when refreshes happen from the times frames actually reached the screen. Without
+// those (other platforms, or until the first ones arrive) it starts a frame once per refresh
+// period, at whatever phase. A loop that sleeps past a frame's start (the menu) starts it as soon
+// as it wakes, for the next refresh.
 //
 // Pure book keeping on times in seconds, so it can be unit tested.
 class FramePacer {
  public:
   struct Options {
-    double initial_margin_seconds = 0.003;
-    double min_margin_seconds = 0.0015;
-    // The margin never exceeds this fraction of the refresh period.
-    double max_margin_fraction = 0.75;
-    double miss_step_seconds = 0.001;
-    double relax_step_seconds = 0.0001;
-    // Frames on time in a row before the margin is lowered.
-    int relax_after_frames = 600;
+    // The display's part before calibration measured it: refreshes, plus the safety margin.
+    // Generous, since a composited display needs over a refresh.
+    double initial_display_refreshes = 1.25;
+    // Calibration: frames started every (1 + 1 / calibration_phases) refreshes, so each lands a
+    // calibration_phases-th of a refresh later in it than the one before.
+    int calibration_phases = 32;
+    int calibration_frames = 64;
+    // Uses the calibration_rank-th shortest gap (0 = the shortest), plus a safety margin.
+    int calibration_rank = 1;
+    double calibration_safety_seconds = 0.0005;
+    // Raised by this when frames are still late after the queue drained.
+    double raise_step_seconds = 0.0005;
+    // Raised by this for a lone frame that was done on schedule and still missed.
+    double nudge_step_seconds = 0.00025;
+    // Frame cost: this percentile over the frames shown in the last cost_window_seconds.
+    double cost_percentile = 0.95;
+    double cost_window_seconds = 1;
+    // The cost estimate only drops when the measured cost is this far below it, so the lead
+    // doesn't twitch with every frame.
+    double cost_hysteresis_seconds = 0.00025;
+    double initial_cost_seconds = 0.001;
+    double min_lead_seconds = 0.001;
+    // The lead stays this much under two refresh periods.
+    double max_lead_under_two_refreshes = 0.001;
+    // A frame started more than this late (the loop stalled) says nothing about the lead.
+    double late_start_seconds = 0.0005;
+    // Late frames in a row that mean the lateness persists.
+    int persistent_late_frames = 2;
+    // Frames on time in a row that end a late episode.
+    int episode_end_frames = 30;
   };
 
   FramePacer() : FramePacer(Options()) {}
@@ -39,12 +91,28 @@ class FramePacer {
   // The display's nominal refresh rate. Measured display times refine it.
   void SetRefreshRate(double hz);
 
+  // Measure the display's part again (the display may have changed: macOS composites the screen
+  // while any app captures it, for instance). Calibration frames only start while it is allowed.
+  void Recalibrate();
+  // Calibration frames are paced unevenly: only allow them while the player isn't aiming.
+  void set_calibration_allowed(bool allowed) {
+    calibration_allowed_ = allowed;
+  }
+
   // Whether to render and present a frame now. When it returns true, the frame is due and its
   // target refresh is remembered for OnPresent.
   bool TryBeginFrame(double now);
 
-  // A frame was presented. drawable identifies it in OnPresented (0 if unknown).
+  // A frame was presented (its commands submitted). drawable identifies it in OnGpuDone and
+  // OnPresented (0 if unknown).
   void OnPresent(double now, u64 drawable);
+
+  // The frame being rendered waited this long for a drawable. Not part of its cost.
+  void OnDrawableWait(double seconds);
+
+  // The GPU finished frame drawable's work at `done`. Without it, a frame counts as done when it
+  // was presented.
+  void OnGpuDone(u64 drawable, double done);
 
   // Frame drawable reached the display at presented (0 when it was never shown).
   void OnPresented(u64 drawable, double presented);
@@ -55,43 +123,213 @@ class FramePacer {
   bool has_phase() const {
     return refresh_reference_.has_value();
   }
-  double margin() const {
-    return margin_;
+  // Measuring the display's part. Frames are started at a deliberately uneven pace meanwhile.
+  bool calibrating() const {
+    return calibrating_;
+  }
+  // Completed calibrations, and the last one's gaps between done and shown.
+  int calibrations() const {
+    return calibrations_;
+  }
+  struct Calibration {
+    double shortest = 0;
+    double used = 0;
+    double median = 0;
+    int frames = 0;
+  };
+  const Calibration& last_calibration() const {
+    return last_calibration_;
+  }
+  // Seconds from starting a frame to the refresh it is meant for.
+  double lead() const;
+  // The longest lead the drawables allow.
+  double max_lead() const {
+    return MaxLead();
+  }
+  // The renderer changed how much work a frame does: frames from now on (from the one being
+  // rendered on, with from_current_frame) cost about `seconds`. The cost estimate starts over
+  // from it rather than lag behind for a second.
+  void ExpectCost(double seconds, bool from_current_frame);
+  // The display's part of the lead.
+  double display_seconds() const {
+    return display_;
+  }
+  // The frame cost part of the lead.
+  double cost_seconds() const {
+    return cost_;
   }
   double period() const {
     return period_;
   }
+  // Frames shown after the refresh they were meant for.
   int missed_frames() const {
     return missed_frames_;
+  }
+  // Of those, frames whose own work ran over.
+  int slow_frames() const {
+    return slow_frames_;
   }
   int presented_frames() const {
     return presented_frames_;
   }
+  // Refreshes that showed no new frame, between frames shown at most 8 refreshes apart.
+  int repeated_refreshes() const {
+    return repeated_refreshes_;
+  }
+  // Refreshes left without a new frame on purpose, to drain the display queue.
+  int drained_refreshes() const {
+    return drained_refreshes_;
+  }
+  // Every frame shown, for tests of the real display (off by default).
+  struct FrameRecord {
+    double begin = 0;
+    double target = 0;  // 0 without one
+    double submit = 0;
+    double gpu_done = 0;  // 0 when unknown
+    double shown = 0;
+    double drawable_wait = 0;
+    double lead = 0;
+    double display = 0;
+    double cost = 0;
+    bool calibration = false;
+    bool off_schedule = false;
+  };
+  void set_recording(bool recording) {
+    recording_ = recording;
+  }
+  // Keep sweeping frames across the refresh forever (tests of the real display only).
+  void set_sweep_forever(bool sweep) {
+    sweep_forever_ = sweep;
+  }
+  const std::vector<FrameRecord>& records() const {
+    return records_;
+  }
+
+  // Frames that waited over half a millisecond for a drawable.
+  int drawable_waits() const {
+    return drawable_waits_;
+  }
+  // Total seconds from starting a frame to the screen showing it, over latency_frames().
+  double latency_seconds() const {
+    return latency_seconds_;
+  }
+  int latency_frames() const {
+    return latency_frames_;
+  }
 
  private:
+  struct Pending {
+    u64 drawable = 0;
+    std::optional<double> target;
+    double begin = 0;
+    double submit = 0;
+    std::optional<double> gpu_done;
+    // The display's part when it began.
+    double display = 0;
+    double drawable_wait = 0;
+    double lead = 0;
+    // Started late because the loop stalled, or early because it slept: says nothing of the lead.
+    bool late_start = false;
+    bool calibration = false;
+  };
+
+  double MaxLead() const;
+  // A frame started at `begin` was shown at t and cost `cost`.
+  void AddCostSample(double t, double cost, double begin);
+
   Options options_;
   double nominal_period_ = 1.0 / 60;
   double period_ = 1.0 / 60;
-  double margin_ = 0;
+  double display_ = 0;
+  double cost_ = 0;
   // A time a refresh happened at.
   std::optional<double> refresh_reference_;
   std::optional<double> last_presented_;
   // A frame is being rendered, for this refresh when known.
   bool begun_ = false;
   std::optional<double> begun_target_;
+  double begun_time_ = 0;
+  double begun_drawable_wait_ = 0;
+  bool begun_off_schedule_ = false;
+  bool begun_calibration_ = false;
+  bool calibrating_ = true;
+  bool calibration_allowed_ = true;
+  bool calibrated_ = false;
+  std::vector<double> calibration_gaps_;
+  int calibrations_ = 0;
+  Calibration last_calibration_;
   // The refresh of the last frame presented.
   double last_target_ = -1e18;
   // When the last frame without a known target began.
   double last_begin_time_ = -1e18;
-  int frames_on_time_ = 0;
+  // Refreshes to leave without a new frame.
+  int skip_count_ = 0;
+  // Only frames started from this time on steer the lead.
+  double adapt_after_ = -1e18;
+  // The current run of late frames (that count), and how many of them were done on schedule.
+  int late_run_ = 0;
+  int late_run_on_schedule_ = 0;
+  // The fewest refreshes late in the current run: how many frames are queued.
+  int late_run_min_refreshes_ = 0;
+  int on_time_run_ = 0;
+  // The queue was drained in this late episode.
+  bool episode_drained_ = false;
+  // (shown at, cost) of recent frames.
+  std::deque<std::pair<double, double>> cost_samples_;
+  std::vector<double> cost_scratch_;
+  // Only frames started from this time on are cost samples (see ExpectCost).
+  double cost_after_ = -1e18;
   int missed_frames_ = 0;
+  int slow_frames_ = 0;
   int presented_frames_ = 0;
-
-  struct Pending {
-    u64 drawable = 0;
-    std::optional<double> target;
-  };
+  int repeated_refreshes_ = 0;
+  int drained_refreshes_ = 0;
+  int drawable_waits_ = 0;
+  double latency_seconds_ = 0;
+  int latency_frames_ = 0;
   std::deque<Pending> pending_;
+  bool recording_ = false;
+  bool sweep_forever_ = false;
+  std::vector<FrameRecord> records_;
+};
+
+// Spaces frames on a grid locked to the display's refreshes: exactly `frames_per_refresh` frames
+// per refresh, each started `lead` seconds before its slot. Slots are the refresh's even divisions
+// (k / n of the way through it), or with `centered` halfway between them ((k + 0.5) / n).
+//
+// Paced vsync uses it for the motion blur sub-frames between presents (lead = the pacer's lead,
+// so the presented frame is one of the slots); unpaced modes use it for every frame (centered).
+//
+// A frame cap that is merely close to a multiple of the refresh rate (240 fps on a 60 Hz display)
+// drifts against it: the moment each frame reaches the screen slides slowly through the refresh,
+// so every few seconds the tear lines roll through the middle of the screen, or (composited) a
+// refresh gets a frame from a different moment than its neighbours. Locked to the refreshes, every
+// refresh gets frames from the same moments, and with tearing the tear lines sit still at
+// 1/8, 3/8, 5/8, 7/8 of the screen height (for 4 frames per refresh), never across the crosshair.
+//
+// Pure book keeping on times in seconds, so it can be unit tested.
+class RefreshLockedCadence {
+ public:
+  // Frames per refresh for a frame cap: the most that stay within the cap (allowing for refresh
+  // rates a little above nominal), at least 1.
+  static int FramesPerRefresh(double max_fps, double period_seconds);
+
+  // Whether a frame should start now, given a refresh time `vsync` (past or future) and the
+  // refresh period.
+  bool ShouldStart(double now,
+                   double vsync,
+                   double period,
+                   int frames_per_refresh,
+                   double lead,
+                   bool centered);
+
+  // The start time of the slot for the last frame started.
+  double last_slot() const {
+    return last_slot_;
+  }
+
+ private:
+  double last_slot_ = -1e18;
 };
 
 }  // namespace aim

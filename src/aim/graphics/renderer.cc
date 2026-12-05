@@ -6,6 +6,7 @@
 #include <array>
 #include <cassert>
 #include <cmath>
+#include <deque>
 
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/quaternion.hpp>
@@ -13,6 +14,8 @@
 #include "SDL3/SDL.h"  // IWYU pragma: keep
 #include "SDL3/SDL_gpu.h"
 #include "aim/common/log.h"
+#include "aim/core/display_clock.h"
+#include "aim/core/frame_trace.h"
 #include "miniz.h"
 #include "aim/common/simple_types.h"
 #include "aim/graphics/draw_data.h"
@@ -39,6 +42,29 @@ constexpr float kMotionBlurTapSpacingPixels = 1.25f;
 // Smear taps per displayed frame, shared by all sub-frames of the shutter (see SmearTapLimit).
 constexpr int kMotionBlurTapsPerShutter = 64;
 constexpr int kMotionBlurMaxTaps = 48;
+// Paced vsync: the blur takes the same number of taps every frame, moving or not. A tap is a
+// full screen texture read (about 0.15ms on an M1 at 1080p), so with taps following the camera's
+// speed a flick would suddenly make frames several milliseconds slower than the pacer planned
+// for, and every one of them would miss its refresh. How many taps fit is measured: calibration
+// frames (shown while the player isn't aiming) alternate one tap and kPacedBlurProbeTaps, and
+// the taps that fit in what the lead leaves after the display's part are used until the next
+// calibration (fewer straight away if the display's part grows).
+constexpr int kPacedBlurInitialTaps = 2;
+constexpr int kPacedBlurProbeTaps = 17;
+// Every tap a frame takes is time added to the input lag (the lead covers it), so even with room
+// for more: 8 taps blur a smear of 10 pixels a frame without gaps, and wider smears (fast flicks)
+// with a fine grain that changes every frame.
+constexpr int kPacedBlurMaxTaps = 8;
+// The GPU takes a while to come up to speed after the scenario loads: only the calibration's
+// last frames of each kind count.
+constexpr size_t kPacedBlurProbeSamples = 12;
+// Kept free in the lead when choosing from the measured GPU times: the CPU's part of a frame,
+// the spread of GPU times, the pacer's hysteresis.
+constexpr double kPacedBlurMarginSeconds = 0.00075;
+constexpr double kPacedBlurCpuSeconds = 0.00015;
+// Kept free when adjusting from the pacer's estimate of the frame cost (which has the CPU's part
+// and the spread in it).
+constexpr double kPacedBlurLiveMarginSeconds = 0.0004;
 
 SDL_GPUShader* LoadShader(SDL_GPUDevice* device,
                           const std::filesystem::path& shader_dir,
@@ -119,7 +145,12 @@ class RendererImpl : public Renderer {
   }
 
   void Cleanup() override {
+    DumpPacerTrace();
     ReleasePendingTextures();
+    for (const FrameFence& f : frame_fences_) {
+      SDL_ReleaseGPUFence(device_, f.fence);
+    }
+    frame_fences_.clear();
     if (accumulate_fence_ != nullptr) {
       SDL_ReleaseGPUFence(device_, accumulate_fence_);
       accumulate_fence_ = nullptr;
@@ -159,6 +190,14 @@ class RendererImpl : public Renderer {
     }
     ReleaseMotionBlurTargets();
     ReleaseMotionBlurPipelines();
+    if (gaussian_blur_pipeline_ != nullptr) {
+      SDL_ReleaseGPUGraphicsPipeline(device_, gaussian_blur_pipeline_);
+      gaussian_blur_pipeline_ = nullptr;
+    }
+    if (gaussian_blur_sampler_ != nullptr) {
+      SDL_ReleaseGPUSampler(device_, gaussian_blur_sampler_);
+      gaussian_blur_sampler_ = nullptr;
+    }
     texture_manager_.clear();
   }
 
@@ -179,7 +218,8 @@ class RendererImpl : public Renderer {
       SDL_ReleaseGPUShader(device_, texture_fragment_shader_);
       texture_fragment_shader_ = nullptr;
     }
-    for (SDL_GPUShader** shader : {&motion_blur_accumulate_shader_, &motion_blur_composite_shader_}) {
+    for (SDL_GPUShader** shader :
+         {&motion_blur_accumulate_shader_, &motion_blur_composite_shader_, &gaussian_blur_shader_}) {
       if (*shader != nullptr) {
         SDL_ReleaseGPUShader(device_, *shader);
         *shader = nullptr;
@@ -204,6 +244,8 @@ class RendererImpl : public Renderer {
                                                MotionBlurTimeline::kNumSlots);
     position_and_tex_coord_vertex_shader_ = LoadShader(
         device_, shader_dir, "position_and_texture_coord.vert", SDL_GPU_SHADERSTAGE_VERTEX, 1);
+    gaussian_blur_shader_ = LoadShader(
+        device_, shader_dir, "gaussian_blur.frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 1, 1);
 
     if (!CreateTextureQuadPipeline()) {
       return false;
@@ -211,6 +253,7 @@ class RendererImpl : public Renderer {
     if (!CreateMotionBlurPipelines()) {
       return false;
     }
+    CreateGaussianBlurPipeline();
     if (!CreateSolidColorPipeline()) {
       return false;
     }
@@ -450,6 +493,151 @@ class RendererImpl : public Renderer {
     target->sample_count = 0;
   }
 
+  SDL_GPUTexture* BlurTexture(SDL_GPUTexture* source,
+                              u32 width,
+                              u32 height,
+                              float sigma_pixels,
+                              BlurTarget* target) override {
+    if (gaussian_blur_pipeline_ == nullptr || source == nullptr || width == 0 || height == 0) {
+      return nullptr;
+    }
+    u32 w = std::max<u32>(1, width / 2);
+    u32 h = std::max<u32>(1, height / 2);
+    if (target->a == nullptr || target->width != w || target->height != h) {
+      ReleaseBlurTarget(target);
+      SDL_GPUTextureCreateInfo info{};
+      info.type = SDL_GPU_TEXTURETYPE_2D;
+      info.width = w;
+      info.height = h;
+      info.layer_count_or_depth = 1;
+      info.num_levels = 1;
+      info.format = SDL_GetGPUSwapchainTextureFormat(device_, sdl_window_);
+      info.usage = SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER;
+      info.sample_count = SDL_GPU_SAMPLECOUNT_1;
+      target->a = SDL_CreateGPUTexture(device_, &info);
+      target->b = SDL_CreateGPUTexture(device_, &info);
+      if (target->a == nullptr || target->b == nullptr) {
+        ReleaseBlurTarget(target);
+        return nullptr;
+      }
+      target->width = w;
+      target->height = h;
+    }
+    SDL_GPUCommandBuffer* cb = SDL_AcquireGPUCommandBuffer(device_);
+    if (cb == nullptr) {
+      return nullptr;
+    }
+    // Half size first: half the work, and the downsample is itself a little blur.
+    SDL_GPUBlitInfo blit{};
+    blit.source.texture = source;
+    blit.source.w = width;
+    blit.source.h = height;
+    blit.destination.texture = target->a;
+    blit.destination.w = w;
+    blit.destination.h = h;
+    blit.load_op = SDL_GPU_LOADOP_DONT_CARE;
+    blit.filter = SDL_GPU_FILTER_LINEAR;
+    SDL_BlitGPUTexture(cb, &blit);
+
+    SDL_GPUBufferBinding vertex_binding{};
+    vertex_binding.buffer = packed_textured_vertex_buffer_;
+    TexScaleAndTransform quad{};
+    quad.tex_scale = glm::vec4(1.0f, 1.0f, 0.0f, 0.0f);
+    quad.transform = glm::scale(glm::mat4(1.0f), glm::vec3(2.0f, 2.0f, 1.0f)) *
+                     glm::rotate(glm::mat4(1.0f), glm::radians(90.0f), glm::vec3(1, 0, 0));
+    // Twelve taps each side reach about 2.4 sigma: wider blurs space the taps out.
+    float sigma = std::max(0.5f, sigma_pixels * 0.5f);
+    float spacing = std::max(1.0f, sigma / 5.0f);
+    auto pass = [&](SDL_GPUTexture* from, SDL_GPUTexture* to, glm::vec2 direction) {
+      SDL_GPUColorTargetInfo color{};
+      color.texture = to;
+      color.load_op = SDL_GPU_LOADOP_DONT_CARE;
+      color.store_op = SDL_GPU_STOREOP_STORE;
+      SDL_GPURenderPass* render_pass = SDL_BeginGPURenderPass(cb, &color, 1, nullptr);
+      SDL_BindGPUGraphicsPipeline(render_pass, gaussian_blur_pipeline_);
+      SDL_BindGPUVertexBuffers(render_pass, 0, &vertex_binding, 1);
+      SDL_PushGPUVertexUniformData(cb, 0, &quad, sizeof(quad));
+      struct {
+        glm::vec4 direction;
+        glm::vec4 size;
+      } uniforms;
+      uniforms.direction = glm::vec4(direction.x * spacing / w, direction.y * spacing / h,
+                                     sigma / spacing, 0.0f);
+      uniforms.size = glm::vec4(1.0f / w, 1.0f / h, (float)w, (float)h);
+      SDL_PushGPUFragmentUniformData(cb, 0, &uniforms, sizeof(uniforms));
+      SDL_GPUTextureSamplerBinding binding{};
+      binding.texture = from;
+      binding.sampler = gaussian_blur_sampler_;
+      SDL_BindGPUFragmentSamplers(render_pass, 0, &binding, 1);
+      SDL_DrawGPUPrimitives(render_pass, kQuadNumVertices, 1, textured_quad_vertices_offset_, 0);
+      SDL_EndGPURenderPass(render_pass);
+    };
+    pass(target->a, target->b, glm::vec2(1, 0));
+    pass(target->b, target->a, glm::vec2(0, 1));
+    SDL_SubmitGPUCommandBuffer(cb);
+    return target->a;
+  }
+
+  void ReleaseBlurTarget(BlurTarget* target) override {
+    for (SDL_GPUTexture** texture : {&target->a, &target->b}) {
+      if (*texture != nullptr) {
+        pending_texture_releases_.push_back(*texture);
+        *texture = nullptr;
+      }
+    }
+    target->width = 0;
+    target->height = 0;
+  }
+
+  void CreateGaussianBlurPipeline() {
+    if (gaussian_blur_shader_ == nullptr || position_and_tex_coord_vertex_shader_ == nullptr) {
+      Logger::get()->warn("Blur shader unavailable: menu backgrounds are drawn unblurred.");
+      return;
+    }
+    SDL_GPUVertexBufferDescription vertex_buffer{};
+    vertex_buffer.slot = 0;
+    vertex_buffer.pitch = sizeof(VertexAndTexCoord);
+    vertex_buffer.input_rate = SDL_GPU_VERTEXINPUTRATE_VERTEX;
+    SDL_GPUVertexAttribute attributes[2]{};
+    attributes[0].location = 0;
+    attributes[0].format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3;
+    attributes[1].location = 1;
+    attributes[1].format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2;
+    attributes[1].offset = sizeof(float) * 3;
+    SDL_GPUColorTargetDescription color_target{};
+    color_target.format = SDL_GetGPUSwapchainTextureFormat(device_, sdl_window_);
+    SDL_GPUGraphicsPipelineCreateInfo info{};
+    info.target_info.num_color_targets = 1;
+    info.target_info.color_target_descriptions = &color_target;
+    info.primitive_type = SDL_GPU_PRIMITIVETYPE_TRIANGLELIST;
+    info.vertex_shader = position_and_tex_coord_vertex_shader_;
+    info.fragment_shader = gaussian_blur_shader_;
+    info.rasterizer_state.fill_mode = SDL_GPU_FILLMODE_FILL;
+    info.rasterizer_state.cull_mode = SDL_GPU_CULLMODE_NONE;
+    info.rasterizer_state.front_face = SDL_GPU_FRONTFACE_COUNTER_CLOCKWISE;
+    info.multisample_state.sample_count = SDL_GPU_SAMPLECOUNT_1;
+    info.vertex_input_state.num_vertex_buffers = 1;
+    info.vertex_input_state.vertex_buffer_descriptions = &vertex_buffer;
+    info.vertex_input_state.num_vertex_attributes = 2;
+    info.vertex_input_state.vertex_attributes = attributes;
+    gaussian_blur_pipeline_ = SDL_CreateGPUGraphicsPipeline(device_, &info);
+    SDL_GPUSamplerCreateInfo sampler{};
+    sampler.min_filter = SDL_GPU_FILTER_LINEAR;
+    sampler.mag_filter = SDL_GPU_FILTER_LINEAR;
+    sampler.mipmap_mode = SDL_GPU_SAMPLERMIPMAPMODE_NEAREST;
+    sampler.address_mode_u = SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE;
+    sampler.address_mode_v = SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE;
+    sampler.address_mode_w = SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE;
+    gaussian_blur_sampler_ = SDL_CreateGPUSampler(device_, &sampler);
+    if (gaussian_blur_pipeline_ == nullptr || gaussian_blur_sampler_ == nullptr) {
+      Logger::get()->error("Unable to create the blur pipeline: {}", SDL_GetError());
+      if (gaussian_blur_pipeline_ != nullptr) {
+        SDL_ReleaseGPUGraphicsPipeline(device_, gaussian_blur_pipeline_);
+        gaussian_blur_pipeline_ = nullptr;
+      }
+    }
+  }
+
   SDL_GPUTexture* CopyOffscreenImage(const OffscreenTarget& target) override {
     if (target.color == nullptr || target.width == 0 || target.height == 0) {
       return nullptr;
@@ -622,7 +810,13 @@ class RendererImpl : public Renderer {
   void SetPacedPresentation(bool paced) override {
     if (paced) {
       InstallPresentTimingHook();
+      if (!paced_) {
+        // Paced again (a scenario starts): the display may have changed since it was measured.
+        pacer_.Recalibrate();
+      }
     }
+    pacer_.set_recording(std::getenv("GYAR_PACER_TRACE") != nullptr);
+    pacer_.set_sweep_forever(std::getenv("GYAR_PACER_SWEEP") != nullptr);
     paced_ = paced;
     present_granted_ = false;
   }
@@ -631,8 +825,59 @@ class RendererImpl : public Renderer {
     return paced_;
   }
 
+  void SetPacerCalibrationAllowed(bool allowed) override {
+    pacer_.set_calibration_allowed(allowed);
+    calibration_allowed_ = allowed;
+  }
+
+  bool IsCalibratingPacer() const override {
+    return paced_ && !headless_ && pacer_.calibrating();
+  }
+
+  std::optional<FrameGrid> GetFrameGrid(double now) override {
+    if (headless_ && headless_gpu_) {
+      // Stands in for the pacer (see ShouldPresentFrame).
+      std::optional<DisplayTiming> timing = GetDisplayTiming();
+      if (!timing) {
+        return std::nullopt;
+      }
+      return FrameGrid{timing->vsync_seconds, timing->period_seconds,
+                       paced_ ? kHeadlessPacedMargin : kUnpacedLead};
+    }
+    if (paced_) {
+      if (!pacer_.has_phase()) {
+        return std::nullopt;
+      }
+      return FrameGrid{pacer_.NextRefresh(now), pacer_.period(), pacer_.lead()};
+    }
+    std::optional<DisplayTiming> timing = GetDisplayTiming();
+    if (!timing) {
+      return std::nullopt;
+    }
+    return FrameGrid{timing->vsync_seconds, timing->period_seconds, kUnpacedLead};
+  }
+
   bool ShouldPresentFrame() override {
     if (headless_) {
+      if (!headless_gpu_ || !paced_ || present_granted_) {
+        return true;
+      }
+      // No drawables to time: present like the pacer would, a fixed margin before each refresh
+      // of the display clock.
+      std::optional<DisplayTiming> timing = GetDisplayTiming();
+      if (!timing) {
+        return true;
+      }
+      const double now = HostSeconds();
+      const double period = timing->period_seconds;
+      const double target =
+          timing->vsync_seconds + (std::floor((now - timing->vsync_seconds) / period) + 1) * period;
+      if (std::abs(target - headless_last_target_) < 0.5 * period ||
+          now < target - kHeadlessPacedMargin) {
+        return false;
+      }
+      headless_last_target_ = target;
+      present_granted_ = true;
       return true;
     }
     if (!paced_) {
@@ -683,6 +928,10 @@ class RendererImpl : public Renderer {
 
   // Bookkeeping after a frame went to the display queue.
   void OnFramePresented() {
+    if (headless_) {
+      present_granted_ = false;
+      return;
+    }
     if (!paced_) {
       return;
     }
@@ -690,24 +939,96 @@ class RendererImpl : public Renderer {
     present_granted_ = false;
   }
 
+  // With GYAR_PACER_TRACE=<csv path>: every paced frame's timing, written at exit.
+  void DumpTraces() override {
+    DumpPacerTrace();
+  }
+
+  void DumpPacerTrace() {
+    const char* path = std::getenv("GYAR_PACER_TRACE");
+    if (path == nullptr || pacer_.records().empty()) {
+      return;
+    }
+    FILE* f = std::fopen(path, "w");
+    if (f == nullptr) {
+      return;
+    }
+    std::fprintf(f,
+                 "begin,target,submit,gpu_done,shown,drawable_wait,lead,display,cost,"
+                 "calibration,off_schedule\n");
+    for (const FramePacer::FrameRecord& r : pacer_.records()) {
+      std::fprintf(f, "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d,%d\n", r.begin, r.target,
+                   r.submit, r.gpu_done, r.shown, r.drawable_wait, r.lead, r.display, r.cost,
+                   r.calibration ? 1 : 0, r.off_schedule ? 1 : 0);
+    }
+    std::fclose(f);
+    pacer_.set_recording(false);
+  }
+
+  // Tells the pacer when the GPU finished each presented frame. Polled every loop pass, so the
+  // times are within a pass of the truth.
+  void PollFrameFences() {
+    while (!frame_fences_.empty() && SDL_QueryGPUFence(device_, frame_fences_.front().fence)) {
+      const FrameFence& f = frame_fences_.front();
+      const double done = HostSeconds();
+      if (f.blur_probe == 1) {
+        blur_probe_one_.push_back(done - f.submit);
+      } else if (f.blur_probe == kPacedBlurProbeTaps) {
+        blur_probe_many_.push_back(done - f.submit);
+      }
+      pacer_.OnGpuDone(f.drawable, done);
+      SDL_ReleaseGPUFence(device_, frame_fences_.front().fence);
+      frame_fences_.pop_front();
+    }
+  }
+
   void TakePresentedTimes() {
+    PollFrameFences();
     presented_scratch_.clear();
     TakePresentedDrawables(&presented_scratch_);
     for (const PresentedDrawable& p : presented_scratch_) {
       pacer_.OnPresented(p.id, p.presented_seconds);
     }
+    if (pacer_.calibrations() != logged_calibrations_) {
+      logged_calibrations_ = pacer_.calibrations();
+      const FramePacer::Calibration& c = pacer_.last_calibration();
+      Logger::get()->info(
+          "Paced vsync: the display shows a frame {:.2f}ms after its GPU work is done at the "
+          "soonest (next soonest {:.2f}ms, median {:.2f}ms of {} frames); refresh {:.3f}ms",
+          c.shortest * 1000,
+          c.used * 1000,
+          c.median * 1000,
+          c.frames,
+          pacer_.period() * 1000);
+      MeasureBlurTapCost();
+    }
     double now = HostSeconds();
     if (now - last_pacing_log_seconds_ > 30) {
       last_pacing_log_seconds_ = now;
-      if (pacer_.presented_frames() > 0) {
+      const int shown = pacer_.presented_frames() - logged_pacing_.shown;
+      if (shown > 0) {
+        const int latency_frames = pacer_.latency_frames() - logged_pacing_.latency_frames;
+        const double latency = pacer_.latency_seconds() - logged_pacing_.latency_seconds;
         Logger::get()->info(
-            "Paced vsync: {} frames shown, {} missed their refresh, margin {:.2f}ms, refresh "
-            "{:.3f}ms",
-            pacer_.presented_frames(),
-            pacer_.missed_frames(),
-            pacer_.margin() * 1000,
+            "Paced vsync: {} frames shown, {} late ({} slow to render), {} refreshes without a "
+            "new frame ({} to drain the queue), {} waited for a drawable; frame start to screen "
+            "{:.2f}ms; lead {:.2f}ms (display {:.2f}ms + frame {:.2f}ms); refresh {:.3f}ms",
+            shown,
+            pacer_.missed_frames() - logged_pacing_.missed,
+            pacer_.slow_frames() - logged_pacing_.slow,
+            pacer_.repeated_refreshes() - logged_pacing_.repeated,
+            pacer_.drained_refreshes() - logged_pacing_.drained,
+            pacer_.drawable_waits() - logged_pacing_.drawable_waits,
+            latency_frames > 0 ? latency / latency_frames * 1000 : 0.0,
+            pacer_.lead() * 1000,
+            pacer_.display_seconds() * 1000,
+            pacer_.cost_seconds() * 1000,
             pacer_.period() * 1000);
       }
+      logged_pacing_ = {pacer_.presented_frames(), pacer_.missed_frames(), pacer_.slow_frames(),
+                        pacer_.repeated_refreshes(), pacer_.drained_refreshes(),
+                        pacer_.drawable_waits(), pacer_.latency_frames(),
+                        pacer_.latency_seconds()};
     }
   }
 
@@ -725,7 +1046,7 @@ class RendererImpl : public Renderer {
       ctx = &ctx_local;
     }
 
-    if (headless_) {
+    if (headless_ && (!headless_gpu_ || !pending_ui_capture_.empty())) {
       // No drawable for a hidden window. For a requested capture, draw the scene offscreen and
       // the UI over it.
       ImGui::Render();
@@ -763,9 +1084,11 @@ class RendererImpl : public Renderer {
         }
       }
       DrawScenario(projection, room, shot_type, theme, health_bar, targets, look_at, ctx);
+      trace::Mark(trace::kDrawScene);
       if (motion_blur_active_) {
         RenderMotionBlurPasses(ctx, motion_blur, projection, look_at);
       }
+      trace::Mark(trace::kMotionBlur);
       FinishRender(ctx);
     }
   }
@@ -783,12 +1106,25 @@ class RendererImpl : public Renderer {
     ImGui::SnapTextToDevicePixels(draw_data);
     const bool is_minimized =
         (draw_data->DisplaySize.x <= 0.0f || draw_data->DisplaySize.y <= 0.0f);
+    trace::Mark(trace::kImguiRender);
     ctx->command_buffer = SDL_AcquireGPUCommandBuffer(device_);
+    trace::Mark(trace::kAcquireCommandBuffer);
     ctx->times->acquire_swapchain = ctx->stopwatch->GetElapsedMicros();
     Uint32 width = 0;
     Uint32 height = 0;
-    SDL_AcquireGPUSwapchainTexture(
-        ctx->command_buffer, sdl_window_, &ctx->swapchain_texture, &width, &height);
+    if (headless_) {
+      width = (u32)std::round(draw_data->DisplaySize.x * draw_data->FramebufferScale.x);
+      height = (u32)std::round(draw_data->DisplaySize.y * draw_data->FramebufferScale.y);
+      ctx->swapchain_texture = EnsureFakeSwapchain(width, height);
+    } else {
+      const double acquire_start = HostSeconds();
+      SDL_AcquireGPUSwapchainTexture(
+          ctx->command_buffer, sdl_window_, &ctx->swapchain_texture, &width, &height);
+      if (paced_) {
+        pacer_.OnDrawableWait(HostSeconds() - acquire_start);
+      }
+    }
+    trace::Mark(trace::kAcquireSwapchain);
 
     if (ctx->swapchain_texture == nullptr) {
       ctx->times->submit_swapchain_command_buffer = ctx->stopwatch->GetElapsedMicros();
@@ -807,7 +1143,34 @@ class RendererImpl : public Renderer {
     ctx->times->imgui_prepare_draw_data = ctx->stopwatch->GetElapsedMicros();
     ImGui_ImplSDLGPU3_PrepareDrawData(draw_data, ctx->command_buffer);
     ctx->times->start_render.end = ctx->stopwatch->GetElapsedMicros();
+    trace::Mark(trace::kPrepareDrawData);
     return true;
+  }
+
+  SDL_GPUTexture* EnsureFakeSwapchain(u32 width, u32 height) {
+    if (width == 0 || height == 0) {
+      return nullptr;
+    }
+    if (fake_swapchain_ != nullptr && fake_swapchain_width_ == width &&
+        fake_swapchain_height_ == height) {
+      return fake_swapchain_;
+    }
+    if (fake_swapchain_ != nullptr) {
+      SDL_ReleaseGPUTexture(device_, fake_swapchain_);
+    }
+    SDL_GPUTextureCreateInfo info{};
+    info.type = SDL_GPU_TEXTURETYPE_2D;
+    info.width = width;
+    info.height = height;
+    info.layer_count_or_depth = 1;
+    info.num_levels = 1;
+    info.format = SDL_GetGPUSwapchainTextureFormat(device_, sdl_window_);
+    info.usage = SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER;
+    info.sample_count = SDL_GPU_SAMPLECOUNT_1;
+    fake_swapchain_ = SDL_CreateGPUTexture(device_, &info);
+    fake_swapchain_width_ = width;
+    fake_swapchain_height_ = height;
+    return fake_swapchain_;
   }
 
   void FinishRender(RenderContext* ctx) {
@@ -841,7 +1204,36 @@ class RendererImpl : public Renderer {
     SDL_PopGPUDebugGroup(ctx->command_buffer);
 
     ctx->times->finish_render_submit_command_buffer = ctx->stopwatch->GetElapsedMicros();
-    SDL_SubmitGPUCommandBuffer(ctx->command_buffer);
+    if (headless_) {
+      // Like a swapchain, at most two frames in flight.
+      headless_frame_fences_.push_back(
+          SDL_SubmitGPUCommandBufferAndAcquireFence(ctx->command_buffer));
+      trace::Mark(trace::kSubmit);
+      while (headless_frame_fences_.size() > 2) {
+        SDL_GPUFence* fence = headless_frame_fences_.front();
+        headless_frame_fences_.erase(headless_frame_fences_.begin());
+        if (fence != nullptr) {
+          SDL_WaitForGPUFences(device_, true, &fence, 1);
+          SDL_ReleaseGPUFence(device_, fence);
+        }
+      }
+      trace::Mark(trace::kGpuWait);
+    } else if (paced_) {
+      // The pacer times when the GPU finishes each frame (see PollFrameFences).
+      SDL_GPUFence* fence = SDL_SubmitGPUCommandBufferAndAcquireFence(ctx->command_buffer);
+      if (fence != nullptr) {
+        frame_fences_.push_back({fence, LastAcquiredDrawableId(), HostSeconds(), frame_blur_probe_});
+        while (frame_fences_.size() > kMaxFrameFences) {
+          SDL_ReleaseGPUFence(device_, frame_fences_.front().fence);
+          frame_fences_.pop_front();
+        }
+      }
+      trace::Mark(trace::kSubmit);
+    } else {
+      SDL_SubmitGPUCommandBuffer(ctx->command_buffer);
+      trace::Mark(trace::kSubmit);
+    }
+    frame_blur_probe_ = 0;
     ReleasePendingTextures();
     OnFramePresented();
 
@@ -863,7 +1255,7 @@ class RendererImpl : public Renderer {
                               const LookAtInfo& look_at,
                               bool composite = true) {
     const double now_seconds = static_cast<double>(SDL_GetTicksNS()) * 1e-9;
-    const double refresh_seconds = 1.0 / DisplayRefreshRate(now_seconds);
+    const double refresh_seconds = BlurRefreshSeconds(now_seconds);
     const double shutter_seconds = strength * refresh_seconds;
 
     const glm::quat rotation = glm::normalize(glm::quat_cast(glm::mat3(look_at.transform)));
@@ -890,10 +1282,14 @@ class RendererImpl : public Renderer {
 
     const glm::vec4 size_uniform(1.0f / size.x, 1.0f / size.y, size.x, size.y);
 
+    // Paced vsync shows one sub-frame per refresh: it takes the same number of taps every frame.
+    const int constant_taps =
+        paced_ && !headless_ && plan.num_segments == 1 ? ChoosePacedBlurTaps() : 0;
+
     // Accumulate every piece of the sub-frame's interval into the slot of its cell.
     for (int segment_index = 0; segment_index < plan.num_segments; ++segment_index) {
       const MotionBlurTimeline::Segment& segment = plan.segments[segment_index];
-      const SubFrameSmear smear =
+      SubFrameSmear smear =
           plan.reset ? SubFrameSmear{}
                      : PlanSubFrameSmear(projection,
                                          previous_rotation,
@@ -902,9 +1298,17 @@ class RendererImpl : public Renderer {
                                          segment.end,
                                          size,
                                          kMotionBlurTapSpacingPixels,
-                                         SmearTapLimit(segment.weight,
-                                                       kMotionBlurTapsPerShutter,
-                                                       kMotionBlurMaxTaps));
+                                         constant_taps > 0
+                                             ? constant_taps
+                                             : SmearTapLimit(segment.weight,
+                                                             kMotionBlurTapsPerShutter,
+                                                             plan.num_segments == 1
+                                                                 ? kMotionBlurTapsPerShutter
+                                                                 : kMotionBlurMaxTaps));
+      if (constant_taps > 0) {
+        // Also when the camera is still: the taps then all read the same texel.
+        smear.taps = constant_taps;
+      }
       blur_frame_index_ = (blur_frame_index_ + 1) % 4096;
 
       SDL_GPUColorTargetInfo target{};
@@ -999,6 +1403,74 @@ class RendererImpl : public Renderer {
     }
   }
 
+  // The blur taps for a paced frame (see kPacedBlurInitialTaps).
+  int ChoosePacedBlurTaps() {
+    if (pacer_.calibrating() && calibration_allowed_) {
+      // A calibration frame: alternate one tap and many, to measure what a tap costs.
+      blur_probe_many_next_ = !blur_probe_many_next_;
+      frame_blur_probe_ = blur_probe_many_next_ ? kPacedBlurProbeTaps : 1;
+      return frame_blur_probe_;
+    }
+    frame_blur_probe_ = 0;
+    if (blur_tap_seconds_ > 0) {
+      // The room the lead has left after the display's part and this many taps' frame cost.
+      const double room = pacer_.max_lead() - pacer_.display_seconds() - pacer_.cost_seconds() -
+                          kPacedBlurLiveMarginSeconds;
+      int fit = paced_blur_taps_;
+      if (room < 0) {
+        fit -= (int)std::ceil(-room / blur_tap_seconds_);
+      } else if (calibration_allowed_) {
+        // More taps only while the player isn't aiming, where a frame that misses can't be seen.
+        fit += (int)std::floor(room / blur_tap_seconds_);
+      }
+      SetPacedBlurTaps(fit, /*from_current_frame=*/true);
+    }
+    return paced_blur_taps_;
+  }
+
+  void SetPacedBlurTaps(int taps, bool from_current_frame) {
+    taps = std::clamp(taps, 1, kPacedBlurMaxTaps);
+    if (taps != paced_blur_taps_) {
+      pacer_.ExpectCost(pacer_.cost_seconds() + (taps - paced_blur_taps_) * blur_tap_seconds_,
+                        from_current_frame);
+      paced_blur_taps_ = taps;
+    }
+  }
+
+  // After a calibration: what a blur tap costs, from the calibration frames' GPU times.
+  void MeasureBlurTapCost() {
+    auto median = [](std::vector<double>& v) {
+      std::nth_element(v.begin(), v.begin() + v.size() / 2, v.end());
+      return v[v.size() / 2];
+    };
+    for (std::vector<double>* v : {&blur_probe_one_, &blur_probe_many_}) {
+      if (v->size() > kPacedBlurProbeSamples) {
+        v->erase(v->begin(), v->end() - kPacedBlurProbeSamples);
+      }
+    }
+    if (blur_probe_one_.size() >= 8 && blur_probe_many_.size() >= 8) {
+      const double one = median(blur_probe_one_);
+      const double many = median(blur_probe_many_);
+      blur_tap_seconds_ = std::max((many - one) / (kPacedBlurProbeTaps - 1), 1e-6);
+      // The taps that fit, and what a frame with them costs (the probe mixed up the pacer's
+      // estimate of it).
+      const double room = pacer_.max_lead() - pacer_.display_seconds() -
+                          kPacedBlurMarginSeconds - one;
+      const int taps =
+          std::clamp(1 + (int)std::floor(room / blur_tap_seconds_), 1, kPacedBlurMaxTaps);
+      pacer_.ExpectCost(one + kPacedBlurCpuSeconds + (taps - 1) * blur_tap_seconds_,
+                        /*from_current_frame=*/false);
+      paced_blur_taps_ = taps;
+      Logger::get()->info("Paced vsync: motion blur takes {:.3f}ms more per tap (a frame with one "
+                          "tap {:.2f}ms on the GPU): {} taps a frame",
+                          blur_tap_seconds_ * 1000,
+                          one * 1000,
+                          taps);
+    }
+    blur_probe_one_.clear();
+    blur_probe_many_.clear();
+  }
+
   // The shutter is expressed in display refreshes, so it needs the refresh rate of the display
   // the window is on. Re-queried periodically because the window can move between displays.
   float DisplayRefreshRate(double now_seconds) {
@@ -1015,6 +1487,26 @@ class RendererImpl : public Renderer {
       cached_refresh_rate_ = rate >= 20.0f ? rate : 60.0f;
     }
     return cached_refresh_rate_;
+  }
+
+  // The refresh period the blur's time grid is built on: the measured one (the pacer's, or the
+  // display clock's), so the grid's cells divide the real refresh exactly and frames locked to the
+  // refreshes stay at the same place in their cells. Only changes for real differences (over
+  // 0.02%), since any change starts a new grid.
+  double BlurRefreshSeconds(double now_seconds) {
+    double period = 0;
+    if (paced_ && pacer_.has_phase()) {
+      period = pacer_.period();
+    } else if (std::optional<DisplayTiming> timing = GetDisplayTiming()) {
+      period = timing->period_seconds;
+    } else {
+      period = 1.0 / DisplayRefreshRate(now_seconds);
+    }
+    if (blur_refresh_seconds_ <= 0 ||
+        std::abs(period - blur_refresh_seconds_) > 2e-4 * blur_refresh_seconds_) {
+      blur_refresh_seconds_ = period;
+    }
+    return blur_refresh_seconds_;
   }
 
   void ResetMotionBlurHistory() {
@@ -1768,6 +2260,11 @@ class RendererImpl : public Renderer {
   TextureManager texture_manager_;
   DrawData draw_data_;
 
+  // Gaussian blur (menu backgrounds).
+  SDL_GPUShader* gaussian_blur_shader_ = nullptr;
+  SDL_GPUGraphicsPipeline* gaussian_blur_pipeline_ = nullptr;
+  SDL_GPUSampler* gaussian_blur_sampler_ = nullptr;
+
   // Motion blur state.
   SDL_GPUShader* motion_blur_accumulate_shader_ = nullptr;
   SDL_GPUShader* motion_blur_composite_shader_ = nullptr;
@@ -1784,6 +2281,14 @@ class RendererImpl : public Renderer {
   glm::quat previous_blur_rotation_{1, 0, 0, 0};
   bool has_previous_blur_rotation_ = false;
   u32 blur_frame_index_ = 0;
+  // Paced vsync blur taps (see kPacedBlurInitialTaps).
+  int paced_blur_taps_ = kPacedBlurInitialTaps;
+  int frame_blur_probe_ = 0;
+  bool blur_probe_many_next_ = false;
+  std::vector<double> blur_probe_one_;
+  std::vector<double> blur_probe_many_;
+  double blur_tap_seconds_ = 0;
+  bool calibration_allowed_ = true;
   float cached_refresh_rate_ = 0;
   double refresh_rate_query_seconds_ = 0;
 
@@ -1791,14 +2296,49 @@ class RendererImpl : public Renderer {
   bool paced_ = false;
   bool present_granted_ = false;
   FramePacer pacer_;
+  // Unpaced frames start this long before their slot (about the CPU and GPU time of a frame).
+  static constexpr double kUnpacedLead = 0.0005;
+  static constexpr double kHeadlessPacedMargin = 0.003;
+  double headless_last_target_ = 0;
+  double blur_refresh_seconds_ = 0;
   std::vector<PresentedDrawable> presented_scratch_;
   double last_pacing_log_seconds_ = 0;
+  // Pacer totals at the last log line.
+  struct LoggedPacing {
+    int shown = 0;
+    int missed = 0;
+    int slow = 0;
+    int repeated = 0;
+    int drained = 0;
+    int drawable_waits = 0;
+    int latency_frames = 0;
+    double latency_seconds = 0;
+  };
+  LoggedPacing logged_pacing_;
+  int logged_calibrations_ = 0;
   SDL_GPUFence* accumulate_fence_ = nullptr;
+  // Presented frames whose GPU work the pacer is waiting on, oldest first.
+  struct FrameFence {
+    SDL_GPUFence* fence = nullptr;
+    u64 drawable = 0;
+    double submit = 0;
+    // The blur taps of a calibration frame measuring them, 0 otherwise.
+    int blur_probe = 0;
+  };
+  static constexpr size_t kMaxFrameFences = 8;
+  std::deque<FrameFence> frame_fences_;
   // Set while drawing into an offscreen target instead of the window.
   OffscreenTarget* offscreen_ = nullptr;
   std::vector<SDL_GPUTexture*> pending_texture_releases_;
   std::string pending_ui_capture_;
   bool headless_ = false;
+  // GYAR_HEADLESS_GPU: a hidden window still does all of a frame's GPU work (into a texture
+  // standing in for the swapchain), so performance can be measured without a visible window.
+  bool headless_gpu_ = std::getenv("GYAR_HEADLESS_GPU") != nullptr;
+  SDL_GPUTexture* fake_swapchain_ = nullptr;
+  u32 fake_swapchain_width_ = 0;
+  u32 fake_swapchain_height_ = 0;
+  std::vector<SDL_GPUFence*> headless_frame_fences_;
   OffscreenTarget capture_scene_target_;
 };
 

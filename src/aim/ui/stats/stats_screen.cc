@@ -334,6 +334,11 @@ class StatsScreen : public UiScreen {
     return age_millis > millis;
   }
 
+  // The content is on glass panels of its own.
+  bool WantsFocusScrim() override {
+    return false;
+  }
+
   void DrawScreen() override {
     ImGui::IdGuard cid("StatsScreen");
 
@@ -398,6 +403,48 @@ class StatsScreen : public UiScreen {
       ImGui::SameLine(0, 12);
       if (ui::GhostButton(std::format("{}  Watch replay", icons::kLiveTv))) {
         PushNextScreen(CreateReplayViewerScreen(replay_, &app_));
+      }
+    }
+    // What the keys do from here, since after a run that is the next question.
+    {
+      Settings settings = app_.settings_manager().PeekSettingsForScenario(scenario_name_);
+      std::vector<std::pair<std::string, std::string>> hints;
+      auto add = [&](const std::string& key, const char* label) {
+        if (!key.empty()) {
+          hints.push_back({key, label});
+        }
+      };
+      add(settings.keybinds().restart_scenario().mapping1(), "again");
+      add(settings.keybinds().next_scenario().mapping1(), playlist_run_ ? "next in playlist" : "next");
+      hints.push_back({"Esc", "menus"});
+      float gap = std::round(ImGui::GetFontSize() * 0.9f);
+      float total = 0;
+      {
+        auto small = app_.font_manager().UseSize(app_.font_manager().small_font_size() - 1.0f);
+        for (const auto& [key, label] : hints) {
+          total += ImGui::CalcTextSize(key.c_str()).x + 12 + 6;
+        }
+      }
+      for (const auto& [key, label] : hints) {
+        total += ImGui::CalcTextSize(label.c_str()).x + gap;
+      }
+      total -= gap;
+      float right = ImGui::GetWindowPos().x + ImGui::GetWindowContentRegionMax().x;
+      ImGui::SameLine();
+      float x = right - total;
+      if (x > ImGui::GetCursorScreenPos().x + gap) {
+        float y = ImGui::GetCursorScreenPos().y;
+        for (const auto& [key, label] : hints) {
+          ImGui::SetCursorScreenPos(ImVec2(x, y + 3));
+          ui::KeyCap(key);
+          x = ImGui::GetItemRectMax().x + 6;
+          ImGui::SetCursorScreenPos(ImVec2(x, y));
+          ImGui::AlignTextToFramePadding();
+          ui::MutedText(label);
+          x = ImGui::GetItemRectMax().x + gap;
+        }
+      } else {
+        ImGui::NewLine();
       }
     }
     ImGui::Dummy(ImVec2(0, 4));

@@ -39,6 +39,9 @@ class ApplicationState {
 
   std::optional<ScenarioRunOption> scenario_run_option;
   std::optional<AppScreen> go_to_app_screen;
+  // Goes up each time a run in progress is paused (Esc, or the window losing focus), so the menus
+  // show the pause menu once for each pause.
+  int pause_count = 0;
 
   std::optional<RunPerformanceStats> GetPerformanceStats(const std::string& scenario_name,
                                                          i64 run_id);

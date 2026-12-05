@@ -44,8 +44,10 @@ fragment main0_out main0(constant type_UniformBlock& UniformBlock [[buffer(0)]],
 
     float3 sum = float3(0.0);
     float count = 0.0;
-    // No rotation (step 0): the sub-frame as rendered, texel exact.
-    if (UniformBlock.Params.w > 0.0)
+    // No rotation (step 0) and one tap: the sub-frame as rendered, texel exact. Paced frames take
+    // the same taps every frame, so a still frame costs what a moving one does: they all read
+    // the same texel then.
+    if (UniformBlock.Params.w > 0.0 || taps > 1)
     {
         float3 a = float3(dot(UniformBlock.Axial0.xyz, q), dot(UniformBlock.Axial1.xyz, q), dot(UniformBlock.Axial2.xyz, q));
         float3 r = q - a;
@@ -76,7 +78,7 @@ fragment main0_out main0(constant type_UniformBlock& UniformBlock [[buffer(0)]],
         }
     }
     float weight = UniformBlock.Params.x;
-    if (UniformBlock.Params.w > 0.0 && (count > 0.0 || UniformBlock.Options.x == 0.0))
+    if ((UniformBlock.Params.w > 0.0 || taps > 1) && (count > 0.0 || UniformBlock.Options.x == 0.0))
     {
         // Every tap carries an equal share of the piece. Directions the sub-frame never saw carry
         // nothing; the composite normalizes by the alpha that was actually seen.

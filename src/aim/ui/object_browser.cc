@@ -288,14 +288,19 @@ class ObjectBrowserImpl : public ObjectBrowser {
     const ImGuiStyle& style = ImGui::GetStyle();
     float right_edge = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x;
 
-    if (ui::SegmentedControl("##ViewType",
-                             &view_type_,
-                             std::vector<std::pair<ViewType, std::string>>{
-                                 {ViewType::ALL, "All"},
-                                 {ViewType::RECENT, "Recent"},
-                                 {ViewType::STARRED, "Starred"},
-                                 {ViewType::BASE, "Base"},
-                             })) {
+    // "Curated" leaves out the playlists and guides gyar generates for each scenario (levels,
+    // cm/360 sets). Scenarios have nothing generated, so they don't get the choice.
+    std::vector<std::pair<ViewType, std::string>> views = {
+        {ViewType::ALL, "All"},
+        {ViewType::RECENT, "Recent"},
+        {ViewType::STARRED, "Starred"},
+    };
+    if (type_ != ObjectType::SCENARIO) {
+      views.push_back({ViewType::BASE, "Curated"});
+    } else if (view_type_ == ViewType::BASE) {
+      view_type_ = ViewType::ALL;
+    }
+    if (ui::SegmentedControl("##ViewType", &view_type_, views)) {
       app_.local_store().PutInt(GetViewTypeKey(type_, is_selector_), (int)view_type_);
     }
 
@@ -484,42 +489,12 @@ class ObjectBrowserImpl : public ObjectBrowser {
         bool is_readonly = is_readonly_object ||
                            app_.bundle_manager().IsBundleReadonly(resource_name.bundle_name());
 
-        if (!is_readonly) {
-          if (ImGui::Selectable(std::format("{} Edit", icons::kEdit))) {
-            result->edit_object_name = name;
-          }
-        }
-
-        if (ImGui::Selectable(std::format("{} Copy", icons::kContentCopy))) {
-          result->copy_object_name = name;
-        }
-
-        if (ImGui::Selectable(std::format("{} Select variation", icons::kTune))) {
-          select_variation_dialog_.NotifyOpen(name);
-        }
-
-        if (ImGui::Selectable(std::format("{} Recents", icons::kClose))) {
-          app_.history_manager().DeleteRecentView(type_, name);
-        }
-
+        // What you most likely came for first, then the rest from common to rare.
         if (is_scenario) {
-          if (ImGui::BeginMenu("Add to")) {
-            DrawAddScenarioToPlaylistMenu(name);
-            ImGui::EndMenu();
+          if (ImGui::Selectable(std::format("{} Play", icons::kPlayArrow))) {
+            app_.scenario_manager().SetCurrentScenario(name);
+            app_.state().scenario_run_option = ScenarioRunOption::START_CURRENT;
           }
-          if (ImGui::BeginMenu("Advanced")) {
-            DrawAdvancedScenarioMenu(name, result);
-            ImGui::EndMenu();
-          }
-        }
-
-        if (!is_readonly && !name_info.HasDynamicSuffix()) {
-          ImGui::SpacedSeparator();
-          if (ImGui::Selectable(std::format("{} Delete", icons::kDelete))) {
-            delete_confirmation_dialog_.NotifyOpen(std::format("Delete \"{}\"?", name), name);
-          }
-        }
-        if (is_scenario) {
           bool starred = app_.labels_manager().IsStarred(type_, name);
           if (ImGui::Selectable(std::format("{} {}", starred ? icons::kStarBorder : icons::kStar,
                                             starred ? "Unstar" : "Star"))) {
@@ -528,6 +503,41 @@ class ObjectBrowserImpl : public ObjectBrowser {
             } else {
               app_.labels_manager().StarItem(type_, name);
             }
+          }
+          ImGui::SpacedSeparator();
+        }
+        if (!is_readonly) {
+          if (ImGui::Selectable(std::format("{} Edit", icons::kEdit))) {
+            result->edit_object_name = name;
+          }
+        }
+
+        if (ImGui::Selectable(std::format("{} Duplicate", icons::kContentCopy))) {
+          result->copy_object_name = name;
+        }
+
+        if (ImGui::Selectable(std::format("{} Choose a variation", icons::kTune))) {
+          select_variation_dialog_.NotifyOpen(name);
+        }
+
+        if (is_scenario) {
+          if (ImGui::BeginMenu(std::format("{} Add to playlist", icons::kPlaylistAdd).c_str())) {
+            DrawAddScenarioToPlaylistMenu(name);
+            ImGui::EndMenu();
+          }
+          if (ImGui::BeginMenu(std::format("{} More", icons::kMoreHoriz).c_str())) {
+            DrawAdvancedScenarioMenu(name, result);
+            ImGui::EndMenu();
+          }
+        }
+
+        ImGui::SpacedSeparator();
+        if (ImGui::Selectable(std::format("{} Remove from recents", icons::kClose))) {
+          app_.history_manager().DeleteRecentView(type_, name);
+        }
+        if (!is_readonly && !name_info.HasDynamicSuffix()) {
+          if (ImGui::Selectable(std::format("{} Delete", icons::kDelete))) {
+            delete_confirmation_dialog_.NotifyOpen(std::format("Delete \"{}\"?", name), name);
           }
         }
         ImGui::EndPopup();

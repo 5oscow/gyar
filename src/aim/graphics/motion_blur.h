@@ -44,6 +44,9 @@ class MotionBlurTimeline {
   // A sub-frame interval inside the window touches at most kNumBuckets + 1 cells.
   static constexpr int kMaxSegments = kNumBuckets + 1;
 
+  // A frame interval at least this fraction of the shutter is exposed as one piece (see AddFrame).
+  static constexpr double kWholeWindowFraction = 0.9;
+
   // Larger frame gaps than this are treated as a cut (pause, menu, load hitch).
   static constexpr double kMaxFrameGapSeconds = 0.25;
   // Larger single frame camera rotations than this are treated as a cut (respawn, teleport).

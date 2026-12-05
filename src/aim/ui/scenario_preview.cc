@@ -446,6 +446,154 @@ ScenarioThumbnails& GetScenarioThumbnails() {
   return *thumbnails;
 }
 
+MenuBackdrop::MenuBackdrop(Application& app) : app_(app) {
+  seed_ = SDL_GetTicksNS() ^ 0x9E3779B97F4A7C15ull;
+}
+
+bool MenuBackdrop::IsActive() const {
+  return scenario_ != nullptr && ImGui::GetFrameCount() - last_draw_frame_ < 3;
+}
+
+namespace {
+
+// Whether a room surrounds the camera, so a full turn never looks out into nothing.
+bool RoomSurroundsCamera(const Room& room) {
+  switch (room.type_case()) {
+    case Room::kSimpleRoom:
+    case Room::kBarrelRoom:
+      return true;
+    case Room::kCylinderRoom: {
+      const CylinderRoom& c = room.cylinder_room();
+      if (c.width_degrees() > 0) {
+        return c.width_degrees() >= 359;
+      }
+      if (c.width_perimeter_percent() > 0) {
+        return c.width_perimeter_percent() >= 0.999f;
+      }
+      return c.width() <= 0 || c.width() >= 2 * 3.14159f * c.radius() * 0.999f;
+    }
+    default:
+      return false;
+  }
+}
+
+}  // namespace
+
+bool MenuBackdrop::Start(const std::string& name, bool require_enclosed) {
+  std::optional<ScenarioDef> def = app_.scenario_manager().GetEvaluatedScenarioDef(name);
+  if (!def || (require_enclosed && !RoomSurroundsCamera(def->room()))) {
+    return false;
+  }
+  CreateScenarioParams params;
+  params.name = name;
+  params.def = *def;
+  params.force_start_immediately = true;
+  params.preview = true;
+  std::unique_ptr<Scenario> scenario = CreateScenario(params);
+  if (scenario == nullptr) {
+    return false;
+  }
+  // The outgoing picture fades over the new scenario.
+  if (blur_.a != nullptr) {
+    app_.renderer().ReleaseBlurTarget(&fading_);
+    std::swap(fading_, blur_);
+    fade_stopwatch_ = Stopwatch();
+    fade_stopwatch_.Start();
+  }
+  scenario_ = std::move(scenario);
+  has_drawn_ = false;
+  name_ = name;
+  scenario_stopwatch_ = Stopwatch();
+  scenario_stopwatch_.Start();
+  return true;
+}
+
+void MenuBackdrop::Next() {
+  auto names = app_.scenario_manager().scenario_names();
+  if (names == nullptr || names->empty()) {
+    return;
+  }
+  // A different one each time, never the one showing. Rooms that surround the camera first: the
+  // view turns all the way round.
+  for (int attempt = 0; attempt < 40; ++attempt) {
+    seed_ = seed_ * 6364136223846793005ull + 1442695040888963407ull;
+    const std::string& name = (*names)[(seed_ >> 33) % names->size()];
+    if (name != name_ && Start(name, attempt < 32)) {
+      failures_ = 0;
+      return;
+    }
+  }
+  ++failures_;
+}
+
+bool MenuBackdrop::Draw(ImDrawList* draw_list, const ImVec2& min, const ImVec2& max, bool animate) {
+  int frame = ImGui::GetFrameCount();
+  last_draw_frame_ = frame;
+  if (scenario_ == nullptr ||
+      scenario_stopwatch_.GetElapsedSeconds() >= kSecondsPerScenario) {
+    if (failures_ < 3) {
+      Next();
+    }
+  }
+  if (scenario_ == nullptr) {
+    return false;
+  }
+  // Time away (a run, another screen) is not caught up: each frame simulates at most a moment.
+  if (animate || !has_drawn_) {
+    scenario_->BackdropTick(animate ? kTurnDegreesPerSecond : 0);
+  }
+  has_drawn_ = true;
+  if (frame % 30 == 0) {
+    scenario_->RefreshPreviewLook();
+  }
+
+  const ImVec2 fb_scale = ImGui::GetIO().DisplayFramebufferScale;
+  ImVec2 size(max.x - min.x, max.y - min.y);
+  // Half resolution is plenty under a blur.
+  u32 width = static_cast<u32>(std::max(2.0f, std::round(size.x * fb_scale.x * 0.5f)));
+  u32 height = static_cast<u32>(std::max(2.0f, std::round(size.y * fb_scale.y * 0.5f)));
+  const ScenarioDef& def = scenario_->def();
+  glm::mat4 projection = GetPerspectiveTransformation(
+      ScreenInfo(width, height), def.room().horizontal_fov(), def.room().view_distance());
+  SDL_GPUTexture* scene = app_.renderer().RenderScenarioOffscreen(&scene_,
+                                                                  width,
+                                                                  height,
+                                                                  projection,
+                                                                  def.room(),
+                                                                  def.shot_type().type_case(),
+                                                                  scenario_->theme(),
+                                                                  scenario_->settings().health_bar(),
+                                                                  scenario_->targets(),
+                                                                  scenario_->look_at());
+  if (scene == nullptr) {
+    return false;
+  }
+  // Frosted, but the room and the targets still read as what they are.
+  float sigma = std::max(1.5f, height * 0.0065f);
+  SDL_GPUTexture* shown = app_.renderer().BlurTexture(scene, width, height, sigma, &blur_);
+  if (shown == nullptr) {
+    shown = scene;
+  }
+  draw_list->AddImage((ImTextureID)shown, min, max);
+  if (fading_.a != nullptr) {
+    float t = static_cast<float>(fade_stopwatch_.GetElapsedSeconds() / 1.6);
+    if (t >= 1) {
+      app_.renderer().ReleaseBlurTarget(&fading_);
+    } else {
+      float alpha = 1 - t * t * (3 - 2 * t);
+      draw_list->AddImage((ImTextureID)fading_.a, min, max, ImVec2(0, 0), ImVec2(1, 1),
+                          IM_COL32(255, 255, 255, (int)(alpha * 255)));
+    }
+  }
+  return true;
+}
+
+MenuBackdrop& GetMenuBackdrop() {
+  // Never destroyed: its textures go with the GPU device at exit.
+  static MenuBackdrop* backdrop = new MenuBackdrop(GetUiApp());
+  return *backdrop;
+}
+
 void DrawPreviewCrosshair(Application& app, const ImVec2& min, const ImVec2& max) {
   Settings settings = app.settings_manager().GetCurrentSettings();
   DrawCrosshairScaled(app,
@@ -459,8 +607,42 @@ void DrawPreviewCrosshair(Application& app, const ImVec2& min, const ImVec2& max
 float ScenarioCardHeight(float width) {
   float font = ImGui::GetFontSize();
   float picture = std::round(width * 9.0f / 16.0f);
-  return picture + std::round(font * 0.7f) * 2 + font + 4 + (float)GetUiApp().font_manager().small_font_size();
+  // The picture, two lines for the name (scenario names are long, and differ at the end), and
+  // the detail line.
+  return picture + std::round(font * 0.7f) * 2 + font * 2 + 2 + 4 +
+         (float)GetUiApp().font_manager().small_font_size();
 }
+
+namespace {
+
+// Breaks a name over at most two lines of this width, at a space. The second is shortened if it
+// still doesn't fit.
+void SplitNameOverTwoLines(const std::string& name, float width, std::string* first,
+                           std::string* second) {
+  second->clear();
+  if (ImGui::CalcTextSize(name.c_str()).x <= width) {
+    *first = name;
+    return;
+  }
+  size_t best = std::string::npos;
+  for (size_t i = 0; i < name.size(); ++i) {
+    if (name[i] != ' ') {
+      continue;
+    }
+    if (ImGui::CalcTextSize(name.c_str(), name.c_str() + i).x > width) {
+      break;
+    }
+    best = i;
+  }
+  if (best == std::string::npos) {
+    *first = ui::Ellipsize(name, width);
+    return;
+  }
+  *first = name.substr(0, best);
+  *second = ui::Ellipsize(name.substr(best + 1), width);
+}
+
+}  // namespace
 
 ScenarioCardState DrawScenarioCard(const std::string& scenario_name,
                                    const ImVec2& size,
@@ -505,19 +687,29 @@ ScenarioCardState DrawScenarioCard(const std::string& scenario_name,
   float pad = std::round(ImGui::GetFontSize() * 0.7f);
   float text_w = width - pad * 2;
   float y = tile.min.y + picture_h + pad;
+  bool shortened = false;
+  bool two_lines = false;
   {
     auto font = app.font_manager().UseSemiBold();
-    std::string name = ui::Ellipsize(scenario_name, text_w);
-    dl->AddText(ImVec2(tile.min.x + pad, y), ui::ToU32(ui::color::kText), name.c_str());
+    std::string first, second;
+    SplitNameOverTwoLines(scenario_name, text_w, &first, &second);
+    dl->AddText(ImVec2(tile.min.x + pad, y), ui::ToU32(ui::color::kText), first.c_str());
+    if (!second.empty()) {
+      dl->AddText(ImVec2(tile.min.x + pad, y + ImGui::GetFontSize() + 2),
+                  ui::ToU32(ui::color::kText), second.c_str());
+    }
+    shortened = first.size() + second.size() + (second.empty() ? 0 : 1) != scenario_name.size();
+    two_lines = !second.empty();
   }
-  y += ImGui::GetFontSize() + 4;
+  // The detail sits right under the name, however many lines that took.
+  y += ImGui::GetFontSize() * (two_lines ? 2 : 1) + (two_lines ? 2 : 0) + 4;
   if (!detail.empty()) {
     auto font = app.font_manager().UseSmall();
     std::string d = ui::Ellipsize(detail, text_w);
     dl->AddText(ImVec2(tile.min.x + pad, y), ui::ToU32(ui::color::kTextMuted), d.c_str());
   }
   ui::EndTile();
-  if (result.hovered && ui::Ellipsize(scenario_name, text_w) != scenario_name) {
+  if (result.hovered && shortened) {
     ImGui::SetTooltip("%s", scenario_name.c_str());
   }
   return result;

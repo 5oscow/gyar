@@ -140,6 +140,11 @@ class InsightsScreen : public UiScreen {
     Load();
   }
 
+  // The content is on glass panels of its own.
+  bool WantsFocusScrim() override {
+    return false;
+  }
+
   void DrawScreen() override {
     ImGui::IdGuard cid("InsightsScreen");
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
@@ -338,7 +343,10 @@ class InsightsScreen : public UiScreen {
 
     ImGui::IdGuard cid(title);
     ui::SectionLabel(title);
-    ImGui::BeginChild("List", ImVec2(width, ImGui::GetFrameHeight() * 2.2f * kNumTrendScenarios));
+    // As tall as what there is to show, so a short list doesn't leave a hole in the page.
+    ImGui::BeginChild("List",
+                      ImVec2(width, ImGui::GetFrameHeight() * 2.2f *
+                                        std::max<size_t>(candidates.size(), 1)));
     if (candidates.empty()) {
       ui::MutedText(improving ? "Nothing trending up yet: play a scenario a few more times."
                               : "Nothing slipping. Nice.");

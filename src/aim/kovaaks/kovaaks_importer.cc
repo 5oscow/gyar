@@ -35,7 +35,7 @@ std::string RelativeName(const std::filesystem::path& path, const std::filesyste
 }
 
 // Bump when the conversion changes, so existing imports are redone.
-constexpr int kImporterVersion = 11;
+constexpr int kImporterVersion = 12;
 
 std::string ReportHeader() {
   return std::format("KovaaK's importer version {}\n", kImporterVersion);

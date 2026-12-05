@@ -657,6 +657,11 @@ class ThemeEditorScreen : public UiScreen {
     }
   }
 
+  // While a theme is open, the room in that theme is the background.
+  bool WantsLiveBackground() override {
+    return !theme_editor_;
+  }
+
   void Render() override {
     if (!theme_editor_) {
       UiScreen::Render();

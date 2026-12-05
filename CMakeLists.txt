@@ -6,6 +6,11 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 project("gyar")
 
+if(APPLE)
+  # For the macOS input code in src/aim/core/mac_input.mm.
+  enable_language(OBJCXX)
+endif()
+
 option(ENABLE_ASAN "Enable AddressSanitizer" OFF)
 
 if(ENABLE_ASAN)

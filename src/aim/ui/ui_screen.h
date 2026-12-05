@@ -22,6 +22,16 @@ class UiScreen : public Screen {
   virtual void Render();
   virtual void OnAttachUi() {}
   virtual void OnDetachUi() {}
+  // Whether the menus' live background goes behind this screen. Screens that render a scene of
+  // their own under the UI (a theme or room being edited) return false while they do.
+  virtual bool WantsLiveBackground() {
+    return true;
+  }
+  // Whether to dim the live background further behind this screen (see ui::DrawFocusScrim).
+  // Screens that put their content on glass panels of their own return false.
+  virtual bool WantsFocusScrim() {
+    return true;
+  }
 
   virtual void OnEvent(const SDL_Event& event, bool user_is_typing) {}
 

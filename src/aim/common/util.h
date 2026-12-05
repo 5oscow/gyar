@@ -50,6 +50,19 @@ StoredColor ToStoredColor(float gray_value);
 ImU32 ToImCol32(const StoredRgb& c, uint8_t alpha = 255);
 ImU32 ToImCol32(const StoredColor& c);
 
+// How different two colours (sRGB, 0 to 1) look to a person: the CIE76 colour difference in
+// CIELAB. About 2 is just noticeable; over 40 the two are plainly different.
+float ColorDifference(const glm::vec3& a, const glm::vec3& b);
+
+// A ghost target can't be shot, so it must never pass for a live one. This is how different the
+// two always look at least, a little clearer than the stock Marble Dark theme (about 37).
+inline constexpr float kMinGhostColorDifference = 45;
+
+// The colour to draw ghost targets with: the theme's ghost colour if it is at least
+// kMinGhostColorDifference from the target colour, otherwise the same hue made lighter or darker
+// (away from the target colour) until it is, less saturated if that is not enough.
+glm::vec3 DistinctGhostColor(const glm::vec3& target_color, const glm::vec3& ghost_color);
+
 std::string MaybeIntToString(float value, int decimal_places = 1);
 
 static std::string FirstNonEmpty(const std::string& v1, const std::string& v2) {

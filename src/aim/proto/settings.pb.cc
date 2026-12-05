@@ -55,6 +55,37 @@ struct SoundItemDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SoundItemDefaultTypeInternal _SoundItem_default_instance_;
 
+inline constexpr SensitivitySettings::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        scale_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        vertical_ratio_{0},
+        custom_yaw_{0},
+        value_{0},
+        invert_y_{false} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR SensitivitySettings::SensitivitySettings(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(SensitivitySettings_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct SensitivitySettingsDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR SensitivitySettingsDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~SensitivitySettingsDefaultTypeInternal() {}
+  union {
+    SensitivitySettings _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SensitivitySettingsDefaultTypeInternal _SensitivitySettings_default_instance_;
+
 inline constexpr ScenarioSettingsConfig::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -212,6 +243,35 @@ struct HealthBarSettingsDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 HealthBarSettingsDefaultTypeInternal _HealthBarSettings_default_instance_;
 
+inline constexpr FovSettings::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        scale_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        use_custom_{false},
+        value_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR FovSettings::FovSettings(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(FovSettings_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct FovSettingsDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR FovSettingsDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~FovSettingsDefaultTypeInternal() {}
+  union {
+    FovSettings _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 FovSettingsDefaultTypeInternal _FovSettings_default_instance_;
+
 inline constexpr BackupSettings::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -359,7 +419,8 @@ inline constexpr InterfaceSettings::Impl_::Impl_(
         text_scale_{0},
         density_{static_cast< ::aim::InterfaceDensity >(0)},
         reduce_motion_{false},
-        disable_previews_{false} {}
+        disable_previews_{false},
+        background_{static_cast< ::aim::InterfaceBackground >(0)} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR InterfaceSettings::InterfaceSettings(::_pbi::ConstantInitialized)
@@ -452,6 +513,8 @@ inline constexpr Settings::Impl_::Impl_(
         disable_replays_{false},
         msaa_level_{static_cast< ::aim::MsaaLevel >(0)},
         motion_blur_{0},
+        sensitivity_{nullptr},
+        fov_{nullptr},
         settings_version_{0} {}
 
 template <typename>
@@ -475,7 +538,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SettingsDefaultTypeInternal _Settings_default_instance_;
 }  // namespace aim
 static const ::_pb::EnumDescriptor* PROTOBUF_NONNULL
-    file_level_enum_descriptors_settings_2eproto[6];
+    file_level_enum_descriptors_settings_2eproto[7];
 static constexpr const ::_pb::ServiceDescriptor* PROTOBUF_NONNULL* PROTOBUF_NULLABLE
     file_level_service_descriptors_settings_2eproto = nullptr;
 const ::uint32_t
@@ -501,7 +564,7 @@ const ::uint32_t
         2,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_._has_bits_),
-        34, // hasbit index offset
+        36, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.dpi_),
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.cm_per_360_),
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.theme_name_),
@@ -533,6 +596,8 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.hud_),
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.hit_feedback_),
         PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.settings_version_),
+        PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.sensitivity_),
+        PROTOBUF_FIELD_OFFSET(::aim::Settings, _impl_.fov_),
         13,
         14,
         1,
@@ -563,10 +628,34 @@ const ::uint32_t
         10,
         11,
         12,
+        32,
         30,
+        31,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::SensitivitySettings, _impl_._has_bits_),
+        8, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::SensitivitySettings, _impl_.scale_),
+        PROTOBUF_FIELD_OFFSET(::aim::SensitivitySettings, _impl_.vertical_ratio_),
+        PROTOBUF_FIELD_OFFSET(::aim::SensitivitySettings, _impl_.invert_y_),
+        PROTOBUF_FIELD_OFFSET(::aim::SensitivitySettings, _impl_.custom_yaw_),
+        PROTOBUF_FIELD_OFFSET(::aim::SensitivitySettings, _impl_.value_),
+        0,
+        1,
+        4,
+        2,
+        3,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::FovSettings, _impl_._has_bits_),
+        6, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::FovSettings, _impl_.use_custom_),
+        PROTOBUF_FIELD_OFFSET(::aim::FovSettings, _impl_.value_),
+        PROTOBUF_FIELD_OFFSET(::aim::FovSettings, _impl_.scale_),
+        1,
+        2,
+        0,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::aim::InterfaceSettings, _impl_._has_bits_),
-        12, // hasbit index offset
+        13, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::aim::InterfaceSettings, _impl_.accent_color_),
         PROTOBUF_FIELD_OFFSET(::aim::InterfaceSettings, _impl_.tone_),
         PROTOBUF_FIELD_OFFSET(::aim::InterfaceSettings, _impl_.pattern_),
@@ -576,6 +665,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::aim::InterfaceSettings, _impl_.reduce_motion_),
         PROTOBUF_FIELD_OFFSET(::aim::InterfaceSettings, _impl_.highlight_color_),
         PROTOBUF_FIELD_OFFSET(::aim::InterfaceSettings, _impl_.disable_previews_),
+        PROTOBUF_FIELD_OFFSET(::aim::InterfaceSettings, _impl_.background_),
         0,
         2,
         3,
@@ -585,6 +675,7 @@ const ::uint32_t
         7,
         1,
         8,
+        9,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::aim::HudSettings, _impl_._has_bits_),
         13, // hasbit index offset
@@ -759,21 +850,25 @@ static const ::_pbi::MigrationSchema
         {0, sizeof(::aim::HealthBarSettings)},
         {9, sizeof(::aim::BackupSettings)},
         {18, sizeof(::aim::Settings)},
-        {83, sizeof(::aim::InterfaceSettings)},
-        {104, sizeof(::aim::HudSettings)},
-        {127, sizeof(::aim::HitFeedbackSettings)},
-        {146, sizeof(::aim::MovementSettings)},
-        {153, sizeof(::aim::SoundItem)},
-        {162, sizeof(::aim::SoundSettings)},
-        {185, sizeof(::aim::ScenarioSettings)},
-        {208, sizeof(::aim::ScenarioSettingsConfig)},
-        {231, sizeof(::aim::KeyMapping)},
-        {242, sizeof(::aim::Keybinds)},
+        {87, sizeof(::aim::SensitivitySettings)},
+        {100, sizeof(::aim::FovSettings)},
+        {109, sizeof(::aim::InterfaceSettings)},
+        {132, sizeof(::aim::HudSettings)},
+        {155, sizeof(::aim::HitFeedbackSettings)},
+        {174, sizeof(::aim::MovementSettings)},
+        {181, sizeof(::aim::SoundItem)},
+        {190, sizeof(::aim::SoundSettings)},
+        {213, sizeof(::aim::ScenarioSettings)},
+        {236, sizeof(::aim::ScenarioSettingsConfig)},
+        {259, sizeof(::aim::KeyMapping)},
+        {270, sizeof(::aim::Keybinds)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::aim::_HealthBarSettings_default_instance_._instance,
     &::aim::_BackupSettings_default_instance_._instance,
     &::aim::_Settings_default_instance_._instance,
+    &::aim::_SensitivitySettings_default_instance_._instance,
+    &::aim::_FovSettings_default_instance_._instance,
     &::aim::_InterfaceSettings_default_instance_._instance,
     &::aim::_HudSettings_default_instance_._instance,
     &::aim::_HitFeedbackSettings_default_instance_._instance,
@@ -793,7 +888,7 @@ const char descriptor_table_protodef_settings_2eproto[] ABSL_ATTRIBUTE_SECTION_V
     "J\004\010\003\020\004J\004\010\004\020\005J\004\010\005\020\006\"j\n\016BackupSettings\022\036\n\017"
     "disable_backups\030\001 \001(\010B\005\252\001\002\010\002\022\033\n\023backup_e"
     "very_n_days\030\002 \001(\005\022\033\n\023max_backups_to_keep"
-    "\030\003 \001(\005\"\244\010\n\010Settings\022\013\n\003dpi\030\001 \001(\002\022\022\n\ncm_p"
+    "\030\003 \001(\005\"\362\010\n\010Settings\022\013\n\003dpi\030\001 \001(\002\022\022\n\ncm_p"
     "er_360\030\002 \001(\002\022\022\n\ntheme_name\030\004 \001(\t\022\037\n\020enab"
     "le_metronome\030\003 \001(\010B\005\252\001\002\010\002\022\025\n\rmetronome_b"
     "pm\030\005 \001(\002\022\026\n\016crosshair_size\030\006 \001(\002\022\036\n\026curr"
@@ -819,99 +914,109 @@ const char descriptor_table_protodef_settings_2eproto[] ABSL_ATTRIBUTE_SECTION_V
     "earance\030\035 \001(\0132\026.aim.InterfaceSettings\022\035\n"
     "\003hud\030\036 \001(\0132\020.aim.HudSettings\022.\n\014hit_feed"
     "back\030\037 \001(\0132\030.aim.HitFeedbackSettings\022\037\n\020"
-    "settings_version\030  \001(\005B\005\252\001\002\010\002\"\257\002\n\021Interf"
-    "aceSettings\022&\n\014accent_color\030\001 \001(\0132\020.aim."
-    "StoredColor\022 \n\004tone\030\002 \001(\0162\022.aim.Interfac"
-    "eTone\022&\n\007pattern\030\003 \001(\0162\025.aim.InterfacePa"
-    "ttern\022\020\n\010rounding\030\004 \001(\002\022\022\n\ntext_scale\030\005 "
-    "\001(\002\022&\n\007density\030\006 \001(\0162\025.aim.InterfaceDens"
-    "ity\022\025\n\rreduce_motion\030\007 \001(\010\022)\n\017highlight_"
-    "color\030\010 \001(\0132\020.aim.StoredColor\022\030\n\020disable"
-    "_previews\030\t \001(\010\"\350\001\n\013HudSettings\022\022\n\nhide_"
-    "timer\030\001 \001(\010\022\022\n\nhide_score\030\002 \001(\010\022\025\n\rhide_"
-    "accuracy\030\003 \001(\010\022\022\n\nshow_kills\030\004 \001(\010\022\030\n\020sh"
-    "ow_debug_stats\030\005 \001(\010\022\"\n\010position\030\006 \001(\0162\020"
-    ".aim.HudPosition\022\r\n\005scale\030\007 \001(\002\022\017\n\007opaci"
-    "ty\030\010 \001(\002\022\021\n\tshow_best\030\t \001(\010\022\025\n\rshow_time"
-    "_bar\030\n \001(\010\"\237\002\n\023HitFeedbackSettings\022\027\n\017sh"
-    "ow_hit_marker\030\001 \001(\010\022*\n\020hit_marker_color\030"
-    "\002 \001(\0132\020.aim.StoredColor\022\027\n\017hit_marker_si"
-    "ze\030\003 \001(\002\022\033\n\023hit_marker_duration\030\004 \001(\002\022+\n"
-    "\021kill_marker_color\030\005 \001(\0132\020.aim.StoredCol"
-    "or\022\027\n\017color_on_target\030\006 \001(\010\022)\n\017on_target"
-    "_color\030\007 \001(\0132\020.aim.StoredColor\022\034\n\024hit_ma"
-    "rker_thickness\030\010 \001(\002\"E\n\020MovementSettings"
-    "\022\027\n\017enable_movement\030\001 \001(\010\022\030\n\020speed_multi"
-    "plier\030\002 \001(\002\"G\n\tSoundItem\022\014\n\004name\030\001 \001(\t\022\024"
-    "\n\014volume_level\030\002 \001(\002\022\026\n\016pitch_modifier\030\003"
-    " \001(\002\"\366\002\n\rSoundSettings\022\033\n\023master_volume_"
-    "level\030\001 \001(\002\022\"\n\nclick_miss\030\002 \001(\0132\016.aim.So"
-    "undItem\022!\n\tclick_hit\030\003 \001(\0132\016.aim.SoundIt"
-    "em\022\"\n\nclick_kill\030\004 \001(\0132\016.aim.SoundItem\022\036"
-    "\n\006reload\030\005 \001(\0132\016.aim.SoundItem\022%\n\rtracki"
-    "ng_miss\030\006 \001(\0132\016.aim.SoundItem\022$\n\014trackin"
-    "g_hit\030\007 \001(\0132\016.aim.SoundItem\022%\n\rtracking_"
-    "kill\030\010 \001(\0132\016.aim.SoundItem\022&\n\016target_exp"
-    "ired\030\t \001(\0132\016.aim.SoundItem\022!\n\tmetronome\030"
-    "\014 \001(\0132\016.aim.SoundItem\"\303\002\n\020ScenarioSettin"
-    "gs\022\022\n\ncm_per_360\030\001 \001(\002\022\022\n\ntheme_name\030\002 \001"
-    "(\t\022\025\n\rmetronome_bpm\030\003 \001(\002\022\026\n\016crosshair_s"
-    "ize\030\004 \001(\002\022\026\n\016crosshair_name\030\005 \001(\t\022!\n\022aut"
-    "o_hold_tracking\030\007 \001(\010B\005\252\001\002\010\002\022*\n\nhealth_b"
-    "ar\030\010 \001(\0132\026.aim.HealthBarSettings\022\037\n\020enab"
-    "le_metronome\030\t \001(\010B\005\252\001\002\010\002\022!\n\031tracking_sh"
-    "ots_per_second\030\n \001(\002\022\'\n\010movement\030\013 \001(\0132\025"
-    ".aim.MovementSettingsJ\004\010\006\020\007\"\306\004\n\026Scenario"
-    "SettingsConfig\0222\n\ncm_per_360\030\001 \001(\0162\036.aim"
-    ".ScenarioSettingsStoreType\0222\n\ntheme_name"
-    "\030\002 \001(\0162\036.aim.ScenarioSettingsStoreType\0225"
-    "\n\rmetronome_bpm\030\003 \001(\0162\036.aim.ScenarioSett"
-    "ingsStoreType\0226\n\016crosshair_size\030\004 \001(\0162\036."
-    "aim.ScenarioSettingsStoreType\0226\n\016crossha"
-    "ir_name\030\005 \001(\0162\036.aim.ScenarioSettingsStor"
-    "eType\022:\n\022auto_hold_tracking\030\006 \001(\0162\036.aim."
-    "ScenarioSettingsStoreType\0222\n\nhealth_bar\030"
-    "\007 \001(\0162\036.aim.ScenarioSettingsStoreType\0228\n"
-    "\020enable_metronome\030\010 \001(\0162\036.aim.ScenarioSe"
-    "ttingsStoreType\022A\n\031tracking_shots_per_se"
-    "cond\030\t \001(\0162\036.aim.ScenarioSettingsStoreTy"
-    "pe\0220\n\010movement\030\n \001(\0162\036.aim.ScenarioSetti"
-    "ngsStoreType\"T\n\nKeyMapping\022\020\n\010mapping1\030\001"
-    " \001(\t\022\020\n\010mapping2\030\002 \001(\t\022\020\n\010mapping3\030\003 \001(\t"
-    "\022\020\n\010mapping4\030\004 \001(\t\"\372\003\n\010Keybinds\022\035\n\004fire\030"
-    "\001 \001(\0132\017.aim.KeyMapping\022)\n\020restart_scenar"
-    "io\030\002 \001(\0132\017.aim.KeyMapping\022&\n\rnext_scenar"
-    "io\030\003 \001(\0132\017.aim.KeyMapping\022\'\n\016quick_setti"
-    "ngs\030\004 \001(\0132\017.aim.KeyMapping\022.\n\025adjust_cro"
-    "sshair_size\030\005 \001(\0132\017.aim.KeyMapping\022(\n\017qu"
-    "ick_metronome\030\006 \001(\0132\017.aim.KeyMapping\022&\n\r"
-    "edit_scenario\030\007 \001(\0132\017.aim.KeyMapping\022/\n\026"
-    "adjust_health_bar_size\030\010 \001(\0132\017.aim.KeyMa"
-    "pping\022\035\n\004left\030\t \001(\0132\017.aim.KeyMapping\022\036\n\005"
-    "right\030\n \001(\0132\017.aim.KeyMapping\022 \n\007forward\030"
-    "\013 \001(\0132\017.aim.KeyMapping\022\035\n\004back\030\014 \001(\0132\017.a"
-    "im.KeyMapping\022 \n\007ability\030\r \001(\0132\017.aim.Key"
-    "Mapping*p\n\tMsaaLevel\022\026\n\022MSAA_LEVEL_UNKNO"
-    "WN\020\000\022\022\n\016MSAA_LEVEL_OFF\020\001\022\021\n\rMSAA_LEVEL_2"
-    "X\020\002\022\021\n\rMSAA_LEVEL_4X\020\004\022\021\n\rMSAA_LEVEL_8X\020"
-    "\010*\263\001\n\rInterfaceTone\022\033\n\027INTERFACE_TONE_CH"
-    "ARCOAL\020\000\022\033\n\027INTERFACE_TONE_MIDNIGHT\020\001\022\033\n"
-    "\027INTERFACE_TONE_GRAPHITE\020\002\022\027\n\023INTERFACE_"
-    "TONE_OLED\020\003\022\027\n\023INTERFACE_TONE_WARM\020\004\022\031\n\025"
-    "INTERFACE_TONE_FOREST\020\005*\202\001\n\020InterfacePat"
-    "tern\022\032\n\026INTERFACE_PATTERN_DOTS\020\000\022\032\n\026INTE"
-    "RFACE_PATTERN_GRID\020\001\022\032\n\026INTERFACE_PATTER"
-    "N_NONE\020\002\022\032\n\026INTERFACE_PATTERN_GLOW\020\003*t\n\020"
-    "InterfaceDensity\022!\n\035INTERFACE_DENSITY_CO"
-    "MFORTABLE\020\000\022\035\n\031INTERFACE_DENSITY_COMPACT"
-    "\020\001\022\036\n\032INTERFACE_DENSITY_SPACIOUS\020\002*\201\001\n\013H"
-    "udPosition\022\033\n\027HUD_POSITION_TOP_CENTER\020\000\022"
-    "\031\n\025HUD_POSITION_TOP_LEFT\020\001\022\032\n\026HUD_POSITI"
-    "ON_TOP_RIGHT\020\002\022\036\n\032HUD_POSITION_BOTTOM_CE"
-    "NTER\020\003*q\n\031ScenarioSettingsStoreType\022(\n$S"
-    "CENARIO_SETTINGS_STORE_TYPE_UNKNOWN\020\000\022\026\n"
-    "\022STORE_PER_SCENARIO\020\001\022\022\n\016STORE_GLOBALLY\020"
-    "\002b\010editionsp\350\007"
+    "settings_version\030  \001(\005B\005\252\001\002\010\002\022-\n\013sensiti"
+    "vity\030! \001(\0132\030.aim.SensitivitySettings\022\035\n\003"
+    "fov\030\" \001(\0132\020.aim.FovSettings\"x\n\023Sensitivi"
+    "tySettings\022\r\n\005scale\030\001 \001(\t\022\026\n\016vertical_ra"
+    "tio\030\002 \001(\001\022\027\n\010invert_y\030\003 \001(\010B\005\252\001\002\010\002\022\022\n\ncu"
+    "stom_yaw\030\004 \001(\001\022\r\n\005value\030\005 \001(\001\"F\n\013FovSett"
+    "ings\022\031\n\nuse_custom\030\001 \001(\010B\005\252\001\002\010\002\022\r\n\005value"
+    "\030\002 \001(\002\022\r\n\005scale\030\003 \001(\t\"\335\002\n\021InterfaceSetti"
+    "ngs\022&\n\014accent_color\030\001 \001(\0132\020.aim.StoredCo"
+    "lor\022 \n\004tone\030\002 \001(\0162\022.aim.InterfaceTone\022&\n"
+    "\007pattern\030\003 \001(\0162\025.aim.InterfacePattern\022\020\n"
+    "\010rounding\030\004 \001(\002\022\022\n\ntext_scale\030\005 \001(\002\022&\n\007d"
+    "ensity\030\006 \001(\0162\025.aim.InterfaceDensity\022\025\n\rr"
+    "educe_motion\030\007 \001(\010\022)\n\017highlight_color\030\010 "
+    "\001(\0132\020.aim.StoredColor\022\030\n\020disable_preview"
+    "s\030\t \001(\010\022,\n\nbackground\030\n \001(\0162\030.aim.Interf"
+    "aceBackground\"\350\001\n\013HudSettings\022\022\n\nhide_ti"
+    "mer\030\001 \001(\010\022\022\n\nhide_score\030\002 \001(\010\022\025\n\rhide_ac"
+    "curacy\030\003 \001(\010\022\022\n\nshow_kills\030\004 \001(\010\022\030\n\020show"
+    "_debug_stats\030\005 \001(\010\022\"\n\010position\030\006 \001(\0162\020.a"
+    "im.HudPosition\022\r\n\005scale\030\007 \001(\002\022\017\n\007opacity"
+    "\030\010 \001(\002\022\021\n\tshow_best\030\t \001(\010\022\025\n\rshow_time_b"
+    "ar\030\n \001(\010\"\237\002\n\023HitFeedbackSettings\022\027\n\017show"
+    "_hit_marker\030\001 \001(\010\022*\n\020hit_marker_color\030\002 "
+    "\001(\0132\020.aim.StoredColor\022\027\n\017hit_marker_size"
+    "\030\003 \001(\002\022\033\n\023hit_marker_duration\030\004 \001(\002\022+\n\021k"
+    "ill_marker_color\030\005 \001(\0132\020.aim.StoredColor"
+    "\022\027\n\017color_on_target\030\006 \001(\010\022)\n\017on_target_c"
+    "olor\030\007 \001(\0132\020.aim.StoredColor\022\034\n\024hit_mark"
+    "er_thickness\030\010 \001(\002\"E\n\020MovementSettings\022\027"
+    "\n\017enable_movement\030\001 \001(\010\022\030\n\020speed_multipl"
+    "ier\030\002 \001(\002\"G\n\tSoundItem\022\014\n\004name\030\001 \001(\t\022\024\n\014"
+    "volume_level\030\002 \001(\002\022\026\n\016pitch_modifier\030\003 \001"
+    "(\002\"\366\002\n\rSoundSettings\022\033\n\023master_volume_le"
+    "vel\030\001 \001(\002\022\"\n\nclick_miss\030\002 \001(\0132\016.aim.Soun"
+    "dItem\022!\n\tclick_hit\030\003 \001(\0132\016.aim.SoundItem"
+    "\022\"\n\nclick_kill\030\004 \001(\0132\016.aim.SoundItem\022\036\n\006"
+    "reload\030\005 \001(\0132\016.aim.SoundItem\022%\n\rtracking"
+    "_miss\030\006 \001(\0132\016.aim.SoundItem\022$\n\014tracking_"
+    "hit\030\007 \001(\0132\016.aim.SoundItem\022%\n\rtracking_ki"
+    "ll\030\010 \001(\0132\016.aim.SoundItem\022&\n\016target_expir"
+    "ed\030\t \001(\0132\016.aim.SoundItem\022!\n\tmetronome\030\014 "
+    "\001(\0132\016.aim.SoundItem\"\303\002\n\020ScenarioSettings"
+    "\022\022\n\ncm_per_360\030\001 \001(\002\022\022\n\ntheme_name\030\002 \001(\t"
+    "\022\025\n\rmetronome_bpm\030\003 \001(\002\022\026\n\016crosshair_siz"
+    "e\030\004 \001(\002\022\026\n\016crosshair_name\030\005 \001(\t\022!\n\022auto_"
+    "hold_tracking\030\007 \001(\010B\005\252\001\002\010\002\022*\n\nhealth_bar"
+    "\030\010 \001(\0132\026.aim.HealthBarSettings\022\037\n\020enable"
+    "_metronome\030\t \001(\010B\005\252\001\002\010\002\022!\n\031tracking_shot"
+    "s_per_second\030\n \001(\002\022\'\n\010movement\030\013 \001(\0132\025.a"
+    "im.MovementSettingsJ\004\010\006\020\007\"\306\004\n\026ScenarioSe"
+    "ttingsConfig\0222\n\ncm_per_360\030\001 \001(\0162\036.aim.S"
+    "cenarioSettingsStoreType\0222\n\ntheme_name\030\002"
+    " \001(\0162\036.aim.ScenarioSettingsStoreType\0225\n\r"
+    "metronome_bpm\030\003 \001(\0162\036.aim.ScenarioSettin"
+    "gsStoreType\0226\n\016crosshair_size\030\004 \001(\0162\036.ai"
+    "m.ScenarioSettingsStoreType\0226\n\016crosshair"
+    "_name\030\005 \001(\0162\036.aim.ScenarioSettingsStoreT"
+    "ype\022:\n\022auto_hold_tracking\030\006 \001(\0162\036.aim.Sc"
+    "enarioSettingsStoreType\0222\n\nhealth_bar\030\007 "
+    "\001(\0162\036.aim.ScenarioSettingsStoreType\0228\n\020e"
+    "nable_metronome\030\010 \001(\0162\036.aim.ScenarioSett"
+    "ingsStoreType\022A\n\031tracking_shots_per_seco"
+    "nd\030\t \001(\0162\036.aim.ScenarioSettingsStoreType"
+    "\0220\n\010movement\030\n \001(\0162\036.aim.ScenarioSetting"
+    "sStoreType\"T\n\nKeyMapping\022\020\n\010mapping1\030\001 \001"
+    "(\t\022\020\n\010mapping2\030\002 \001(\t\022\020\n\010mapping3\030\003 \001(\t\022\020"
+    "\n\010mapping4\030\004 \001(\t\"\372\003\n\010Keybinds\022\035\n\004fire\030\001 "
+    "\001(\0132\017.aim.KeyMapping\022)\n\020restart_scenario"
+    "\030\002 \001(\0132\017.aim.KeyMapping\022&\n\rnext_scenario"
+    "\030\003 \001(\0132\017.aim.KeyMapping\022\'\n\016quick_setting"
+    "s\030\004 \001(\0132\017.aim.KeyMapping\022.\n\025adjust_cross"
+    "hair_size\030\005 \001(\0132\017.aim.KeyMapping\022(\n\017quic"
+    "k_metronome\030\006 \001(\0132\017.aim.KeyMapping\022&\n\red"
+    "it_scenario\030\007 \001(\0132\017.aim.KeyMapping\022/\n\026ad"
+    "just_health_bar_size\030\010 \001(\0132\017.aim.KeyMapp"
+    "ing\022\035\n\004left\030\t \001(\0132\017.aim.KeyMapping\022\036\n\005ri"
+    "ght\030\n \001(\0132\017.aim.KeyMapping\022 \n\007forward\030\013 "
+    "\001(\0132\017.aim.KeyMapping\022\035\n\004back\030\014 \001(\0132\017.aim"
+    ".KeyMapping\022 \n\007ability\030\r \001(\0132\017.aim.KeyMa"
+    "pping*p\n\tMsaaLevel\022\026\n\022MSAA_LEVEL_UNKNOWN"
+    "\020\000\022\022\n\016MSAA_LEVEL_OFF\020\001\022\021\n\rMSAA_LEVEL_2X\020"
+    "\002\022\021\n\rMSAA_LEVEL_4X\020\004\022\021\n\rMSAA_LEVEL_8X\020\010*"
+    "\263\001\n\rInterfaceTone\022\033\n\027INTERFACE_TONE_CHAR"
+    "COAL\020\000\022\033\n\027INTERFACE_TONE_MIDNIGHT\020\001\022\033\n\027I"
+    "NTERFACE_TONE_GRAPHITE\020\002\022\027\n\023INTERFACE_TO"
+    "NE_OLED\020\003\022\027\n\023INTERFACE_TONE_WARM\020\004\022\031\n\025IN"
+    "TERFACE_TONE_FOREST\020\005*\202\001\n\020InterfacePatte"
+    "rn\022\032\n\026INTERFACE_PATTERN_DOTS\020\000\022\032\n\026INTERF"
+    "ACE_PATTERN_GRID\020\001\022\032\n\026INTERFACE_PATTERN_"
+    "NONE\020\002\022\032\n\026INTERFACE_PATTERN_GLOW\020\003*S\n\023In"
+    "terfaceBackground\022\035\n\031INTERFACE_BACKGROUN"
+    "D_LIVE\020\000\022\035\n\031INTERFACE_BACKGROUND_FLAT\020\001*"
+    "t\n\020InterfaceDensity\022!\n\035INTERFACE_DENSITY"
+    "_COMFORTABLE\020\000\022\035\n\031INTERFACE_DENSITY_COMP"
+    "ACT\020\001\022\036\n\032INTERFACE_DENSITY_SPACIOUS\020\002*\201\001"
+    "\n\013HudPosition\022\033\n\027HUD_POSITION_TOP_CENTER"
+    "\020\000\022\031\n\025HUD_POSITION_TOP_LEFT\020\001\022\032\n\026HUD_POS"
+    "ITION_TOP_RIGHT\020\002\022\036\n\032HUD_POSITION_BOTTOM"
+    "_CENTER\020\003*q\n\031ScenarioSettingsStoreType\022("
+    "\n$SCENARIO_SETTINGS_STORE_TYPE_UNKNOWN\020\000"
+    "\022\026\n\022STORE_PER_SCENARIO\020\001\022\022\n\016STORE_GLOBAL"
+    "LY\020\002b\010editionsp\350\007"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_settings_2eproto_deps[1] = {
@@ -921,13 +1026,13 @@ static ::absl::once_flag descriptor_table_settings_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_settings_2eproto = {
     false,
     false,
-    4974,
+    5377,
     descriptor_table_protodef_settings_2eproto,
     "settings.proto",
     &descriptor_table_settings_2eproto_once,
     descriptor_table_settings_2eproto_deps,
     1,
-    13,
+    15,
     schemas,
     file_default_instances,
     TableStruct_settings_2eproto::offsets,
@@ -953,21 +1058,27 @@ const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL InterfacePattern_desc
 }
 PROTOBUF_CONSTINIT const uint32_t InterfacePattern_internal_data_[] = {
     262144u, 0u, };
-const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL InterfaceDensity_descriptor() {
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL InterfaceBackground_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_settings_2eproto);
   return file_level_enum_descriptors_settings_2eproto[3];
+}
+PROTOBUF_CONSTINIT const uint32_t InterfaceBackground_internal_data_[] = {
+    131072u, 0u, };
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL InterfaceDensity_descriptor() {
+  ::google::protobuf::internal::AssignDescriptors(&descriptor_table_settings_2eproto);
+  return file_level_enum_descriptors_settings_2eproto[4];
 }
 PROTOBUF_CONSTINIT const uint32_t InterfaceDensity_internal_data_[] = {
     196608u, 0u, };
 const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL HudPosition_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_settings_2eproto);
-  return file_level_enum_descriptors_settings_2eproto[4];
+  return file_level_enum_descriptors_settings_2eproto[5];
 }
 PROTOBUF_CONSTINIT const uint32_t HudPosition_internal_data_[] = {
     262144u, 0u, };
 const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL ScenarioSettingsStoreType_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_settings_2eproto);
-  return file_level_enum_descriptors_settings_2eproto[5];
+  return file_level_enum_descriptors_settings_2eproto[6];
 }
 PROTOBUF_CONSTINIT const uint32_t ScenarioSettingsStoreType_internal_data_[] = {
     196608u, 0u, };
@@ -1658,9 +1769,16 @@ Settings::Settings(
                offsetof(Impl_, dpi_),
            reinterpret_cast<const char*>(&from._impl_) +
                offsetof(Impl_, dpi_),
-           offsetof(Impl_, settings_version_) -
+           offsetof(Impl_, motion_blur_) -
                offsetof(Impl_, dpi_) +
-               sizeof(Impl_::settings_version_));
+               sizeof(Impl_::motion_blur_));
+  _impl_.sensitivity_ = (CheckHasBit(cached_has_bits, 0x40000000U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.sensitivity_)
+                : nullptr;
+  _impl_.fov_ = (CheckHasBit(cached_has_bits, 0x80000000U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.fov_)
+                : nullptr;
+  _impl_.settings_version_ = from._impl_.settings_version_;
 
   // @@protoc_insertion_point(copy_constructor:aim.Settings)
 }
@@ -1705,6 +1823,8 @@ inline void Settings::SharedDtor(MessageLite& self) {
   delete this_._impl_.appearance_;
   delete this_._impl_.hud_;
   delete this_._impl_.hit_feedback_;
+  delete this_._impl_.sensitivity_;
+  delete this_._impl_.fov_;
   this_._impl_.~Impl_();
 }
 
@@ -1763,17 +1883,17 @@ Settings::GetClassData() const {
   return Settings_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<5, 31, 9, 98, 2>
+const ::_pbi::TcParseTable<5, 33, 11, 106, 7>
 Settings::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(Settings, _impl_._has_bits_),
     0, // no _extensions_
-    32, 248,  // max_field_number, fast_idx_mask
+    34, 248,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
     1024,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    31,  // num_field_entries
-    9,  // num_aux_entries
+    33,  // num_field_entries
+    11,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     Settings_class_data_.base(),
     nullptr,  // post_loop_handler
@@ -1905,6 +2025,8 @@ Settings::_table_ = {
      {506, 12, 8,
       PROTOBUF_FIELD_OFFSET(Settings, _impl_.hit_feedback_)}},
   }}, {{
+    33, 0, 1,
+    65532, 31,
     65535, 65535
   }}, {{
     // float dpi = 1;
@@ -1968,7 +2090,11 @@ Settings::_table_ = {
     // .aim.HitFeedbackSettings hit_feedback = 31;
     {PROTOBUF_FIELD_OFFSET(Settings, _impl_.hit_feedback_), _Internal::kHasBitsOffset + 12, 8, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // int32 settings_version = 32 [features = {
-    {PROTOBUF_FIELD_OFFSET(Settings, _impl_.settings_version_), _Internal::kHasBitsOffset + 30, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    {PROTOBUF_FIELD_OFFSET(Settings, _impl_.settings_version_), _Internal::kHasBitsOffset + 32, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // .aim.SensitivitySettings sensitivity = 33;
+    {PROTOBUF_FIELD_OFFSET(Settings, _impl_.sensitivity_), _Internal::kHasBitsOffset + 30, 9, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .aim.FovSettings fov = 34;
+    {PROTOBUF_FIELD_OFFSET(Settings, _impl_.fov_), _Internal::kHasBitsOffset + 31, 10, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::aim::Keybinds>()},
@@ -1980,9 +2106,11 @@ Settings::_table_ = {
       {::_pbi::TcParser::GetTable<::aim::InterfaceSettings>()},
       {::_pbi::TcParser::GetTable<::aim::HudSettings>()},
       {::_pbi::TcParser::GetTable<::aim::HitFeedbackSettings>()},
+      {::_pbi::TcParser::GetTable<::aim::SensitivitySettings>()},
+      {::_pbi::TcParser::GetTable<::aim::FovSettings>()},
   }},
   {{
-    "\14\0\0\0\12\0\0\26\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\25\0\0\0\0\0\0\0\0"
+    "\14\0\0\0\12\0\0\26\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\25\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
     "aim.Settings"
     "theme_name"
     "current_crosshair_name"
@@ -2059,11 +2187,20 @@ PROTOBUF_NOINLINE void Settings::Clear() {
         reinterpret_cast<char*>(&_impl_.start_countdown_time_) -
         reinterpret_cast<char*>(&_impl_.crosshair_size_)) + sizeof(_impl_.start_countdown_time_));
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x7f000000U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0xff000000U)) {
     ::memset(&_impl_.tracking_shots_per_second_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.settings_version_) -
-        reinterpret_cast<char*>(&_impl_.tracking_shots_per_second_)) + sizeof(_impl_.settings_version_));
+        reinterpret_cast<char*>(&_impl_.motion_blur_) -
+        reinterpret_cast<char*>(&_impl_.tracking_shots_per_second_)) + sizeof(_impl_.motion_blur_));
+    if (CheckHasBit(cached_has_bits, 0x40000000U)) {
+      ABSL_DCHECK(_impl_.sensitivity_ != nullptr);
+      _impl_.sensitivity_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x80000000U)) {
+      ABSL_DCHECK(_impl_.fov_ != nullptr);
+      _impl_.fov_->Clear();
+    }
   }
+  _impl_.settings_version_ = 0;
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -2308,13 +2445,29 @@ PROTOBUF_NOINLINE void Settings::Clear() {
         stream);
   }
 
+  cached_has_bits = this_._impl_._has_bits_[1];
   // int32 settings_version = 32 [features = {
-  if (CheckHasBit(cached_has_bits, 0x40000000U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_settings_version() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteInt32ToArray(
           32, this_._internal_settings_version(), target);
     }
+  }
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // .aim.SensitivitySettings sensitivity = 33;
+  if (CheckHasBit(cached_has_bits, 0x40000000U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        33, *this_._impl_.sensitivity_, this_._impl_.sensitivity_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .aim.FovSettings fov = 34;
+  if (CheckHasBit(cached_has_bits, 0x80000000U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        34, *this_._impl_.fov_, this_._impl_.fov_->GetCachedSize(), target,
+        stream);
   }
 
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -2450,14 +2603,27 @@ PROTOBUF_NOINLINE void Settings::Clear() {
                     ::_pbi::WireFormatLite::EnumSize(this_._internal_present_mode());
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x50000000U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0xd0000000U)) {
     // .aim.MsaaLevel msaa_level = 23;
     if (CheckHasBit(cached_has_bits, 0x10000000U)) {
       total_size += 2 +
                     ::_pbi::WireFormatLite::EnumSize(this_._internal_msaa_level());
     }
-    // int32 settings_version = 32 [features = {
+    // .aim.SensitivitySettings sensitivity = 33;
     if (CheckHasBit(cached_has_bits, 0x40000000U)) {
+      total_size += 2 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.sensitivity_);
+    }
+    // .aim.FovSettings fov = 34;
+    if (CheckHasBit(cached_has_bits, 0x80000000U)) {
+      total_size += 2 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.fov_);
+    }
+  }
+   {
+    // int32 settings_version = 32 [features = {
+    cached_has_bits = this_._impl_._has_bits_[1];
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_settings_version() != 0) {
         total_size += 2 + ::_pbi::WireFormatLite::Int32Size(
                                         this_._internal_settings_version());
@@ -2614,7 +2780,7 @@ void Settings::MergeImpl(::google::protobuf::MessageLite& to_msg,
       _this->_impl_.start_countdown_time_ = from._impl_.start_countdown_time_;
     }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x7f000000U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0xff000000U)) {
     if (CheckHasBit(cached_has_bits, 0x01000000U)) {
       _this->_impl_.tracking_shots_per_second_ = from._impl_.tracking_shots_per_second_;
     }
@@ -2634,12 +2800,29 @@ void Settings::MergeImpl(::google::protobuf::MessageLite& to_msg,
       _this->_impl_.motion_blur_ = from._impl_.motion_blur_;
     }
     if (CheckHasBit(cached_has_bits, 0x40000000U)) {
-      if (from._internal_settings_version() != 0) {
-        _this->_impl_.settings_version_ = from._impl_.settings_version_;
+      ABSL_DCHECK(from._impl_.sensitivity_ != nullptr);
+      if (_this->_impl_.sensitivity_ == nullptr) {
+        _this->_impl_.sensitivity_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.sensitivity_);
+      } else {
+        _this->_impl_.sensitivity_->MergeFrom(*from._impl_.sensitivity_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x80000000U)) {
+      ABSL_DCHECK(from._impl_.fov_ != nullptr);
+      if (_this->_impl_.fov_ == nullptr) {
+        _this->_impl_.fov_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.fov_);
+      } else {
+        _this->_impl_.fov_->MergeFrom(*from._impl_.fov_);
       }
     }
   }
-  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  cached_has_bits = from._impl_._has_bits_[1];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (from._internal_settings_version() != 0) {
+      _this->_impl_.settings_version_ = from._impl_.settings_version_;
+    }
+  }
+  _this->_impl_._has_bits_.Or(from._impl_._has_bits_);
   _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
 }
@@ -2658,6 +2841,7 @@ void Settings::InternalSwap(Settings* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) 
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  swap(_impl_._has_bits_[1], other->_impl_._has_bits_[1]);
   _impl_.default_cm_per_360s_.InternalSwap(&other->_impl_.default_cm_per_360s_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.theme_name_, &other->_impl_.theme_name_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.current_crosshair_name_, &other->_impl_.current_crosshair_name_, arena);
@@ -2671,6 +2855,712 @@ void Settings::InternalSwap(Settings* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) 
 }
 
 ::google::protobuf::Metadata Settings::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class SensitivitySettings::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<SensitivitySettings>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_._has_bits_);
+};
+
+SensitivitySettings::SensitivitySettings(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, SensitivitySettings_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.SensitivitySettings)
+}
+PROTOBUF_NDEBUG_INLINE SensitivitySettings::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::SensitivitySettings& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        scale_(arena, from.scale_) {}
+
+SensitivitySettings::SensitivitySettings(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const SensitivitySettings& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, SensitivitySettings_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SensitivitySettings* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, vertical_ratio_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, vertical_ratio_),
+           offsetof(Impl_, invert_y_) -
+               offsetof(Impl_, vertical_ratio_) +
+               sizeof(Impl_::invert_y_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.SensitivitySettings)
+}
+PROTOBUF_NDEBUG_INLINE SensitivitySettings::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        scale_(arena) {}
+
+inline void SensitivitySettings::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, vertical_ratio_),
+           0,
+           offsetof(Impl_, invert_y_) -
+               offsetof(Impl_, vertical_ratio_) +
+               sizeof(Impl_::invert_y_));
+}
+SensitivitySettings::~SensitivitySettings() {
+  // @@protoc_insertion_point(destructor:aim.SensitivitySettings)
+  SharedDtor(*this);
+}
+inline void SensitivitySettings::SharedDtor(MessageLite& self) {
+  SensitivitySettings& this_ = static_cast<SensitivitySettings&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.scale_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL SensitivitySettings::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) SensitivitySettings(arena);
+}
+constexpr auto SensitivitySettings::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(SensitivitySettings),
+                                            alignof(SensitivitySettings));
+}
+constexpr auto SensitivitySettings::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_SensitivitySettings_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &SensitivitySettings::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<SensitivitySettings>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &SensitivitySettings::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<SensitivitySettings>(), &SensitivitySettings::ByteSizeLong,
+              &SensitivitySettings::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_._cached_size_),
+          false,
+      },
+      &SensitivitySettings::kDescriptorMethods,
+      &descriptor_table_settings_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull SensitivitySettings_class_data_ =
+        SensitivitySettings::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+SensitivitySettings::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&SensitivitySettings_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(SensitivitySettings_class_data_.tc_table);
+  return SensitivitySettings_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<3, 5, 0, 37, 2>
+SensitivitySettings::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_._has_bits_),
+    0, // no _extensions_
+    5, 56,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967264,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    5,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    SensitivitySettings_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::SensitivitySettings>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // string scale = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_.scale_)}},
+    // double vertical_ratio = 2;
+    {::_pbi::TcParser::FastF64S1,
+     {17, 1, 0,
+      PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_.vertical_ratio_)}},
+    // bool invert_y = 3 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(SensitivitySettings, _impl_.invert_y_), 4>(),
+     {24, 4, 0,
+      PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_.invert_y_)}},
+    // double custom_yaw = 4;
+    {::_pbi::TcParser::FastF64S1,
+     {33, 2, 0,
+      PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_.custom_yaw_)}},
+    // double value = 5;
+    {::_pbi::TcParser::FastF64S1,
+     {41, 3, 0,
+      PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_.value_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string scale = 1;
+    {PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_.scale_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // double vertical_ratio = 2;
+    {PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_.vertical_ratio_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
+    // bool invert_y = 3 [features = {
+    {PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_.invert_y_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // double custom_yaw = 4;
+    {PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_.custom_yaw_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
+    // double value = 5;
+    {PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_.value_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kDouble)},
+  }},
+  // no aux_entries
+  {{
+    "\27\5\0\0\0\0\0\0"
+    "aim.SensitivitySettings"
+    "scale"
+  }},
+};
+PROTOBUF_NOINLINE void SensitivitySettings::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.SensitivitySettings)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    _impl_.scale_.ClearNonDefaultToEmpty();
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001eU)) {
+    ::memset(&_impl_.vertical_ratio_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.invert_y_) -
+        reinterpret_cast<char*>(&_impl_.vertical_ratio_)) + sizeof(_impl_.invert_y_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL SensitivitySettings::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const SensitivitySettings& this_ = static_cast<const SensitivitySettings&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL SensitivitySettings::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const SensitivitySettings& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.SensitivitySettings)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string scale = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    const ::std::string& _s = this_._internal_scale();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.SensitivitySettings.scale");
+    target = stream->WriteStringMaybeAliased(1, _s, target);
+  }
+
+  // double vertical_ratio = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteDoubleToArray(
+        2, this_._internal_vertical_ratio(), target);
+  }
+
+  // bool invert_y = 3 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (this_._internal_invert_y() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          3, this_._internal_invert_y(), target);
+    }
+  }
+
+  // double custom_yaw = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteDoubleToArray(
+        4, this_._internal_custom_yaw(), target);
+  }
+
+  // double value = 5;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteDoubleToArray(
+        5, this_._internal_value(), target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.SensitivitySettings)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t SensitivitySettings::ByteSizeLong(const MessageLite& base) {
+  const SensitivitySettings& this_ = static_cast<const SensitivitySettings&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t SensitivitySettings::ByteSizeLong() const {
+  const SensitivitySettings& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.SensitivitySettings)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x0000000eU & cached_has_bits) * 9;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000011U)) {
+    // string scale = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_scale());
+    }
+    // bool invert_y = 3 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (this_._internal_invert_y() != 0) {
+        total_size += 2;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void SensitivitySettings::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<SensitivitySettings*>(&to_msg);
+  auto& from = static_cast<const SensitivitySettings&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.SensitivitySettings)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_internal_set_scale(from._internal_scale());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.vertical_ratio_ = from._impl_.vertical_ratio_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.custom_yaw_ = from._impl_.custom_yaw_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.value_ = from._impl_.value_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (from._internal_invert_y() != 0) {
+        _this->_impl_.invert_y_ = from._impl_.invert_y_;
+      }
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void SensitivitySettings::CopyFrom(const SensitivitySettings& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.SensitivitySettings)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void SensitivitySettings::InternalSwap(SensitivitySettings* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.scale_, &other->_impl_.scale_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_.invert_y_)
+      + sizeof(SensitivitySettings::_impl_.invert_y_)
+      - PROTOBUF_FIELD_OFFSET(SensitivitySettings, _impl_.vertical_ratio_)>(
+          reinterpret_cast<char*>(&_impl_.vertical_ratio_),
+          reinterpret_cast<char*>(&other->_impl_.vertical_ratio_));
+}
+
+::google::protobuf::Metadata SensitivitySettings::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class FovSettings::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<FovSettings>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(FovSettings, _impl_._has_bits_);
+};
+
+FovSettings::FovSettings(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, FovSettings_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.FovSettings)
+}
+PROTOBUF_NDEBUG_INLINE FovSettings::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::FovSettings& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        scale_(arena, from.scale_) {}
+
+FovSettings::FovSettings(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const FovSettings& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, FovSettings_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  FovSettings* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, use_custom_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, use_custom_),
+           offsetof(Impl_, value_) -
+               offsetof(Impl_, use_custom_) +
+               sizeof(Impl_::value_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.FovSettings)
+}
+PROTOBUF_NDEBUG_INLINE FovSettings::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        scale_(arena) {}
+
+inline void FovSettings::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, use_custom_),
+           0,
+           offsetof(Impl_, value_) -
+               offsetof(Impl_, use_custom_) +
+               sizeof(Impl_::value_));
+}
+FovSettings::~FovSettings() {
+  // @@protoc_insertion_point(destructor:aim.FovSettings)
+  SharedDtor(*this);
+}
+inline void FovSettings::SharedDtor(MessageLite& self) {
+  FovSettings& this_ = static_cast<FovSettings&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.scale_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL FovSettings::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) FovSettings(arena);
+}
+constexpr auto FovSettings::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(FovSettings),
+                                            alignof(FovSettings));
+}
+constexpr auto FovSettings::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_FovSettings_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &FovSettings::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<FovSettings>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &FovSettings::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<FovSettings>(), &FovSettings::ByteSizeLong,
+              &FovSettings::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(FovSettings, _impl_._cached_size_),
+          false,
+      },
+      &FovSettings::kDescriptorMethods,
+      &descriptor_table_settings_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull FovSettings_class_data_ =
+        FovSettings::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+FovSettings::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&FovSettings_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(FovSettings_class_data_.tc_table);
+  return FovSettings_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 3, 0, 29, 2>
+FovSettings::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(FovSettings, _impl_._has_bits_),
+    0, // no _extensions_
+    3, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967288,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    3,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    FovSettings_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::FovSettings>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // bool use_custom = 1 [features = {
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(FovSettings, _impl_.use_custom_), 1>(),
+     {8, 1, 0,
+      PROTOBUF_FIELD_OFFSET(FovSettings, _impl_.use_custom_)}},
+    // float value = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 2, 0,
+      PROTOBUF_FIELD_OFFSET(FovSettings, _impl_.value_)}},
+    // string scale = 3;
+    {::_pbi::TcParser::FastUS1,
+     {26, 0, 0,
+      PROTOBUF_FIELD_OFFSET(FovSettings, _impl_.scale_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // bool use_custom = 1 [features = {
+    {PROTOBUF_FIELD_OFFSET(FovSettings, _impl_.use_custom_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // float value = 2;
+    {PROTOBUF_FIELD_OFFSET(FovSettings, _impl_.value_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // string scale = 3;
+    {PROTOBUF_FIELD_OFFSET(FovSettings, _impl_.scale_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+  }},
+  // no aux_entries
+  {{
+    "\17\0\0\5\0\0\0\0"
+    "aim.FovSettings"
+    "scale"
+  }},
+};
+PROTOBUF_NOINLINE void FovSettings::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.FovSettings)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    _impl_.scale_.ClearNonDefaultToEmpty();
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000006U)) {
+    ::memset(&_impl_.use_custom_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.value_) -
+        reinterpret_cast<char*>(&_impl_.use_custom_)) + sizeof(_impl_.value_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL FovSettings::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const FovSettings& this_ = static_cast<const FovSettings&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL FovSettings::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const FovSettings& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.FovSettings)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // bool use_custom = 1 [features = {
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (this_._internal_use_custom() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteBoolToArray(
+          1, this_._internal_use_custom(), target);
+    }
+  }
+
+  // float value = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_value(), target);
+  }
+
+  // string scale = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    const ::std::string& _s = this_._internal_scale();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.FovSettings.scale");
+    target = stream->WriteStringMaybeAliased(3, _s, target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.FovSettings)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t FovSettings::ByteSizeLong(const MessageLite& base) {
+  const FovSettings& this_ = static_cast<const FovSettings&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t FovSettings::ByteSizeLong() const {
+  const FovSettings& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.FovSettings)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += static_cast<bool>(0x00000004U & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    // string scale = 3;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_scale());
+    }
+    // bool use_custom = 1 [features = {
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (this_._internal_use_custom() != 0) {
+        total_size += 2;
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void FovSettings::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<FovSettings*>(&to_msg);
+  auto& from = static_cast<const FovSettings&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.FovSettings)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_internal_set_scale(from._internal_scale());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (from._internal_use_custom() != 0) {
+        _this->_impl_.use_custom_ = from._impl_.use_custom_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.value_ = from._impl_.value_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void FovSettings::CopyFrom(const FovSettings& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.FovSettings)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void FovSettings::InternalSwap(FovSettings* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.scale_, &other->_impl_.scale_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(FovSettings, _impl_.value_)
+      + sizeof(FovSettings::_impl_.value_)
+      - PROTOBUF_FIELD_OFFSET(FovSettings, _impl_.use_custom_)>(
+          reinterpret_cast<char*>(&_impl_.use_custom_),
+          reinterpret_cast<char*>(&other->_impl_.use_custom_));
+}
+
+::google::protobuf::Metadata FovSettings::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // ===================================================================
@@ -2735,9 +3625,9 @@ InterfaceSettings::InterfaceSettings(
                offsetof(Impl_, tone_),
            reinterpret_cast<const char*>(&from._impl_) +
                offsetof(Impl_, tone_),
-           offsetof(Impl_, disable_previews_) -
+           offsetof(Impl_, background_) -
                offsetof(Impl_, tone_) +
-               sizeof(Impl_::disable_previews_));
+               sizeof(Impl_::background_));
 
   // @@protoc_insertion_point(copy_constructor:aim.InterfaceSettings)
 }
@@ -2751,9 +3641,9 @@ inline void InterfaceSettings::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena)
   ::memset(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, accent_color_),
            0,
-           offsetof(Impl_, disable_previews_) -
+           offsetof(Impl_, background_) -
                offsetof(Impl_, accent_color_) +
-               sizeof(Impl_::disable_previews_));
+               sizeof(Impl_::background_));
 }
 InterfaceSettings::~InterfaceSettings() {
   // @@protoc_insertion_point(destructor:aim.InterfaceSettings)
@@ -2814,16 +3704,16 @@ InterfaceSettings::GetClassData() const {
   return InterfaceSettings_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 9, 2, 0, 2>
+const ::_pbi::TcParseTable<4, 10, 2, 0, 2>
 InterfaceSettings::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(InterfaceSettings, _impl_._has_bits_),
     0, // no _extensions_
-    9, 120,  // max_field_number, fast_idx_mask
+    10, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294966784,  // skipmap
+    4294966272,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    9,  // num_field_entries
+    10,  // num_field_entries
     2,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     InterfaceSettings_class_data_.base(),
@@ -2870,7 +3760,10 @@ InterfaceSettings::_table_ = {
     {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(InterfaceSettings, _impl_.disable_previews_), 8>(),
      {72, 8, 0,
       PROTOBUF_FIELD_OFFSET(InterfaceSettings, _impl_.disable_previews_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // .aim.InterfaceBackground background = 10;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(InterfaceSettings, _impl_.background_), 9>(),
+     {80, 9, 0,
+      PROTOBUF_FIELD_OFFSET(InterfaceSettings, _impl_.background_)}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
@@ -2897,6 +3790,8 @@ InterfaceSettings::_table_ = {
     {PROTOBUF_FIELD_OFFSET(InterfaceSettings, _impl_.highlight_color_), _Internal::kHasBitsOffset + 1, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // bool disable_previews = 9;
     {PROTOBUF_FIELD_OFFSET(InterfaceSettings, _impl_.disable_previews_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    // .aim.InterfaceBackground background = 10;
+    {PROTOBUF_FIELD_OFFSET(InterfaceSettings, _impl_.background_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::aim::StoredColor>()},
@@ -2928,7 +3823,11 @@ PROTOBUF_NOINLINE void InterfaceSettings::Clear() {
         reinterpret_cast<char*>(&_impl_.reduce_motion_) -
         reinterpret_cast<char*>(&_impl_.tone_)) + sizeof(_impl_.reduce_motion_));
   }
-  _impl_.disable_previews_ = false;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
+    ::memset(&_impl_.disable_previews_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.background_) -
+        reinterpret_cast<char*>(&_impl_.disable_previews_)) + sizeof(_impl_.background_));
+  }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
@@ -3015,6 +3914,13 @@ PROTOBUF_NOINLINE void InterfaceSettings::Clear() {
         9, this_._internal_disable_previews(), target);
   }
 
+  // .aim.InterfaceBackground background = 10;
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+        10, this_._internal_background(), target);
+  }
+
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
     target =
         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
@@ -3067,6 +3973,13 @@ PROTOBUF_NOINLINE void InterfaceSettings::Clear() {
     if (CheckHasBit(cached_has_bits, 0x00000040U)) {
       total_size += 1 +
                     ::_pbi::WireFormatLite::EnumSize(this_._internal_density());
+    }
+  }
+   {
+    // .aim.InterfaceBackground background = 10;
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      total_size += 1 +
+                    ::_pbi::WireFormatLite::EnumSize(this_._internal_background());
     }
   }
   return this_.MaybeComputeUnknownFieldsSize(total_size,
@@ -3124,8 +4037,13 @@ void InterfaceSettings::MergeImpl(::google::protobuf::MessageLite& to_msg,
       _this->_impl_.reduce_motion_ = from._impl_.reduce_motion_;
     }
   }
-  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
-    _this->_impl_.disable_previews_ = from._impl_.disable_previews_;
+  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      _this->_impl_.disable_previews_ = from._impl_.disable_previews_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+      _this->_impl_.background_ = from._impl_.background_;
+    }
   }
   _this->_impl_._has_bits_[0] |= cached_has_bits;
   _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
@@ -3145,8 +4063,8 @@ void InterfaceSettings::InternalSwap(InterfaceSettings* PROTOBUF_RESTRICT PROTOB
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(InterfaceSettings, _impl_.disable_previews_)
-      + sizeof(InterfaceSettings::_impl_.disable_previews_)
+      PROTOBUF_FIELD_OFFSET(InterfaceSettings, _impl_.background_)
+      + sizeof(InterfaceSettings::_impl_.background_)
       - PROTOBUF_FIELD_OFFSET(InterfaceSettings, _impl_.accent_color_)>(
           reinterpret_cast<char*>(&_impl_.accent_color_),
           reinterpret_cast<char*>(&other->_impl_.accent_color_));

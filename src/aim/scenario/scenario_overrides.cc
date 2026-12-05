@@ -341,6 +341,11 @@ void ApplyDynamicSuffixOverrides(const NameInfo& name_info, ScenarioDef* def) {
   }
   if (name_info.fov) {
     def->mutable_room()->set_horizontal_fov(*name_info.fov);
+    // A scenario that names its field of view is played at exactly that one.
+    FovLock* lock = def->mutable_room()->mutable_fov_lock();
+    lock->set_min(*name_info.fov);
+    lock->set_max(*name_info.fov);
+    lock->clear_scale();
   }
   if (name_info.radius_smaller) {
     float mult = 1 - (*name_info.radius_smaller / 100.0f);

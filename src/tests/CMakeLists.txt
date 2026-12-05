@@ -6,6 +6,8 @@ set(TEST_SOURCES
   "backup_test.cc"
   "bundle_functional_test.cc"
   "geometry_test.cc"
+  "target_test.cc"
+  "camera_test.cc"
   "search_test.cc"
   "lazy_cache_test.cc"
   "frame_pacer_test.cc"
@@ -31,6 +33,7 @@ set(TEST_SOURCES
   "util_test.cc"
   "collections_test.cc"
   "http_test.cc"
+  "sensitivity_test.cc"
 )
 
 # Add the test executable

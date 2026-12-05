@@ -16,14 +16,23 @@ namespace {
 
 constexpr const float kMaxGain = 2.0f;
 
+// The mixer adopts the device's format whenever it changes (a Bluetooth headset going mono when
+// its microphone opens, a new default device), so spec can differ from the engine's at any call.
 void SDLCALL PostMixCallback(
     void* userdata, MIX_Mixer* mixer, const SDL_AudioSpec* spec, float* pcm, int samples) {
-  auto* engine = static_cast<AudioEngine*>(userdata);
-  if (engine == nullptr || spec == nullptr || spec->channels != engine->channels()) {
+  auto* output = static_cast<AudioOutput*>(userdata);
+  if (output == nullptr || spec == nullptr || spec->channels <= 0) {
     return;
   }
-  engine->Render(pcm, samples / spec->channels, SDL_GetTicksNS());
+  output->Render(pcm, samples / spec->channels, spec->channels, spec->freq, SDL_GetTicksNS());
 }
+
+// The engine always mixes in stereo at a full rate, whatever the device does at startup: a headset
+// that happens to be in its low rate mono mode when the game starts must not leave every sound in
+// that quality for the whole session once it is back to normal.
+constexpr int kEngineChannels = 2;
+constexpr int kMinEngineRate = 44100;
+constexpr int kFallbackEngineRate = 48000;
 
 float GetPitch(const SoundItem& item) {
   return item.has_pitch_modifier() ? glm::clamp<float>(item.pitch_modifier(), 0.01f, 100.0f)
@@ -159,13 +168,17 @@ SoundManager::SoundManager(MIX_Mixer* mixer, const std::vector<std::filesystem::
     LOG(ERROR) << "Unable to read the audio format: " << SDL_GetError();
     return;
   }
-  engine_ = std::make_unique<AudioEngine>(spec.freq, spec.channels);
-  if (!MIX_SetPostMixCallback(mixer_, PostMixCallback, engine_.get())) {
+  int rate = spec.freq >= kMinEngineRate ? spec.freq : kFallbackEngineRate;
+  engine_ = std::make_unique<AudioEngine>(rate, kEngineChannels);
+  output_ = std::make_unique<AudioOutput>(engine_.get());
+  if (!MIX_SetPostMixCallback(mixer_, PostMixCallback, output_.get())) {
     LOG(ERROR) << "Unable to attach the audio engine: " << SDL_GetError();
+    output_ = {};
     engine_ = {};
     return;
   }
-  LOG(INFO) << std::format("Audio engine: {} Hz, {} channels", spec.freq, spec.channels);
+  LOG(INFO) << std::format("Audio engine: {} Hz, {} channels (device {} Hz, {} channels)",
+                           rate, kEngineChannels, spec.freq, spec.channels);
 }
 
 SoundManager::~SoundManager() {
@@ -173,15 +186,20 @@ SoundManager::~SoundManager() {
     // Takes the mixer lock, so no callback is running once this returns.
     MIX_SetPostMixCallback(mixer_, nullptr, nullptr);
     AudioEngineStats stats = engine_->GetStats();
+    AudioOutputStats output = output_->GetStats();
     LOG(INFO) << std::format(
         "Audio engine stats: callbacks={} max_frames={} late_starts={} dropped={} "
-        "voice_steals={} soft_clipped_buffers={}",
+        "voice_steals={} soft_clipped_buffers={} clock_resets={} format_changes={} "
+        "converted_callbacks={}",
         stats.callbacks,
         stats.max_callback_frames,
         stats.late_starts,
         stats.dropped,
         stats.voice_steals,
-        stats.soft_clipped_buffers);
+        stats.soft_clipped_buffers,
+        stats.clock_resets,
+        output.format_changes,
+        output.converted_callbacks);
   }
 }
 

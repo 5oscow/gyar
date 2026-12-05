@@ -8,6 +8,8 @@
 #include "aim/graphics/renderer.h"
 #include "aim/ui/editor/scenario_editor_screen.h"
 #include "aim/ui/quick_settings_screen.h"
+#include "aim/ui/scenario_preview.h"
+#include "aim/ui/ui_style.h"
 #include "imgui/backends/imgui_impl_sdl3.h"
 
 namespace aim {
@@ -20,7 +22,12 @@ void UiScreen::OnTick() {
   i64 now_micros = GetNowEpochMicros();
   bool is_idle =
       last_event_time_micros_ > 0 && (now_micros - last_event_time_micros_) > kIdleSleepTimeMicros;
-  if (has_rendered_ && (!app_.HasInputFocus() || is_idle)) {
+  // Idle but in front, the live menu background keeps moving, at a gentler frame rate.
+  bool idle_with_backdrop = is_idle && app_.HasInputFocus() && GetMenuBackdrop().IsActive() &&
+                            !ui::GetInterfaceSettings().reduce_motion();
+  if (idle_with_backdrop && has_rendered_) {
+    SDL_WaitEventTimeout(nullptr, 24);
+  } else if (has_rendered_ && (!app_.HasInputFocus() || is_idle)) {
     // Checking has_rendered_ ensures that the UI renders the first time and that the app gets focus
     // on the initial loading.
     // Sleeps until the next event (up to 250 ms) rather than a fixed 250 ms, so quitting from the
@@ -33,13 +40,17 @@ void UiScreen::OnTick() {
   tick_timer.Start();
 
   ImGui::NewSdlFrame();
+  if (WantsLiveBackground() && ui::DrawLiveBackground() && WantsFocusScrim()) {
+    ui::DrawFocusScrim();
+  }
   DrawScreen();
   Render();
 
   i64 elapsed = tick_timer.GetElapsedMicros();
   i64 elapsed_ms = elapsed / 1000;
   int to_sleep = 10 - elapsed_ms;
-  if (to_sleep > 0) {
+  // While the frame pacer measures the display it needs precise frame times: no sleeping.
+  if (to_sleep > 0 && !app_.renderer().IsCalibratingPacer()) {
     SDL_Delay(to_sleep);
   }
 }

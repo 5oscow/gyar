@@ -118,6 +118,53 @@ class ScenarioThumbnails {
 // The app wide thumbnail cache.
 ScenarioThumbnails& GetScenarioThumbnails();
 
+// The menus' live background: a scenario from the library playing in the background (targets
+// moving as they do, static ones staying put) while the view turns slowly to the right, frosted by
+// a blur so the interface on top stays readable. Another scenario takes over every few minutes,
+// crossfading in.
+class MenuBackdrop {
+ public:
+  explicit MenuBackdrop(Application& app);
+  MenuBackdrop(const MenuBackdrop&) = delete;
+  MenuBackdrop& operator=(const MenuBackdrop&) = delete;
+
+  // Advances the background and draws it filling [min, max]. Returns false if there is nothing to
+  // show yet (draw a plain background then). Without animate the picture holds still.
+  bool Draw(ImDrawList* draw_list, const ImVec2& min, const ImVec2& max, bool animate = true);
+
+  // The scenario in the background, or empty.
+  const std::string& scenario_name() const {
+    return name_;
+  }
+  // Moves on to another scenario now.
+  void Next();
+  // Whether the background was drawn recently (so the menus keep animating it when idle).
+  bool IsActive() const;
+
+  // How long each scenario stays, and how fast the view turns.
+  static constexpr double kSecondsPerScenario = 600;
+  static constexpr double kTurnDegreesPerSecond = 5;
+
+ private:
+  bool Start(const std::string& name, bool require_enclosed);
+
+  Application& app_;
+  std::string name_;
+  std::unique_ptr<Scenario> scenario_;
+  OffscreenTarget scene_;
+  BlurTarget blur_;
+  // The last picture of the previous scenario, fading out over the new one.
+  BlurTarget fading_;
+  Stopwatch fade_stopwatch_;
+  Stopwatch scenario_stopwatch_;
+  u64 seed_ = 0;
+  int last_draw_frame_ = -100;
+  int failures_ = 0;
+  bool has_drawn_ = false;
+};
+
+MenuBackdrop& GetMenuBackdrop();
+
 // Draws the current crosshair, shrunk with a view of the given height.
 void DrawPreviewCrosshair(Application& app, const ImVec2& min, const ImVec2& max);
 

@@ -18,6 +18,7 @@
 #include "aim/core/application.h"
 #include "aim/core/displays.h"
 #include "aim/core/local_store.h"
+#include "aim/core/sensitivity.h"
 #include "aim/core/settings_manager.h"
 #include "aim/proto/common.pb.h"
 #include "aim/ui/crosshair_editor_screen.h"
@@ -166,15 +167,15 @@ struct SettingsSectionInfo {
 };
 
 const SettingsSectionInfo kSettingsSections[] = {
-    {SettingsSection::MOUSE, icons::kMouse, "Mouse", "Sensitivity and mouse DPI"},
+    {SettingsSection::MOUSE, icons::kMouse, "Mouse", "Sensitivity, DPI and field of view"},
     {SettingsSection::VIDEO,
      icons::kMonitor,
      "Video",
      "Frame rate, presentation, anti-aliasing and motion blur"},
     {SettingsSection::VISUALS,
      icons::kMyLocation,
-     "Crosshair & theme",
-     "How the room, targets, crosshair and health bars look"},
+     "Visuals",
+     "The room theme, the crosshair and health bars"},
     {SettingsSection::GAMEPLAY,
      icons::kSportsEsports,
      "Gameplay",
@@ -242,76 +243,485 @@ class SettingsScreen : public UiScreen {
   }
 
  protected:
+  float CurrentDpi() const {
+    float dpi = updater_.settings.dpi();
+    return dpi > 0 ? dpi : 800;
+  }
+
+  float CurrentCmPer360() const {
+    float cm = updater_.settings.cm_per_360();
+    return cm > 0 ? cm : 45;
+  }
+
+  // The turn rate in force (from the precise typed sensitivity when it still matches cm/360).
+  double CurrentDegreesPerCount() const {
+    return GetDegreesPerCount(updater_.settings, CurrentCmPer360(), CurrentDpi());
+  }
+
+  // Makes `value` in `scale` (the active scale) the sensitivity: cm/360 is saved from it and the
+  // number itself is kept in full precision.
+  void SetSens(const SensScale& scale, double value) {
+    std::optional<double> dpc =
+        scale.DegreesPerCount(value, GetSensContext(updater_.settings, CurrentDpi()));
+    if (!dpc.has_value()) {
+      return;
+    }
+    float cm = CmPer360ToSave(*dpc, CurrentDpi());
+    if (std::isfinite(cm) && cm > 0) {
+      updater_.settings.set_cm_per_360(cm);
+      updater_.settings.mutable_sensitivity()->set_value(value);
+    }
+  }
+
+  // The current turn rate in `scale`'s numbers: the typed number itself when it is still in
+  // force.
+  std::optional<double> CurrentSens(const SensScale& scale) const {
+    const SensitivitySettings& sens = updater_.settings.sensitivity();
+    SensContext context = GetSensContext(updater_.settings, CurrentDpi());
+    if (&scale == &GetSensScales().SensScaleFor(sens) && sens.has_value()) {
+      std::optional<double> typed = scale.DegreesPerCount(sens.value(), context);
+      if (typed.has_value() && CmPer360ToSave(*typed, CurrentDpi()) == CurrentCmPer360()) {
+        return sens.value();
+      }
+    }
+    return scale.SensForDegreesPerCount(CurrentDegreesPerCount(), context);
+  }
+
+  // A searchable dropdown of scales. Returns true when the selection changed.
+  bool ScaleDropdown(const char* id, bool fov_scales, std::string* name, float width) {
+    const SensScales& scales = GetSensScales();
+    const SensScale* current =
+        fov_scales ? &scales.FovScaleFor(*name) : &scales.SensScaleFor([&] {
+          SensitivitySettings s;
+          s.set_scale(*name);
+          return s;
+        }());
+    bool changed = false;
+    ImGui::SetNextItemWidth(width);
+    if (ImGui::BeginCombo(id, current->name.c_str(), ImGuiComboFlags_HeightLarge)) {
+      if (ImGui::IsWindowAppearing()) {
+        scale_filter_.clear();
+        ImGui::SetKeyboardFocusHere();
+      }
+      ImGui::SetNextItemWidth(-1);
+      ImGui::InputTextWithHint("##Filter", "Search", &scale_filter_);
+      std::string filter = absl::AsciiStrToLower(scale_filter_);
+      for (const SensScale& scale : scales.all()) {
+        if (fov_scales ? !scale.has_fov() : !scale.has_sens()) {
+          continue;
+        }
+        if (!filter.empty() &&
+            absl::AsciiStrToLower(scale.name).find(filter) == std::string::npos) {
+          continue;
+        }
+        std::string label = scale.name;
+        if (scale.from_user_file) {
+          label += "  (your file)";
+        }
+        bool selected = &scale == current;
+        if (ImGui::Selectable(std::format("{}##{}", label, scale.name).c_str(), selected)) {
+          *name = scale.name;
+          changed = true;
+        }
+        if (selected && ImGui::IsWindowAppearing()) {
+          ImGui::SetItemDefaultFocus();
+        }
+      }
+      ImGui::EndCombo();
+    }
+    return changed;
+  }
+
+  // A number input in double precision. Returns the new value when the user changed it.
+  std::optional<double> InputSens(const char* id, double value, float width, double step) {
+    double edited = value;
+    ImGui::SetNextItemWidth(width);
+    if (ImGui::InputDouble(id, &edited, step, step * 10, "%.6g") && edited != value &&
+        std::isfinite(edited) && edited > 0) {
+      return edited;
+    }
+    return {};
+  }
+
   void DrawMouseSection() {
-    ImGui::InputFloat(ImGui::InputFloatParams("CmPer360")
-                          .set_label("cm/360")
-                          .set_step(1, 5)
-                          .set_width(control_width_)
-                          .set_min(1)
-                          .set_default(35),
-                      PROTO_FLOAT_FIELD(Settings, &updater_.settings, cm_per_360));
-    ImGui::SameLine();
-    ImGui::HelpMarker("Adjust within a run by holding \"s\" and using the scroll wheel");
+    Settings& settings = updater_.settings;
+    // Read through `sens`; written only on a change (an empty message would count as an edit).
+    const SensitivitySettings& sens = settings.sensitivity();
+    const SensScales& scales = GetSensScales();
+    const SensScale& scale = scales.SensScaleFor(sens);
+    bool distance_scale = scale.name == kCmPer360ScaleName;
+    // Numbers that stay put when DPI, FOV or the custom yaw change, the way they would in game.
+    std::optional<double> sens_before = CurrentSens(scale);
+    std::optional<double> vertical_before;
+    if (sens.vertical_ratio() > 0) {
+      vertical_before = scale.SensForDegreesPerCount(
+          CurrentDegreesPerCount() * GetVerticalRatio(sens),
+          GetSensContext(settings, CurrentDpi()));
+    }
+    auto keep_sens = [&]() {
+      const SensScale& now = GetSensScales().SensScaleFor(settings.sensitivity());
+      SensContext context = GetSensContext(settings, CurrentDpi());
+      if (sens_before.has_value()) {
+        SetSens(now, *sens_before);
+      }
+      if (vertical_before.has_value()) {
+        if (auto dpc = now.DegreesPerCount(*vertical_before, context)) {
+          settings.mutable_sensitivity()->set_vertical_ratio(*dpc / CurrentDegreesPerCount());
+        }
+      }
+    };
 
-    ImGui::InputFloat(ImGui::InputFloatParams("Dpi")
-                          .set_label("DPI")
-                          .set_step(100, 200)
-                          .set_width(control_width_)
-                          .set_min(100)
-                          .set_default(800),
-                      PROTO_FLOAT_FIELD(Settings, &updater_.settings, dpi));
-    ImGui::SameLine();
-    ImGui::HelpMarker("Your mouse DPI. Used to turn cm/360 into the in game sensitivity.");
+    ui::SectionLabel("Sensitivity");
+    ImGui::Dummy(ImVec2(0, 2));
 
+    ImGui::FormLabel("Scale");
+    std::string scale_name = scale.name;
+    if (ScaleDropdown("##SensScale", /*fov_scales=*/false, &scale_name, control_width_ * 1.6f)) {
+      // Switching scales keeps how far the mouse turns and shows it in the new scale's numbers.
+      double dpc = CurrentDegreesPerCount();
+      settings.mutable_sensitivity()->set_scale(scale_name == kCmPer360ScaleName ? "" : scale_name);
+      const SensScale& now = GetSensScales().SensScaleFor(settings.sensitivity());
+      std::optional<double> converted =
+          now.SensForDegreesPerCount(dpc, GetSensContext(settings, CurrentDpi()));
+      if (converted.has_value()) {
+        SetSens(now, *converted);
+      } else {
+        settings.mutable_sensitivity()->clear_value();
+      }
+    }
+    ImGui::SameLine();
+    ImGui::HelpMarker(
+        "The game whose sensitivity numbers you want to use, with the same scales and formulas "
+        "as KovaaK's. Switching keeps how far your mouse turns and shows it in the new game's "
+        "numbers, so it also works as a converter.");
+
+    const SensScale& active = scales.SensScaleFor(sens);
+    if (active.name == kCustomYawScaleName) {
+      ImGui::FormLabel("Yaw");
+      double yaw = sens.custom_yaw();
+      ImGui::SetNextItemWidth(control_width_);
+      if (ImGui::InputDouble("##CustomYaw", &yaw, 0, 0, "%.10g") && std::isfinite(yaw) &&
+          yaw >= 0 && yaw != sens.custom_yaw()) {
+        settings.mutable_sensitivity()->set_custom_yaw(yaw);
+        keep_sens();
+      }
+      ImGui::SameLine();
+      ImGui::HelpMarker(
+          "Degrees the game turns per mouse count at sensitivity 1 (0.022 for Source games, "
+          "0.07 for Valorant, 0.0066 for Overwatch).");
+    }
+
+    if (active.name != kCmPer360ScaleName) {
+      ImGui::FormLabel(active.name == kCustomYawScaleName ? "Sensitivity" : active.name);
+      std::optional<double> current = CurrentSens(active);
+      if (current.has_value()) {
+        double step = *current >= 100 ? 1 : *current >= 10 ? 0.1 : *current >= 1 ? 0.01 : 0.001;
+        if (auto edited = InputSens("##SensValue", *current, control_width_, step)) {
+          SetSens(active, *edited);
+        }
+      } else {
+        ImGui::TextDisabled(active.name == kCustomYawScaleName ? "Set the yaw first"
+                                                                : "Out of this game's range");
+      }
+      ImGui::SameLine();
+      ImGui::HelpMarker("Type the sensitivity from the game's settings.");
+    }
+
+    // Written only when edited (a rounding write every frame would change the saved value).
+    ImGui::FormLabel("cm/360");
+    {
+      const SensScale& cm_scale = *GetSensScales().Find(kCmPer360ScaleName);
+      std::optional<double> cm = &active == &cm_scale ? CurrentSens(cm_scale)
+                                                      : std::optional<double>(CurrentCmPer360());
+      if (auto edited = InputSens("##CmPer360", cm.value_or(CurrentCmPer360()), control_width_, 1)) {
+        if (&active == &cm_scale) {
+          SetSens(cm_scale, *edited);
+        } else {
+          settings.set_cm_per_360((float)*edited);
+        }
+      }
+    }
+    ImGui::SameLine();
+    ImGui::HelpMarker(
+        "Mouse movement for a full turn. This is what's saved (per scenario too), whatever scale "
+        "you use. Adjust within a run by holding \"s\" and using the scroll wheel.");
+
+    float dpi_before = CurrentDpi();
+    ImGui::FormLabel("DPI");
+    if (auto edited = InputSens("##Dpi", dpi_before, control_width_, 100)) {
+      settings.set_dpi((float)*edited);
+    }
+    ImGui::SameLine();
+    ImGui::HelpMarker(
+        "Your mouse DPI (CPI). Changing it keeps your game sensitivity, so cm/360 changes, the "
+        "same as changing DPI does in a game.");
+    if (CurrentDpi() != dpi_before && !distance_scale) {
+      keep_sens();
+    }
+
+    ImGui::FormLabel("Separate vertical");
+    bool separate = sens.vertical_ratio() > 0;
+    if (aim::ui::Toggle("##SeparateVertical", &separate)) {
+      if (separate) {
+        settings.mutable_sensitivity()->set_vertical_ratio(1);
+      } else {
+        settings.mutable_sensitivity()->clear_vertical_ratio();
+      }
+    }
+    ImGui::SameLine();
+    ImGui::HelpMarker(
+        "A different sensitivity for up and down, like KovaaK's vertical sensitivity or a game's "
+        "Y multiplier.");
+    if (sens.vertical_ratio() > 0) {
+      ImGui::FormLabel("Vertical");
+      SensContext context = GetSensContext(settings, CurrentDpi());
+      double ratio = GetVerticalRatio(sens);
+      std::optional<double> vertical =
+          active.SensForDegreesPerCount(CurrentDegreesPerCount() * ratio, context);
+      if (vertical.has_value()) {
+        double step = *vertical >= 100 ? 1 : *vertical >= 10 ? 0.1 : *vertical >= 1 ? 0.01 : 0.001;
+        if (auto edited = InputSens("##VerticalSens", *vertical, control_width_, step)) {
+          if (auto dpc = active.DegreesPerCount(*edited, context)) {
+            settings.mutable_sensitivity()->set_vertical_ratio(*dpc / CurrentDegreesPerCount());
+          }
+        }
+      } else {
+        ImGui::TextDisabled("Out of range");
+      }
+      ImGui::SameLine();
+      ImGui::TextDisabled("%s", std::format("{} x horizontal, {} cm/360",
+                                            FormatSens(GetVerticalRatio(sens), 4),
+                                            FormatSens(settings.cm_per_360() /
+                                                           GetVerticalRatio(sens),
+                                                       2))
+                                    .c_str());
+    }
+
+    ImGui::FormLabel("Invert vertical");
+    bool invert = sens.invert_y();
+    if (aim::ui::Toggle("##InvertY", &invert)) {
+      settings.mutable_sensitivity()->set_invert_y(invert);
+    }
+
+    {
+      double dpc = CurrentDegreesPerCount();
+      double counts = 360.0 / dpc;
+      ImGui::Dummy(ImVec2(0, 2));
+      ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextFaint);
+      ImGui::TextUnformatted(std::format("{} in/360  ·  {} counts/360  ·  {} degrees per count",
+                                         FormatSens(settings.cm_per_360() / kCmPerInch, 3),
+                                         FormatSens(counts, 1),
+                                         FormatSens(dpc, 8))
+                                 .c_str());
+      ImGui::PopStyleColor();
+    }
+
+    GroupGap();
+    DrawFovSettings(keep_sens);
+
+    GroupGap();
     DrawSensitivityEquivalents();
+
+    GroupGap();
+    DrawCustomScales();
+  }
+
+  void DrawFovSettings(const std::function<void()>& keep_sens) {
+    Settings& settings = updater_.settings;
+    const FovSettings& fov = settings.fov();
+    const SensScales& scales = GetSensScales();
+    bool sens_uses_fov = scales.SensScaleFor(settings.sensitivity()).sens_depends_on_fov();
+    float value_before = fov.value() > 0 ? fov.value() : (float)kDefaultFov;
+
+    ui::SectionLabel("Field of view");
+    ImGui::Dummy(ImVec2(0, 2));
+
+    ImGui::FormLabel("Use my FOV");
+    bool use_custom = fov.use_custom();
+    if (aim::ui::Toggle("##UseCustomFov", &use_custom)) {
+      settings.mutable_fov()->set_use_custom(use_custom);
+    }
+    ImGui::SameLine();
+    ImGui::HelpMarker(
+        "Off: each scenario uses its own field of view. On: every scenario uses yours, except "
+        "scenarios that lock theirs (those with a FOV in the name, and KovaaK's scenarios with "
+        "a locked range, which clamp yours to it).");
+
+    ImGui::FormLabel("FOV scale");
+    std::string fov_scale = scales.FovScaleFor(fov.scale()).name;
+    if (ScaleDropdown("##FovScale", /*fov_scales=*/true, &fov_scale, control_width_ * 1.6f)) {
+      settings.mutable_fov()->set_scale(fov_scale == kDefaultFovScaleName ? "" : fov_scale);
+    }
+    ImGui::SameLine();
+    ImGui::HelpMarker(
+        "How the number is measured, the way the game you copy it from measures it. "
+        "Clamped Horizontal: degrees across the screen. Vertical: degrees top to bottom. "
+        "Horizontal (4:3) and (16:9): degrees across a 4:3 or 16:9 screen, so wider screens "
+        "see more. Game names use that game's own rule.");
+
+    const SensScale& fov_entry = scales.FovScaleFor(fov.scale());
+    ImGui::FormLabel("FOV");
+    {
+      float value = value_before;
+      ImGui::SetNextItemWidth(control_width_);
+      if (ImGui::InputFloat("##FovValue", &value, 1, 5, "%.6g") && std::isfinite(value) &&
+          value != value_before) {
+        settings.mutable_fov()->set_value(std::clamp(value, 1.0f, 179.0f));
+      }
+    }
+    ImGui::SameLine();
+    {
+      const ScreenInfo& screen = app_.screen_info();
+      double aspect = screen.height > 0 ? (double)screen.width / screen.height : 16.0 / 9.0;
+      double value = fov.value() > 0 ? fov.value() : kDefaultFov;
+      std::optional<FovView> view = ViewForFov(fov_entry.films, value, aspect);
+      std::string range;
+      if (fov_entry.fov_slider_min > 0 && fov_entry.fov_slider_max > 0) {
+        range = fov_entry.fov_slider_min == fov_entry.fov_slider_max
+                    ? std::format("  ·  the game uses {}", FormatSens(fov_entry.fov_slider_min))
+                    : std::format("  ·  the game allows {}-{}",
+                                  FormatSens(fov_entry.fov_slider_min),
+                                  FormatSens(fov_entry.fov_slider_max));
+      }
+      if (view.has_value()) {
+        ImGui::TextDisabled("%s",
+                            std::format("{}° x {}° on this screen{}",
+                                        FormatSens(view->horizontal, 2),
+                                        FormatSens(view->vertical, 2),
+                                        range)
+                                .c_str());
+      }
+    }
+    float value_after = fov.value() > 0 ? fov.value() : (float)kDefaultFov;
+    if (sens_uses_fov && value_after != value_before) {
+      // Games like Splitgate and PUBG turn faster at a wider FOV for the same number.
+      keep_sens();
+    }
   }
 
   void DrawSensitivityEquivalents() {
     float cm_per_360 = updater_.settings.cm_per_360();
-    float dpi = updater_.settings.dpi();
+    float dpi = CurrentDpi();
     if (cm_per_360 <= 0 || dpi <= 0) {
       return;
     }
-    GroupGap();
     ui::SectionLabel("Same feel in other games");
     ImGui::SameLine();
     ImGui::HelpMarker(
-        "The in game sensitivity that turns the same distance on your mouse pad into a full "
-        "360 at your DPI. Uses each game's default yaw and assumes no acceleration.");
+        "The sensitivity that turns the same distance on your mouse pad into a full 360 at your "
+        "DPI, and the FOV number that shows the same view on this screen. Click a number to copy "
+        "it. Scales that depend on FOV use your FOV number.");
     ImGui::Dummy(ImVec2(0, 2));
 
-    struct GameYaw {
-      const char* id;
-      const char* name;
-      double degrees_per_count;
-    };
-    const GameYaw games[] = {
-        {"Cs2", "CS2 / Apex", 0.022},
-        {"Valorant", "Valorant", 0.07},
-        {"Overwatch", "Overwatch 2", 0.0066},
-    };
-    // One full turn is cm_per_360 / 2.54 inches of mouse movement, which is that many inches
-    // times the DPI in counts. Each count turns degrees_per_count * sensitivity degrees.
-    double counts_per_360 = cm_per_360 / 2.54 * dpi;
-    for (int i = 0; i < (int)std::size(games); ++i) {
-      if (i > 0) {
-        ImGui::SameLine(0, 8);
+    ImGui::SetNextItemWidth(control_width_ * 1.6f);
+    ImGui::InputTextWithHint("##EquivalentFilter", "Search games", &equivalent_filter_);
+    std::string filter = absl::AsciiStrToLower(equivalent_filter_);
+
+    const ScreenInfo& screen = app_.screen_info();
+    double aspect = screen.height > 0 ? (double)screen.width / screen.height : 16.0 / 9.0;
+    std::optional<FovView> my_view;
+    if (updater_.settings.fov().use_custom()) {
+      const FovSettings& fov = updater_.settings.fov();
+      my_view = ViewForFov(GetSensScales().FovScaleFor(fov.scale()).films,
+                           fov.value() > 0 ? fov.value() : kDefaultFov,
+                           aspect);
+    }
+
+    SensContext context = GetSensContext(updater_.settings, dpi);
+    double dpc = CurrentDegreesPerCount();
+    ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH |
+                            ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingStretchProp;
+    float height = ImGui::GetTextLineHeightWithSpacing() * 12;
+    if (ImGui::BeginTable("##Equivalents", my_view.has_value() ? 3 : 2, flags,
+                          ImVec2(control_width_ * 3.4f, height))) {
+      ImGui::TableSetupScrollFreeze(0, 1);
+      ImGui::TableSetupColumn("Game", ImGuiTableColumnFlags_WidthStretch, 2);
+      ImGui::TableSetupColumn("Sensitivity", ImGuiTableColumnFlags_WidthStretch, 1.2f);
+      if (my_view.has_value()) {
+        ImGui::TableSetupColumn("FOV", ImGuiTableColumnFlags_WidthStretch, 1);
       }
-      double sensitivity = 360.0 / (counts_per_360 * games[i].degrees_per_count);
-      std::string value = std::format("{:.3f}", sensitivity);
-      if (ui::StatTile(games[i].id, games[i].name, value, "", /*clickable=*/true)) {
-        ImGui::SetClipboardText(value.c_str());
+      ImGui::TableHeadersRow();
+      for (const SensScale& scale : GetSensScales().all()) {
+        if (!scale.has_sens() || scale.name == kCustomYawScaleName) {
+          continue;
+        }
+        if (!filter.empty() &&
+            absl::AsciiStrToLower(scale.name).find(filter) == std::string::npos) {
+          continue;
+        }
+        ImGui::TableNextRow();
+        ImGui::TableNextColumn();
+        ImGui::TextUnformatted(scale.name.c_str());
+        ImGui::TableNextColumn();
+        std::optional<double> value = scale.SensForDegreesPerCount(dpc, context);
+        if (value.has_value()) {
+          std::string text = FormatSens(*value, *value >= 1000 ? 1 : 4);
+          if (ImGui::Selectable(std::format("{}##sens{}", text, scale.name).c_str())) {
+            ImGui::SetClipboardText(text.c_str());
+          }
+          if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+            ImGui::SetTooltip("Click to copy %s", text.c_str());
+          }
+        } else {
+          ImGui::TextDisabled("out of range");
+        }
+        if (my_view.has_value()) {
+          ImGui::TableNextColumn();
+          if (scale.has_fov()) {
+            std::optional<double> fov = FovForHorizontal(scale.films, my_view->horizontal, aspect);
+            if (fov.has_value()) {
+              std::string text = FormatSens(*fov, 2);
+              if (ImGui::Selectable(std::format("{}##fov{}", text, scale.name).c_str())) {
+                ImGui::SetClipboardText(text.c_str());
+              }
+            }
+          }
+        }
       }
-      if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
-        ImGui::SetTooltip("Click to copy %s", value.c_str());
+      ImGui::EndTable();
+    }
+  }
+
+  void DrawCustomScales() {
+    ui::SectionLabel("Your own scales");
+    ImGui::SameLine();
+    ImGui::HelpMarker(
+        "Add games to the scale lists with a sens_scales.json file in the data folder. It uses "
+        "KovaaK's format, so the contents of KovaaK's FovSensConfigPersonal.json work as is:\n\n"
+        "[{\"ScaleName\": \"My Game\",\n"
+        "  \"Sens\": {\"IncrementFormula\": \"Sens * 0.022\"},\n"
+        "  \"FOV\": {\"FILMS\": \"16ML9\", \"SliderMin\": 60, \"SliderMax\": 120}}]\n\n"
+        "IncrementFormula gives degrees turned per mouse count and can use Sens, FOV, DPI and "
+        "_pi. An InchesFormula (the inverse, from Inches per 360) is optional. FILMS is the FOV "
+        "notation: hML, vML, 4ML3, 16ML9, 16MF9, 16MI9 or 16MS9.");
+    ImGui::Dummy(ImVec2(0, 2));
+    std::filesystem::path path = app_.file_system().GetUserDataPath("sens_scales.json");
+    if (ImGui::Button(std::format("{}  Open folder", icons::kOpenInNew))) {
+      OpenFolderInExplorer(app_.file_system().GetUserDataPath());
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Reload")) {
+      custom_scale_problems_ = LoadUserSensScales(path);
+      custom_scales_loaded_ = true;
+    }
+    ImGui::SameLine();
+    int user_count = 0;
+    for (const SensScale& scale : GetSensScales().all()) {
+      user_count += scale.from_user_file ? 1 : 0;
+    }
+    ImGui::TextDisabled(
+        "%s", (std::filesystem::exists(path)
+                   ? std::format("{} scale{} from sens_scales.json", user_count,
+                                 user_count == 1 ? "" : "s")
+                   : std::string("No sens_scales.json yet"))
+                  .c_str());
+    if (custom_scales_loaded_) {
+      for (const std::string& problem : custom_scale_problems_) {
+        ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextFaint);
+        ImGui::TextWrapped("Skipped: %s", problem.c_str());
+        ImGui::PopStyleColor();
       }
     }
-    ImGui::Dummy(ImVec2(0, 2));
-    ImGui::PushStyleColor(ImGuiCol_Text, ui::color::kTextFaint);
-    ImGui::Text("%.0f counts per 360, %.2f degrees per cm",
-                counts_per_360,
-                360.0 / cm_per_360);
-    ImGui::PopStyleColor();
   }
 
   void DrawVideoSection() {
@@ -1028,6 +1438,11 @@ class SettingsScreen : public UiScreen {
     ImGui::HelpTooltip(std::format("Open \"{}\"", sounds_folder.string()));
   }
 
+  // The content is on glass panels of its own.
+  bool WantsFocusScrim() override {
+    return false;
+  }
+
   void DrawScreen() override {
     ImGui::IdGuard cid("SettingsScreen");
     char_x_ = ImGui::CalcTextSize("A").x;
@@ -1080,59 +1495,87 @@ class SettingsScreen : public UiScreen {
       return;
     }
 
-    // Section navigation.
-    ImGui::PushStyleColor(ImGuiCol_ChildBg, ui::color::kSidebarBg);
-    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(10, 16));
-    ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, 0.0f);
+    // The same frame as the main menus: a glass rail on the left (here with the way back and the
+    // sections), the heading with Save beside it, and the section on a sheet of glass.
+    ImVec2 window_pos = ImGui::GetWindowPos();
+    ImVec2 window_size = ImGui::GetWindowSize();
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    float font = ImGui::GetFontSize();
+    float gap = std::round(font * 0.75f);
+    bool collapsed = window_size.x < font * 58;
+    float rail_w = std::round(collapsed ? font * 3.5f : font * 11.5f);
+    ImVec2 rail_min(window_pos.x + gap, window_pos.y + gap);
+    ImVec2 rail_max(rail_min.x + rail_w, window_pos.y + window_size.y - gap);
+    ui::GlassPanel(dl, rail_min, rail_max, 1.15f, ui::kCutPanel);
+
+    ImGui::SetCursorScreenPos(rail_min);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(4, 2));
     ImGui::BeginChild("SettingsNav",
-                      ImVec2(ui::SidebarWidth(false), 0),
-                      ImGuiChildFlags_AlwaysUseWindowPadding,
-                      ImGuiWindowFlags_NoScrollbar);
-    ImGui::PopStyleVar(2);
-    ImGui::PopStyleColor();
-    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(0, 3));
-    if (ui::NavItem(icons::kArrowBack, "Back", false, false, "Leave without saving")) {
+                      ImVec2(rail_w, rail_max.y - rail_min.y),
+                      0,
+                      ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoScrollbar |
+                          ImGuiWindowFlags_NoScrollWithMouse);
+    ImGui::Dummy(ImVec2(0, std::round(font * 0.7f)));
+    if (ui::RailNavItem(icons::kArrowBack, "Back", false, collapsed,
+                        HasUnsavedChanges() ? "Leave settings (asks before losing changes)   Esc"
+                                            : "Leave settings   Esc")) {
       RequestClose();
     }
-    ImGui::Dummy(ImVec2(0, ImGui::GetFontSize() * 0.6f));
-    ImGui::SetCursorPosX(ImGui::GetCursorPosX() + 10);
-    ui::SectionLabel("Settings");
-    ImGui::Dummy(ImVec2(0, 2));
+    {
+      float pad = std::round(font * (collapsed ? 0.5f : 0.95f));
+      ImVec2 p = ImGui::GetCursorScreenPos();
+      ui::BrandTick(ImGui::GetWindowDrawList(), ImVec2(rail_min.x + pad, p.y + std::round(font * 0.5f)),
+                    rail_w - pad * 2, 2);
+      ImGui::Dummy(ImVec2(0, std::round(font * 1.3f)));
+      if (!collapsed) {
+        ImGui::SetCursorPosX(ImGui::GetCursorPosX() + pad);
+        ui::Caption("Settings", ui::color::kTextFaint);
+        ImGui::Dummy(ImVec2(0, std::round(font * 0.2f)));
+      }
+    }
     for (const SettingsSectionInfo& info : kSettingsSections) {
-      if (ui::NavItem(info.icon, info.title, section_ == info.section, false)) {
+      if (ui::RailNavItem(info.icon, info.title, section_ == info.section, collapsed,
+                          collapsed ? info.title : "")) {
         section_ = info.section;
         app_.local_store().PutInt(kSettingsSectionKey, (int)section_);
       }
     }
-    ImGui::PopStyleVar();
     ImGui::EndChild();
-    {
-      ImVec2 min = ImGui::GetItemRectMin();
-      ImVec2 max = ImGui::GetItemRectMax();
-      ImGui::GetWindowDrawList()->AddLine(ImVec2(max.x - 0.5f, min.y),
-                                          ImVec2(max.x - 0.5f, max.y),
-                                          ui::ToU32(ui::color::kWhite, 0.06f));
-    }
+    ImGui::PopStyleVar(2);
 
-    ImGui::SameLine(0, 0);
-    float gutter = ui::PageGutter();
-    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(gutter * 1.3f, gutter * 0.85f));
+    float column_x = rail_max.x + gap;
+    float column_right = window_pos.x + window_size.x - gap;
+    ImGui::SetCursorScreenPos(ImVec2(column_x, rail_min.y));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
     ImGui::BeginChild("SettingsMain",
+                      ImVec2(column_right - column_x, rail_max.y - rail_min.y),
+                      0,
+                      ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoScrollbar |
+                          ImGuiWindowFlags_NoScrollWithMouse);
+    ImGui::PopStyleVar();
+    ImGui::SetCursorPosX(ImGui::GetCursorPosX() + std::round(font * 0.3f));
+    DrawHeader();
+    ImGui::Dummy(ImVec2(0, std::round(font * 0.5f)));
+
+    ImVec2 sheet_min(column_x, ImGui::GetCursorScreenPos().y);
+    ImVec2 sheet_max(column_right, rail_max.y);
+    ui::GlassPanel(ImGui::GetWindowDrawList(), sheet_min, sheet_max, 0.72f, ui::kCutPanel);
+    ImGui::SetCursorScreenPos(sheet_min);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding,
+                        ImVec2(std::round(font * 1.3f), std::round(font * 1.0f)));
+    ImGui::BeginChild("SettingsContent",
                       ImVec2(0, 0),
                       ImGuiChildFlags_AlwaysUseWindowPadding,
-                      ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+                      ImGuiWindowFlags_NoBackground);
     ImGui::PopStyleVar();
-    DrawHeader();
-    ImGui::Dummy(ImVec2(0, gutter * 0.6f));
-
-    ImGui::BeginChild("SettingsContent", ImVec2(0, 0));
     {
       ImGui::FormLayout form(std::round(ImGui::CalcTextSize("Start countdown time").x + char_x_ * 3));
       ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(10, 10));
       DrawSection();
       ImGui::PopStyleVar();
     }
-    ImGui::Dummy(ImVec2(0, gutter));
+    ImGui::Dummy(ImVec2(0, font));
     ImGui::EndChild();
 
     ImGui::EndChild();
@@ -1151,13 +1594,15 @@ class SettingsScreen : public UiScreen {
     ImVec2 after_title = ImGui::GetCursorPos();
     float center_y = start.y + header_height * 0.5f;
 
-    std::string save_label = std::format("{}  Save", icons::kCheck);
+    // With nothing changed there is nothing to save or discard: just the way out.
+    bool unsaved = HasUnsavedChanges();
+    std::string save_label = unsaved ? std::format("{}  Save", icons::kCheck) : "Done";
     float save_width;
     {
       auto font = app_.font_manager().UseSemiBold();
       save_width = std::round(ImGui::CalcTextSize(save_label.c_str()).x + style.FramePadding.x * 2 + 20);
     }
-    float cancel_width = ImGui::CalcTextSize("Cancel").x + style.FramePadding.x * 2 + 8;
+    float cancel_width = ImGui::CalcTextSize("Discard").x + style.FramePadding.x * 2 + 8;
     float button_height = std::round(ImGui::GetFrameHeight() + 6);
 
     float x = right_edge - save_width;
@@ -1168,17 +1613,22 @@ class SettingsScreen : public UiScreen {
         Save();
       }
     }
-    if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+    if (unsaved && ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
       ImGui::SetTooltip("Save and close   %s+S", ui::PrimaryModifierName());
     }
 
-    x -= cancel_width + 8;
-    ImGui::SetCursorPos(ImVec2(x, center_y - button_height * 0.5f));
-    if (ui::GhostButton("Cancel", ImVec2(cancel_width, button_height))) {
-      RequestClose();
+    if (unsaved) {
+      x -= cancel_width + 12;
+      ImGui::SetCursorPos(ImVec2(x, center_y - button_height * 0.5f));
+      if (ui::GhostButton("Discard", ImVec2(cancel_width, button_height))) {
+        RequestClose();
+      }
+      if (ImGui::IsItemHovered(ImGuiHoveredFlags_DelayShort)) {
+        ImGui::SetTooltip("Leave without saving (asks first)");
+      }
     }
 
-    if (HasUnsavedChanges()) {
+    if (unsaved) {
       std::string text = "Unsaved changes";
       float text_width = ImGui::CalcTextSize(text.c_str()).x;
       float dot = 7;
@@ -1284,6 +1734,10 @@ class SettingsScreen : public UiScreen {
   std::vector<KeybindItem> keybind_items_;
   float char_x_ = 0;
   float control_width_ = 0;
+  std::string scale_filter_;
+  std::string equivalent_filter_;
+  std::vector<std::string> custom_scale_problems_;
+  bool custom_scales_loaded_ = false;
   SettingsSection section_ = SettingsSection::MOUSE;
   Settings original_settings_;
 

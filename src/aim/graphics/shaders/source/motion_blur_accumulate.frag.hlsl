@@ -50,8 +50,10 @@ float4 main(float4 Position : SV_Position) : SV_Target0 {
 
   float3 sum = 0;
   float count = 0;
-  // No rotation (step 0): the sub-frame as rendered, texel exact.
-  if (Params.w > 0.0) {
+  // No rotation (step 0) and one tap: the sub-frame as rendered, texel exact. Paced frames take
+  // the same taps every frame, so a still frame costs what a moving one does: they all read
+  // the same texel then.
+  if (Params.w > 0.0 || taps > 1) {
     float3 a = float3(dot(Axial0.xyz, q), dot(Axial1.xyz, q), dot(Axial2.xyz, q));
     float3 r = q - a;
     float3 t = float3(dot(Tangential0.xyz, q), dot(Tangential1.xyz, q), dot(Tangential2.xyz, q));
@@ -81,7 +83,7 @@ float4 main(float4 Position : SV_Position) : SV_Target0 {
     }
   }
   float weight = Params.x;
-  if (Params.w > 0.0 && (count > 0 || Options.x == 0.0)) {
+  if ((Params.w > 0.0 || taps > 1) && (count > 0 || Options.x == 0.0)) {
     // Every tap carries an equal share of the piece. Directions the sub-frame never saw carry
     // nothing; the composite normalizes by the alpha that was actually seen.
     float share = weight / taps;

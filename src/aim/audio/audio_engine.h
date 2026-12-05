@@ -58,6 +58,8 @@ struct AudioEngineStats {
   // Output frames that carried signal, and the loudest sample so far.
   u64 audible_frames = 0;
   float peak = 0;
+  // Times the clock mapping was rebuilt after the device stalled.
+  u64 clock_resets = 0;
 };
 
 // Sample accurate sound scheduler that runs inside the audio device callback.
@@ -198,6 +200,10 @@ class AudioEngine {
   int clock_count_ = 0;
   int clock_next_ = 0;
   double clock_offset_ = 0;
+  // The previous callback, to tell a device stall (much more time passed than audio was produced)
+  // from ordinary jitter.
+  u64 last_clock_now_ns_ = 0;
+  i64 last_clock_frame_ = 0;
 
   std::atomic<u64> stat_callbacks_{0};
   std::atomic<u64> stat_max_callback_frames_{0};
@@ -208,6 +214,65 @@ class AudioEngine {
   std::atomic<u64> stat_voices_started_{0};
   std::atomic<u64> stat_audible_frames_{0};
   std::atomic<float> stat_peak_{0};
+  std::atomic<u64> stat_clock_resets_{0};
+};
+
+struct AudioOutputStats {
+  // Times the output format changed (rate or channel count), and callbacks that had to be
+  // converted because the output format differs from the engine's.
+  u64 format_changes = 0;
+  u64 converted_callbacks = 0;
+  int channels = 0;
+  int sample_rate = 0;
+};
+
+// Delivers the engine's sound to an output whose format may differ from the engine's and may change
+// at any moment: the mixer follows the device, so a Bluetooth headset that drops to mono at a low
+// rate when its microphone opens, or a new default device with another rate or channel count,
+// changes it mid run. The sound must never stop or change pitch because of that.
+//
+// When the output matches the engine's format the engine renders straight into it, sample exact.
+// Otherwise the engine keeps rendering in its own format and its sound is converted: stereo goes to
+// the front pair (or is averaged for mono) and the rate is converted by cubic interpolation, on the
+// engine's own clock, so timing and pitch stay right.
+//
+// Render is only called by the audio thread and never allocates or locks. Stats may be read from
+// any thread.
+class AudioOutput {
+ public:
+  explicit AudioOutput(AudioEngine* engine);
+
+  AudioOutput(const AudioOutput&) = delete;
+  AudioOutput& operator=(const AudioOutput&) = delete;
+
+  // out: frames of `channels` interleaved floats at sample_rate, which the sound is added to.
+  void Render(float* out, int frames, int channels, int sample_rate, u64 now_ns);
+
+  AudioOutputStats GetStats() const;
+
+ private:
+  // Engine frames that can be held between callbacks (plus the interpolation history).
+  static constexpr int kFifoFrames = 8192;
+
+  void RenderConverted(float* out, int frames, int channels, int sample_rate, u64 now_ns);
+  void ResetConversion();
+
+  AudioEngine* engine_;
+  const int engine_channels_;
+  const int engine_rate_;
+  // Engine frames rendered and not yet fully used, in the engine's format. Frame 0 is the history
+  // frame before the read position.
+  std::vector<float> fifo_;
+  i64 fifo_frames_ = 0;
+  // Read position into fifo_, in engine frames (always >= 1).
+  double phase_ = 1;
+  int last_channels_ = 0;
+  int last_rate_ = 0;
+
+  std::atomic<u64> stat_format_changes_{0};
+  std::atomic<u64> stat_converted_callbacks_{0};
+  std::atomic<int> stat_channels_{0};
+  std::atomic<int> stat_rate_{0};
 };
 
 }  // namespace aim

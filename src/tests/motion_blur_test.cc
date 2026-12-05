@@ -216,10 +216,10 @@ TEST(MotionBlurTimelineTest, HighFrameRateIsABoxFilterOverTheShutter) {
   }
 }
 
-TEST(MotionBlurTimelineTest, SlowFramesAreSplitAndFullySmeared) {
+TEST(MotionBlurTimelineTest, SlowFramesStandAloneAndAreFullySmeared) {
   // At the refresh rate there is one sub-frame per shutter: blending older frames would only
   // create a double image, so the frame must stand alone and be smeared over its whole interval,
-  // cut into pieces at cell boundaries.
+  // in one piece (one full screen pass, not one per cell).
   TimelineSimulator sim;
   double t = 3.0;
   MotionBlurTimeline::FramePlan plan;
@@ -227,7 +227,8 @@ TEST(MotionBlurTimelineTest, SlowFramesAreSplitAndFullySmeared) {
     t += kShutter;
     plan = sim.Add(t);
   }
-  ASSERT_GE(plan.num_segments, 4);
+  ASSERT_EQ(plan.num_segments, 1);
+  EXPECT_TRUE(plan.segments[0].clear_slot);
   EXPECT_NEAR(plan.segments[0].begin, 0.0f, 1e-4);
   EXPECT_NEAR(plan.segments[plan.num_segments - 1].end, 1.0f, 1e-6);
   float total = 0;

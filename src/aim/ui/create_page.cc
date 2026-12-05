@@ -284,7 +284,6 @@ class CreatePageImpl : public CreatePage {
     float left_w = avail - panel_w - gutter;
 
     if (ImGui::BeginChild("Library", ImVec2(left_w, 0), 0, ImGuiWindowFlags_NoBackground)) {
-      DrawHeader();
       DrawTemplates();
       DrawUserScenarios();
       ImGui::Dummy(ImVec2(0, font * 2));
@@ -384,36 +383,6 @@ class CreatePageImpl : public CreatePage {
     }
   }
 
-  void DrawHeader() {
-    float font = Font();
-    ImVec2 start = ImGui::GetCursorScreenPos();
-    float avail = ImGui::GetContentRegionAvail().x;
-    {
-      auto f = Fonts().UseDisplay(std::round(font * 1.75f));
-      ImGui::TextUnformatted("Create");
-    }
-    ui::MutedText("Pick a kind of scenario, tune it on the right and play it. Everything you make "
-                  "lands in My scenarios.");
-    // Blank scenario, top right.
-    {
-      std::string label = std::format("{}  Blank scenario", icons::kAdd);
-      float w = ImGui::CalcTextSize(label.c_str()).x + ImGui::GetStyle().FramePadding.x * 2 + 8;
-      ImVec2 after = ImGui::GetCursorScreenPos();
-      ImGui::SetCursorScreenPos(ImVec2(start.x + avail - w, start.y + std::round(font * 0.35f)));
-      if (ui::GhostButton(label, ImVec2(w, 0))) {
-        ScenarioEditorOptions opts;
-        opts.scenario_name = "";
-        opts.is_new_copy = true;
-        app_.PushNextScreen(CreateScenarioEditorScreen(opts));
-      }
-      if (ImGui::IsItemHovered()) {
-        ImGui::SetTooltip("Start from nothing in the full editor");
-      }
-      ImGui::SetCursorScreenPos(after);
-    }
-    ImGui::Dummy(ImVec2(0, font * 0.6f));
-  }
-
   bool InFamily(const Template& t) {
     if (family_ == kAll) {
       return true;
@@ -464,7 +433,13 @@ class CreatePageImpl : public CreatePage {
 
   void DrawTemplates() {
     float font = Font();
-    ui::SectionHeader("Start from a template");
+    // The other way in, for people who know what they want: an empty scenario in the full editor.
+    if (ui::SectionHeader("Start from a template", "Blank scenario in the full editor")) {
+      ScenarioEditorOptions opts;
+      opts.scenario_name = "";
+      opts.is_new_copy = true;
+      app_.PushNextScreen(CreateScenarioEditorScreen(opts));
+    }
     ImGui::Dummy(ImVec2(0, 2));
 
     // Filters and search.
@@ -768,6 +743,11 @@ class CreatePageImpl : public CreatePage {
       ImGui::PopStyleColor();
     }
 
+    // The preview above and the buttons below stay put; only the fields between them scroll.
+    const float full_w = w;
+    float actions_h = std::round(font * 2.3f) + ImGui::GetFrameHeight() + std::round(font * 2.6f);
+    ImGui::BeginChild("BuilderFields", ImVec2(0, -actions_h), 0, ImGuiWindowFlags_NoBackground);
+    w = std::min(w, ImGui::GetContentRegionAvail().x - 2);
     ImGui::PushItemWidth(w);
     for (const std::vector<Template>& group : groups_) {
       if (group[0].type != selected_->type || group.size() < 2) {
@@ -834,8 +814,11 @@ class CreatePageImpl : public CreatePage {
     FieldLabel("Description");
     ImGui::InputTextMultiline("##Description", &build_description_,
                               ImVec2(w, std::round(font * 3.6f)));
+    ImGui::PopItemWidth();
+    ImGui::EndChild();
+    w = full_w;
 
-    ImGui::Dummy(ImVec2(0, font * 0.6f));
+    ImGui::Dummy(ImVec2(0, font * 0.4f));
     bool changed = std::abs(size_percent_ - 100) > 0.5f || std::abs(speed_percent_ - 100) > 0.5f ||
                    (int)std::round(duration_) != base_def_.duration_seconds() ||
                    (base_targets_ > 0 && (int)std::round(targets_) != base_targets_);
@@ -865,8 +848,6 @@ class CreatePageImpl : public CreatePage {
       }
     }
     DrawToast();
-    ImGui::PopItemWidth();
-    ImGui::Dummy(ImVec2(0, font));
   }
 
   void Toast(const std::string& text) {

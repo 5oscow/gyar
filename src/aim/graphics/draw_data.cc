@@ -420,8 +420,19 @@ class DrawDataBuilder {
     glm::vec3 target_color = theme.has_target_color() ? ToVec3(theme.target_color()) : glm::vec3(0);
     glm::vec3 center_target_color =
         theme.has_center_target_color() ? ToVec3(theme.center_target_color()) : target_color;
-    glm::vec3 ghost_target_color =
+    glm::vec3 theme_ghost_color =
         theme.has_ghost_target_color() ? ToVec3(theme.ghost_target_color()) : glm::vec3(0.3);
+    // Ghosts can't be shot, so they never share the targets' look (see DistinctGhostColor). The
+    // theme rarely changes between frames, so the last answer is kept.
+    static glm::vec3 last_target_color(-1);
+    static glm::vec3 last_theme_ghost_color(-1);
+    static glm::vec3 last_ghost_color(0);
+    if (target_color != last_target_color || theme_ghost_color != last_theme_ghost_color) {
+      last_target_color = target_color;
+      last_theme_ghost_color = theme_ghost_color;
+      last_ghost_color = DistinctGhostColor(target_color, theme_ghost_color);
+    }
+    glm::vec3 ghost_target_color = last_ghost_color;
 
     auto& h = theme.health_bar();
     auto left = ToVec3(h.health_color());

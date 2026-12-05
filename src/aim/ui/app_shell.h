@@ -40,6 +40,12 @@ class AppShell {
     std::string subtitle_override;
     // Pages that draw their own heading (the home dashboard).
     bool hide_title = false;
+    // The play dock along the bottom. Off where it would repeat the page (home) or mislead (the
+    // create page builds a different scenario than the selected one).
+    bool show_dock = true;
+    // A sheet of glass behind the page, so lists and forms read over the live background. Off for
+    // pages made of tiles.
+    bool page_panel = true;
   };
 
   struct Result {

@@ -3,111 +3,437 @@
 #include <gtest/gtest.h>
 
 #include <cmath>
+#include <cstdio>
 #include <deque>
+#include <random>
 #include <vector>
 
 namespace aim {
 namespace {
 
-// A 60hz display. A frame presented at t is shown at the first refresh at least `deadline`
-// seconds later (the GPU and compositor have to be done by then).
+// A 60hz display. A frame whose GPU work is done at t is shown at the first refresh at least
+// `deadline` seconds later (more than a refresh when the compositor shows frames the refresh after
+// it takes them), and in order: at most one new frame per refresh, so a late frame holds up the
+// ones behind it.
 struct FakeDisplay {
   double period = 1.0 / 60;
   double phase = 0.004;
   double deadline = 0.001;
 
-  double ShownAt(double present) const {
-    double n = std::ceil((present + deadline - phase) / period);
-    return phase + n * period;
+  double ShownAt(double done, double previous_shown) const {
+    double n = std::ceil((done + deadline - phase) / period);
+    double shown = phase + n * period;
+    while (shown < previous_shown + 0.5 * period) {
+      shown += period;
+    }
+    return shown;
   }
 };
 
 struct Shown {
+  double begin = 0;
   double present = 0;
   double shown = 0;
 };
 
-// Runs a game loop that ticks every 0.1ms for `seconds`, rendering a frame (taking render_cost)
-// whenever the pacer says so.
-std::vector<Shown> RunLoop(FramePacer* pacer,
-                       const FakeDisplay& display,
-                       double seconds,
-                       double render_cost,
-                       bool report = true) {
+struct LoopOptions {
+  double seconds = 1;
+  double start = 0;
+  // Time between loop passes.
+  double tick = 0.0001;
+  // CPU time to render a frame (the loop is blocked), then GPU time after it is presented.
+  double render_cost = 0.0005;
+  double gpu_cost = 0;
+  bool report = true;
+  // The first frame started at or after spike_time takes spike_cost of CPU time instead.
+  double spike_time = -1;
+  double spike_cost = 0;
+  // Random extra GPU time per frame, uniform in [0, gpu_jitter].
+  double gpu_jitter = 0;
+  // A system stall (the whole loop blocked) of stall_min..stall_max seconds every stall_every.
+  double stall_every = 0;
+  double stall_min = 0;
+  double stall_max = 0;
+  // Counts the frames whose start the loop missed by stalling.
+  int* stalls = nullptr;
+  // Drawables, like a CAMetalLayer's (0 = unlimited): one is on screen, the rest are rendered or
+  // waiting for their refresh. Without a free one, starting a frame waits for the next refresh.
+  int drawables = 0;
+};
+
+// Runs a game loop that ticks every 0.1ms, rendering a frame whenever the pacer says so.
+std::vector<Shown> RunLoop(FramePacer* pacer, const FakeDisplay& display, LoopOptions o) {
   std::vector<Shown> shown;
   struct InFlight {
     u64 drawable;
+    double begin;
     double present;
+    double done;
     double shown;
+    bool done_reported;
   };
   std::deque<InFlight> in_flight;
-  u64 next_drawable = 1;
-  for (double t = 0; t < seconds; t += 0.0001) {
+  static u64 next_drawable = 1;
+  double previous_shown = -1;
+  std::mt19937 rng(1234);
+  std::uniform_real_distribution<double> unit(0, 1);
+  double next_stall = o.stall_every > 0 ? o.start + o.stall_every * (0.5 + unit(rng)) : 1e18;
+  for (double t = o.start; t < o.start + o.seconds; t += o.tick) {
+    if (t >= next_stall) {
+      t += o.stall_min + (o.stall_max - o.stall_min) * unit(rng);
+      next_stall = t + o.stall_every * (0.5 + unit(rng));
+      if (o.stalls != nullptr) {
+        ++*o.stalls;
+      }
+    }
+    for (InFlight& f : in_flight) {
+      if (!f.done_reported && f.done <= t) {
+        f.done_reported = true;
+        if (o.report) {
+          pacer->OnGpuDone(f.drawable, f.done);
+        }
+      }
+    }
     while (!in_flight.empty() && in_flight.front().shown <= t) {
-      if (report) {
+      if (o.report) {
         pacer->OnPresented(in_flight.front().drawable, in_flight.front().shown);
       }
-      shown.push_back({in_flight.front().present, in_flight.front().shown});
+      shown.push_back({in_flight.front().begin, in_flight.front().present, in_flight.front().shown});
       in_flight.pop_front();
     }
     if (!pacer->TryBeginFrame(t)) {
       continue;
     }
-    t += render_cost;
+    const double begin = t;
+    if (o.drawables > 0 && (int)in_flight.size() >= o.drawables - 1) {
+      // Wait for the frame on screen to be replaced.
+      const double free_at = in_flight.front().shown;
+      if (free_at > t) {
+        pacer->OnDrawableWait(free_at - t);
+        t = free_at;
+      }
+    }
+    if (o.spike_time >= 0 && t >= o.spike_time) {
+      t += o.spike_cost;
+      o.spike_time = -1;
+    } else {
+      t += o.render_cost;
+    }
     pacer->OnPresent(t, next_drawable);
-    in_flight.push_back({next_drawable, t, display.ShownAt(t)});
+    const double done = t + o.gpu_cost + o.gpu_jitter * unit(rng);
+    previous_shown = display.ShownAt(done, previous_shown);
+    in_flight.push_back({next_drawable, begin, t, done, previous_shown, false});
     next_drawable++;
   }
   return shown;
+}
+
+void ExpectEveryRefresh(const std::vector<Shown>& shown, double period, size_t from = 1) {
+  for (size_t i = std::max<size_t>(from, 1); i < shown.size(); ++i) {
+    EXPECT_NEAR(shown[i].shown - shown[i - 1].shown, period, 1e-6) << i;
+  }
 }
 
 TEST(FramePacerTest, PresentsOneFrameJustBeforeEachRefresh) {
   FramePacer pacer;
   pacer.SetRefreshRate(60);
   FakeDisplay display;
-  std::vector<Shown> shown = RunLoop(&pacer, display, 3, 0.0005);
+  display.deadline = 0.0008;
+  // Calibration first.
+  RunLoop(&pacer, display, {.seconds = 2});
+  std::vector<Shown> shown = RunLoop(&pacer, display, {.seconds = 3, .start = 2});
   ASSERT_GT(shown.size(), 170u);
   EXPECT_TRUE(pacer.has_phase());
-  // After the first few frames: every refresh shows exactly one new frame, rendered within the
-  // margin before it.
+  // Every refresh shows exactly one new frame, started within the lead before it.
+  ExpectEveryRefresh(shown, display.period, 10);
   for (size_t i = 10; i < shown.size(); ++i) {
-    EXPECT_NEAR(shown[i].shown - shown[i - 1].shown, display.period, 1e-6) << i;
-    double lead = shown[i].shown - shown[i].present;
-    EXPECT_GT(lead, display.deadline) << i;
-    EXPECT_LT(lead, pacer.margin() + 0.0003) << i;
+    double latency = shown[i].shown - shown[i].begin;
+    EXPECT_LT(latency, pacer.lead() + 0.0002) << i;
   }
-  EXPECT_LE(pacer.missed_frames(), 1);
+  EXPECT_EQ(pacer.missed_frames(), 0);
+  EXPECT_LT(pacer.lead(), 0.003);
 }
 
-TEST(FramePacerTest, RaisesTheMarginUntilFramesMakeTheirRefresh) {
+// Calibration measures how long before its refresh the display needs a frame done, to within a
+// sweep step, without a single frame missing its refresh.
+TEST(FramePacerTest, MeasuresTheDisplayDeadline) {
   FramePacer pacer;
   pacer.SetRefreshRate(60);
   FakeDisplay display;
-  // The compositor needs frames 5ms ahead: more than the starting margin.
   display.deadline = 0.005;
-  std::vector<Shown> shown = RunLoop(&pacer, display, 5, 0.0005);
-  EXPECT_GE(pacer.margin(), 0.005);
-  EXPECT_LT(pacer.margin(), 0.0075);
+  RunLoop(&pacer, display, {.seconds = 3});
+  EXPECT_FALSE(pacer.calibrating());
+  EXPECT_EQ(pacer.calibrations(), 1);
+  EXPECT_GE(pacer.display_seconds(), 0.005);
+  EXPECT_LT(pacer.display_seconds(), 0.005 + display.period / 32 + 0.0005 + 1e-4);
+  // At most the one refresh between the calibration frames and the first paced one.
+  EXPECT_LE(pacer.repeated_refreshes(), 1);
+  const int repeats = pacer.repeated_refreshes();
+  std::vector<Shown> shown = RunLoop(&pacer, display, {.seconds = 5, .start = 3});
+  EXPECT_EQ(pacer.missed_frames(), 0);
+  // Only the gap between the two runs (frames in flight at the end of the first are dropped).
+  EXPECT_LE(pacer.repeated_refreshes() - repeats, 1);
+  ExpectEveryRefresh(shown, display.period, 2);
+}
+
+// The display needs more time than it did at calibration: the pacer raises its part until frames
+// make their refresh again, and stays there.
+TEST(FramePacerTest, RaisesTheDisplayPartWhenItNeedsMore) {
+  FramePacer pacer;
+  pacer.SetRefreshRate(60);
+  FakeDisplay display;
+  display.deadline = 0.002;
+  RunLoop(&pacer, display, {.seconds = 3});
+  display.deadline = 0.004;
+  RunLoop(&pacer, display, {.seconds = 5, .start = 3});
+  EXPECT_GE(pacer.display_seconds(), 0.004);
+  EXPECT_LT(pacer.display_seconds(), 0.0046);
+  const int misses = pacer.missed_frames();
+  EXPECT_GT(misses, 0);
+  std::vector<Shown> shown = RunLoop(&pacer, display, {.seconds = 5, .start = 8});
+  EXPECT_EQ(pacer.missed_frames(), misses);
+  ExpectEveryRefresh(shown, display.period, 2);
+}
+
+// A loop that sleeps 10ms a pass (the menu) gets a frame whenever it wakes, not only when it
+// happens to wake inside a frame's start window.
+TEST(FramePacerTest, SleepingLoopRendersEveryPass) {
+  FramePacer pacer;
+  pacer.SetRefreshRate(165);
+  FakeDisplay display;
+  display.period = 1.0 / 165;
+  RunLoop(&pacer, display, {.seconds = 2});
+  std::vector<Shown> shown = RunLoop(&pacer, display, {.seconds = 2, .start = 2, .tick = 0.010});
+  // 200 passes, less the frames still in flight at the end.
+  EXPECT_GE(shown.size(), 185u);
+}
+
+// The compositor shows a frame the refresh after it takes it: the lead has to cover more than a
+// refresh. The pacer finds it, and every refresh gets a new frame.
+TEST(FramePacerTest, LeadLongerThanARefresh) {
+  FramePacer pacer;
+  pacer.SetRefreshRate(165);
+  FakeDisplay display;
+  display.period = 1.0 / 165;
+  display.deadline = display.period + 0.001;
+  RunLoop(&pacer, display, {.seconds = 5, .gpu_cost = 0.001});
+  EXPECT_GE(pacer.display_seconds(), display.deadline);
+  EXPECT_LT(pacer.display_seconds(), display.deadline + display.period / 32 + 0.0006);
+  EXPECT_NEAR(pacer.cost_seconds(), 0.0015, 0.0002);
   int misses_before = pacer.missed_frames();
-  EXPECT_GT(misses_before, 0);
-  // Settled: no more misses, one frame per refresh.
-  shown = RunLoop(&pacer, display, 2, 0.0005);
+  std::vector<Shown> shown =
+      RunLoop(&pacer, display, {.seconds = 5, .start = 5, .gpu_cost = 0.001});
   EXPECT_EQ(pacer.missed_frames(), misses_before);
-  for (size_t i = 1; i < shown.size(); ++i) {
-    EXPECT_NEAR(shown[i].shown - shown[i - 1].shown, display.period, 1e-6) << i;
+  ASSERT_GT(shown.size(), 800u);
+  ExpectEveryRefresh(shown, display.period, 2);
+}
+
+// One slow frame misses its refresh, and in order the frames behind it would each be shown a
+// refresh late for good. The pacer drains that by skipping one refresh, then is back on time,
+// without changing the lead: the frame was slow, the display didn't need more time.
+TEST(FramePacerTest, RecoversFromOneSlowFrame) {
+  FramePacer pacer;
+  pacer.SetRefreshRate(60);
+  FakeDisplay display;
+  display.deadline = 0.0008;
+  RunLoop(&pacer, display, {.seconds = 3});
+  const double lead_before = pacer.lead();
+  const int misses_before = pacer.missed_frames();
+  const int drained_before = pacer.drained_refreshes();
+  std::vector<Shown> shown = RunLoop(
+      &pacer, display, {.seconds = 3, .start = 3, .spike_time = 3.5, .spike_cost = 0.008});
+  EXPECT_GT(pacer.missed_frames(), misses_before);
+  EXPECT_EQ(pacer.drained_refreshes() - drained_before, 1);
+  EXPECT_NEAR(pacer.lead(), lead_before, 1e-9);
+  // Soon after: every frame on time again.
+  for (const Shown& s : shown) {
+    if (s.present > 3.7) {
+      EXPECT_LT(s.shown - s.begin, pacer.lead() + 1e-6) << s.present;
+    }
   }
 }
 
-TEST(FramePacerTest, LowersTheMarginAfterManyFramesOnTime) {
-  FramePacer::Options options;
-  options.relax_after_frames = 10;
-  FramePacer pacer(options);
+// Without draining, a queue backed up behind one late frame stays a refresh late forever.
+TEST(FramePacerTest, SlowFrameDoesNotLeaveTheQueueBackedUp) {
+  FramePacer pacer;
+  pacer.SetRefreshRate(165);
+  FakeDisplay display;
+  display.period = 1.0 / 165;
+  display.deadline = display.period + 0.001;
+  RunLoop(&pacer, display, {.seconds = 3, .gpu_cost = 0.001});
+  const double lead_before = pacer.lead();
+  std::vector<Shown> shown = RunLoop(&pacer, display,
+                                     {.seconds = 3,
+                                      .start = 3,
+                                      .gpu_cost = 0.001,
+                                      .spike_time = 4,
+                                      .spike_cost = 0.02});
+  EXPECT_NEAR(pacer.lead(), lead_before, 1e-9);
+  int late_after = 0;
+  for (const Shown& s : shown) {
+    if (s.present > 4.2) {
+      late_after += s.shown - s.begin > pacer.lead() + 1e-6 ? 1 : 0;
+    }
+  }
+  EXPECT_EQ(late_after, 0);
+}
+
+// The lead follows the frame's cost: a heavier scene starts earlier, a lighter one later.
+TEST(FramePacerTest, FollowsTheFrameCost) {
+  FramePacer pacer;
+  pacer.SetRefreshRate(165);
+  FakeDisplay display;
+  display.period = 1.0 / 165;
+  RunLoop(&pacer, display, {.seconds = 2, .render_cost = 0.0003});
+  const double light = pacer.lead();
+  RunLoop(&pacer, display, {.seconds = 2, .start = 2, .render_cost = 0.0003, .gpu_cost = 0.002});
+  const double heavy = pacer.lead();
+  EXPECT_NEAR(heavy - light, 0.002, 0.0003);
+  const int misses = pacer.missed_frames();
+  std::vector<Shown> shown = RunLoop(
+      &pacer, display, {.seconds = 2, .start = 4, .render_cost = 0.0003, .gpu_cost = 0.002});
+  EXPECT_EQ(pacer.missed_frames(), misses);
+  ExpectEveryRefresh(shown, display.period, 2);
+  RunLoop(&pacer, display, {.seconds = 2, .start = 6, .render_cost = 0.0003});
+  EXPECT_NEAR(pacer.lead(), light, 0.0003);
+}
+
+// A minute of play on a 165hz display whose compositor needs more than a refresh, with GPU time
+// varying frame to frame and the whole system stalling every few seconds. The lead settles and
+// doesn't creep up, and the only refreshes without a new frame are the stalls' own.
+TEST(FramePacerTest, StaysSteadyThroughJitterAndStalls) {
+  FramePacer pacer;
+  pacer.SetRefreshRate(165);
+  FakeDisplay display;
+  display.period = 1.0 / 165;
+  display.deadline = display.period + 0.001;
+  LoopOptions o{.seconds = 2, .render_cost = 0.0004, .gpu_cost = 0.0008, .gpu_jitter = 0.0004};
+  RunLoop(&pacer, display, o);
+  const double settled = pacer.lead();
+  EXPECT_LT(settled, display.deadline + 0.0004 + 0.0012 + 0.0008);
+  const int repeats_before = pacer.repeated_refreshes();
+  const int misses_before = pacer.missed_frames();
+  int stalls = 0;
+  o.start = 2;
+  o.seconds = 60;
+  o.stall_every = 4;
+  o.stall_min = 0.010;
+  o.stall_max = 0.030;
+  o.stalls = &stalls;
+  std::vector<Shown> shown = RunLoop(&pacer, display, o);
+  EXPECT_GT(stalls, 10);
+  EXPECT_LT(pacer.lead(), settled + 0.0006);
+  // Each stall costs at most ceil(30ms / period) + 1 refreshes plus its drain.
+  const int repeats = pacer.repeated_refreshes() - repeats_before;
+  EXPECT_LE(repeats, stalls * 9);
+  // Between stalls, every refresh has a new frame: count refresh gaps away from any stall.
+  int gaps = 0;
+  for (size_t i = 1; i < shown.size(); ++i) {
+    gaps += shown[i].shown - shown[i - 1].shown > 1.5 * display.period ? 1 : 0;
+  }
+  EXPECT_LE(gaps, stalls * 2);
+  std::printf("stalls %d, gaps %d, repeats %d, misses %d, drained %d, lead %.2fms -> %.2fms\n",
+              stalls, gaps, repeats, pacer.missed_frames() - misses_before,
+              pacer.drained_refreshes(), settled * 1000, pacer.lead() * 1000);
+}
+
+// With only 3 drawables, a lead over two refreshes would make every frame wait for one, and if
+// that wait counted as the frame's cost the lead would grow until it hit its limit. It doesn't:
+// the lead settles where frames need it and frames don't wait.
+TEST(FramePacerTest, NoRunawayWhenDrawablesRunShort) {
+  FramePacer pacer;
+  pacer.SetRefreshRate(165);
+  FakeDisplay display;
+  display.period = 1.0 / 165;
+  display.deadline = display.period + 0.002;
+  LoopOptions o{.seconds = 3,
+                .render_cost = 0.0005,
+                .gpu_cost = 0.001,
+                .gpu_jitter = 0.0005,
+                .drawables = 3};
+  RunLoop(&pacer, display, o);
+  const double settled = pacer.lead();
+  EXPECT_LT(settled, 2 * display.period);
+  EXPECT_LT(pacer.cost_seconds(), 0.0025);
+  const int waits = pacer.drawable_waits();
+  const int misses = pacer.missed_frames();
+  o.start = 3;
+  o.seconds = 10;
+  o.spike_time = 6;
+  o.spike_cost = 0.03;
+  std::vector<Shown> shown = RunLoop(&pacer, display, o);
+  EXPECT_LT(pacer.lead(), settled + 0.0006);
+  EXPECT_LT(pacer.cost_seconds(), 0.0025);
+  // Only around the spike.
+  EXPECT_LE(pacer.drawable_waits() - waits, 6);
+  EXPECT_LE(pacer.missed_frames() - misses, 12);
+  int gaps = 0;
+  for (size_t i = 1; i < shown.size(); ++i) {
+    gaps += shown[i].shown - shown[i - 1].shown > 1.5 * display.period ? 1 : 0;
+  }
+  EXPECT_LE(gaps, 3);
+  std::printf("lead %.2fms, cost %.2fms, waits %d, misses %d, gaps %d\n", pacer.lead() * 1000,
+              pacer.cost_seconds() * 1000, pacer.drawable_waits() - waits,
+              pacer.missed_frames() - misses, gaps);
+  // A second of heavy frames (a scenario loading) pushes the lead to its limit; afterwards it
+  // comes back down instead of staying pinned by frames waiting for drawables.
+  o.start = 13;
+  o.seconds = 1;
+  o.spike_time = -1;
+  o.gpu_cost = 0.009;
+  RunLoop(&pacer, display, o);
+  o.start = 14;
+  o.seconds = 4;
+  o.gpu_cost = 0.001;
+  RunLoop(&pacer, display, o);
+  EXPECT_LT(pacer.lead(), settled + 0.0006);
+  const int misses_after = pacer.missed_frames();
+  shown = RunLoop(&pacer, display, {.seconds = 3, .start = 18, .render_cost = 0.0005,
+                                    .gpu_cost = 0.001, .gpu_jitter = 0.0005, .drawables = 3});
+  EXPECT_EQ(pacer.missed_frames(), misses_after);
+  ExpectEveryRefresh(shown, display.period, 2);
+}
+
+// The renderer makes frames slower on purpose (more motion blur taps) and says so: the lead
+// covers the new cost from the first slower frame on, instead of frames missing their refresh
+// until the cost estimate catches up.
+TEST(FramePacerTest, AnnouncedCostChangeMissesNothing) {
+  for (bool announce : {false, true}) {
+    FramePacer pacer;
+    pacer.SetRefreshRate(60);
+    FakeDisplay display;
+    display.deadline = 0.002;
+    RunLoop(&pacer, display, {.seconds = 3, .gpu_cost = 0.001});
+    const int misses = pacer.missed_frames();
+    if (announce) {
+      pacer.ExpectCost(pacer.cost_seconds() + 0.004, /*from_current_frame=*/false);
+    }
+    std::vector<Shown> shown =
+        RunLoop(&pacer, display, {.seconds = 3, .start = 3, .gpu_cost = 0.005});
+    if (announce) {
+      EXPECT_EQ(pacer.missed_frames(), misses);
+      ExpectEveryRefresh(shown, display.period, 2);
+      EXPECT_NEAR(pacer.cost_seconds(), 0.0055, 0.0003);
+    } else {
+      // What announcing it prevents.
+      EXPECT_GT(pacer.missed_frames(), misses);
+    }
+  }
+}
+
+// When the calibration ends, its frames still in flight (and the one being rendered) each take a
+// refresh: the first paced frames go after them rather than queue behind them and miss.
+TEST(FramePacerTest, FirstPacedFramesGoAfterTheCalibrationFrames) {
+  FramePacer pacer;
   pacer.SetRefreshRate(60);
   FakeDisplay display;
-  display.deadline = 0.0002;
-  RunLoop(&pacer, display, 10, 0.0002);
-  EXPECT_LT(pacer.margin(), options.initial_margin_seconds);
-  EXPECT_GE(pacer.margin(), options.min_margin_seconds);
+  // A composited display: shown over a refresh after done, so several calibration frames are
+  // still in flight when the calibration completes.
+  display.deadline = 0.02;
+  std::vector<Shown> shown =
+      RunLoop(&pacer, display, {.seconds = 4, .render_cost = 0.003, .gpu_cost = 0.005});
+  EXPECT_EQ(pacer.calibrations(), 1);
+  EXPECT_EQ(pacer.missed_frames(), 0);
 }
 
 TEST(FramePacerTest, LearnsTheRealRefreshPeriod) {
@@ -116,24 +442,118 @@ TEST(FramePacerTest, LearnsTheRealRefreshPeriod) {
   FakeDisplay display;
   // A "60hz" mode that really runs at 59.94hz.
   display.period = 1.0 / 59.94;
-  RunLoop(&pacer, display, 10, 0.0005);
+  RunLoop(&pacer, display, {.seconds = 10});
   EXPECT_NEAR(pacer.period(), display.period, 2e-6);
-  std::vector<Shown> shown = RunLoop(&pacer, display, 2, 0.0005);
-  for (size_t i = 1; i < shown.size(); ++i) {
-    EXPECT_NEAR(shown[i].shown - shown[i - 1].shown, display.period, 1e-6) << i;
-  }
+  std::vector<Shown> shown = RunLoop(&pacer, display, {.seconds = 2, .start = 10});
+  ExpectEveryRefresh(shown, display.period, 2);
 }
 
 TEST(FramePacerTest, WithoutDisplayTimesPresentsOncePerPeriod) {
   FramePacer pacer;
   pacer.SetRefreshRate(100);
   FakeDisplay display;
-  std::vector<Shown> shown = RunLoop(&pacer, display, 1, 0.0005, /*report=*/false);
+  display.period = 0.01;
+  std::vector<Shown> shown = RunLoop(&pacer, display, {.seconds = 1, .report = false});
   EXPECT_FALSE(pacer.has_phase());
   for (size_t i = 1; i < shown.size(); ++i) {
     EXPECT_GE(shown[i].present - shown[i - 1].present, 0.00995 - 2e-4);
   }
   EXPECT_NEAR((double)shown.size(), 100, 3);
+}
+
+}  // namespace
+}  // namespace aim
+
+namespace aim {
+namespace {
+
+TEST(RefreshLockedCadenceTest, FramesPerRefresh) {
+  EXPECT_EQ(RefreshLockedCadence::FramesPerRefresh(240, 1 / 60.0), 4);
+  // A display a little faster than nominal still gets 4 (a cap near a multiple is what drifts).
+  EXPECT_EQ(RefreshLockedCadence::FramesPerRefresh(240, 1 / 60.3), 4);
+  EXPECT_EQ(RefreshLockedCadence::FramesPerRefresh(240, 1 / 59.94), 4);
+  EXPECT_EQ(RefreshLockedCadence::FramesPerRefresh(144, 1 / 60.0), 2);
+  EXPECT_EQ(RefreshLockedCadence::FramesPerRefresh(144, 1 / 144.0), 1);
+  EXPECT_EQ(RefreshLockedCadence::FramesPerRefresh(30, 1 / 60.0), 1);
+  EXPECT_EQ(RefreshLockedCadence::FramesPerRefresh(1000, 1 / 60.0), 17);
+  EXPECT_EQ(RefreshLockedCadence::FramesPerRefresh(0, 1 / 60.0), 1);
+}
+
+// Polls like the main loop (every 10us) for many refreshes and returns the start times.
+std::vector<double> RunCadence(double period, double vsync, int n, double lead, bool centered,
+                               double seconds, double poll = 10e-6) {
+  RefreshLockedCadence cadence;
+  std::vector<double> starts;
+  for (double t = 0; t < seconds; t += poll) {
+    // The display clock reports the next refresh, updated once per refresh.
+    double reported = vsync + (std::floor((t - vsync) / period) + 1) * period;
+    if (cadence.ShouldStart(t, reported, period, n, lead, centered)) {
+      starts.push_back(t);
+    }
+  }
+  return starts;
+}
+
+TEST(RefreshLockedCadenceTest, ExactlyNFramesPerRefreshAtFixedPhases) {
+  const double period = 1 / 60.002;
+  const double vsync = 0.0031;
+  const int n = 4;
+  const double lead = 0.0005;
+  std::vector<double> starts = RunCadence(period, vsync, n, lead, /*centered=*/true, 10.0);
+  // 10 s at 60.002 Hz, 4 per refresh.
+  EXPECT_NEAR((double)starts.size(), 10.0 * 60.002 * 4, 2);
+  // The very first frame starts at once (for the slot already past); every later one is on the
+  // grid.
+  for (size_t i = 2; i < starts.size(); ++i) {
+    EXPECT_NEAR(starts[i] - starts[i - 1], period / n, 11e-6) << i;
+  }
+  // Every start is within a poll of its slot: (k + 0.5) / 4 through a refresh, minus the lead.
+  for (size_t i = 1; i < starts.size(); ++i) {
+    double x = (starts[i] + lead - vsync) / (period / n) - 0.5;
+    EXPECT_NEAR(x - std::round(x), 0.0, 11e-6 / (period / n) + 1e-9);
+  }
+}
+
+TEST(RefreshLockedCadenceTest, PacedSlotsIncludeThePresent) {
+  // Not centered: slots at k / n through the refresh minus the lead, so the slot just before
+  // each refresh starts exactly `lead` before it (where the pacer presents).
+  const double period = 1 / 60.0;
+  const double lead = 0.003;
+  std::vector<double> starts = RunCadence(period, 0, 4, lead, /*centered=*/false, 1.0);
+  int at_present = 0;
+  for (double t : starts) {
+    double to_refresh = std::ceil(t / period) * period - t;
+    if (std::abs(to_refresh - lead) < 11e-6) {
+      ++at_present;
+    }
+  }
+  EXPECT_NEAR(at_present, 60, 1);
+}
+
+TEST(RefreshLockedCadenceTest, NoDriftAgainstTheDisplay) {
+  // The old cap (render when the last frame is over 1 / (fps + 1) old) drifts against a 60 Hz
+  // display; locked frames keep the same phase for minutes.
+  const double period = 1 / 60.002;
+  std::vector<double> starts = RunCadence(period, 0, 4, 0.0005, true, 120.0, 25e-6);
+  // Phase within a slot (a quarter refresh): the same at the start and two minutes later.
+  auto phase = [&](double t) {
+    double x = t / (period / 4);
+    return x - std::floor(x);
+  };
+  EXPECT_NEAR(phase(starts[4]), phase(starts[starts.size() - 4]), 26e-6 / (period / 4));
+}
+
+TEST(RefreshLockedCadenceTest, LateLoopTakesTheLatestSlotOnce) {
+  RefreshLockedCadence cadence;
+  const double period = 0.016;
+  EXPECT_TRUE(cadence.ShouldStart(0.0021, 0.0, period, 4, 0, true));   // slot 0.002
+  EXPECT_FALSE(cadence.ShouldStart(0.0030, 0.0, period, 4, 0, true));
+  // A 10 ms stall: one frame for the latest slot (0.010), not a burst for the missed ones.
+  EXPECT_TRUE(cadence.ShouldStart(0.0125, 0.0, period, 4, 0, true));
+  EXPECT_FALSE(cadence.ShouldStart(0.0126, 0.0, period, 4, 0, true));
+  EXPECT_NEAR(cadence.last_slot(), 0.010, 1e-12);
+  // A refresh time in the future works the same.
+  EXPECT_TRUE(cadence.ShouldStart(0.0141, 0.016, period, 4, 0, true));
 }
 
 }  // namespace

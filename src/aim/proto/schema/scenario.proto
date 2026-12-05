@@ -54,6 +54,13 @@ message MeshRoom {
   repeated MapFace faces = 1;
 }
 
+message FovLock {
+  float min = 1;
+  float max = 2;
+  // The FOV scale min and max are measured in. Empty means the horizontal field of view.
+  string scale = 3;
+}
+
 message Room {
   StoredVec3 camera_position = 1;
   // Default to (0,0,1)
@@ -75,6 +82,10 @@ message Room {
 
   // How far the camera can see. Defaults to 2000.
   float view_distance = 10;
+
+  // When set, a player's own field of view is clamped to this range (like KovaaK's
+  // LockFOVRange). A scenario that names its field of view locks it to exactly that.
+  FovLock fov_lock = 11;
 
   oneof type {
     SimpleRoom simple_room = 21;

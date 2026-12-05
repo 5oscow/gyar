@@ -56,6 +56,10 @@ set(SRCS
     "core/bundle_pack_update_manager.h"
     "core/camera.cc"
     "core/camera.h"
+    "core/frame_trace.cc"
+    "core/frame_trace.h"
+    "core/sensitivity.cc"
+    "core/sensitivity.h"
     "core/displays.h"
     "core/file_system.cc"
     "core/file_system.h"
@@ -293,6 +297,14 @@ else()
   )
 endif()
 
+list(APPEND SRCS "core/mac_input.h" "core/display_clock.h")
+if(APPLE)
+  list(APPEND SRCS "core/mac_input.mm" "core/display_clock.mm")
+  set_source_files_properties("core/mac_input.mm" "core/display_clock.mm" PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+else()
+  list(APPEND SRCS "core/display_clock_stub.cc")
+endif()
+
 add_library(${NAME} ${SRCS})
 
 target_link_libraries(
@@ -317,6 +329,10 @@ if(WIN32)
 else()
   find_package(CURL REQUIRED)
   target_link_libraries(${NAME} PRIVATE CURL::libcurl)
+endif()
+
+if(APPLE)
+  target_link_libraries(${NAME} PRIVATE "-framework AppKit" "-framework GameController" "-framework CoreVideo")
 endif()
 
 include(warnings.cmake)

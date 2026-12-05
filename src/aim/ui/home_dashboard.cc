@@ -1,6 +1,7 @@
 #include "home_dashboard.h"
 
 #include <algorithm>
+#include <cctype>
 #include <chrono>
 #include <cmath>
 #include <ctime>
@@ -8,6 +9,7 @@
 #include <unordered_set>
 
 #include "aim/common/util.h"
+#include "aim/scenario/scenario.h"
 #include "aim/common/imgui_ext.h"
 #include "aim/common/mat_icons.h"
 #include "aim/common/object_type.h"
@@ -106,7 +108,7 @@ class HomeDashboardImpl : public HomeDashboard {
     if (ImGui::BeginChild("HomeScroll", ImVec2(0, 0), 0, ImGuiWindowFlags_NoBackground)) {
       DrawGreeting();
       DrawHero();
-      DrawScenarioRow("Jump back in", recent_, "Recently played scenarios show up here.",
+      DrawScenarioRow("Recent", recent_, "Scenarios you pick or play show up here.",
                       "recent");
       if (!starred_.empty()) {
         DrawScenarioRow("Starred", starred_, "", "starred");
@@ -176,11 +178,6 @@ class HomeDashboardImpl : public HomeDashboard {
 
   void DrawGreeting() {
     float font = ImGui::GetFontSize();
-    ImGui::Dummy(ImVec2(0, std::round(font * 0.2f)));
-    {
-      auto f = app_.font_manager().UseDisplay(std::round(font * 1.7f));
-      ImGui::TextUnformatted(Greeting());
-    }
     std::string line;
     if (activity_.streak_days > 1) {
       line = std::format("{} day streak. Keep it going.", activity_.streak_days);
@@ -191,8 +188,9 @@ class HomeDashboardImpl : public HomeDashboard {
     } else {
       line = "Warm up, then pick up where you left off.";
     }
-    ui::MutedText(line);
-    ImGui::Dummy(ImVec2(0, std::round(font * 0.6f)));
+    // The same heading as every other page.
+    ui::PageTitle(Greeting(), line);
+    ImGui::Dummy(ImVec2(0, std::round(font * 0.9f)));
   }
 
   void DrawHero() {
@@ -263,9 +261,15 @@ class HomeDashboardImpl : public HomeDashboard {
         }
       }
     }
+    // With this scenario's run paused, the button carries on with it (home has no dock to do it).
+    auto* paused =
+        dynamic_cast<Scenario*>(app_.scenario_manager().GetCurrentRunningScenario().get());
+    bool resume = !advance && paused != nullptr && paused->is_running() &&
+                  paused->scenario_name() == name;
     auto play = [&] {
-      app_.state().scenario_run_option =
-          advance ? ScenarioRunOption::PLAYLIST_NEXT : ScenarioRunOption::START_CURRENT;
+      app_.state().scenario_run_option = resume    ? ScenarioRunOption::RESUME_CURRENT
+                                         : advance ? ScenarioRunOption::PLAYLIST_NEXT
+                                                   : ScenarioRunOption::START_CURRENT;
     };
     ui::TileState tile = ui::BeginTile("Hero", size, false, 0);
     ImDrawList* dl = ImGui::GetWindowDrawList();
@@ -294,7 +298,9 @@ class HomeDashboardImpl : public HomeDashboard {
     float text_w = w * 0.58f;
     ImGui::SetCursorScreenPos(ImVec2(tile.min.x + pad, tile.min.y + pad));
     ImGui::BeginGroup();
-    ui::Caption(in_playlist ? std::format("Up next in {}", run->playlist.name) : "Continue training",
+    ui::Caption(resume        ? "Paused"
+                : in_playlist ? std::format("Up next in {}", run->playlist.name)
+                              : "Continue training",
                 kAccentSoft);
     ImGui::Dummy(ImVec2(0, 2));
     {
@@ -326,7 +332,7 @@ class HomeDashboardImpl : public HomeDashboard {
     float play_w = std::round(font * 9);
     ImVec2 play_pos(tile.min.x + pad, tile.max.y - pad - play_h);
     ImGui::SetCursorScreenPos(play_pos);
-    if (ui::PlayButton("HeroPlay", "Play", ImVec2(play_w, play_h))) {
+    if (ui::PlayButton("HeroPlay", resume ? "Resume" : "Play", ImVec2(play_w, play_h))) {
       play();
     }
     float sx = play_pos.x + play_w + font * 1.5f;
@@ -437,8 +443,8 @@ class HomeDashboardImpl : public HomeDashboard {
     big(0, std::format("{}", activity_.runs_this_week), "runs");
     big(col, FormatDuration(activity_.seconds_this_week), "played");
     big(col * 2,
-        std::format("{}", activity_.streak_days),
-        activity_.streak_days == 1 ? "day streak" : "days streak");
+        activity_.streak_days > 0 ? std::format("{}", activity_.streak_days) : "—",
+        activity_.streak_days == 0 ? "no streak yet" : "day streak");
     float spark_h = std::round(font * 2.2f);
     float y = tile.max.y - font * 0.95f - spark_h;
     if (y > ImGui::GetCursorScreenPos().y + 4) {

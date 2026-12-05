@@ -57,6 +57,8 @@ extern const ::google::protobuf::internal::DescriptorTable descriptor_table_sett
 namespace aim {
 enum HudPosition : int;
 extern const uint32_t HudPosition_internal_data_[];
+enum InterfaceBackground : int;
+extern const uint32_t InterfaceBackground_internal_data_[];
 enum InterfaceDensity : int;
 extern const uint32_t InterfaceDensity_internal_data_[];
 enum InterfacePattern : int;
@@ -71,6 +73,10 @@ class BackupSettings;
 struct BackupSettingsDefaultTypeInternal;
 extern BackupSettingsDefaultTypeInternal _BackupSettings_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull BackupSettings_class_data_;
+class FovSettings;
+struct FovSettingsDefaultTypeInternal;
+extern FovSettingsDefaultTypeInternal _FovSettings_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull FovSettings_class_data_;
 class HealthBarSettings;
 struct HealthBarSettingsDefaultTypeInternal;
 extern HealthBarSettingsDefaultTypeInternal _HealthBarSettings_default_instance_;
@@ -107,6 +113,10 @@ class ScenarioSettingsConfig;
 struct ScenarioSettingsConfigDefaultTypeInternal;
 extern ScenarioSettingsConfigDefaultTypeInternal _ScenarioSettingsConfig_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull ScenarioSettingsConfig_class_data_;
+class SensitivitySettings;
+struct SensitivitySettingsDefaultTypeInternal;
+extern SensitivitySettingsDefaultTypeInternal _SensitivitySettings_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull SensitivitySettings_class_data_;
 class Settings;
 struct SettingsDefaultTypeInternal;
 extern SettingsDefaultTypeInternal _Settings_default_instance_;
@@ -125,6 +135,9 @@ namespace protobuf {
 template <>
 internal::EnumTraitsT<::aim::HudPosition_internal_data_>
     internal::EnumTraitsImpl::value<::aim::HudPosition>;
+template <>
+internal::EnumTraitsT<::aim::InterfaceBackground_internal_data_>
+    internal::EnumTraitsImpl::value<::aim::InterfaceBackground>;
 template <>
 internal::EnumTraitsT<::aim::InterfaceDensity_internal_data_>
     internal::EnumTraitsImpl::value<::aim::InterfaceDensity>;
@@ -259,6 +272,42 @@ inline const ::std::string& InterfacePattern_Name(InterfacePattern value) {
 inline bool InterfacePattern_Parse(
     ::absl::string_view name, InterfacePattern* PROTOBUF_NONNULL value) {
   return ::google::protobuf::internal::ParseNamedEnum<InterfacePattern>(InterfacePattern_descriptor(), name,
+                                           value);
+}
+enum InterfaceBackground : int {
+  INTERFACE_BACKGROUND_LIVE = 0,
+  INTERFACE_BACKGROUND_FLAT = 1,
+  InterfaceBackground_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::min(),
+  InterfaceBackground_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      ::std::numeric_limits<::int32_t>::max(),
+};
+
+extern const uint32_t InterfaceBackground_internal_data_[];
+inline constexpr InterfaceBackground InterfaceBackground_MIN =
+    static_cast<InterfaceBackground>(0);
+inline constexpr InterfaceBackground InterfaceBackground_MAX =
+    static_cast<InterfaceBackground>(1);
+inline bool InterfaceBackground_IsValid(int value) {
+  return 0 <= value && value <= 1;
+}
+inline constexpr int InterfaceBackground_ARRAYSIZE = 1 + 1;
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL InterfaceBackground_descriptor();
+template <typename T>
+const ::std::string& InterfaceBackground_Name(T value) {
+  static_assert(::std::is_same<T, InterfaceBackground>::value ||
+                    ::std::is_integral<T>::value,
+                "Incorrect type passed to InterfaceBackground_Name().");
+  return InterfaceBackground_Name(static_cast<InterfaceBackground>(value));
+}
+template <>
+inline const ::std::string& InterfaceBackground_Name(InterfaceBackground value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<InterfaceBackground_descriptor, 0, 1>(
+      static_cast<int>(value));
+}
+inline bool InterfaceBackground_Parse(
+    ::absl::string_view name, InterfaceBackground* PROTOBUF_NONNULL value) {
+  return ::google::protobuf::internal::ParseNamedEnum<InterfaceBackground>(InterfaceBackground_descriptor(), name,
                                            value);
 }
 enum InterfaceDensity : int {
@@ -434,7 +483,7 @@ class SoundItem final : public ::google::protobuf::Message
     return *reinterpret_cast<const SoundItem*>(
         &_SoundItem_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 7;
+  static constexpr int kIndexInFileMessages = 9;
   friend void swap(SoundItem& a, SoundItem& b) { a.Swap(&b); }
   inline void Swap(SoundItem* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -601,6 +650,253 @@ class SoundItem final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull SoundItem_class_data_;
 // -------------------------------------------------------------------
 
+class SensitivitySettings final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.SensitivitySettings) */ {
+ public:
+  inline SensitivitySettings() : SensitivitySettings(nullptr) {}
+  ~SensitivitySettings() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(SensitivitySettings* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(SensitivitySettings));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR SensitivitySettings(::google::protobuf::internal::ConstantInitialized);
+
+  inline SensitivitySettings(const SensitivitySettings& from) : SensitivitySettings(nullptr, from) {}
+  inline SensitivitySettings(SensitivitySettings&& from) noexcept
+      : SensitivitySettings(nullptr, ::std::move(from)) {}
+  inline SensitivitySettings& operator=(const SensitivitySettings& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SensitivitySettings& operator=(SensitivitySettings&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SensitivitySettings& default_instance() {
+    return *reinterpret_cast<const SensitivitySettings*>(
+        &_SensitivitySettings_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 3;
+  friend void swap(SensitivitySettings& a, SensitivitySettings& b) { a.Swap(&b); }
+  inline void Swap(SensitivitySettings* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SensitivitySettings* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SensitivitySettings* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<SensitivitySettings>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const SensitivitySettings& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const SensitivitySettings& from) { SensitivitySettings::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(SensitivitySettings* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.SensitivitySettings"; }
+
+  explicit SensitivitySettings(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  SensitivitySettings(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const SensitivitySettings& from);
+  SensitivitySettings(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, SensitivitySettings&& from) noexcept
+      : SensitivitySettings(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kScaleFieldNumber = 1,
+    kVerticalRatioFieldNumber = 2,
+    kCustomYawFieldNumber = 4,
+    kValueFieldNumber = 5,
+    kInvertYFieldNumber = 3,
+  };
+  // string scale = 1;
+  bool has_scale() const;
+  void clear_scale() ;
+  const ::std::string& scale() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_scale(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_scale();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_scale();
+  void set_allocated_scale(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_scale() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_scale(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_scale();
+
+  public:
+  // double vertical_ratio = 2;
+  bool has_vertical_ratio() const;
+  void clear_vertical_ratio() ;
+  double vertical_ratio() const;
+  void set_vertical_ratio(double value);
+
+  private:
+  double _internal_vertical_ratio() const;
+  void _internal_set_vertical_ratio(double value);
+
+  public:
+  // double custom_yaw = 4;
+  bool has_custom_yaw() const;
+  void clear_custom_yaw() ;
+  double custom_yaw() const;
+  void set_custom_yaw(double value);
+
+  private:
+  double _internal_custom_yaw() const;
+  void _internal_set_custom_yaw(double value);
+
+  public:
+  // double value = 5;
+  bool has_value() const;
+  void clear_value() ;
+  double value() const;
+  void set_value(double value);
+
+  private:
+  double _internal_value() const;
+  void _internal_set_value(double value);
+
+  public:
+  // bool invert_y = 3 [features = {
+  void clear_invert_y() ;
+  bool invert_y() const;
+  void set_invert_y(bool value);
+
+  private:
+  bool _internal_invert_y() const;
+  void _internal_set_invert_y(bool value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.SensitivitySettings)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<3, 5,
+                                   0, 37,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const SensitivitySettings& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr scale_;
+    double vertical_ratio_;
+    double custom_yaw_;
+    double value_;
+    bool invert_y_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_settings_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull SensitivitySettings_class_data_;
+// -------------------------------------------------------------------
+
 class ScenarioSettingsConfig final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:aim.ScenarioSettingsConfig) */ {
  public:
@@ -656,7 +952,7 @@ class ScenarioSettingsConfig final : public ::google::protobuf::Message
     return *reinterpret_cast<const ScenarioSettingsConfig*>(
         &_ScenarioSettingsConfig_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 10;
+  static constexpr int kIndexInFileMessages = 12;
   friend void swap(ScenarioSettingsConfig& a, ScenarioSettingsConfig& b) { a.Swap(&b); }
   inline void Swap(ScenarioSettingsConfig* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -964,7 +1260,7 @@ class MovementSettings final : public ::google::protobuf::Message
     return *reinterpret_cast<const MovementSettings*>(
         &_MovementSettings_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 6;
+  static constexpr int kIndexInFileMessages = 8;
   friend void swap(MovementSettings& a, MovementSettings& b) { a.Swap(&b); }
   inline void Swap(MovementSettings* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1168,7 +1464,7 @@ class KeyMapping final : public ::google::protobuf::Message
     return *reinterpret_cast<const KeyMapping*>(
         &_KeyMapping_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 11;
+  static constexpr int kIndexInFileMessages = 13;
   friend void swap(KeyMapping& a, KeyMapping& b) { a.Swap(&b); }
   inline void Swap(KeyMapping* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1418,7 +1714,7 @@ class HudSettings final : public ::google::protobuf::Message
     return *reinterpret_cast<const HudSettings*>(
         &_HudSettings_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 4;
+  static constexpr int kIndexInFileMessages = 6;
   friend void swap(HudSettings& a, HudSettings& b) { a.Swap(&b); }
   inline void Swap(HudSettings* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1886,6 +2182,227 @@ class HealthBarSettings final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull HealthBarSettings_class_data_;
 // -------------------------------------------------------------------
 
+class FovSettings final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.FovSettings) */ {
+ public:
+  inline FovSettings() : FovSettings(nullptr) {}
+  ~FovSettings() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(FovSettings* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(FovSettings));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR FovSettings(::google::protobuf::internal::ConstantInitialized);
+
+  inline FovSettings(const FovSettings& from) : FovSettings(nullptr, from) {}
+  inline FovSettings(FovSettings&& from) noexcept
+      : FovSettings(nullptr, ::std::move(from)) {}
+  inline FovSettings& operator=(const FovSettings& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline FovSettings& operator=(FovSettings&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const FovSettings& default_instance() {
+    return *reinterpret_cast<const FovSettings*>(
+        &_FovSettings_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 4;
+  friend void swap(FovSettings& a, FovSettings& b) { a.Swap(&b); }
+  inline void Swap(FovSettings* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(FovSettings* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  FovSettings* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<FovSettings>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const FovSettings& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const FovSettings& from) { FovSettings::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(FovSettings* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.FovSettings"; }
+
+  explicit FovSettings(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  FovSettings(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const FovSettings& from);
+  FovSettings(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, FovSettings&& from) noexcept
+      : FovSettings(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kScaleFieldNumber = 3,
+    kUseCustomFieldNumber = 1,
+    kValueFieldNumber = 2,
+  };
+  // string scale = 3;
+  bool has_scale() const;
+  void clear_scale() ;
+  const ::std::string& scale() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_scale(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_scale();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_scale();
+  void set_allocated_scale(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_scale() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_scale(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_scale();
+
+  public:
+  // bool use_custom = 1 [features = {
+  void clear_use_custom() ;
+  bool use_custom() const;
+  void set_use_custom(bool value);
+
+  private:
+  bool _internal_use_custom() const;
+  void _internal_set_use_custom(bool value);
+
+  public:
+  // float value = 2;
+  bool has_value() const;
+  void clear_value() ;
+  float value() const;
+  void set_value(float value);
+
+  private:
+  float _internal_value() const;
+  void _internal_set_value(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.FovSettings)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<2, 3,
+                                   0, 29,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const FovSettings& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr scale_;
+    bool use_custom_;
+    float value_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_settings_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull FovSettings_class_data_;
+// -------------------------------------------------------------------
+
 class BackupSettings final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:aim.BackupSettings) */ {
  public:
@@ -2157,7 +2674,7 @@ class SoundSettings final : public ::google::protobuf::Message
     return *reinterpret_cast<const SoundSettings*>(
         &_SoundSettings_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 8;
+  static constexpr int kIndexInFileMessages = 10;
   friend void swap(SoundSettings& a, SoundSettings& b) { a.Swap(&b); }
   inline void Swap(SoundSettings* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2501,7 +3018,7 @@ class ScenarioSettings final : public ::google::protobuf::Message
     return *reinterpret_cast<const ScenarioSettings*>(
         &_ScenarioSettings_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 9;
+  static constexpr int kIndexInFileMessages = 11;
   friend void swap(ScenarioSettings& a, ScenarioSettings& b) { a.Swap(&b); }
   inline void Swap(ScenarioSettings* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2825,7 +3342,7 @@ class Keybinds final : public ::google::protobuf::Message
     return *reinterpret_cast<const Keybinds*>(
         &_Keybinds_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 12;
+  static constexpr int kIndexInFileMessages = 14;
   friend void swap(Keybinds& a, Keybinds& b) { a.Swap(&b); }
   inline void Swap(Keybinds* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -3224,7 +3741,7 @@ class InterfaceSettings final : public ::google::protobuf::Message
     return *reinterpret_cast<const InterfaceSettings*>(
         &_InterfaceSettings_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 3;
+  static constexpr int kIndexInFileMessages = 5;
   friend void swap(InterfaceSettings& a, InterfaceSettings& b) { a.Swap(&b); }
   inline void Swap(InterfaceSettings* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -3320,6 +3837,7 @@ class InterfaceSettings final : public ::google::protobuf::Message
     kDensityFieldNumber = 6,
     kReduceMotionFieldNumber = 7,
     kDisablePreviewsFieldNumber = 9,
+    kBackgroundFieldNumber = 10,
   };
   // .aim.StoredColor accent_color = 1;
   bool has_accent_color() const;
@@ -3428,11 +3946,22 @@ class InterfaceSettings final : public ::google::protobuf::Message
   void _internal_set_disable_previews(bool value);
 
   public:
+  // .aim.InterfaceBackground background = 10;
+  bool has_background() const;
+  void clear_background() ;
+  ::aim::InterfaceBackground background() const;
+  void set_background(::aim::InterfaceBackground value);
+
+  private:
+  ::aim::InterfaceBackground _internal_background() const;
+  void _internal_set_background(::aim::InterfaceBackground value);
+
+  public:
   // @@protoc_insertion_point(class_scope:aim.InterfaceSettings)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 9,
+  static const ::google::protobuf::internal::TcParseTable<4, 10,
                                    2, 0,
                                    2>
       _table_;
@@ -3463,6 +3992,7 @@ class InterfaceSettings final : public ::google::protobuf::Message
     int density_;
     bool reduce_motion_;
     bool disable_previews_;
+    int background_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -3527,7 +4057,7 @@ class HitFeedbackSettings final : public ::google::protobuf::Message
     return *reinterpret_cast<const HitFeedbackSettings*>(
         &_HitFeedbackSettings_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 5;
+  static constexpr int kIndexInFileMessages = 7;
   friend void swap(HitFeedbackSettings& a, HitFeedbackSettings& b) { a.Swap(&b); }
   inline void Swap(HitFeedbackSettings* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -3938,6 +4468,8 @@ class Settings final : public ::google::protobuf::Message
     kDisableReplaysFieldNumber = 22,
     kMsaaLevelFieldNumber = 23,
     kMotionBlurFieldNumber = 28,
+    kSensitivityFieldNumber = 33,
+    kFovFieldNumber = 34,
     kSettingsVersionFieldNumber = 32,
   };
   // repeated float default_cm_per_360s = 26;
@@ -4324,6 +4856,36 @@ class Settings final : public ::google::protobuf::Message
   void _internal_set_motion_blur(float value);
 
   public:
+  // .aim.SensitivitySettings sensitivity = 33;
+  bool has_sensitivity() const;
+  void clear_sensitivity() ;
+  const ::aim::SensitivitySettings& sensitivity() const;
+  [[nodiscard]] ::aim::SensitivitySettings* PROTOBUF_NULLABLE release_sensitivity();
+  ::aim::SensitivitySettings* PROTOBUF_NONNULL mutable_sensitivity();
+  void set_allocated_sensitivity(::aim::SensitivitySettings* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_sensitivity(::aim::SensitivitySettings* PROTOBUF_NULLABLE value);
+  ::aim::SensitivitySettings* PROTOBUF_NULLABLE unsafe_arena_release_sensitivity();
+
+  private:
+  const ::aim::SensitivitySettings& _internal_sensitivity() const;
+  ::aim::SensitivitySettings* PROTOBUF_NONNULL _internal_mutable_sensitivity();
+
+  public:
+  // .aim.FovSettings fov = 34;
+  bool has_fov() const;
+  void clear_fov() ;
+  const ::aim::FovSettings& fov() const;
+  [[nodiscard]] ::aim::FovSettings* PROTOBUF_NULLABLE release_fov();
+  ::aim::FovSettings* PROTOBUF_NONNULL mutable_fov();
+  void set_allocated_fov(::aim::FovSettings* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_fov(::aim::FovSettings* PROTOBUF_NULLABLE value);
+  ::aim::FovSettings* PROTOBUF_NULLABLE unsafe_arena_release_fov();
+
+  private:
+  const ::aim::FovSettings& _internal_fov() const;
+  ::aim::FovSettings* PROTOBUF_NONNULL _internal_mutable_fov();
+
+  public:
   // int32 settings_version = 32 [features = {
   void clear_settings_version() ;
   ::int32_t settings_version() const;
@@ -4338,9 +4900,9 @@ class Settings final : public ::google::protobuf::Message
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<5, 31,
-                                   9, 98,
-                                   2>
+  static const ::google::protobuf::internal::TcParseTable<5, 33,
+                                   11, 106,
+                                   7>
       _table_;
 
   friend class ::google::protobuf::MessageLite;
@@ -4358,7 +4920,7 @@ class Settings final : public ::google::protobuf::Message
         ::google::protobuf::internal::InternalVisibility visibility,
         ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
         const Settings& from_msg);
-    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::HasBits<2> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     ::google::protobuf::RepeatedField<float> default_cm_per_360s_;
     ::google::protobuf::internal::ArenaStringPtr theme_name_;
@@ -4390,6 +4952,8 @@ class Settings final : public ::google::protobuf::Message
     bool disable_replays_;
     int msaa_level_;
     float motion_blur_;
+    ::aim::SensitivitySettings* PROTOBUF_NULLABLE sensitivity_;
+    ::aim::FovSettings* PROTOBUF_NULLABLE fov_;
     ::int32_t settings_version_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
@@ -6214,8 +6778,8 @@ inline void Settings::set_allocated_hit_feedback(::aim::HitFeedbackSettings* PRO
 inline void Settings::clear_settings_version() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.settings_version_ = 0;
-  ClearHasBit(_impl_._has_bits_[0],
-                  0x40000000U);
+  ClearHasBit(_impl_._has_bits_[1],
+                  0x00000001U);
 }
 inline ::int32_t Settings::settings_version() const {
   // @@protoc_insertion_point(field_get:aim.Settings.settings_version)
@@ -6223,7 +6787,7 @@ inline ::int32_t Settings::settings_version() const {
 }
 inline void Settings::set_settings_version(::int32_t value) {
   _internal_set_settings_version(value);
-  SetHasBit(_impl_._has_bits_[0], 0x40000000U);
+  SetHasBit(_impl_._has_bits_[1], 0x00000001U);
   // @@protoc_insertion_point(field_set:aim.Settings.settings_version)
 }
 inline ::int32_t Settings::_internal_settings_version() const {
@@ -6233,6 +6797,516 @@ inline ::int32_t Settings::_internal_settings_version() const {
 inline void Settings::_internal_set_settings_version(::int32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.settings_version_ = value;
+}
+
+// .aim.SensitivitySettings sensitivity = 33;
+inline bool Settings::has_sensitivity() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x40000000U);
+  PROTOBUF_ASSUME(!value || _impl_.sensitivity_ != nullptr);
+  return value;
+}
+inline void Settings::clear_sensitivity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.sensitivity_ != nullptr) _impl_.sensitivity_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x40000000U);
+}
+inline const ::aim::SensitivitySettings& Settings::_internal_sensitivity() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::SensitivitySettings* p = _impl_.sensitivity_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::SensitivitySettings&>(::aim::_SensitivitySettings_default_instance_);
+}
+inline const ::aim::SensitivitySettings& Settings::sensitivity() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.Settings.sensitivity)
+  return _internal_sensitivity();
+}
+inline void Settings::unsafe_arena_set_allocated_sensitivity(
+    ::aim::SensitivitySettings* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.sensitivity_);
+  }
+  _impl_.sensitivity_ = reinterpret_cast<::aim::SensitivitySettings*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x40000000U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x40000000U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.Settings.sensitivity)
+}
+inline ::aim::SensitivitySettings* PROTOBUF_NULLABLE Settings::release_sensitivity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x40000000U);
+  ::aim::SensitivitySettings* released = _impl_.sensitivity_;
+  _impl_.sensitivity_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::SensitivitySettings* PROTOBUF_NULLABLE Settings::unsafe_arena_release_sensitivity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.Settings.sensitivity)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x40000000U);
+  ::aim::SensitivitySettings* temp = _impl_.sensitivity_;
+  _impl_.sensitivity_ = nullptr;
+  return temp;
+}
+inline ::aim::SensitivitySettings* PROTOBUF_NONNULL Settings::_internal_mutable_sensitivity() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.sensitivity_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::SensitivitySettings>(GetArena());
+    _impl_.sensitivity_ = reinterpret_cast<::aim::SensitivitySettings*>(p);
+  }
+  return _impl_.sensitivity_;
+}
+inline ::aim::SensitivitySettings* PROTOBUF_NONNULL Settings::mutable_sensitivity()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x40000000U);
+  ::aim::SensitivitySettings* _msg = _internal_mutable_sensitivity();
+  // @@protoc_insertion_point(field_mutable:aim.Settings.sensitivity)
+  return _msg;
+}
+inline void Settings::set_allocated_sensitivity(::aim::SensitivitySettings* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.sensitivity_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x40000000U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x40000000U);
+  }
+
+  _impl_.sensitivity_ = reinterpret_cast<::aim::SensitivitySettings*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.Settings.sensitivity)
+}
+
+// .aim.FovSettings fov = 34;
+inline bool Settings::has_fov() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x80000000U);
+  PROTOBUF_ASSUME(!value || _impl_.fov_ != nullptr);
+  return value;
+}
+inline void Settings::clear_fov() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.fov_ != nullptr) _impl_.fov_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x80000000U);
+}
+inline const ::aim::FovSettings& Settings::_internal_fov() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::FovSettings* p = _impl_.fov_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::FovSettings&>(::aim::_FovSettings_default_instance_);
+}
+inline const ::aim::FovSettings& Settings::fov() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.Settings.fov)
+  return _internal_fov();
+}
+inline void Settings::unsafe_arena_set_allocated_fov(
+    ::aim::FovSettings* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.fov_);
+  }
+  _impl_.fov_ = reinterpret_cast<::aim::FovSettings*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x80000000U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x80000000U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.Settings.fov)
+}
+inline ::aim::FovSettings* PROTOBUF_NULLABLE Settings::release_fov() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x80000000U);
+  ::aim::FovSettings* released = _impl_.fov_;
+  _impl_.fov_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::FovSettings* PROTOBUF_NULLABLE Settings::unsafe_arena_release_fov() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.Settings.fov)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x80000000U);
+  ::aim::FovSettings* temp = _impl_.fov_;
+  _impl_.fov_ = nullptr;
+  return temp;
+}
+inline ::aim::FovSettings* PROTOBUF_NONNULL Settings::_internal_mutable_fov() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.fov_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::FovSettings>(GetArena());
+    _impl_.fov_ = reinterpret_cast<::aim::FovSettings*>(p);
+  }
+  return _impl_.fov_;
+}
+inline ::aim::FovSettings* PROTOBUF_NONNULL Settings::mutable_fov()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x80000000U);
+  ::aim::FovSettings* _msg = _internal_mutable_fov();
+  // @@protoc_insertion_point(field_mutable:aim.Settings.fov)
+  return _msg;
+}
+inline void Settings::set_allocated_fov(::aim::FovSettings* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.fov_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x80000000U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x80000000U);
+  }
+
+  _impl_.fov_ = reinterpret_cast<::aim::FovSettings*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.Settings.fov)
+}
+
+// -------------------------------------------------------------------
+
+// SensitivitySettings
+
+// string scale = 1;
+inline bool SensitivitySettings::has_scale() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void SensitivitySettings::clear_scale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.scale_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& SensitivitySettings::scale() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.SensitivitySettings.scale)
+  return _internal_scale();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void SensitivitySettings::set_scale(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.scale_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:aim.SensitivitySettings.scale)
+}
+inline ::std::string* PROTOBUF_NONNULL SensitivitySettings::mutable_scale()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_scale();
+  // @@protoc_insertion_point(field_mutable:aim.SensitivitySettings.scale)
+  return _s;
+}
+inline const ::std::string& SensitivitySettings::_internal_scale() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.scale_.Get();
+}
+inline void SensitivitySettings::_internal_set_scale(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.scale_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL SensitivitySettings::_internal_mutable_scale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.scale_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE SensitivitySettings::release_scale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.SensitivitySettings.scale)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.scale_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.scale_.Set("", GetArena());
+  }
+  return released;
+}
+inline void SensitivitySettings::set_allocated_scale(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.scale_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.scale_.IsDefault()) {
+    _impl_.scale_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.SensitivitySettings.scale)
+}
+
+// double vertical_ratio = 2;
+inline bool SensitivitySettings::has_vertical_ratio() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void SensitivitySettings::clear_vertical_ratio() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.vertical_ratio_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline double SensitivitySettings::vertical_ratio() const {
+  // @@protoc_insertion_point(field_get:aim.SensitivitySettings.vertical_ratio)
+  return _internal_vertical_ratio();
+}
+inline void SensitivitySettings::set_vertical_ratio(double value) {
+  _internal_set_vertical_ratio(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.SensitivitySettings.vertical_ratio)
+}
+inline double SensitivitySettings::_internal_vertical_ratio() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.vertical_ratio_;
+}
+inline void SensitivitySettings::_internal_set_vertical_ratio(double value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.vertical_ratio_ = value;
+}
+
+// bool invert_y = 3 [features = {
+inline void SensitivitySettings::clear_invert_y() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.invert_y_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline bool SensitivitySettings::invert_y() const {
+  // @@protoc_insertion_point(field_get:aim.SensitivitySettings.invert_y)
+  return _internal_invert_y();
+}
+inline void SensitivitySettings::set_invert_y(bool value) {
+  _internal_set_invert_y(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  // @@protoc_insertion_point(field_set:aim.SensitivitySettings.invert_y)
+}
+inline bool SensitivitySettings::_internal_invert_y() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.invert_y_;
+}
+inline void SensitivitySettings::_internal_set_invert_y(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.invert_y_ = value;
+}
+
+// double custom_yaw = 4;
+inline bool SensitivitySettings::has_custom_yaw() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void SensitivitySettings::clear_custom_yaw() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.custom_yaw_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline double SensitivitySettings::custom_yaw() const {
+  // @@protoc_insertion_point(field_get:aim.SensitivitySettings.custom_yaw)
+  return _internal_custom_yaw();
+}
+inline void SensitivitySettings::set_custom_yaw(double value) {
+  _internal_set_custom_yaw(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.SensitivitySettings.custom_yaw)
+}
+inline double SensitivitySettings::_internal_custom_yaw() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.custom_yaw_;
+}
+inline void SensitivitySettings::_internal_set_custom_yaw(double value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.custom_yaw_ = value;
+}
+
+// double value = 5;
+inline bool SensitivitySettings::has_value() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000008U);
+  return value;
+}
+inline void SensitivitySettings::clear_value() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.value_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+inline double SensitivitySettings::value() const {
+  // @@protoc_insertion_point(field_get:aim.SensitivitySettings.value)
+  return _internal_value();
+}
+inline void SensitivitySettings::set_value(double value) {
+  _internal_set_value(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
+  // @@protoc_insertion_point(field_set:aim.SensitivitySettings.value)
+}
+inline double SensitivitySettings::_internal_value() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.value_;
+}
+inline void SensitivitySettings::_internal_set_value(double value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.value_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// FovSettings
+
+// bool use_custom = 1 [features = {
+inline void FovSettings::clear_use_custom() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.use_custom_ = false;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline bool FovSettings::use_custom() const {
+  // @@protoc_insertion_point(field_get:aim.FovSettings.use_custom)
+  return _internal_use_custom();
+}
+inline void FovSettings::set_use_custom(bool value) {
+  _internal_set_use_custom(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.FovSettings.use_custom)
+}
+inline bool FovSettings::_internal_use_custom() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.use_custom_;
+}
+inline void FovSettings::_internal_set_use_custom(bool value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.use_custom_ = value;
+}
+
+// float value = 2;
+inline bool FovSettings::has_value() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void FovSettings::clear_value() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.value_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float FovSettings::value() const {
+  // @@protoc_insertion_point(field_get:aim.FovSettings.value)
+  return _internal_value();
+}
+inline void FovSettings::set_value(float value) {
+  _internal_set_value(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.FovSettings.value)
+}
+inline float FovSettings::_internal_value() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.value_;
+}
+inline void FovSettings::_internal_set_value(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.value_ = value;
+}
+
+// string scale = 3;
+inline bool FovSettings::has_scale() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void FovSettings::clear_scale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.scale_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& FovSettings::scale() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.FovSettings.scale)
+  return _internal_scale();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void FovSettings::set_scale(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.scale_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:aim.FovSettings.scale)
+}
+inline ::std::string* PROTOBUF_NONNULL FovSettings::mutable_scale()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_scale();
+  // @@protoc_insertion_point(field_mutable:aim.FovSettings.scale)
+  return _s;
+}
+inline const ::std::string& FovSettings::_internal_scale() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.scale_.Get();
+}
+inline void FovSettings::_internal_set_scale(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.scale_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL FovSettings::_internal_mutable_scale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.scale_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE FovSettings::release_scale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.FovSettings.scale)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.scale_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.scale_.Set("", GetArena());
+  }
+  return released;
+}
+inline void FovSettings::set_allocated_scale(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.scale_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.scale_.IsDefault()) {
+    _impl_.scale_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.FovSettings.scale)
 }
 
 // -------------------------------------------------------------------
@@ -6626,6 +7700,35 @@ inline bool InterfaceSettings::_internal_disable_previews() const {
 inline void InterfaceSettings::_internal_set_disable_previews(bool value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.disable_previews_ = value;
+}
+
+// .aim.InterfaceBackground background = 10;
+inline bool InterfaceSettings::has_background() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  return value;
+}
+inline void InterfaceSettings::clear_background() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.background_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000200U);
+}
+inline ::aim::InterfaceBackground InterfaceSettings::background() const {
+  // @@protoc_insertion_point(field_get:aim.InterfaceSettings.background)
+  return _internal_background();
+}
+inline void InterfaceSettings::set_background(::aim::InterfaceBackground value) {
+  _internal_set_background(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  // @@protoc_insertion_point(field_set:aim.InterfaceSettings.background)
+}
+inline ::aim::InterfaceBackground InterfaceSettings::_internal_background() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::aim::InterfaceBackground>(_impl_.background_);
+}
+inline void InterfaceSettings::_internal_set_background(::aim::InterfaceBackground value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.background_ = value;
 }
 
 // -------------------------------------------------------------------
@@ -10866,6 +11969,12 @@ struct is_proto_enum<::aim::InterfacePattern> : std::true_type {};
 template <>
 inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::aim::InterfacePattern>() {
   return ::aim::InterfacePattern_descriptor();
+}
+template <>
+struct is_proto_enum<::aim::InterfaceBackground> : std::true_type {};
+template <>
+inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::aim::InterfaceBackground>() {
+  return ::aim::InterfaceBackground_descriptor();
 }
 template <>
 struct is_proto_enum<::aim::InterfaceDensity> : std::true_type {};

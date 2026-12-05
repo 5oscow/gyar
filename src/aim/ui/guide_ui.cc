@@ -349,7 +349,7 @@ class GuidesComponentImpl : public GuidesComponent {
       if (ImGui::Selectable(std::format("{} Copy", icons::kContentCopy))) {
         CopyGuide(guide->name, app_);
       }
-      if (ImGui::Selectable(std::format("{} Select variation", icons::kTune))) {
+      if (ImGui::Selectable(std::format("{} Choose a variation", icons::kTune))) {
         select_variation_dialog_.NotifyOpen(guide->name);
       }
       if (ImGui::Selectable(std::format("{} Clear variation", icons::kClear))) {

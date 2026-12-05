@@ -27,6 +27,10 @@
 #include "absl/log/log_sink.h"
 #include "absl/log/log_sink_registry.h"
 #include "aim/common/boot_trace.h"
+#include "aim/core/mac_input.h"
+#include "aim/core/display_clock.h"
+#include "aim/core/frame_trace.h"
+#include "aim/core/sensitivity.h"
 #include "aim/common/backup.h"
 #include "aim/common/files.h"
 #include "aim/common/http.h"
@@ -610,6 +614,10 @@ class ApplicationImpl : public Application {
     if (logger_) {
       logger_->flush();
     }
+    trace::Dump();
+    if (renderer_) {
+      renderer_->DumpTraces();
+    }
     BootTrace("saved");
   }
 
@@ -635,16 +643,28 @@ class ApplicationImpl : public Application {
         screen_stack_[i]->EnsureDetached();
       }
       current_screen->EnsureAttached();
+      trace::BeginLoop();
       current_screen->OnTickStart();
+      trace::Mark(trace::kTickStart);
+
+      if (!IsCapturing()) {
+        // While the mouse is locked (a scenario is running): read raw mouse counts, and keep the
+        // menu bar and Dock from sliding out over a fullscreen window.
+        bool mouse_locked = SDL_GetWindowRelativeMouseMode(sdl_window_) && HasInputFocus();
+        SetRawMouseCapture(mouse_locked);
+        SetFullscreenChromeHidden(sdl_window_, mouse_locked);
+      }
+      trace::Mark(trace::kRawMouse);
 
       if (current_screen->ShouldContinue()) {
         SDL_PumpEvents();
         // First see how many events are currently pending
         int current_event_count =
             SDL_PeepEvents(nullptr, 0, SDL_PEEKEVENT, SDL_EVENT_FIRST, SDL_EVENT_LAST);
+        int num_events = 0;
         if (current_event_count > 0) {
           int max_to_read = std::min<int>(events.size(), current_event_count);
-          int num_events = SDL_PeepEvents(
+          num_events = SDL_PeepEvents(
               events.data(), max_to_read, SDL_GETEVENT, SDL_EVENT_FIRST, SDL_EVENT_LAST);
 #ifdef __APPLE__
           for (int i = 0; i < num_events; ++i) {
@@ -654,14 +674,19 @@ class ApplicationImpl : public Application {
             }
           }
 #endif
-          current_screen->OnEvents(std::span(events).subspan(0, num_events));
         }
+        trace::Mark(trace::kPump);
+        // Called even with no events: raw mouse movement arrives outside SDL's event queue.
+        current_screen->OnEvents(std::span(events).subspan(0, std::max(num_events, 0)));
+        trace::Mark(trace::kEvents);
       }
 
       UpdateWindowSize();
+      trace::Mark(trace::kWindowSize);
       if (settings_manager_) {
         ui::ApplyInterfaceSettings(settings_manager_->GetCurrentSettings().appearance());
       }
+      trace::Mark(trace::kInterface);
 
 #ifdef __APPLE__
       // WindowServer can re-evaluate scanout eligibility asynchronously, so
@@ -674,6 +699,7 @@ class ApplicationImpl : public Application {
         }
       }
 #endif
+      trace::Mark(trace::kCompositing);
 
       if (should_exit_) {
         BootTrace("exit requested, leaving main loop");
@@ -683,9 +709,13 @@ class ApplicationImpl : public Application {
       if (current_screen->ShouldContinue()) {
         current_screen->OnTick();
       }
+      trace::Mark(trace::kTickRest);
 
       current_screen->UpdateScreenStack();
+      trace::Mark(trace::kScreenStack);
       TickCapture();
+      trace::Mark(trace::kCapture);
+      trace::EndLoop();
       if (BootTraceEnabled() && boot_trace_frames_ < 3) {
         ++boot_trace_frames_;
         BootTrace(std::format("frame {} done", boot_trace_frames_).c_str());
@@ -703,6 +733,13 @@ class ApplicationImpl : public Application {
 
   static bool IsCapturing() {
     return !absl::GetFlag(FLAGS_gyar_capture_dir).empty();
+  }
+
+  // GYAR_CAPTURE_VISIBLE=1: a capture script runs in a real fullscreen window that presents to
+  // the display (for frame pacing tests), instead of a hidden one.
+  static bool IsVisibleCapture() {
+    static const bool visible = IsCapturing() && std::getenv("GYAR_CAPTURE_VISIBLE") != nullptr;
+    return visible;
   }
 
   void TickCapture() {
@@ -1131,19 +1168,90 @@ class ApplicationImpl : public Application {
       done = true;
     } else if (op == "sweep") {
       // "sweep SECONDS [SHARD SHARDS [FILTER]]": the bot plays every scenario (or every
-      // SHARDS-th one starting at SHARD, whose name contains FILTER) for SECONDS, and what the
-      // sound system did in each is written to sweep.tsv.
+      // SHARDS-th one starting at SHARD, whose name contains FILTER, or is one of FILTER's
+      // "=NAME|NAME|...") for SECONDS, and what the sound system did in each is written to
+      // sweep.tsv.
       std::string filter;
       for (size_t i = 4; i < args.size(); ++i) {
         filter += (i > 4 ? " " : "") + args[i];
       }
       done = TickSoundSweep(num(1), (int)num(2), std::max(1, (int)num(3)), filter);
+    } else if (op == "sweeplevel") {
+      // "sweeplevel N": later sweeps play every scenario at level N ("NAME LN"); 0 for as is.
+      int level = (int)num(1);
+      sweep_suffix_ = level > 0 ? std::format(" L{}", level) : "";
+      done = true;
     } else if (op == "autoplay") {
       // "autoplay on|off": a bot aims and shoots in runs.
       testing::SetAutoplay(args.size() < 2 || args[1] != "off");
       done = true;
+    } else if (op == "aim") {
+      // "aim DX DY [N]": mouse movement of DX, DY counts in N reports (default 1), as a mouse
+      // sends it while the cursor is locked.
+      if (f == 0) {
+        int n = std::max(1, args.size() > 3 ? (int)num(3) : 1);
+        // Parsed in double: counts for a full turn need more digits than a float keeps.
+        auto dnum = [&](int i) { return i < (int)args.size() ? std::strtod(args[i].c_str(), nullptr) : 0.0; };
+        Uint32 window_id = SDL_GetWindowID(sdl_window_);
+        for (int i = 0; i < n; ++i) {
+          SDL_Event event{};
+          event.type = SDL_EVENT_MOUSE_MOTION;
+          event.motion.windowID = window_id;
+          event.motion.timestamp = SDL_GetTicksNS();
+          event.motion.xrel = (float)(dnum(1) / n);
+          event.motion.yrel = (float)(dnum(2) / n);
+          event.motion.x = script_mouse_.x;
+          event.motion.y = script_mouse_.y;
+          SDL_PushEvent(&event);
+        }
+      }
+      done = f >= 2;
+    } else if (op == "aimdump") {
+      // "aimdump NAME": the running scenario's aim (testing::AimProbe) to NAME.aim.txt.
+      const testing::AimProbe& p = testing::GetAimProbe();
+      std::ofstream out(std::filesystem::path(absl::GetFlag(FLAGS_gyar_capture_dir)) /
+                        ((args.size() > 1 ? args[1] : std::string("aim")) + ".aim.txt"));
+      out << std::format(
+          "valid {}\nscenario {}\nyaw_degrees {:.12f}\npitch_degrees {:.12f}\n"
+          "x_degrees_per_count {:.15g}\ny_degrees_per_count {:.15g}\ncm_per_360 {:.9g}\n"
+          "dpi {:.9g}\nview_horizontal {:.9f}\nview_vertical {:.9f}\nmotion_reports {}\n"
+          "total_x_counts {:.9f}\ntotal_y_counts {:.9f}\nscreen {}x{}\n",
+          p.valid ? 1 : 0, p.scenario, p.yaw_degrees, p.pitch_degrees, p.x_degrees_per_count,
+          p.y_degrees_per_count, p.cm_per_360, p.dpi, p.view_horizontal, p.view_vertical,
+          p.motion_reports, p.total_x_counts, p.total_y_counts, screen_info().width,
+          screen_info().height);
+      done = true;
     } else if (op == "dump") {
       WriteScriptDump(args.size() > 1 ? args[1] : "dump");
+      done = true;
+    } else if (op == "defdump") {
+      // "defdump NAME": the scenario's evaluated definition to NAME.def.json.
+      std::string name = line.size() > 8 ? line.substr(8) : "";
+      std::optional<ScenarioDef> def = scenario_manager_->GetEvaluatedScenarioDef(name);
+      std::ofstream out(std::filesystem::path(absl::GetFlag(FLAGS_gyar_capture_dir)) /
+                        (name + ".def.json"));
+      out << (def ? MessageToJson(*def) : std::string("{}")) << "\n";
+      done = true;
+    } else if (op == "defdumpall") {
+      // "defdumpall": every scenario's evaluated definition, one JSON object per line, to
+      // all.defs.jsonl as {"name": ..., "def": ...}.
+      std::vector<std::string> names = *scenario_manager_->scenario_names();
+      std::sort(names.begin(), names.end());
+      std::ofstream out(std::filesystem::path(absl::GetFlag(FLAGS_gyar_capture_dir)) /
+                        "all.defs.jsonl");
+      for (const std::string& name : names) {
+        std::optional<ScenarioDef> def = scenario_manager_->GetEvaluatedScenarioDef(name);
+        std::string json = def ? MessageToJson(*def) : std::string("{}");
+        json.erase(std::remove(json.begin(), json.end(), '\n'), json.end());
+        std::string quoted;
+        for (char c : name) {
+          if (c == '"' || c == '\\') {
+            quoted += '\\';
+          }
+          quoted += c;
+        }
+        out << "{\"name\": \"" << quoted << "\", \"def\": " << json << "}\n";
+      }
       done = true;
     } else if (op == "log") {
       Logger::get()->info("Script: {}", line);
@@ -1170,6 +1278,9 @@ class ApplicationImpl : public Application {
       header += std::format("\t{}", SoundTypeName((SoundType)i));
     }
     header += "\tvoices\taudible_frames\tpeak\tdropped\tlate\tvoices_after_exit";
+    header +=
+        "\taudit_checks\ton_live\ton_ghost\ton_nothing\tedge\tunmodeled\tthrough_ghost\toverlap"
+        "\twrong_target\tmissed_drawn\tphantom_hit\tfirst_problem";
     return header;
   }
 
@@ -1200,7 +1311,76 @@ class ApplicationImpl : public Application {
                         now.audible_frames - sweep_engine_base_.audible_frames, now.peak,
                         now.dropped - sweep_engine_base_.dropped,
                         now.late_starts - sweep_engine_base_.late_starts, voices_after_exit);
+    const testing::ShotAudit& audit = testing::GetShotAudit();
+    line += std::format("\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}", audit.checks,
+                        audit.on_live, audit.on_ghost, audit.on_nothing, audit.edge,
+                        audit.unmodeled, audit.through_ghost, audit.overlap, audit.wrong_target,
+                        audit.missed_drawn, audit.phantom_hit,
+                        audit.first_problem.empty() ? "-" : audit.first_problem);
     return line;
+  }
+
+  SoundTypeStats SweepSoundTotals() {
+    SoundTypeStats total;
+    for (const SoundTypeStats& t : sound_manager_->stats()) {
+      total.requested += t.requested;
+      total.played += t.played;
+      total.missing += t.missing;
+      total.muted += t.muted;
+      total.cadence_ticks += t.cadence_ticks;
+    }
+    return total;
+  }
+
+  // Appends what the sound system did since the last row to sweep_timeline.tsv: a run whose sound
+  // stops part way shows rows where sounds are asked for (or the cadence should tick) but no
+  // voice starts or nothing is heard.
+  void WriteSweepTimeline(const std::string& name, double elapsed, bool start) {
+    SoundTypeStats sounds = SweepSoundTotals();
+    AudioEngineStats engine = SweepEngineStats();
+    if (!start) {
+      std::filesystem::path path =
+          std::filesystem::path(absl::GetFlag(FLAGS_gyar_capture_dir)) / "sweep_timeline.tsv";
+      bool header = !std::filesystem::exists(path);
+      std::ofstream out(path, std::ios::app);
+      if (header) {
+        out << "name\tt\trequested\tplayed\tmissing\tmuted\tcadence_ticks\tcallbacks\tvoices"
+               "\taudible_frames\tdropped\tlate\toutput\thit_ticks\tmiss_ticks\theld\n";
+      }
+      AudioOutputStats format;
+      if (sound_manager_->output() != nullptr) {
+        format = sound_manager_->output()->GetStats();
+      }
+      const auto& types = sound_manager_->stats();
+      u64 hit_ticks = types[(int)SoundType::TRACKING_HIT].cadence_ticks;
+      u64 miss_ticks = types[(int)SoundType::TRACKING_MISS].cadence_ticks;
+      const testing::AutoplayCounters& bot = testing::GetAutoplayCounters();
+      double held = bot.updates > sweep_timeline_updates_
+                        ? (double)(bot.held - sweep_timeline_held_) /
+                              (bot.updates - sweep_timeline_updates_)
+                        : 0.0;
+      const SoundTypeStats& a = sweep_timeline_sounds_;
+      const AudioEngineStats& b = sweep_timeline_engine_;
+      out << std::format("{}\t{:.2f}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}ch@{}\t{}\t{}\t{:.2f}\n", name, elapsed,
+                         sounds.requested - a.requested, sounds.played - a.played,
+                         sounds.missing - a.missing, sounds.muted - a.muted,
+                         sounds.cadence_ticks - a.cadence_ticks, engine.callbacks - b.callbacks,
+                         engine.voices_started - b.voices_started,
+                         engine.audible_frames - b.audible_frames, engine.dropped - b.dropped,
+                         engine.late_starts - b.late_starts, format.channels,
+                         format.sample_rate, hit_ticks - sweep_timeline_hit_ticks_,
+                         miss_ticks - sweep_timeline_miss_ticks_, held);
+    }
+    {
+      const auto& types = sound_manager_->stats();
+      sweep_timeline_hit_ticks_ = types[(int)SoundType::TRACKING_HIT].cadence_ticks;
+      sweep_timeline_miss_ticks_ = types[(int)SoundType::TRACKING_MISS].cadence_ticks;
+      sweep_timeline_updates_ = testing::GetAutoplayCounters().updates;
+      sweep_timeline_held_ = testing::GetAutoplayCounters().held;
+    }
+    sweep_timeline_sounds_ = sounds;
+    sweep_timeline_engine_ = engine;
+    sweep_timeline_last_ns_ = SDL_GetTicksNS();
   }
 
   bool TickSoundSweep(float seconds, int shard, int shards, const std::string& filter) {
@@ -1210,10 +1390,26 @@ class ApplicationImpl : public Application {
       sweep_started_ = true;
       std::vector<std::string> names = *scenario_manager_->scenario_names();
       std::sort(names.begin(), names.end());
+      // FILTER is part of a name, or "=NAME|NAME|..." for exactly those.
+      std::vector<std::string> exact;
+      if (filter.starts_with("=")) {
+        std::string rest = filter.substr(1);
+        for (size_t start = 0; start <= rest.size();) {
+          size_t bar = rest.find('|', start);
+          size_t stop = bar == std::string::npos ? rest.size() : bar;
+          exact.push_back(rest.substr(start, stop - start));
+          start = stop + 1;
+        }
+      }
+      auto matches = [&](const std::string& name) {
+        if (!exact.empty()) {
+          return std::find(exact.begin(), exact.end(), name) != exact.end();
+        }
+        return filter.empty() || name.find(filter) != std::string::npos;
+      };
       for (size_t i = 0; i < names.size(); ++i) {
-        if ((int)(i % shards) == shard &&
-            (filter.empty() || names[i].find(filter) != std::string::npos)) {
-          sweep_names_.push_back(names[i]);
+        if ((int)(i % shards) == shard && matches(names[i])) {
+          sweep_names_.push_back(names[i] + sweep_suffix_);
         }
       }
       sweep_index_ = 0;
@@ -1242,6 +1438,7 @@ class ApplicationImpl : public Application {
       Logger::get()->info("Sweep {}/{}: {}", sweep_index_ + 1, sweep_names_.size(), name);
       sweep_score_ = {};
       sweep_kills_ = 0;
+      testing::GetShotAudit() = {};
       sound_manager_->ResetStats();
       sweep_engine_base_ = SweepEngineStats();
       if (!scenario_manager_->SetCurrentScenario(name)) {
@@ -1258,6 +1455,7 @@ class ApplicationImpl : public Application {
       // Waiting for the run to start.
       if (scenario && scenario->is_running()) {
         next_phase(2);
+        WriteSweepTimeline(name, 0, /*start=*/true);
         return false;
       }
       if (scenario && scenario->is_waiting_for_click_to_start()) {
@@ -1283,6 +1481,9 @@ class ApplicationImpl : public Application {
         sweep_kills_ = scenario->hud_kills();
       }
       bool over = !scenario || scenario->is_done();
+      if ((now - sweep_timeline_last_ns_) >= 500'000'000 || over || elapsed >= seconds) {
+        WriteSweepTimeline(name, elapsed, /*start=*/false);
+      }
       if (over || elapsed >= seconds) {
         sweep_status_ = over ? "ENDED" : "OK";
         sweep_exit_stats_ = {};
@@ -1291,7 +1492,12 @@ class ApplicationImpl : public Application {
       }
       return false;
     }
-    // Back on the home screen. Nothing may still be making sound after a moment.
+    // Back on the home screen. A run that ends on the frame it was sent home also pushes its
+    // stats screen on top of home, where the next run could never start: go home again.
+    if (GetScreenStackSize() > 1) {
+      ReturnToHomeScreen();
+    }
+    // Nothing may still be making sound after a moment.
     if (elapsed >= 0.35 && sweep_frame_ == 0) {
       sweep_frame_ = 1;
       sweep_exit_stats_ = SweepEngineStats();
@@ -1419,7 +1625,7 @@ class ApplicationImpl : public Application {
     // keep playback glitch free, and the audio engine schedules every sound sample accurately
     // regardless of the buffer size.
     SDL_SetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES, "128");
-    if (IsCapturing()) {
+    if (IsCapturing() && !IsVisibleCapture()) {
       // Never take focus or show in the Dock while taking headless screenshots.
       SDL_SetHint(SDL_HINT_MAC_BACKGROUND_APP, "1");
     }
@@ -1430,6 +1636,10 @@ class ApplicationImpl : public Application {
     }
 
     BootTrace("SDL_Init");
+    if (!IsCapturing()) {
+      // Mice show up a moment later, so start watching for them early.
+      StartRawMouseInput();
+    }
     state_->initialization_times.audio.start = stopwatch.GetElapsedMicros();
     trace.Add("MIX_Init");
     if (!MIX_Init()) {
@@ -1487,7 +1697,7 @@ class ApplicationImpl : public Application {
       SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, height);
       SDL_WindowFlags window_flags =
           (SDL_WindowFlags)(SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
-      if (IsCapturing()) {
+      if (IsCapturing() && !IsVisibleCapture()) {
         window_flags |= SDL_WINDOW_HIDDEN;
       }
       SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER, window_flags);
@@ -1498,6 +1708,9 @@ class ApplicationImpl : public Application {
         return std::format("Failed to create window: {}", SDL_GetError());
       }
       SDL_SetWindowMinimumSize(sdl_window_, 320, 240);
+      if (IsVisibleCapture()) {
+        SDL_SetWindowFullscreen(sdl_window_, true);
+      }
       BootTrace("create window");
     }
 
@@ -1622,6 +1835,8 @@ class ApplicationImpl : public Application {
 
     auto settings_status = settings_manager_->Initialize();
     BootTrace("settings manager init");
+    // The player's own sensitivity and FOV scales, in KovaaK's FovSensConfigPersonal.json format.
+    LoadUserSensScales(file_system_->GetUserDataPath("sens_scales.json"));
     if (!settings_status.ok()) {
       return "Unable to load settings.json";
     }
@@ -1639,7 +1854,7 @@ class ApplicationImpl : public Application {
     if (!renderer_) {
       return "Failed to initialize renderer.";
     }
-    renderer_->SetHeadless(IsCapturing());
+    renderer_->SetHeadless(IsCapturing() && !IsVisibleCapture());
     BootTrace("renderer");
 
     crosshair_renderer_ = std::make_unique<CrosshairRenderer>(
@@ -1857,6 +2072,8 @@ class ApplicationImpl : public Application {
     raw_window_width_ = width;
     raw_window_height_ = height;
     last_ui_scale_check_micros_ = now_micros;
+    // Follows the display the window is on, for frame timing.
+    UpdateDisplayClock(sdl_window_);
 
     // Laid out for a window filling the display's usable area, shrunk to fit smaller windows.
     SDL_Rect usable{};
@@ -1984,6 +2201,8 @@ class ApplicationImpl : public Application {
   Uint64 script_wait_start_ns_ = 0;
   bool sweep_started_ = false;
   std::vector<std::string> sweep_names_;
+  // Appended to every scenario name a sweep plays (see "sweeplevel").
+  std::string sweep_suffix_;
   int sweep_index_ = 0;
   int sweep_phase_ = 0;
   int sweep_frame_ = 0;
@@ -1993,6 +2212,14 @@ class ApplicationImpl : public Application {
   std::string sweep_status_;
   AudioEngineStats sweep_engine_base_;
   AudioEngineStats sweep_exit_stats_;
+  // Timeline of the run being swept: what the sound system did in each half second.
+  Uint64 sweep_timeline_last_ns_ = 0;
+  SoundTypeStats sweep_timeline_sounds_;
+  AudioEngineStats sweep_timeline_engine_;
+  u64 sweep_timeline_hit_ticks_ = 0;
+  u64 sweep_timeline_miss_ticks_ = 0;
+  long long sweep_timeline_updates_ = 0;
+  long long sweep_timeline_held_ = 0;
   int script_frame_ = 0;
   ImVec2 script_mouse_{0, 0};
   Uint32 script_buttons_ = 0;

@@ -5,9 +5,12 @@
 
 #include "aim/audio/sound_manager.h"
 #include "aim/core/camera.h"
+#include "aim/core/mac_input.h"
+#include "aim/core/sensitivity.h"
 #include "aim/core/perf.h"
 #include "aim/core/screen.h"
 #include "aim/core/target.h"
+#include "aim/graphics/frame_pacer.h"
 #include "aim/database/aim_db.h"
 #include "aim/proto/crosshair.pb.h"
 #include "aim/proto/scenario.pb.h"
@@ -42,6 +45,9 @@ struct UpdateStateData {
   bool has_click = false;
   // SDL timestamp (SDL_GetTicksNS clock) of the input event behind has_click.
   u64 click_time_ns = 0;
+  // Where the crosshair pointed when that click happened. Mouse movement that came after the
+  // click in the same frame must not move the shot.
+  std::optional<glm::vec3> click_front;
   bool is_click_held = false;
   // Set to true to force rendering.
   bool force_render = false;
@@ -87,6 +93,9 @@ class Scenario : public Screen {
   bool PreviewTick();
   // Simulates the preview forward by this much of its own time at once (for still thumbnails).
   void PreviewAdvance(double seconds);
+  // The menus' live background: like PreviewTick, but nobody plays. Targets move (or stay) as the
+  // scenario has them, nothing is shot, and the view turns right at a constant rate. Never ends.
+  void BackdropTick(double degrees_per_second);
   // Picks up the current theme and settings (crosshair size, health bars, ...), so a running
   // preview follows changes to them.
   void RefreshPreviewLook();
@@ -115,6 +124,19 @@ class Scenario : public Screen {
   }
   int hud_kills() const {
     return hud_kills_;
+  }
+  // For the pause menu.
+  const std::string& scenario_name() const {
+    return scenario_name_;
+  }
+  float RunElapsedSeconds() {
+    return timer_.GetElapsedSeconds();
+  }
+  float RunDurationSeconds() {
+    return GetDurationSeconds();
+  }
+  float hud_score() const {
+    return hud_score_;
   }
 
  protected:
@@ -153,6 +175,10 @@ class Scenario : public Screen {
                   bool hit_head = false,
                   const std::vector<u16>* candidates = nullptr);
   void RecordKill(u16 target_id);
+  // Test only (while the bot plays): checks that a shot along direction that hit hit_target_id (or
+  // nothing) agrees with what is drawn under the crosshair, worked out from the drawn shapes on
+  // screen rather than the hit test. Counted in testing::GetShotAudit().
+  void AuditShot(const glm::vec3& direction, std::optional<u16> hit_target_id);
   // Records where the crosshair is relative to the nearest target, for tracking runs.
   void RecordTrackingFrame(i64 replay_frame_number);
   // The targets a player aims at, for the run analysis (all hittable targets when empty).
@@ -210,6 +236,11 @@ class Scenario : public Screen {
   void BeginRunWithOptionalCountdown();
 
   void RefreshState();
+  // Catches a fire button press whose event never arrived (another app's event tap timing out, a
+  // system gesture): held through such a gap, tracking must not go silent. Only adds holds the
+  // hardware shows, and only ends the ones it added, so presses it cannot see (tap to click) work
+  // as before.
+  void ReconcileFireHeld();
   void UpdateProjection();
 
   void DoneAdjustingCrosshairSize();
@@ -234,15 +265,29 @@ class Scenario : public Screen {
   float state_updates_per_second_ = 0;
   int fps_ = 0;
   i64 last_fps_snapshot_time_micros_ = 0;
-  float radians_per_dot_;
+  // Radians turned per mouse count on each axis.
+  TurnRates turn_rates_;
+  // For scripted end to end checks (testing::AimProbe).
+  void UpdateAimProbe();
+  double aim_probe_counts_x_ = 0;
+  double aim_probe_counts_y_ = 0;
+  long long aim_probe_reports_ = 0;
+  // The view the scenario is drawn at (the room's own, or the player's FOV setting).
+  FovView view_;
   Crosshair crosshair_;
   float crosshair_size_;
   bool is_click_held_ = false;
   // SDL timestamp of the last fire button press.
   u64 fire_down_time_ns_ = 0;
+  // When the fire button's held state was last checked against the hardware, and whether the
+  // current hold came from that check rather than a press event.
+  u64 fire_poll_ns_ = 0;
+  bool fire_held_from_poll_ = false;
   std::vector<DelayedTask> delayed_tasks_;
   i64 max_render_age_micros_;
   i64 last_accumulate_micros_ = 0;
+  double render_fps_ = 0;
+  RefreshLockedCadence cadence_;
 
   Stopwatch start_countdown_stopwatch_;
 
@@ -256,6 +301,8 @@ class Scenario : public Screen {
   bool initialized_ = false;
   i64 last_click_time_micros_ = 0;
   UpdateStateData update_data_;
+  // Mouse movement in the current frame, oldest first (reused to avoid allocating every frame).
+  std::vector<MouseMotion> frame_motion_;
   i64 loop_count_ = 0;
   bool from_scenario_editor_;
   bool play_time_flushed_ = false;
@@ -296,6 +343,11 @@ class Scenario : public Screen {
   double autoplay_last_seconds_ = 0;
   double preview_last_shot_ = -1;
   double autoplay_next_stray_ = 0.5;
+  // GYAR_AUTOPLAY_AUDIT (scripted tests only): where on the target the bot aims, as an offset in
+  // target radii across the screen, and since when.
+  glm::vec2 audit_aim_offset_{0};
+  double audit_aim_since_ = -1;
+  u32 audit_random_ = 12345;
 };
 
 }  // namespace aim

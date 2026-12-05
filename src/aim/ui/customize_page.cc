@@ -354,9 +354,16 @@ void EndRows() {
 
 // Big header for a section: title, subtitle and room for actions on the right.
 void SectionTitle(const std::string& title, const std::string& subtitle) {
+  // Under the page's own heading: a size down, same voice.
   {
-    auto f = Fonts().UseDisplay(std::round(Font() * 1.75f));
-    ImGui::TextUnformatted(title.c_str());
+    float size = std::round(Font() * 1.3f);
+    std::string upper = title;
+    std::transform(upper.begin(), upper.end(), upper.begin(), [](unsigned char c) {
+      return c < 0x80 ? (char)std::toupper(c) : (char)c;
+    });
+    ImVec2 pos = ImGui::GetCursorScreenPos();
+    ui::DrawTrackedText(ImGui::GetWindowDrawList(), pos, upper, ui::ToU32(kText), size, 0.05f);
+    ImGui::Dummy(ImVec2(ui::TrackedTextWidth(upper, size, 0.05f), std::round(size * 1.15f)));
   }
   ui::MutedText(subtitle);
   ImGui::Dummy(ImVec2(0, Font() * 0.4f));
@@ -421,6 +428,8 @@ class CustomizePageImpl : public CustomizePage {
                                           ui::ToU32(kWhite, 0.05f));
     }
     if (ImGui::BeginChild("Content", ImVec2(0, 0), 0, ImGuiWindowFlags_NoBackground)) {
+      view_top_ = ImGui::GetWindowPos().y;
+      view_height_ = ImGui::GetWindowSize().y;
       if (scroll_to_top_) {
         ImGui::SetScrollY(0);
         scroll_to_top_ = false;
@@ -469,6 +478,57 @@ class CustomizePageImpl : public CustomizePage {
   }
 
  private:
+  // --- Previews that stay in view ---------------------------------------------------------------
+
+  // A preview you can keep an eye on while changing what it shows: once the page scrolls past it,
+  // it holds at the top and the options slide under it. Reserves w x h at the cursor and returns
+  // where to draw. Everything up to EndStickyPreview is drawn into it.
+  ImVec2 BeginStickyPreview(const char* id, float w, float h) {
+    sticky_origin_ = ImGui::GetCursorScreenPos();
+    sticky_size_ = ImVec2(w, h);
+    ImVec2 pos(sticky_origin_.x, std::max(sticky_origin_.y, view_top_));
+    sticky_pinned_ = pos.y > sticky_origin_.y + 0.5f;
+    ImGui::SetCursorScreenPos(pos);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
+    // While it floats, solid across the page, so the options passing under it don't show beside
+    // or through the picture.
+    ImGui::PushStyleColor(ImGuiCol_ChildBg,
+                          sticky_pinned_ ? ui::Mix(kBrandInk, WithAlphaOne(kSurface), 0.5f)
+                                         : ImVec4(0, 0, 0, 0));
+    ImGui::BeginChild(id, ImVec2(w, h), 0,
+                      ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+    ImGui::PopStyleColor();
+    ImGui::PopStyleVar();
+    return pos;
+  }
+
+  void EndStickyPreview() {
+    if (sticky_pinned_) {
+      // A shadow under it while it floats over the options.
+      ImVec2 min = ImGui::GetWindowPos();
+      ImVec2 max(min.x + ImGui::GetWindowSize().x, min.y + ImGui::GetWindowSize().y);
+      ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(min.x, max.y - 2), max, ui::ToU32(kAccent, 0.5f));
+    }
+    ImGui::EndChild();
+    ImGui::SetCursorScreenPos(sticky_origin_);
+    ImGui::Dummy(sticky_size_);
+  }
+
+  // No taller than leaves room for options under it.
+  float StickyHeight(float wanted) {
+    return std::round(std::min(wanted, std::max(Font() * 8, view_height_ * 0.46f)));
+  }
+
+  static ImVec4 WithAlphaOne(const ImVec4& c) {
+    return ImVec4(c.x, c.y, c.z, 1.0f);
+  }
+
+  ImVec2 sticky_origin_;
+  ImVec2 sticky_size_;
+  bool sticky_pinned_ = false;
+  float view_top_ = 0;
+  float view_height_ = 0;
+
   // --- State --------------------------------------------------------------------------------
 
   Settings& S() {
@@ -578,9 +638,6 @@ class CustomizePageImpl : public CustomizePage {
   // --- Rail ---------------------------------------------------------------------------------
 
   void DrawRail() {
-    ImGui::Dummy(ImVec2(0, Font() * 0.2f));
-    ui::Caption("Customize", kTextFaint);
-    ImGui::Dummy(ImVec2(0, Font() * 0.3f));
     const Settings& s = S();
     const InterfaceSettings& ui_settings = s.appearance();
     std::string accent_name = "Custom";
@@ -698,12 +755,11 @@ class CustomizePageImpl : public CustomizePage {
     float size = S().crosshair_size();
 
     // Preview: in game on your room, and zoomed in.
-    float h = std::round(std::clamp(width * 0.3f, font * 9, font * 15));
-    ImVec2 pos = ImGui::GetCursorScreenPos();
+    float h = StickyHeight(std::clamp(width * 0.3f, font * 9, font * 15));
+    ImVec2 pos = BeginStickyPreview("CrosshairPreview", width, h);
     float zoom_w = std::round(h * 1.0f);
     float gap = std::round(font * 0.6f);
     ImVec2 room_max(pos.x + width - zoom_w - gap, pos.y + h);
-    ImGui::Dummy(ImVec2(width, h));
     ImDrawList* dl = ImGui::GetWindowDrawList();
     float rounding = ui::CardRounding();
     GetThemeThumbnails().DrawAt(dl, S().theme_name(), pos, room_max, rounding);
@@ -728,6 +784,7 @@ class CustomizePageImpl : public CustomizePage {
     DrawCrosshairInRect(app_, current, size, theme, zoom_min, zoom_max, zoom);
     PreviewCaption(dl, zoom_min, "Zoom 4x");
     dl->AddRect(zoom_min, zoom_max, ui::ToU32(kWhite, 0.06f), rounding);
+    EndStickyPreview();
 
     ImGui::Dummy(ImVec2(0, font * 0.4f));
     if (ui::PrimaryButton(std::format("{}  Open editor", icons::kTune))) {
@@ -1040,10 +1097,9 @@ class CustomizePageImpl : public CustomizePage {
     Theme theme = CurrentTheme();
     std::string name = S().theme_name();
 
-    float h = std::round(std::clamp(width * 0.34f, font * 9, font * 16));
-    ImVec2 pos = ImGui::GetCursorScreenPos();
+    float h = StickyHeight(std::clamp(width * 0.34f, font * 9, font * 16));
+    ImVec2 pos = BeginStickyPreview("ThemePreview", width, h);
     ImVec2 max(pos.x + width, pos.y + h);
-    ImGui::Dummy(ImVec2(width, h));
     ImDrawList* dl = ImGui::GetWindowDrawList();
     float rounding = ui::CardRounding();
     GetThemeThumbnails().DrawAt(dl, name, pos, max, rounding);
@@ -1058,6 +1114,7 @@ class CustomizePageImpl : public CustomizePage {
                   name.c_str());
     }
     PreviewCaption(dl, pos, "In use");
+    EndStickyPreview();
 
     ImGui::Dummy(ImVec2(0, font * 0.4f));
     if (ui::PrimaryButton(std::format("{}  Open editor", icons::kTune))) {
@@ -1112,6 +1169,22 @@ class CustomizePageImpl : public CustomizePage {
       change = ColorSwatches("Ghost", ghost, {"#808080", "#B0B0B0", "#5A5A5A", "#3D8BFF", "#B07CFF"});
       if (change.changed && !change.reset) {
         SaveThemeEdit([&](Theme* t) { *t->mutable_ghost_target_color() = Vec4ToStored(change.color); });
+      }
+      {
+        // Same defaults as the renderer (draw_data.cc).
+        glm::vec3 target_rgb =
+            theme.has_target_color() ? ToVec3(theme.target_color()) : glm::vec3(0);
+        glm::vec3 ghost_rgb =
+            theme.has_ghost_target_color() ? ToVec3(theme.ghost_target_color()) : glm::vec3(0.3f);
+        if (ColorDifference(target_rgb, ghost_rgb) < kMinGhostColorDifference) {
+          glm::vec3 drawn = DistinctGhostColor(target_rgb, ghost_rgb);
+          bool lighter = drawn.r + drawn.g + drawn.b > ghost_rgb.r + ghost_rgb.g + ghost_rgb.b;
+          auto f = Fonts().UseSmall();
+          ImGui::PushStyleColor(ImGuiCol_Text, ui::ToU32(kTextFaint));
+          ImGui::TextWrapped("Too close to the target colour, so ghosts are drawn %s to tell them apart.",
+                             lighter ? "lighter" : "darker");
+          ImGui::PopStyleColor();
+        }
       }
       Row("Crosshair", "The crosshair colour this theme gives, unless the crosshair sets its own.");
       std::optional<ImVec4> cross;
@@ -1283,7 +1356,8 @@ class CustomizePageImpl : public CustomizePage {
     return *S().mutable_appearance();
   }
 
-  // A small picture of the app in the given tone, accent and rounding.
+  // A small picture of the app in the given tone, accent and corner size: the rail on the left,
+  // tiles, and the play dock.
   void DrawInterfaceMock(ImDrawList* dl,
                          const ImVec2& min,
                          const ImVec2& max,
@@ -1295,49 +1369,56 @@ class CustomizePageImpl : public CustomizePage {
                          bool detailed) {
     float w = max.x - min.x;
     float h = max.y - min.y;
-    float r = std::max(0.0f, std::round(h * 0.05f * rounding_scale));
-    dl->AddRectFilled(min, max, ui::ToU32(bg), r);
-    float bar_h = std::round(h * 0.14f);
-    dl->AddRectFilled(min, ImVec2(max.x, min.y + bar_h), ui::ToU32(chrome), r,
-                      ImDrawFlags_RoundCornersTop);
-    // Logo and tabs.
     float u = h / 100.0f;
-    dl->AddCircleFilled(ImVec2(min.x + 7 * u, min.y + bar_h * 0.5f), 2.6f * u, ui::ToU32(accent), 12);
-    for (int i = 0; i < 4; ++i) {
-      float x = min.x + 14 * u + i * 13 * u;
-      dl->AddRectFilled(ImVec2(x, min.y + bar_h * 0.42f), ImVec2(x + 9 * u, min.y + bar_h * 0.58f),
-                        ui::ToU32(i == 0 ? kText : kTextFaint, i == 0 ? 0.8f : 0.6f), u);
+    float cut = std::round(5 * u * std::min(rounding_scale, 1.6f));
+    auto opaque = [](const ImVec4& c) { return ImVec4(c.x, c.y, c.z, 1.0f); };
+    dl->AddRectFilled(min, max, ui::ToU32(opaque(bg)));
+    float pad = 5 * u;
+    // Rail.
+    ImVec2 rail_min(min.x + pad, min.y + pad);
+    ImVec2 rail_max(rail_min.x + 30 * u, max.y - pad);
+    ui::ChamferRectFilled(dl, rail_min, rail_max, ui::ToU32(opaque(chrome)), cut);
+    dl->AddCircleFilled(ImVec2(rail_min.x + 6 * u, rail_min.y + 7 * u), 2.6f * u, ui::ToU32(accent), 12);
+    for (int i = 0; i < 5; ++i) {
+      float y = rail_min.y + 16 * u + i * 8 * u;
       if (i == 0) {
-        dl->AddRectFilled(ImVec2(x, min.y + bar_h - 1.5f * u), ImVec2(x + 9 * u, min.y + bar_h),
+        dl->AddRectFilled(ImVec2(rail_min.x, y - 2.5f * u), ImVec2(rail_min.x + 1.5f * u, y + 4.5f * u),
                           ui::ToU32(accent));
       }
+      dl->AddRectFilled(ImVec2(rail_min.x + 5 * u, y), ImVec2(rail_min.x + (i == 0 ? 22 : 19) * u, y + 2 * u),
+                        ui::ToU32(i == 0 ? kText : kTextFaint, i == 0 ? 0.85f : 0.6f));
     }
-    // Cards.
-    float pad = 6 * u;
-    float top = min.y + bar_h + pad;
-    float card_r = std::round(4 * u * rounding_scale);
-    float hero_w = w * 0.6f;
-    ImVec2 hero_min(min.x + pad, top);
-    ImVec2 hero_max(min.x + hero_w, max.y - pad - 12 * u);
-    dl->AddRectFilled(hero_min, hero_max, ui::ToU32(surface), card_r);
+    // Heading.
+    float x0 = rail_max.x + pad;
+    float top = min.y + pad;
+    dl->AddRectFilled(ImVec2(x0, top + 1 * u), ImVec2(x0 + 26 * u, top + 5 * u), ui::ToU32(kText, 0.85f));
+    dl->AddRectFilled(ImVec2(x0, top + 7.5f * u), ImVec2(x0 + 9 * u, top + 8.5f * u), ui::ToU32(accent));
+    // Tiles.
+    float tiles_top = top + 13 * u;
+    float dock_top = max.y - pad - 13 * u;
+    float tiles_bottom = dock_top - pad * 0.8f;
+    float hero_w = (max.x - pad - x0) * 0.6f;
+    ImVec2 hero_min(x0, tiles_top);
+    ImVec2 hero_max(x0 + hero_w, tiles_bottom);
+    ui::ChamferRectFilled(dl, hero_min, hero_max, ui::ToU32(opaque(surface)), cut);
     if (detailed) {
-      dl->AddRectFilled(ImVec2(hero_min.x + 4 * u, hero_max.y - 14 * u),
-                        ImVec2(hero_min.x + 30 * u, hero_max.y - 11 * u), ui::ToU32(kText, 0.75f), u);
-      dl->AddRectFilled(ImVec2(hero_min.x + 4 * u, hero_max.y - 8 * u),
-                        ImVec2(hero_min.x + 20 * u, hero_max.y - 6 * u), ui::ToU32(kTextFaint, 0.7f), u);
+      dl->AddRectFilled(ImVec2(hero_min.x + 4 * u, hero_min.y + 5 * u),
+                        ImVec2(hero_min.x + 34 * u, hero_min.y + 8 * u), ui::ToU32(kText, 0.75f));
+      dl->AddRectFilled(ImVec2(hero_min.x + 4 * u, hero_min.y + 11 * u),
+                        ImVec2(hero_min.x + 22 * u, hero_min.y + 13 * u), ui::ToU32(kTextFaint, 0.7f));
+      ImVec2 play_min(hero_min.x + 4 * u, hero_max.y - 13 * u);
+      ui::ChamferRectFilled(dl, play_min, ImVec2(play_min.x + 20 * u, play_min.y + 8 * u),
+                            ui::ToU32(accent), cut * 0.6f, ui::kCutButton);
     }
-    // Play button in the accent.
-    ImVec2 play_min(hero_max.x - 22 * u, hero_max.y - 13 * u);
-    ImVec2 play_max(hero_max.x - 4 * u, hero_max.y - 5 * u);
-    dl->AddRectFilled(play_min, play_max, ui::ToU32(accent), std::min(4 * u * rounding_scale, 4 * u));
-    float side_x = min.x + hero_w + pad * 0.6f;
-    float side_h = (hero_max.y - top - pad * 0.6f) * 0.5f;
-    dl->AddRectFilled(ImVec2(side_x, top), ImVec2(max.x - pad, top + side_h), ui::ToU32(surface), card_r);
-    dl->AddRectFilled(ImVec2(side_x, top + side_h + pad * 0.6f), ImVec2(max.x - pad, hero_max.y),
-                      ui::ToU32(surface), card_r);
+    float side_x = hero_max.x + pad * 0.8f;
+    float side_h = (tiles_bottom - tiles_top - pad * 0.8f) * 0.5f;
+    ui::ChamferRectFilled(dl, ImVec2(side_x, tiles_top), ImVec2(max.x - pad, tiles_top + side_h),
+                          ui::ToU32(opaque(surface)), cut);
+    ui::ChamferRectFilled(dl, ImVec2(side_x, tiles_top + side_h + pad * 0.8f),
+                          ImVec2(max.x - pad, tiles_bottom), ui::ToU32(opaque(surface)), cut);
     if (detailed) {
       // A sparkline in the accent.
-      ImVec2 a(side_x + 4 * u, top + side_h - 5 * u);
+      ImVec2 a(side_x + 4 * u, tiles_bottom - 5 * u);
       float sw = max.x - pad - 4 * u - a.x;
       const float pts[] = {0.3f, 0.5f, 0.4f, 0.7f, 0.55f, 0.85f, 0.75f};
       for (int i = 0; i + 1 < 7; ++i) {
@@ -1346,11 +1427,13 @@ class CustomizePageImpl : public CustomizePage {
                     ui::ToU32(accent), std::max(1.0f, 1.2f * u));
       }
     }
-    // Player bar.
-    dl->AddRectFilled(ImVec2(min.x, max.y - 9 * u), max, ui::ToU32(chrome), r,
-                      ImDrawFlags_RoundCornersBottom);
-    dl->AddRectFilled(ImVec2(max.x - 20 * u, max.y - 7 * u), ImVec2(max.x - 4 * u, max.y - 2 * u),
-                      ui::ToU32(accent), std::min(3 * u * rounding_scale, 2.5f * u));
+    // Play dock.
+    ui::ChamferRectFilled(dl, ImVec2(x0, dock_top), ImVec2(max.x - pad, max.y - pad),
+                          ui::ToU32(opaque(chrome)), cut);
+    ui::ChamferRectFilled(dl, ImVec2(max.x - pad - 24 * u, dock_top + 3 * u),
+                          ImVec2(max.x - pad - 4 * u, max.y - pad - 3 * u), ui::ToU32(accent),
+                          cut * 0.6f, ui::kCutButton);
+    (void)w;
   }
 
   void DrawInterface() {
@@ -1367,7 +1450,7 @@ class CustomizePageImpl : public CustomizePage {
     ImDrawList* dl = ImGui::GetWindowDrawList();
     float rounding_scale = s.has_rounding() ? s.rounding() : 1.0f;
     DrawInterfaceMock(dl, pos, max, kAppBg, kChrome, kSurface, kAccent, rounding_scale, true);
-    dl->AddRect(pos, max, ui::ToU32(kWhite, 0.07f), std::round(h * 0.05f * rounding_scale));
+    dl->AddRect(pos, max, ui::ToU32(kWhite, 0.10f));
     ImGui::SameLine(0, font * 1.2f);
     ImGui::BeginGroup();
     ImGui::Dummy(ImVec2(0, font * 0.2f));
@@ -1471,6 +1554,70 @@ class CustomizePageImpl : public CustomizePage {
 
     GroupHeader("Background");
     {
+      // What is behind the menus: a scenario playing behind glass, or a flat colour.
+      bool live = s.background() == INTERFACE_BACKGROUND_LIVE;
+      std::vector<std::string> labels = {"Live scenario", "Flat"};
+      float tw = std::round(font * 9.5f);
+      int picked = TileChoice(
+          "BackgroundKind", 2, live ? 0 : 1, ImVec2(tw, std::round(tw * 0.5f)), labels,
+          [&](int i, const ImVec2& mn, const ImVec2& mx, bool, bool) {
+            ImDrawList* d = ImGui::GetWindowDrawList();
+            d->AddRectFilled(mn, mx, ui::ToU32(ImVec4(kAppBg.x, kAppBg.y, kAppBg.z, 1.0f)));
+            if (i == 0) {
+              // A room in perspective with a few targets, seen through a tint.
+              float w = mx.x - mn.x;
+              float hgt = mx.y - mn.y;
+              ImU32 line = ui::ToU32(kWhite, 0.16f);
+              ImVec2 a(mn.x + w * 0.28f, mn.y + hgt * 0.26f);
+              ImVec2 b(mn.x + w * 0.72f, mn.y + hgt * 0.74f);
+              d->AddRectFilled(mn, mx, ui::ToU32(kWhite, 0.07f));
+              d->AddRect(a, b, line);
+              d->AddLine(mn, a, line);
+              d->AddLine(ImVec2(mx.x, mn.y), ImVec2(b.x, a.y), line);
+              d->AddLine(ImVec2(mn.x, mx.y), ImVec2(a.x, b.y), line);
+              d->AddLine(mx, b, line);
+              d->AddCircleFilled(ImVec2(mn.x + w * 0.42f, mn.y + hgt * 0.45f), hgt * 0.06f,
+                                 ui::ToU32(kAccent, 0.9f), 16);
+              d->AddCircleFilled(ImVec2(mn.x + w * 0.58f, mn.y + hgt * 0.58f), hgt * 0.045f,
+                                 ui::ToU32(kAccent, 0.7f), 16);
+              d->AddCircleFilled(ImVec2(mn.x + w * 0.62f, mn.y + hgt * 0.38f), hgt * 0.035f,
+                                 ui::ToU32(kAccent, 0.5f), 16);
+            }
+          });
+      if (picked >= 0) {
+        s.set_background(picked == 0 ? INTERFACE_BACKGROUND_LIVE : INTERFACE_BACKGROUND_FLAT);
+        Changed();
+      }
+      if (live) {
+        // Which scenario that is behind the menus, and a way to play it or move on.
+        MenuBackdrop& backdrop = GetMenuBackdrop();
+        if (!backdrop.scenario_name().empty()) {
+          ImGui::Dummy(ImVec2(0, font * 0.1f));
+          ImGui::AlignTextToFramePadding();
+          ui::MutedText("Showing");
+          ImGui::SameLine();
+          ImGui::AlignTextToFramePadding();
+          ImGui::TextUnformatted(
+              ui::Ellipsize(backdrop.scenario_name(), std::max(font * 8, width - font * 22)).c_str());
+          ImGui::SameLine(0, font * 0.8f);
+          if (ui::GhostButton(std::format("{}  Select it", icons::kCenterFocusWeak))) {
+            // The dock under the page shows it, with Play.
+            app_.scenario_manager().SetCurrentScenario(backdrop.scenario_name());
+          }
+          ImGui::SameLine();
+          if (ui::GhostButton(std::format("{}  Another", icons::kRefresh))) {
+            backdrop.Next();
+          }
+          {
+            auto f = Fonts().UseSmall();
+            ui::MutedText("A scenario from your library plays behind the menus and changes every "
+                          "ten minutes. Reduce motion holds it still.");
+          }
+        }
+      }
+    }
+    GroupHeader("Tone");
+    {
       static const char* kToneNames[] = {"Ink", "Midnight", "Graphite", "OLED", "Warm", "Forest"};
       static const unsigned int kTonePalettes[][4] = {
           {0x0F1113, 0x121417, 0x171A1D, 0x1E2226}, {0x0B0E16, 0x0E121B, 0x131826, 0x1A2032},
@@ -1496,7 +1643,8 @@ class CustomizePageImpl : public CustomizePage {
       }
     }
     ImGui::Dummy(ImVec2(0, font * 0.3f));
-    {
+    // Patterns go on a flat background; over a live one they would only be dirt on the glass.
+    if (s.background() == INTERFACE_BACKGROUND_FLAT) {
       std::vector<std::string> labels = {"Dots", "Grid", "Plain", "Glow"};
       float tw = std::round(font * 5.4f);
       int picked = TileChoice(
@@ -1546,10 +1694,10 @@ class CustomizePageImpl : public CustomizePage {
         s.set_density(density);
         Changed();
       }
-      Row("Corners", "From square to round.");
+      Row("Corners", "How deep the cut corners are, from square to deep.");
       float rounding = rounding_scale;
       for (auto [label, value] : std::vector<std::pair<const char*, float>>{
-               {"Square", 0.0f}, {"Soft", 0.6f}, {"Default", 1.0f}, {"Round", 1.6f}}) {
+               {"Square", 0.0f}, {"Slight", 0.6f}, {"Default", 1.0f}, {"Deep", 1.6f}}) {
         if (ui::Chip(label, std::abs(rounding - value) < 0.01f)) {
           if (value == 1.0f) {
             s.clear_rounding();
@@ -1586,7 +1734,7 @@ class CustomizePageImpl : public CustomizePage {
         s.set_text_scale(std::round(new_percent) / 100);
         Changed();
       }
-      Row("Reduce motion", "Turns off hover animations and the moving background.");
+      Row("Reduce motion", "Turns off hover animations and holds the live background still.");
       bool reduce = s.reduce_motion();
       if (Toggle("##reduce", &reduce)) {
         s.set_reduce_motion(reduce);
@@ -1612,11 +1760,10 @@ class CustomizePageImpl : public CustomizePage {
 
     // As wide as the page: the HUD keeps its in-game proportions, so a bigger preview is a
     // more readable one.
-    float h = std::round(std::clamp(width / 16 * 9, font * 10, font * 32));
+    float h = StickyHeight(std::clamp(width / 16 * 9, font * 10, font * 32));
     float w = std::min(width, std::round(h * 16 / 9));
-    ImVec2 pos = ImGui::GetCursorScreenPos();
+    ImVec2 pos = BeginStickyPreview("HudPreview", width, h);
     ImVec2 max(pos.x + w, pos.y + h);
-    ImGui::Dummy(ImVec2(w, h));
     ImDrawList* dl = ImGui::GetWindowDrawList();
     float rounding = ui::CardRounding();
     GetThemeThumbnails().DrawAt(dl, S().theme_name(), pos, max, rounding);
@@ -1635,6 +1782,7 @@ class CustomizePageImpl : public CustomizePage {
     DrawRunHud(dl, pos, max, hud, values, Fonts().display_font());
     dl->PopClipRect();
     dl->AddRect(pos, max, ui::ToU32(kWhite, 0.06f), rounding);
+    EndStickyPreview();
 
     GroupHeader("Show");
     if (BeginRows("HudShow")) {
@@ -1707,11 +1855,10 @@ class CustomizePageImpl : public CustomizePage {
     HitFeedbackSettings& hf = *S().mutable_hit_feedback();
 
     // Preview: a target sweeping across the crosshair, hit as it crosses.
-    float h = std::round(std::clamp(width * 0.32f, font * 9, font * 15));
+    float h = StickyHeight(std::clamp(width * 0.32f, font * 9, font * 15));
     float w = std::min(width, std::round(h * 1.9f));
-    ImVec2 pos = ImGui::GetCursorScreenPos();
+    ImVec2 pos = BeginStickyPreview("HitPreview", width, h);
     ImVec2 max(pos.x + w, pos.y + h);
-    ImGui::Dummy(ImVec2(w, h));
     ImDrawList* dl = ImGui::GetWindowDrawList();
     float rounding = ui::CardRounding();
     Theme theme = CurrentTheme();
@@ -1752,6 +1899,7 @@ class CustomizePageImpl : public CustomizePage {
     }
     PreviewCaption(dl, pos, kill ? "Kill" : "Hit");
     dl->AddRect(pos, max, ui::ToU32(kWhite, 0.06f), rounding);
+    EndStickyPreview();
 
     GroupHeader("Hit marker");
     if (BeginRows("HitRows")) {

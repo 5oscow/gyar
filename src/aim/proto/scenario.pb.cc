@@ -559,6 +559,35 @@ struct KovaaksDodgeProfileDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KovaaksDodgeProfileDefaultTypeInternal _KovaaksDodgeProfile_default_instance_;
 
+inline constexpr FovLock::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        scale_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        min_{0},
+        max_{0} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR FovLock::FovLock(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(FovLock_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct FovLockDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR FovLockDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~FovLockDefaultTypeInternal() {}
+  union {
+    FovLock _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 FovLockDefaultTypeInternal _FovLock_default_instance_;
+
 inline constexpr CylinderRoom::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -1605,6 +1634,7 @@ inline constexpr Room::Impl_::Impl_(
         camera_up_{nullptr},
         camera_front_{nullptr},
         look_at_point_{nullptr},
+        fov_lock_{nullptr},
         start_pitch_{0},
         start_yaw_{0},
         horizontal_fov_{0},
@@ -2072,10 +2102,19 @@ const ::uint32_t
         4, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::aim::MeshRoom, _impl_.faces_),
         0,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::aim::FovLock, _impl_._has_bits_),
+        6, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::aim::FovLock, _impl_.min_),
+        PROTOBUF_FIELD_OFFSET(::aim::FovLock, _impl_.max_),
+        PROTOBUF_FIELD_OFFSET(::aim::FovLock, _impl_.scale_),
+        1,
+        2,
+        0,
         0x085, // bitmap
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_._has_bits_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_._oneof_case_[0]),
-        19, // hasbit index offset
+        20, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.camera_position_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.camera_up_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.camera_front_),
@@ -2086,6 +2125,7 @@ const ::uint32_t
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.draw_floor_shadows_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.draw_roof_shadows_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.view_distance_),
+        PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.fov_lock_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.type_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.type_),
         PROTOBUF_FIELD_OFFSET(::aim::Room, _impl_.type_),
@@ -2094,13 +2134,14 @@ const ::uint32_t
         0,
         1,
         2,
-        4,
         5,
-        3,
         6,
+        3,
         7,
         8,
         9,
+        10,
+        4,
         ~0u,
         ~0u,
         ~0u,
@@ -3273,62 +3314,63 @@ static const ::_pbi::MigrationSchema
         {24, sizeof(::aim::BarrelRoom)},
         {29, sizeof(::aim::MapFace)},
         {40, sizeof(::aim::MeshRoom)},
-        {45, sizeof(::aim::Room)},
-        {78, sizeof(::aim::RegionLength)},
-        {85, sizeof(::aim::RegionVec2)},
-        {92, sizeof(::aim::TargetRegion)},
-        {119, sizeof(::aim::RectangleTargetRegion)},
-        {130, sizeof(::aim::EllipseTargetRegion)},
-        {137, sizeof(::aim::CircleTargetRegion)},
-        {144, sizeof(::aim::TargetPlacementStrategy)},
-        {159, sizeof(::aim::ScenarioOverrides)},
-        {186, sizeof(::aim::ReloadInfo)},
-        {195, sizeof(::aim::ShotType)},
-        {238, sizeof(::aim::ScoreTargets)},
-        {243, sizeof(::aim::ScenarioDef)},
-        {292, sizeof(::aim::KovaaksSpawnPoint)},
-        {305, sizeof(::aim::KovaaksCharacter)},
-        {342, sizeof(::aim::KovaaksDodgeProfile)},
-        {433, sizeof(::aim::KovaaksMovement)},
-        {508, sizeof(::aim::KovaaksKnock)},
-        {529, sizeof(::aim::KovaaksJetpack)},
-        {546, sizeof(::aim::KovaaksMovementAbility)},
-        {603, sizeof(::aim::KovaaksBotProfile)},
-        {614, sizeof(::aim::KovaaksSelfDamage)},
-        {623, sizeof(::aim::KovaaksBot)},
-        {642, sizeof(::aim::KovaaksPlane)},
-        {649, sizeof(::aim::KovaaksSolid)},
-        {656, sizeof(::aim::KovaaksWeapon)},
-        {707, sizeof(::aim::KovaaksSpread)},
-        {718, sizeof(::aim::KovaaksProjectile)},
-        {741, sizeof(::aim::KovaaksPlayerKnock)},
-        {756, sizeof(::aim::KovaaksScoring)},
-        {791, sizeof(::aim::KovaaksMovementScoring)},
-        {804, sizeof(::aim::KovaaksScenarioDef)},
-        {841, sizeof(::aim::KovaaksPlayerMovement)},
-        {852, sizeof(::aim::ReferenceScenarioDef)},
-        {871, sizeof(::aim::StaticScenarioDef)},
-        {876, sizeof(::aim::CircleScenarioDef)},
-        {895, sizeof(::aim::CenteringScenarioDef)},
-        {906, sizeof(::aim::WaypointScenarioDef)},
-        {913, sizeof(::aim::BarrelScenarioDef)},
-        {920, sizeof(::aim::LinearScenarioDef)},
-        {933, sizeof(::aim::SineScenarioDef)},
-        {942, sizeof(::aim::ProfileInfo)},
-        {957, sizeof(::aim::ProfileListInfo)},
-        {964, sizeof(::aim::AngleStrafeProfile)},
-        {989, sizeof(::aim::Bounds)},
-        {998, sizeof(::aim::AngleStrafeScenarioDef)},
-        {1015, sizeof(::aim::StrafeProfile)},
-        {1050, sizeof(::aim::StrafeScenarioDef)},
-        {1077, sizeof(::aim::BounceProfile)},
-        {1112, sizeof(::aim::BounceScenarioDef)},
-        {1141, sizeof(::aim::WallArcScenarioDef)},
-        {1154, sizeof(::aim::WallWanderProfile)},
-        {1167, sizeof(::aim::WallWanderScenarioDef)},
-        {1176, sizeof(::aim::TargetDef)},
-        {1197, sizeof(::aim::PillTargetDef)},
-        {1202, sizeof(::aim::TargetProfile)},
+        {45, sizeof(::aim::FovLock)},
+        {54, sizeof(::aim::Room)},
+        {89, sizeof(::aim::RegionLength)},
+        {96, sizeof(::aim::RegionVec2)},
+        {103, sizeof(::aim::TargetRegion)},
+        {130, sizeof(::aim::RectangleTargetRegion)},
+        {141, sizeof(::aim::EllipseTargetRegion)},
+        {148, sizeof(::aim::CircleTargetRegion)},
+        {155, sizeof(::aim::TargetPlacementStrategy)},
+        {170, sizeof(::aim::ScenarioOverrides)},
+        {197, sizeof(::aim::ReloadInfo)},
+        {206, sizeof(::aim::ShotType)},
+        {249, sizeof(::aim::ScoreTargets)},
+        {254, sizeof(::aim::ScenarioDef)},
+        {303, sizeof(::aim::KovaaksSpawnPoint)},
+        {316, sizeof(::aim::KovaaksCharacter)},
+        {353, sizeof(::aim::KovaaksDodgeProfile)},
+        {444, sizeof(::aim::KovaaksMovement)},
+        {519, sizeof(::aim::KovaaksKnock)},
+        {540, sizeof(::aim::KovaaksJetpack)},
+        {557, sizeof(::aim::KovaaksMovementAbility)},
+        {614, sizeof(::aim::KovaaksBotProfile)},
+        {625, sizeof(::aim::KovaaksSelfDamage)},
+        {634, sizeof(::aim::KovaaksBot)},
+        {653, sizeof(::aim::KovaaksPlane)},
+        {660, sizeof(::aim::KovaaksSolid)},
+        {667, sizeof(::aim::KovaaksWeapon)},
+        {718, sizeof(::aim::KovaaksSpread)},
+        {729, sizeof(::aim::KovaaksProjectile)},
+        {752, sizeof(::aim::KovaaksPlayerKnock)},
+        {767, sizeof(::aim::KovaaksScoring)},
+        {802, sizeof(::aim::KovaaksMovementScoring)},
+        {815, sizeof(::aim::KovaaksScenarioDef)},
+        {852, sizeof(::aim::KovaaksPlayerMovement)},
+        {863, sizeof(::aim::ReferenceScenarioDef)},
+        {882, sizeof(::aim::StaticScenarioDef)},
+        {887, sizeof(::aim::CircleScenarioDef)},
+        {906, sizeof(::aim::CenteringScenarioDef)},
+        {917, sizeof(::aim::WaypointScenarioDef)},
+        {924, sizeof(::aim::BarrelScenarioDef)},
+        {931, sizeof(::aim::LinearScenarioDef)},
+        {944, sizeof(::aim::SineScenarioDef)},
+        {953, sizeof(::aim::ProfileInfo)},
+        {968, sizeof(::aim::ProfileListInfo)},
+        {975, sizeof(::aim::AngleStrafeProfile)},
+        {1000, sizeof(::aim::Bounds)},
+        {1009, sizeof(::aim::AngleStrafeScenarioDef)},
+        {1026, sizeof(::aim::StrafeProfile)},
+        {1061, sizeof(::aim::StrafeScenarioDef)},
+        {1088, sizeof(::aim::BounceProfile)},
+        {1123, sizeof(::aim::BounceScenarioDef)},
+        {1152, sizeof(::aim::WallArcScenarioDef)},
+        {1165, sizeof(::aim::WallWanderProfile)},
+        {1178, sizeof(::aim::WallWanderScenarioDef)},
+        {1187, sizeof(::aim::TargetDef)},
+        {1208, sizeof(::aim::PillTargetDef)},
+        {1213, sizeof(::aim::TargetProfile)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::aim::_SimpleRoom_default_instance_._instance,
@@ -3336,6 +3378,7 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::aim::_BarrelRoom_default_instance_._instance,
     &::aim::_MapFace_default_instance_._instance,
     &::aim::_MeshRoom_default_instance_._instance,
+    &::aim::_FovLock_default_instance_._instance,
     &::aim::_Room_default_instance_._instance,
     &::aim::_RegionLength_default_instance_._instance,
     &::aim::_RegionVec2_default_instance_._instance,
@@ -3406,459 +3449,461 @@ const char descriptor_table_protodef_scenario_2eproto[] ABSL_ATTRIBUTE_SECTION_V
     "\n\001u\030\002 \001(\0132\017.aim.StoredVec3\022\032\n\001v\030\003 \001(\0132\017."
     "aim.StoredVec3\022 \n\007surface\030\004 \001(\0162\017.aim.Ma"
     "pSurface\"\'\n\010MeshRoom\022\033\n\005faces\030\001 \003(\0132\014.ai"
-    "m.MapFace\"\347\003\n\004Room\022(\n\017camera_position\030\001 "
-    "\001(\0132\017.aim.StoredVec3\022\"\n\tcamera_up\030\002 \001(\0132"
-    "\017.aim.StoredVec3\022%\n\014camera_front\030\003 \001(\0132\017"
-    ".aim.StoredVec3\022\023\n\013start_pitch\030\004 \001(\002\022\021\n\t"
-    "start_yaw\030\005 \001(\002\022&\n\rlook_at_point\030\007 \001(\0132\017"
-    ".aim.RegionVec2\022\026\n\016horizontal_fov\030\006 \001(\002\022"
-    "!\n\022draw_floor_shadows\030\010 \001(\010B\005\252\001\002\010\002\022 \n\021dr"
-    "aw_roof_shadows\030\t \001(\010B\005\252\001\002\010\002\022\025\n\rview_dis"
-    "tance\030\n \001(\002\022&\n\013simple_room\030\025 \001(\0132\017.aim.S"
-    "impleRoomH\000\022*\n\rcylinder_room\030\026 \001(\0132\021.aim"
-    ".CylinderRoomH\000\022&\n\013barrel_room\030\027 \001(\0132\017.a"
-    "im.BarrelRoomH\000\022\"\n\tmesh_room\030\030 \001(\0132\r.aim"
-    ".MeshRoomH\000B\006\n\004type\"|\n\014RegionLength\022\031\n\017x"
-    "_percent_value\030\001 \001(\002H\000\022\031\n\017y_percent_valu"
-    "e\030\002 \001(\002H\000\022\035\n\023depth_percent_value\030\003 \001(\002H\000"
-    "\022\017\n\005value\030\004 \001(\002H\000B\006\n\004type\"H\n\nRegionVec2\022"
-    "\034\n\001x\030\001 \001(\0132\021.aim.RegionLength\022\034\n\001y\030\002 \001(\013"
-    "2\021.aim.RegionLength\"\365\003\n\014TargetRegion\022\036\n\004"
-    "info\030\001 \001(\0132\020.aim.ProfileInfo\022#\n\010x_offset"
-    "\030\002 \001(\0132\021.aim.RegionLength\022#\n\010y_offset\030\003 "
-    "\001(\0132\021.aim.RegionLength\022 \n\005depth\030\004 \001(\0132\021."
-    "aim.RegionLength\022\'\n\014depth_jitter\030\005 \001(\0132\021"
-    ".aim.RegionLength\022:\n\037fixed_distance_from"
-    "_last_target\030\006 \001(\0132\021.aim.RegionLength\022A\n"
-    "&fixed_distance_from_last_target_jitter\030"
-    "\007 \001(\0132\021.aim.RegionLength\022/\n\trectangle\030\n "
-    "\001(\0132\032.aim.RectangleTargetRegionH\000\022+\n\007ell"
-    "ipse\030\013 \001(\0132\030.aim.EllipseTargetRegionH\000\022)"
-    "\n\006circle\030\014 \001(\0132\027.aim.CircleTargetRegionH"
-    "\000\022 \n\005point\030\r \001(\0132\017.aim.RegionVec2H\000B\006\n\004t"
-    "ype\"\267\001\n\025RectangleTargetRegion\022#\n\010x_lengt"
-    "h\030\001 \001(\0132\021.aim.RegionLength\022#\n\010y_length\030\002"
-    " \001(\0132\021.aim.RegionLength\022)\n\016inner_x_lengt"
-    "h\030\003 \001(\0132\021.aim.RegionLength\022)\n\016inner_y_le"
-    "ngth\030\004 \001(\0132\021.aim.RegionLength\"c\n\023Ellipse"
-    "TargetRegion\022%\n\nx_diameter\030\001 \001(\0132\021.aim.R"
-    "egionLength\022%\n\ny_diameter\030\002 \001(\0132\021.aim.Re"
-    "gionLength\"d\n\022CircleTargetRegion\022#\n\010diam"
-    "eter\030\001 \001(\0132\021.aim.RegionLength\022)\n\016inner_d"
-    "iameter\030\002 \001(\0132\021.aim.RegionLength\"\240\002\n\027Tar"
-    "getPlacementStrategy\022\"\n\007regions\030\001 \003(\0132\021."
-    "aim.TargetRegion\022*\n\014regions_info\030\002 \001(\0132\024"
-    ".aim.ProfileListInfo\022\'\n\014min_distance\030\003 \001"
-    "(\0132\021.aim.RegionLength\022)\n\016min_x_distance\030"
-    "\006 \001(\0132\021.aim.RegionLength\022)\n\016min_y_distan"
-    "ce\030\007 \001(\0132\021.aim.RegionLength\0226\n\'min_dista"
-    "nce_ignore_last_removed_target\030\010 \001(\010B\005\252\001"
-    "\002\010\002\"\246\003\n\021ScenarioOverrides\022 \n\030target_radi"
-    "us_multiplier\030\003 \001(\002\022\030\n\020speed_multiplier\030"
-    "\004 \001(\002\022\037\n\027acceleration_multiplier\030\005 \001(\002\022\035"
-    "\n\025time_scale_multiplier\030\006 \001(\002\022\033\n\023distanc"
-    "e_multiplier\030\007 \001(\002\022\036\n\026growth_time_multip"
-    "lier\030\010 \001(\002\022.\n&remove_target_after_second"
-    "s_multiplier\030\t \001(\002\0222\n*fixed_distance_fro"
-    "m_last_target_multiplier\030\n \001(\002\022\037\n\027min_di"
-    "stance_multiplier\030\013 \001(\002\022\035\n\025wall_width_mu"
-    "ltiplier\030\014 \001(\002\022\036\n\026wall_height_multiplier"
-    "\030\r \001(\002\022\024\n\014level_offset\030\016 \001(\002\"R\n\nReloadIn"
-    "fo\022\021\n\tmax_shots\030\001 \001(\005\022\034\n\024num_to_reload_o"
-    "n_hit\030\002 \001(\005\022\023\n\013reload_time\030\003 \001(\002\"\320\004\n\010Sho"
-    "tType\022\016\n\004poke\030\001 \001(\010H\000\022\027\n\rtracking_kill\030\002"
-    " \001(\010H\000\022\035\n\023tracking_invincible\030\003 \001(\010H\000\022\026\n"
-    "\014click_single\030\004 \001(\010H\000\022\025\n\013click_multi\030\005 \001"
-    "(\010H\000\022\034\n\022tracking_proximity\030\006 \001(\010H\000\022\026\n\014po"
-    "ke_instant\030\007 \001(\010H\000\022\036\n\026poke_kill_time_sec"
-    "onds\030\n \001(\002\022\037\n\020no_partial_kills\030\013 \001(\010B\005\252\001"
-    "\002\010\002\022\026\n\016health_seconds\030\014 \001(\002\022\031\n\021health_re"
-    "gen_rate\030\r \001(\002\022&\n\036remove_if_below_health"
-    "_seconds\030\016 \001(\002\022\025\n\rhealth_clicks\030\020 \001(\005\022\032\n"
-    "\022click_rate_seconds\030\021 \001(\002\022\035\n\025ghost_close"
-    "st_on_miss\030\022 \001(\002\022)\n\032unghost_miss_on_expi"
-    "ration\030\026 \001(\010B\005\252\001\002\010\002\022%\n\026remove_closest_on"
-    "_miss\030\023 \001(\010B\005\252\001\002\010\002\022\037\n\006reload\030\024 \001(\0132\017.aim"
-    ".ReloadInfo\022.\n\020accuracy_penalty\030\025 \001(\0162\024."
-    "aim.AccuracyPenaltyB\006\n\004type\"$\n\014ScoreTarg"
-    "ets\022\024\n\014target_score\030\001 \001(\002\"\331\007\n\013ScenarioDe"
-    "f\022\032\n\013description\030\001 \001(\tB\005\252\001\002\010\002\022\030\n\020duratio"
-    "n_seconds\030\002 \001(\005\022 \n\tshot_type\030\003 \001(\0132\r.aim"
-    ".ShotType\022\"\n\ntarget_def\030\004 \001(\0132\016.aim.Targ"
-    "etDef\022\027\n\004room\030\005 \001(\0132\t.aim.Room\022)\n\toverri"
-    "des\030\007 \001(\0132\026.aim.ScenarioOverrides\022/\n\017lev"
-    "el_overrides\030\010 \001(\0132\026.aim.ScenarioOverrid"
-    "es\022(\n\rscore_targets\030\t \001(\0132\021.aim.ScoreTar"
-    "gets\022,\n\nstatic_def\030\036 \001(\0132\026.aim.StaticSce"
-    "narioDefH\000\0222\n\rcentering_def\030\037 \001(\0132\031.aim."
-    "CenteringScenarioDefH\000\022,\n\nbarrel_def\030  \001"
-    "(\0132\026.aim.BarrelScenarioDefH\000\022,\n\nlinear_d"
-    "ef\030! \001(\0132\026.aim.LinearScenarioDefH\000\0227\n\020an"
-    "gle_strafe_def\030\" \001(\0132\033.aim.AngleStrafeSc"
-    "enarioDefH\000\022/\n\014wall_arc_def\030# \001(\0132\027.aim."
-    "WallArcScenarioDefH\000\0225\n\017wall_wander_def\030"
-    "$ \001(\0132\032.aim.WallWanderScenarioDefH\000\0222\n\rr"
-    "eference_def\030% \001(\0132\031.aim.ReferenceScenar"
-    "ioDefH\000\022,\n\ncircle_def\030& \001(\0132\026.aim.Circle"
-    "ScenarioDefH\000\022(\n\010sine_def\030\' \001(\0132\024.aim.Si"
-    "neScenarioDefH\000\0220\n\014waypoint_def\030( \001(\0132\030."
-    "aim.WaypointScenarioDefH\000\022,\n\nstrafe_def\030"
-    ") \001(\0132\026.aim.StrafeScenarioDefH\000\022,\n\nbounc"
-    "e_def\030* \001(\0132\026.aim.BounceScenarioDefH\000\022.\n"
-    "\013kovaaks_def\030+ \001(\0132\027.aim.KovaaksScenario"
-    "DefH\000B\006\n\004type\"\202\001\n\021KovaaksSpawnPoint\022!\n\010p"
-    "osition\030\001 \001(\0132\017.aim.StoredVec3\022\023\n\013yaw_de"
-    "grees\030\002 \001(\002\022\021\n\tteam_mask\030\003 \001(\005\022\016\n\006weight"
-    "\030\004 \001(\002\022\022\n\ncharacters\030\005 \003(\t\"\351\003\n\020KovaaksCh"
-    "aracter\022\014\n\004name\030\001 \001(\t\022\022\n\nmax_health\030\002 \001("
-    "\002\022!\n\031min_respawn_delay_seconds\030\003 \001(\002\022!\n\031"
-    "max_respawn_delay_seconds\030\004 \001(\002\022\016\n\006radiu"
-    "s\030\005 \001(\002\022\016\n\006height\030\006 \001(\002\022\032\n\013is_cylinder\030\007"
-    " \001(\010B\005\252\001\002\010\002\022)\n\020spawn_offset_min\030\010 \001(\0132\017."
-    "aim.StoredVec3\022)\n\020spawn_offset_max\030\t \001(\013"
-    "2\017.aim.StoredVec3\022\034\n\024blocked_spawn_radiu"
-    "s\030\n \001(\002\022\037\n\027health_regen_per_second\030\013 \001(\002"
-    "\022\"\n\032health_regen_delay_seconds\030\014 \001(\002\022\036\n\026"
-    "crouch_height_fraction\030\r \001(\002\022\027\n\010has_head"
-    "\030\016 \001(\010B\005\252\001\002\010\002\022\023\n\013head_radius\030\017 \001(\002\022\023\n\013he"
-    "ad_height\030\020 \001(\002\022\025\n\006is_box\030\021 \001(\010B\005\252\001\002\010\002\"\225"
-    "\013\n\023KovaaksDodgeProfile\022\014\n\004name\030\001 \001(\t\022\026\n\016"
-    "min_lr_seconds\030\002 \001(\002\022\026\n\016max_lr_seconds\030\003"
-    " \001(\002\022\026\n\016left_time_mult\030\004 \001(\002\022\027\n\017right_ti"
-    "me_mult\030\005 \001(\002\022 \n\021toggle_left_right\030\006 \001(\010"
-    "B\005\252\001\002\010\002\022 \n\030min_strafe_pause_seconds\030\007 \001("
-    "\002\022 \n\030max_strafe_pause_seconds\030\010 \001(\002\022\034\n\ri"
-    "nitial_right\030\t \001(\005B\005\252\001\002\010\002\022 \n\021reset_lr_on"
-    "_spawn\030\n \001(\010B\005\252\001\002\010\002\022\026\n\016min_fb_seconds\030\013 "
-    "\001(\002\022\026\n\016max_fb_seconds\030\014 \001(\002\022\031\n\021forward_t"
-    "ime_mult\030\r \001(\002\022\026\n\016back_time_mult\030\016 \001(\002\022\""
-    "\n\023toggle_forward_back\030\017 \001(\010B\005\252\001\002\010\002\022\036\n\017in"
-    "itial_forward\030\020 \001(\005B\005\252\001\002\010\002\022 \n\021reset_fb_o"
-    "n_spawn\030\021 \001(\010B\005\252\001\002\010\002\022\033\n\023min_target_dista"
-    "nce\030\022 \001(\002\022\033\n\023max_target_distance\030\023 \001(\002\022\023"
-    "\n\013jump_chance\030\024 \001(\002\022\030\n\020min_jump_seconds\030"
-    "\025 \001(\002\022\030\n\020max_jump_seconds\030\026 \001(\002\022\033\n\023min_u"
-    "p_down_seconds\030\027 \001(\002\022\033\n\023max_up_down_seco"
-    "nds\030\030 \001(\002\022!\n\031min_up_down_pause_seconds\030\031"
-    " \001(\002\022!\n\031max_up_down_pause_seconds\030\032 \001(\002\022"
-    "\036\n\026blocked_reverse_chance\030\033 \001(\002\022$\n\034min_b"
-    "locked_reaction_seconds\030\034 \001(\002\022$\n\034max_blo"
-    "cked_reaction_seconds\030\035 \001(\002\022!\n\031damage_re"
-    "action_threshold\030\036 \001(\002\022%\n\035damage_reactio"
-    "n_ignore_chance\030\037 \001(\002\022)\n!min_damage_reac"
-    "tion_delay_seconds\030  \001(\002\022)\n!max_damage_r"
-    "eaction_delay_seconds\030! \001(\002\022(\n damage_re"
-    "action_cooldown_seconds\030\" \001(\002\022%\n\035damage_"
-    "reaction_reset_seconds\030# \001(\002\0220\n!damage_r"
-    "eaction_changes_direction\030$ \001(\010B\005\252\001\002\010\002\022."
-    "\n\037damage_reaction_changes_profile\030% \001(\010B"
-    "\005\252\001\002\010\002\022\025\n\rcrouch_chance\030& \001(\002\022\032\n\022min_cro"
-    "uch_seconds\030\' \001(\002\022\032\n\022max_crouch_seconds\030"
-    "( \001(\002\022\025\n\rtarget_strafe\030) \001(\005\022\'\n\037min_targ"
-    "et_strafe_delay_seconds\030* \001(\002\022\'\n\037max_tar"
-    "get_strafe_delay_seconds\030+ \001(\002\022&\n\027jetpac"
-    "k_jump_from_timer\030, \001(\010B\005\252\001\002\010\002\"\266\010\n\017Kovaa"
-    "ksMovement\022\021\n\tmax_speed\030\001 \001(\002\022\024\n\014acceler"
-    "ation\030\002 \001(\002\022\020\n\010friction\030\003 \001(\002\022\034\n\024braking"
-    "_deceleration\030\004 \001(\002\022\037\n\027braking_friction_"
-    "factor\030\005 \001(\002\022\017\n\007gravity\030\006 \001(\002\022\023\n\013air_con"
-    "trol\030\007 \001(\002\022\027\n\017aerial_friction\030\010 \001(\002\022\031\n\021t"
-    "erminal_velocity\030\t \001(\002\022\031\n\021jump_velocity_"
-    "min\030\n \001(\002\022\031\n\021jump_velocity_max\030\013 \001(\002\022\031\n\021"
-    "strafe_speed_mult\030\014 \001(\002\022\027\n\017back_speed_mu"
-    "lt\030\r \001(\002\022\027\n\010is_flyer\030\016 \001(\010B\005\252\001\002\010\002\022\032\n\022fli"
-    "ght_velocity_up\030\017 \001(\002\022\034\n\024flight_velocity"
-    "_down\030\020 \001(\002\022\027\n\017flight_accel_up\030\021 \001(\002\022\031\n\021"
-    "flight_accel_down\030\022 \001(\002\022\037\n\020bounce_off_wa"
-    "lls\030\023 \001(\010B\005\252\001\002\010\002\022\025\n\006dodges\030\024 \001(\010B\005\252\001\002\010\002\022"
-    "0\n\016dodge_profiles\030\025 \003(\0132\030.aim.KovaaksDod"
-    "geProfile\022\035\n\025dodge_profile_weights\030\026 \003(\002"
-    "\022\"\n\032min_profile_change_seconds\030\027 \001(\002\022\"\n\032"
-    "max_profile_change_seconds\030\030 \001(\002\022!\n\022rand"
-    "omize_profiles\030\031 \001(\010B\005\252\001\002\010\002\022\036\n\017repeat_pr"
-    "ofiles\030\032 \001(\010B\005\252\001\002\010\002\022$\n\007jetpack\030\033 \001(\0132\023.a"
-    "im.KovaaksJetpack\022.\n\tabilities\030\034 \003(\0132\033.a"
-    "im.KovaaksMovementAbility\022\035\n\025ability_che"
-    "ck_seconds\030\035 \001(\002\022\032\n\022ability_use_chance\030\036"
-    " \001(\002\022\030\n\020crouch_max_speed\030\037 \001(\002\022\033\n\023crouch"
-    "_acceleration\030  \001(\002\022#\n\024can_jump_from_cro"
-    "uch\030! \001(\010B\005\252\001\002\010\002\022!\n\006knocks\030\" \003(\0132\021.aim.K"
-    "ovaaksKnock\022\033\n\014seeks_target\030# \001(\010B\005\252\001\002\010\002"
-    "\022\035\n\016aims_at_target\030$ \001(\010B\005\252\001\002\010\002\"\340\001\n\014Kova"
-    "aksKnock\022\014\n\004name\030\001 \001(\t\022\016\n\006radius\030\002 \001(\002\022\034"
-    "\n\024min_horizontal_speed\030\003 \001(\002\022\034\n\024max_hori"
-    "zontal_speed\030\004 \001(\002\022\024\n\014min_up_speed\030\005 \001(\002"
-    "\022\024\n\014max_up_speed\030\006 \001(\002\022\030\n\020interval_secon"
-    "ds\030\007 \001(\002\022\016\n\006chance\030\010 \001(\002\022 \n\021see_through_"
-    "walls\030\t \001(\010B\005\252\001\002\010\002\"\312\001\n\016KovaaksJetpack\022\016\n"
-    "\006thrust\030\001 \001(\002\022\024\n\014max_up_speed\030\002 \001(\002\022 \n\030a"
-    "ctivation_delay_seconds\030\003 \001(\002\022\031\n\021full_fu"
-    "el_seconds\030\004 \001(\002\022\035\n\025fuel_regen_per_secon"
-    "d\030\005 \001(\002\022!\n\022fuel_regens_in_air\030\006 \001(\010B\005\252\001\002"
-    "\010\002\022\023\n\013air_control\030\007 \001(\002\"\367\005\n\026KovaaksMovem"
-    "entAbility\022\014\n\004name\030\001 \001(\t\022\023\n\013max_charges\030"
-    "\002 \001(\005\022\030\n\020charges_on_spawn\030\003 \001(\005\022\030\n\020recha"
-    "rge_seconds\030\004 \001(\002\022\037\n\027delay_after_use_sec"
-    "onds\030\005 \001(\002\022\030\n\020ai_reuse_seconds\030\006 \001(\002\022\034\n\r"
-    "use_on_ground\030\007 \001(\010B\005\252\001\002\010\002\022\031\n\nuse_in_air"
-    "\030\010 \001(\010B\005\252\001\002\010\002\022\033\n\023min_target_distance\030\t \001"
-    "(\002\022\033\n\023max_target_distance\030\n \001(\002\022 \n\030max_t"
-    "arget_angle_degrees\030\013 \001(\002\022\033\n\023min_health_"
-    "fraction\030\014 \001(\002\022\033\n\023max_health_fraction\030\r "
-    "\001(\002\022\030\n\020duration_seconds\030\016 \001(\002\022\r\n\005speed\030\017"
-    " \001(\002\022\020\n\010up_speed\030\020 \001(\002\022\035\n\016along_movement"
-    "\030\021 \001(\010B\005\252\001\002\010\002\022\036\n\017can_go_vertical\030\022 \001(\010B\005"
-    "\252\001\002\010\002\022\035\n\016lock_direction\030\023 \001(\010B\005\252\001\002\010\002\022\035\n\016"
-    "negate_gravity\030\024 \001(\010B\005\252\001\002\010\002\022\036\n\017blocks_mo"
-    "vement\030\025 \001(\010B\005\252\001\002\010\002\022\033\n\023end_velocity_fact"
-    "or\030\026 \001(\002\022\025\n\rhealth_change\030\027 \001(\002\022\030\n\tis_we"
-    "apon\030\030 \001(\010B\005\252\001\002\010\002\022\034\n\024player_damage_cente"
-    "r\030\031 \001(\002\022\032\n\022player_damage_edge\030\032 \001(\002\022\034\n\024p"
-    "layer_damage_radius\030\033 \001(\002\"\240\001\n\021KovaaksBot"
-    "Profile\022\014\n\004name\030\001 \001(\t\022(\n\tcharacter\030\002 \001(\013"
-    "2\025.aim.KovaaksCharacter\022&\n\010movement\030\003 \001("
-    "\0132\024.aim.KovaaksMovement\022+\n\013self_damage\030\004"
-    " \001(\0132\026.aim.KovaaksSelfDamage\"T\n\021KovaaksS"
-    "elfDamage\022\016\n\006damage\030\001 \001(\002\022\025\n\rfirst_secon"
-    "ds\030\002 \001(\002\022\030\n\020interval_seconds\030\003 \001(\002\"\315\001\n\nK"
-    "ovaaksBot\022\014\n\004name\030\001 \001(\t\022\014\n\004team\030\002 \001(\005\022(\n"
-    "\010profiles\030\003 \003(\0132\026.aim.KovaaksBotProfile\022"
-    "\017\n\007weights\030\004 \003(\002\022\031\n\nrandomized\030\005 \001(\010B\005\252\001"
-    "\002\010\002\022#\n\024allow_repeat_entries\030\006 \001(\010B\005\252\001\002\010\002"
-    "\022\025\n\006helper\030\007 \001(\010B\005\252\001\002\010\002\022\021\n\tmax_lives\030\010 \001"
-    "(\005\"A\n\014KovaaksPlane\022\037\n\006normal\030\001 \001(\0132\017.aim"
-    ".StoredVec3\022\020\n\010distance\030\002 \001(\002\"M\n\014Kovaaks"
-    "Solid\022!\n\006planes\030\001 \003(\0132\021.aim.KovaaksPlane"
-    "\022\032\n\013see_through\030\002 \001(\010B\005\252\001\002\010\002\"\265\005\n\rKovaaks"
-    "Weapon\022\014\n\004name\030\001 \001(\t\022\030\n\tfull_auto\030\002 \001(\010B"
-    "\005\252\001\002\010\002\022\"\n\032time_between_shots_seconds\030\003 \001"
-    "(\002\022\027\n\017damage_per_shot\030\004 \001(\002\022\027\n\017shots_per"
-    "_click\030\005 \001(\005\022\025\n\rmagazine_size\030\006 \001(\005\022\026\n\016r"
-    "eload_seconds\030\007 \001(\002\022\021\n\tmax_range\030\010 \001(\002\022\026"
-    "\n\007pierces\030\t \001(\010B\005\252\001\002\010\002\022\027\n\017head_multiplie"
-    "r\030\n \001(\002\022\025\n\rfalloff_start\030\013 \001(\002\022\023\n\013fallof"
-    "f_end\030\014 \001(\002\022\033\n\023damage_at_max_range\030\r \001(\002"
-    "\022(\n\014spread_still\030\016 \001(\0132\022.aim.KovaaksSpre"
-    "ad\022)\n\rspread_moving\030\017 \001(\0132\022.aim.KovaaksS"
-    "pread\022\037\n\027spread_stationary_speed\030\020 \001(\002\022\034"
-    "\n\rsquare_spread\030\021 \001(\010B\005\252\001\002\010\002\022*\n\nprojecti"
-    "le\030\022 \001(\0132\026.aim.KovaaksProjectile\022\025\n\rmin_"
-    "recoil_up\030\023 \001(\002\022\025\n\rmax_recoil_up\030\024 \001(\002\022\035"
-    "\n\025min_recoil_horizontal\030\025 \001(\002\022\035\n\025max_rec"
-    "oil_horizontal\030\026 \001(\002\022 \n\021recoil_auto_rese"
-    "t\030\027 \001(\010B\005\252\001\002\010\002\022\034\n\024recoil_reset_seconds\030\030"
-    " \001(\002\"q\n\rKovaaksSpread\022\023\n\013min_degrees\030\001 \001"
-    "(\002\022\023\n\013max_degrees\030\002 \001(\002\022\031\n\021increase_per_"
-    "shot\030\003 \001(\002\022\033\n\023recovery_per_second\030\004 \001(\002\""
-    "\240\002\n\021KovaaksProjectile\022\r\n\005speed\030\001 \001(\002\022\017\n\007"
-    "gravity\030\002 \001(\002\022\022\n\nhit_radius\030\003 \001(\002\022\030\n\020lif"
-    "etime_seconds\030\004 \001(\002\022\030\n\020explosion_radius\030"
-    "\005 \001(\002\022\037\n\027explosion_damage_center\030\006 \001(\002\022\035"
-    "\n\025explosion_damage_edge\030\007 \001(\002\022\034\n\024knockba"
-    "ck_per_damage\030\010 \001(\002\022 \n\021explodes_on_world"
-    "\030\t \001(\010B\005\252\001\002\010\002\022#\n\024passes_through_world\030\n "
-    "\001(\010B\005\252\001\002\010\002\"\266\001\n\022KovaaksPlayerKnock\022\014\n\004nam"
-    "e\030\001 \001(\t\022 \n\005knock\030\002 \001(\0132\021.aim.KovaaksKnoc"
-    "k\022\023\n\013max_charges\030\003 \001(\005\022\030\n\020recharge_secon"
-    "ds\030\004 \001(\002\022 \n\030charges_refunded_on_kill\030\005 \001"
-    "(\005\022\037\n\027delay_after_use_seconds\030\006 \001(\002\"\335\003\n\016"
-    "KovaaksScoring\022\020\n\010per_kill\030\001 \001(\002\022\017\n\007per_"
-    "hit\030\002 \001(\002\022\022\n\nper_damage\030\003 \001(\002\022\022\n\nper_sec"
-    "ond\030\004 \001(\002\022\025\n\rloss_per_miss\030\005 \001(\002\022#\n\024mult"
-    "iply_by_accuracy\030\006 \001(\010B\005\252\001\002\010\002\022\034\n\rsqrt_ac"
-    "curacy\030\007 \001(\010B\005\252\001\002\010\002\022 \n\021count_over_damage"
-    "\030\010 \001(\010B\005\252\001\002\010\002\022,\n\035multiply_by_damage_effi"
-    "ciency\030\t \001(\010B\005\252\001\002\010\002\022\035\n\025loss_per_damage_t"
-    "aken\030\n \001(\002\022-\n\010movement\030\013 \001(\0132\033.aim.Kovaa"
-    "ksMovementScoring\022\024\n\014per_distance\030\014 \001(\002\022"
-    "\032\n\022max_distance_score\030\r \001(\002\022\032\n\022distance_"
-    "condition\030\016 \001(\005\022\037\n\027distance_accept_secon"
-    "ds\030\017 \001(\002\022\031\n\021per_midair_direct\030\020 \001(\002\"\220\001\n\026"
-    "KovaaksMovementScoring\022\024\n\014hold_seconds\030\001"
-    " \003(\002\022\016\n\006points\030\002 \003(\002\022\033\n\014forward_back\030\003 \001"
-    "(\010B\005\252\001\002\010\002\022 \n\021require_bot_alive\030\004 \001(\010B\005\252\001"
-    "\002\010\002\022\021\n\tmax_score\030\005 \001(\002\"\327\004\n\022KovaaksScenar"
-    "ioDef\022\023\n\013source_name\030\001 \001(\t\022\030\n\020duration_s"
-    "econds\030\002 \001(\002\022(\n\017player_position\030\003 \001(\0132\017."
-    "aim.StoredVec3\022\032\n\022player_yaw_degrees\030\004 \001"
-    "(\002\022,\n\014spawn_points\030\005 \003(\0132\026.aim.KovaaksSp"
-    "awnPoint\022\035\n\004bots\030\006 \003(\0132\017.aim.KovaaksBot\022"
-    "\"\n\006weapon\030\007 \001(\0132\022.aim.KovaaksWeapon\022$\n\007s"
-    "coring\030\010 \001(\0132\023.aim.KovaaksScoring\022!\n\006sol"
-    "ids\030\t \003(\0132\021.aim.KovaaksSolid\022#\n\nbounds_m"
-    "in\030\n \001(\0132\017.aim.StoredVec3\022#\n\nbounds_max\030"
-    "\013 \001(\0132\017.aim.StoredVec3\022\036\n\017invincible_bot"
-    "s\030\014 \001(\010B\005\252\001\002\010\002\022\021\n\ttimescale\030\r \001(\002\022\027\n\017end"
-    "_after_kills\030\016 \001(\005\022\030\n\020end_after_damage\030\017"
-    " \001(\002\0223\n\017player_movement\030\020 \001(\0132\032.aim.Kova"
-    "aksPlayerMovement\022-\n\014player_knock\030\021 \001(\0132"
-    "\027.aim.KovaaksPlayerKnock\"\204\001\n\025KovaaksPlay"
-    "erMovement\022&\n\010movement\030\001 \001(\0132\024.aim.Kovaa"
-    "ksMovement\022\016\n\006radius\030\002 \001(\002\022\016\n\006height\030\003 \001"
-    "(\002\022#\n\neye_offset\030\004 \001(\0132\017.aim.StoredVec3\""
-    "\344\001\n\024ReferenceScenarioDef\022\025\n\rscenario_nam"
-    "e\030\001 \001(\t\022 \n\tshot_type\030\002 \001(\0132\r.aim.ShotTyp"
-    "e\022\030\n\020duration_seconds\030\003 \001(\005\022\023\n\013num_targe"
-    "ts\030\004 \001(\005\022\027\n\004room\030\005 \001(\0132\t.aim.Room\022\023\n\013des"
-    "cription\030\006 \001(\t\022\036\n\026explicit_target_radius"
-    "\030\007 \001(\002\022\026\n\016horizontal_fov\030\010 \001(\002\"T\n\021Static"
-    "ScenarioDef\022\?\n\031target_placement_strategy"
-    "\030\001 \001(\0132\034.aim.TargetPlacementStrategy\"\375\001\n"
-    "\021CircleScenarioDef\022!\n\006radius\030\001 \001(\0132\021.aim"
-    ".RegionLength\022\025\n\rstart_degrees\030\002 \001(\002\022\037\n\020"
-    "rotate_clockwise\030\003 \001(\010B\005\252\001\002\010\002\022 \n\005depth\030\004"
-    " \001(\0132\021.aim.RegionLength\022\034\n\024switch_after_"
-    "seconds\030\005 \001(\002\022\021\n\tstretch_y\030\006 \001(\002\022\021\n\tstre"
-    "tch_x\030\007 \001(\002\022\'\n\014final_radius\030\010 \001(\0132\021.aim."
-    "RegionLength\"\212\001\n\024CenteringScenarioDef\022$\n"
-    "\013wall_points\030\001 \003(\0132\017.aim.RegionVec2\022\r\n\005a"
-    "ngle\030\004 \001(\002\022\024\n\014angle_jitter\030\005 \001(\002\022\'\n\014angl"
-    "e_length\030\006 \001(\0132\021.aim.RegionLength\"v\n\023Way"
-    "pointScenarioDef\022\?\n\031target_placement_str"
-    "ategy\030\001 \001(\0132\034.aim.TargetPlacementStrateg"
-    "y\022\036\n\017start_in_center\030\002 \001(\010B\005\252\001\002\010\002\"v\n\021Bar"
-    "relScenarioDef\022\?\n\031target_placement_strat"
-    "egy\030\001 \001(\0132\034.aim.TargetPlacementStrategy\022"
-    " \n\030direction_radius_percent\030\002 \001(\002\"\342\001\n\021Li"
-    "nearScenarioDef\022\r\n\005angle\030\001 \001(\002\022\024\n\014angle_"
-    "jitter\030\002 \001(\002\022\?\n\031target_placement_strateg"
-    "y\030\005 \001(\0132\034.aim.TargetPlacementStrategy\0224\n"
-    "\034left_right_initial_direction\030\006 \001(\0162\016.ai"
-    "m.Direction\0221\n\031up_down_initial_direction"
-    "\030\007 \001(\0162\016.aim.Direction\"q\n\017SineScenarioDe"
-    "f\022!\n\006height\030\001 \001(\0132\021.aim.RegionLength\022 \n\005"
-    "width\030\002 \001(\0132\021.aim.RegionLength\022\031\n\ngoing_"
-    "left\030\003 \001(\010B\005\252\001\002\010\002\"\247\001\n\013ProfileInfo\022\032\n\013des"
-    "cription\030\001 \001(\tB\005\252\001\002\010\002\022\016\n\006weight\030\002 \001(\002\022\024\n"
-    "\014next_profile\030\003 \001(\005\022\031\n\021min_selection_gap"
-    "\030\004 \001(\005\022\034\n\024next_profile_percent\030\005 \001(\002\022\035\n\025"
-    "fallback_next_profile\030\006 \001(\005\">\n\017ProfileLi"
-    "stInfo\022\026\n\016explicit_order\030\001 \003(\005\022\023\n\013start_"
-    "order\030\002 \003(\005\"\345\002\n\022AngleStrafeProfile\022\036\n\004in"
-    "fo\030\001 \001(\0132\020.aim.ProfileInfo\022#\n\010distance\030\002"
-    " \001(\0132\021.aim.RegionLength\022*\n\017distance_jitt"
-    "er\030\003 \001(\0132\021.aim.RegionLength\022\r\n\005angle\030\007 \001"
-    "(\002\022\024\n\014angle_jitter\030\010 \001(\002\022 \n\030direction_ch"
-    "ange_percent\030\t \001(\002\022\030\n\020speed_multiplier\030\r"
-    " \001(\002\022\037\n\027speed_multiplier_jitter\030\017 \001(\002\022\037\n"
-    "\027acceleration_multiplier\030\016 \001(\002\022&\n\036accele"
-    "ration_multiplier_jitter\030\020 \001(\002\022\023\n\013center"
-    "_bias\030\021 \001(\002\"o\n\006Bounds\022 \n\005width\030\001 \001(\0132\021.a"
-    "im.RegionLength\022!\n\006height\030\002 \001(\0132\021.aim.Re"
-    "gionLength\022 \n\005depth\030\003 \001(\0132\021.aim.RegionLe"
-    "ngth\"\363\002\n\026AngleStrafeScenarioDef\022\033\n\006bound"
-    "s\030\001 \001(\0132\013.aim.Bounds\022\?\n\031target_placement"
-    "_strategy\030\002 \001(\0132\034.aim.TargetPlacementStr"
-    "ategy\022)\n\010profiles\030\004 \003(\0132\027.aim.AngleStraf"
-    "eProfile\022+\n\rprofiles_info\030\005 \001(\0132\024.aim.Pr"
-    "ofileListInfo\0221\n\025forward_back_profiles\030\006"
-    " \003(\0132\022.aim.StrafeProfile\0228\n\032forward_back"
-    "_profiles_info\030\007 \001(\0132\024.aim.ProfileListIn"
-    "fo\0226\n\036forward_back_initial_direction\030\010 \001"
-    "(\0162\016.aim.Direction\"\361\003\n\rStrafeProfile\022\036\n\004"
-    "info\030\001 \001(\0132\020.aim.ProfileInfo\022\014\n\004time\030\002 \001"
-    "(\002\022\023\n\013time_jitter\030\003 \001(\002\022\023\n\013center_bias\030\004"
-    " \001(\002\022#\n\010distance\030\005 \001(\0132\021.aim.RegionLengt"
-    "h\022*\n\017distance_jitter\030\006 \001(\0132\021.aim.RegionL"
-    "ength\022\030\n\020speed_multiplier\030\007 \001(\002\022\037\n\027speed"
-    "_multiplier_jitter\030\010 \001(\002\022\037\n\027acceleration"
-    "_multiplier\030\t \001(\002\022&\n\036acceleration_multip"
-    "lier_jitter\030\n \001(\002\022\022\n\npause_time\030\013 \001(\002\022\031\n"
-    "\021pause_time_jitter\030\014 \001(\002\022\034\n\024pause_chance"
-    "_percent\030\r \001(\002\022 \n\030target_radius_multipli"
-    "er\030\016 \001(\002\022\'\n\037target_radius_multiplier_jit"
-    "ter\030\017 \001(\002\022\033\n\023start_speed_percent\030\020 \001(\002\"\361"
-    "\004\n\021StrafeScenarioDef\022\033\n\006bounds\030\001 \001(\0132\013.a"
-    "im.Bounds\022$\n\017relative_bounds\030\002 \001(\0132\013.aim"
-    ".Bounds\022\?\n\031target_placement_strategy\030\004 \001"
-    "(\0132\034.aim.TargetPlacementStrategy\022/\n\023left"
-    "_right_profiles\030\005 \003(\0132\022.aim.StrafeProfil"
-    "e\0226\n\030left_right_profiles_info\030\006 \001(\0132\024.ai"
-    "m.ProfileListInfo\0221\n\025forward_back_profil"
-    "es\030\007 \003(\0132\022.aim.StrafeProfile\0228\n\032forward_"
-    "back_profiles_info\030\010 \001(\0132\024.aim.ProfileLi"
-    "stInfo\022,\n\020up_down_profiles\030\t \003(\0132\022.aim.S"
-    "trafeProfile\0223\n\025up_down_profiles_info\030\n "
-    "\001(\0132\024.aim.ProfileListInfo\0224\n\034left_right_"
-    "initial_direction\030\r \001(\0162\016.aim.Direction\022"
-    "1\n\031up_down_initial_direction\030\016 \001(\0162\016.aim"
-    ".Direction\0226\n\036forward_back_initial_direc"
-    "tion\030\017 \001(\0162\016.aim.Direction\"\240\004\n\rBouncePro"
-    "file\022\036\n\004info\030\001 \001(\0132\020.aim.ProfileInfo\022!\n\006"
-    "height\030\002 \001(\0132\021.aim.RegionLength\022(\n\rheigh"
-    "t_jitter\030\003 \001(\0132\021.aim.RegionLength\022\025\n\rdel"
-    "ay_seconds\030\004 \001(\002\022\034\n\024delay_seconds_jitter"
-    "\030\005 \001(\002\022\"\n\023only_delay_on_floor\030\006 \001(\010B\005\252\001\002"
-    "\010\002\022\030\n\020speed_multiplier\030\007 \001(\002\022\037\n\027speed_mu"
-    "ltiplier_jitter\030\010 \001(\002\022\037\n\027acceleration_mu"
-    "ltiplier\030\t \001(\002\022&\n\036acceleration_multiplie"
-    "r_jitter\030\n \001(\002\022\022\n\nfloat_time\030\013 \001(\002\022\031\n\021fl"
-    "oat_time_jitter\030\014 \001(\002\022\035\n\025down_speed_mult"
-    "iplier\030\r \001(\002\022$\n\034down_speed_multiplier_ji"
-    "tter\030\016 \001(\002\022$\n\034down_acceleration_multipli"
-    "er\030\017 \001(\002\022+\n#down_acceleration_multiplier"
-    "_jitter\030\020 \001(\002\"\204\005\n\021BounceScenarioDef\022\033\n\006b"
-    "ounds\030\001 \001(\0132\013.aim.Bounds\022$\n\017relative_bou"
-    "nds\030\002 \001(\0132\013.aim.Bounds\022+\n\017bounce_profile"
-    "s\030\003 \003(\0132\022.aim.BounceProfile\0222\n\024bounce_pr"
-    "ofiles_info\030\004 \001(\0132\024.aim.ProfileListInfo\022"
-    "/\n\023left_right_profiles\030\005 \003(\0132\022.aim.Straf"
-    "eProfile\0226\n\030left_right_profiles_info\030\006 \001"
-    "(\0132\024.aim.ProfileListInfo\0221\n\025forward_back"
-    "_profiles\030\007 \003(\0132\022.aim.StrafeProfile\0228\n\032f"
-    "orward_back_profiles_info\030\010 \001(\0132\024.aim.Pr"
-    "ofileListInfo\022\?\n\031target_placement_strate"
-    "gy\030\t \001(\0132\034.aim.TargetPlacementStrategy\0224"
-    "\n\034left_right_initial_direction\030\013 \001(\0162\016.a"
-    "im.Direction\0226\n\036forward_back_initial_dir"
-    "ection\030\014 \001(\0162\016.aim.Direction\022\'\n\014floor_he"
-    "ight\030\r \001(\0132\021.aim.RegionLength\022\035\n\016start_o"
-    "n_floor\030\016 \001(\010B\005\252\001\002\010\002\"\273\001\n\022WallArcScenario"
-    "Def\022 \n\005width\030\001 \001(\0132\021.aim.RegionLength\022!\n"
-    "\006height\030\002 \001(\0132\021.aim.RegionLength\022(\n\rheig"
-    "ht_jitter\030\003 \001(\0132\021.aim.RegionLength\022\036\n\017st"
-    "art_on_ground\030\006 \001(\010B\005\252\001\002\010\002\022\026\n\007reflect\030\007 "
-    "\001(\010B\005\252\001\002\010\002\"\215\001\n\021WallWanderProfile\022\036\n\004info"
-    "\030\001 \001(\0132\020.aim.ProfileInfo\022\021\n\tturn_time\030\002 "
-    "\001(\002\022\030\n\020turn_time_jitter\030\003 \001(\002\022\021\n\tturn_ra"
-    "te\030\004 \001(\002\022\030\n\020turn_rate_jitter\030\005 \001(\002\"\257\001\n\025W"
-    "allWanderScenarioDef\022\?\n\031target_placement"
+    "m.MapFace\"2\n\007FovLock\022\013\n\003min\030\001 \001(\002\022\013\n\003max"
+    "\030\002 \001(\002\022\r\n\005scale\030\003 \001(\t\"\207\004\n\004Room\022(\n\017camera"
+    "_position\030\001 \001(\0132\017.aim.StoredVec3\022\"\n\tcame"
+    "ra_up\030\002 \001(\0132\017.aim.StoredVec3\022%\n\014camera_f"
+    "ront\030\003 \001(\0132\017.aim.StoredVec3\022\023\n\013start_pit"
+    "ch\030\004 \001(\002\022\021\n\tstart_yaw\030\005 \001(\002\022&\n\rlook_at_p"
+    "oint\030\007 \001(\0132\017.aim.RegionVec2\022\026\n\016horizonta"
+    "l_fov\030\006 \001(\002\022!\n\022draw_floor_shadows\030\010 \001(\010B"
+    "\005\252\001\002\010\002\022 \n\021draw_roof_shadows\030\t \001(\010B\005\252\001\002\010\002"
+    "\022\025\n\rview_distance\030\n \001(\002\022\036\n\010fov_lock\030\013 \001("
+    "\0132\014.aim.FovLock\022&\n\013simple_room\030\025 \001(\0132\017.a"
+    "im.SimpleRoomH\000\022*\n\rcylinder_room\030\026 \001(\0132\021"
+    ".aim.CylinderRoomH\000\022&\n\013barrel_room\030\027 \001(\013"
+    "2\017.aim.BarrelRoomH\000\022\"\n\tmesh_room\030\030 \001(\0132\r"
+    ".aim.MeshRoomH\000B\006\n\004type\"|\n\014RegionLength\022"
+    "\031\n\017x_percent_value\030\001 \001(\002H\000\022\031\n\017y_percent_"
+    "value\030\002 \001(\002H\000\022\035\n\023depth_percent_value\030\003 \001"
+    "(\002H\000\022\017\n\005value\030\004 \001(\002H\000B\006\n\004type\"H\n\nRegionV"
+    "ec2\022\034\n\001x\030\001 \001(\0132\021.aim.RegionLength\022\034\n\001y\030\002"
+    " \001(\0132\021.aim.RegionLength\"\365\003\n\014TargetRegion"
+    "\022\036\n\004info\030\001 \001(\0132\020.aim.ProfileInfo\022#\n\010x_of"
+    "fset\030\002 \001(\0132\021.aim.RegionLength\022#\n\010y_offse"
+    "t\030\003 \001(\0132\021.aim.RegionLength\022 \n\005depth\030\004 \001("
+    "\0132\021.aim.RegionLength\022\'\n\014depth_jitter\030\005 \001"
+    "(\0132\021.aim.RegionLength\022:\n\037fixed_distance_"
+    "from_last_target\030\006 \001(\0132\021.aim.RegionLengt"
+    "h\022A\n&fixed_distance_from_last_target_jit"
+    "ter\030\007 \001(\0132\021.aim.RegionLength\022/\n\trectangl"
+    "e\030\n \001(\0132\032.aim.RectangleTargetRegionH\000\022+\n"
+    "\007ellipse\030\013 \001(\0132\030.aim.EllipseTargetRegion"
+    "H\000\022)\n\006circle\030\014 \001(\0132\027.aim.CircleTargetReg"
+    "ionH\000\022 \n\005point\030\r \001(\0132\017.aim.RegionVec2H\000B"
+    "\006\n\004type\"\267\001\n\025RectangleTargetRegion\022#\n\010x_l"
+    "ength\030\001 \001(\0132\021.aim.RegionLength\022#\n\010y_leng"
+    "th\030\002 \001(\0132\021.aim.RegionLength\022)\n\016inner_x_l"
+    "ength\030\003 \001(\0132\021.aim.RegionLength\022)\n\016inner_"
+    "y_length\030\004 \001(\0132\021.aim.RegionLength\"c\n\023Ell"
+    "ipseTargetRegion\022%\n\nx_diameter\030\001 \001(\0132\021.a"
+    "im.RegionLength\022%\n\ny_diameter\030\002 \001(\0132\021.ai"
+    "m.RegionLength\"d\n\022CircleTargetRegion\022#\n\010"
+    "diameter\030\001 \001(\0132\021.aim.RegionLength\022)\n\016inn"
+    "er_diameter\030\002 \001(\0132\021.aim.RegionLength\"\240\002\n"
+    "\027TargetPlacementStrategy\022\"\n\007regions\030\001 \003("
+    "\0132\021.aim.TargetRegion\022*\n\014regions_info\030\002 \001"
+    "(\0132\024.aim.ProfileListInfo\022\'\n\014min_distance"
+    "\030\003 \001(\0132\021.aim.RegionLength\022)\n\016min_x_dista"
+    "nce\030\006 \001(\0132\021.aim.RegionLength\022)\n\016min_y_di"
+    "stance\030\007 \001(\0132\021.aim.RegionLength\0226\n\'min_d"
+    "istance_ignore_last_removed_target\030\010 \001(\010"
+    "B\005\252\001\002\010\002\"\246\003\n\021ScenarioOverrides\022 \n\030target_"
+    "radius_multiplier\030\003 \001(\002\022\030\n\020speed_multipl"
+    "ier\030\004 \001(\002\022\037\n\027acceleration_multiplier\030\005 \001"
+    "(\002\022\035\n\025time_scale_multiplier\030\006 \001(\002\022\033\n\023dis"
+    "tance_multiplier\030\007 \001(\002\022\036\n\026growth_time_mu"
+    "ltiplier\030\010 \001(\002\022.\n&remove_target_after_se"
+    "conds_multiplier\030\t \001(\002\0222\n*fixed_distance"
+    "_from_last_target_multiplier\030\n \001(\002\022\037\n\027mi"
+    "n_distance_multiplier\030\013 \001(\002\022\035\n\025wall_widt"
+    "h_multiplier\030\014 \001(\002\022\036\n\026wall_height_multip"
+    "lier\030\r \001(\002\022\024\n\014level_offset\030\016 \001(\002\"R\n\nRelo"
+    "adInfo\022\021\n\tmax_shots\030\001 \001(\005\022\034\n\024num_to_relo"
+    "ad_on_hit\030\002 \001(\005\022\023\n\013reload_time\030\003 \001(\002\"\320\004\n"
+    "\010ShotType\022\016\n\004poke\030\001 \001(\010H\000\022\027\n\rtracking_ki"
+    "ll\030\002 \001(\010H\000\022\035\n\023tracking_invincible\030\003 \001(\010H"
+    "\000\022\026\n\014click_single\030\004 \001(\010H\000\022\025\n\013click_multi"
+    "\030\005 \001(\010H\000\022\034\n\022tracking_proximity\030\006 \001(\010H\000\022\026"
+    "\n\014poke_instant\030\007 \001(\010H\000\022\036\n\026poke_kill_time"
+    "_seconds\030\n \001(\002\022\037\n\020no_partial_kills\030\013 \001(\010"
+    "B\005\252\001\002\010\002\022\026\n\016health_seconds\030\014 \001(\002\022\031\n\021healt"
+    "h_regen_rate\030\r \001(\002\022&\n\036remove_if_below_he"
+    "alth_seconds\030\016 \001(\002\022\025\n\rhealth_clicks\030\020 \001("
+    "\005\022\032\n\022click_rate_seconds\030\021 \001(\002\022\035\n\025ghost_c"
+    "losest_on_miss\030\022 \001(\002\022)\n\032unghost_miss_on_"
+    "expiration\030\026 \001(\010B\005\252\001\002\010\002\022%\n\026remove_closes"
+    "t_on_miss\030\023 \001(\010B\005\252\001\002\010\002\022\037\n\006reload\030\024 \001(\0132\017"
+    ".aim.ReloadInfo\022.\n\020accuracy_penalty\030\025 \001("
+    "\0162\024.aim.AccuracyPenaltyB\006\n\004type\"$\n\014Score"
+    "Targets\022\024\n\014target_score\030\001 \001(\002\"\331\007\n\013Scenar"
+    "ioDef\022\032\n\013description\030\001 \001(\tB\005\252\001\002\010\002\022\030\n\020dur"
+    "ation_seconds\030\002 \001(\005\022 \n\tshot_type\030\003 \001(\0132\r"
+    ".aim.ShotType\022\"\n\ntarget_def\030\004 \001(\0132\016.aim."
+    "TargetDef\022\027\n\004room\030\005 \001(\0132\t.aim.Room\022)\n\tov"
+    "errides\030\007 \001(\0132\026.aim.ScenarioOverrides\022/\n"
+    "\017level_overrides\030\010 \001(\0132\026.aim.ScenarioOve"
+    "rrides\022(\n\rscore_targets\030\t \001(\0132\021.aim.Scor"
+    "eTargets\022,\n\nstatic_def\030\036 \001(\0132\026.aim.Stati"
+    "cScenarioDefH\000\0222\n\rcentering_def\030\037 \001(\0132\031."
+    "aim.CenteringScenarioDefH\000\022,\n\nbarrel_def"
+    "\030  \001(\0132\026.aim.BarrelScenarioDefH\000\022,\n\nline"
+    "ar_def\030! \001(\0132\026.aim.LinearScenarioDefH\000\0227"
+    "\n\020angle_strafe_def\030\" \001(\0132\033.aim.AngleStra"
+    "feScenarioDefH\000\022/\n\014wall_arc_def\030# \001(\0132\027."
+    "aim.WallArcScenarioDefH\000\0225\n\017wall_wander_"
+    "def\030$ \001(\0132\032.aim.WallWanderScenarioDefH\000\022"
+    "2\n\rreference_def\030% \001(\0132\031.aim.ReferenceSc"
+    "enarioDefH\000\022,\n\ncircle_def\030& \001(\0132\026.aim.Ci"
+    "rcleScenarioDefH\000\022(\n\010sine_def\030\' \001(\0132\024.ai"
+    "m.SineScenarioDefH\000\0220\n\014waypoint_def\030( \001("
+    "\0132\030.aim.WaypointScenarioDefH\000\022,\n\nstrafe_"
+    "def\030) \001(\0132\026.aim.StrafeScenarioDefH\000\022,\n\nb"
+    "ounce_def\030* \001(\0132\026.aim.BounceScenarioDefH"
+    "\000\022.\n\013kovaaks_def\030+ \001(\0132\027.aim.KovaaksScen"
+    "arioDefH\000B\006\n\004type\"\202\001\n\021KovaaksSpawnPoint\022"
+    "!\n\010position\030\001 \001(\0132\017.aim.StoredVec3\022\023\n\013ya"
+    "w_degrees\030\002 \001(\002\022\021\n\tteam_mask\030\003 \001(\005\022\016\n\006we"
+    "ight\030\004 \001(\002\022\022\n\ncharacters\030\005 \003(\t\"\351\003\n\020Kovaa"
+    "ksCharacter\022\014\n\004name\030\001 \001(\t\022\022\n\nmax_health\030"
+    "\002 \001(\002\022!\n\031min_respawn_delay_seconds\030\003 \001(\002"
+    "\022!\n\031max_respawn_delay_seconds\030\004 \001(\002\022\016\n\006r"
+    "adius\030\005 \001(\002\022\016\n\006height\030\006 \001(\002\022\032\n\013is_cylind"
+    "er\030\007 \001(\010B\005\252\001\002\010\002\022)\n\020spawn_offset_min\030\010 \001("
+    "\0132\017.aim.StoredVec3\022)\n\020spawn_offset_max\030\t"
+    " \001(\0132\017.aim.StoredVec3\022\034\n\024blocked_spawn_r"
+    "adius\030\n \001(\002\022\037\n\027health_regen_per_second\030\013"
+    " \001(\002\022\"\n\032health_regen_delay_seconds\030\014 \001(\002"
+    "\022\036\n\026crouch_height_fraction\030\r \001(\002\022\027\n\010has_"
+    "head\030\016 \001(\010B\005\252\001\002\010\002\022\023\n\013head_radius\030\017 \001(\002\022\023"
+    "\n\013head_height\030\020 \001(\002\022\025\n\006is_box\030\021 \001(\010B\005\252\001\002"
+    "\010\002\"\225\013\n\023KovaaksDodgeProfile\022\014\n\004name\030\001 \001(\t"
+    "\022\026\n\016min_lr_seconds\030\002 \001(\002\022\026\n\016max_lr_secon"
+    "ds\030\003 \001(\002\022\026\n\016left_time_mult\030\004 \001(\002\022\027\n\017righ"
+    "t_time_mult\030\005 \001(\002\022 \n\021toggle_left_right\030\006"
+    " \001(\010B\005\252\001\002\010\002\022 \n\030min_strafe_pause_seconds\030"
+    "\007 \001(\002\022 \n\030max_strafe_pause_seconds\030\010 \001(\002\022"
+    "\034\n\rinitial_right\030\t \001(\005B\005\252\001\002\010\002\022 \n\021reset_l"
+    "r_on_spawn\030\n \001(\010B\005\252\001\002\010\002\022\026\n\016min_fb_second"
+    "s\030\013 \001(\002\022\026\n\016max_fb_seconds\030\014 \001(\002\022\031\n\021forwa"
+    "rd_time_mult\030\r \001(\002\022\026\n\016back_time_mult\030\016 \001"
+    "(\002\022\"\n\023toggle_forward_back\030\017 \001(\010B\005\252\001\002\010\002\022\036"
+    "\n\017initial_forward\030\020 \001(\005B\005\252\001\002\010\002\022 \n\021reset_"
+    "fb_on_spawn\030\021 \001(\010B\005\252\001\002\010\002\022\033\n\023min_target_d"
+    "istance\030\022 \001(\002\022\033\n\023max_target_distance\030\023 \001"
+    "(\002\022\023\n\013jump_chance\030\024 \001(\002\022\030\n\020min_jump_seco"
+    "nds\030\025 \001(\002\022\030\n\020max_jump_seconds\030\026 \001(\002\022\033\n\023m"
+    "in_up_down_seconds\030\027 \001(\002\022\033\n\023max_up_down_"
+    "seconds\030\030 \001(\002\022!\n\031min_up_down_pause_secon"
+    "ds\030\031 \001(\002\022!\n\031max_up_down_pause_seconds\030\032 "
+    "\001(\002\022\036\n\026blocked_reverse_chance\030\033 \001(\002\022$\n\034m"
+    "in_blocked_reaction_seconds\030\034 \001(\002\022$\n\034max"
+    "_blocked_reaction_seconds\030\035 \001(\002\022!\n\031damag"
+    "e_reaction_threshold\030\036 \001(\002\022%\n\035damage_rea"
+    "ction_ignore_chance\030\037 \001(\002\022)\n!min_damage_"
+    "reaction_delay_seconds\030  \001(\002\022)\n!max_dama"
+    "ge_reaction_delay_seconds\030! \001(\002\022(\n damag"
+    "e_reaction_cooldown_seconds\030\" \001(\002\022%\n\035dam"
+    "age_reaction_reset_seconds\030# \001(\002\0220\n!dama"
+    "ge_reaction_changes_direction\030$ \001(\010B\005\252\001\002"
+    "\010\002\022.\n\037damage_reaction_changes_profile\030% "
+    "\001(\010B\005\252\001\002\010\002\022\025\n\rcrouch_chance\030& \001(\002\022\032\n\022min"
+    "_crouch_seconds\030\' \001(\002\022\032\n\022max_crouch_seco"
+    "nds\030( \001(\002\022\025\n\rtarget_strafe\030) \001(\005\022\'\n\037min_"
+    "target_strafe_delay_seconds\030* \001(\002\022\'\n\037max"
+    "_target_strafe_delay_seconds\030+ \001(\002\022&\n\027je"
+    "tpack_jump_from_timer\030, \001(\010B\005\252\001\002\010\002\"\266\010\n\017K"
+    "ovaaksMovement\022\021\n\tmax_speed\030\001 \001(\002\022\024\n\014acc"
+    "eleration\030\002 \001(\002\022\020\n\010friction\030\003 \001(\002\022\034\n\024bra"
+    "king_deceleration\030\004 \001(\002\022\037\n\027braking_frict"
+    "ion_factor\030\005 \001(\002\022\017\n\007gravity\030\006 \001(\002\022\023\n\013air"
+    "_control\030\007 \001(\002\022\027\n\017aerial_friction\030\010 \001(\002\022"
+    "\031\n\021terminal_velocity\030\t \001(\002\022\031\n\021jump_veloc"
+    "ity_min\030\n \001(\002\022\031\n\021jump_velocity_max\030\013 \001(\002"
+    "\022\031\n\021strafe_speed_mult\030\014 \001(\002\022\027\n\017back_spee"
+    "d_mult\030\r \001(\002\022\027\n\010is_flyer\030\016 \001(\010B\005\252\001\002\010\002\022\032\n"
+    "\022flight_velocity_up\030\017 \001(\002\022\034\n\024flight_velo"
+    "city_down\030\020 \001(\002\022\027\n\017flight_accel_up\030\021 \001(\002"
+    "\022\031\n\021flight_accel_down\030\022 \001(\002\022\037\n\020bounce_of"
+    "f_walls\030\023 \001(\010B\005\252\001\002\010\002\022\025\n\006dodges\030\024 \001(\010B\005\252\001"
+    "\002\010\002\0220\n\016dodge_profiles\030\025 \003(\0132\030.aim.Kovaak"
+    "sDodgeProfile\022\035\n\025dodge_profile_weights\030\026"
+    " \003(\002\022\"\n\032min_profile_change_seconds\030\027 \001(\002"
+    "\022\"\n\032max_profile_change_seconds\030\030 \001(\002\022!\n\022"
+    "randomize_profiles\030\031 \001(\010B\005\252\001\002\010\002\022\036\n\017repea"
+    "t_profiles\030\032 \001(\010B\005\252\001\002\010\002\022$\n\007jetpack\030\033 \001(\013"
+    "2\023.aim.KovaaksJetpack\022.\n\tabilities\030\034 \003(\013"
+    "2\033.aim.KovaaksMovementAbility\022\035\n\025ability"
+    "_check_seconds\030\035 \001(\002\022\032\n\022ability_use_chan"
+    "ce\030\036 \001(\002\022\030\n\020crouch_max_speed\030\037 \001(\002\022\033\n\023cr"
+    "ouch_acceleration\030  \001(\002\022#\n\024can_jump_from"
+    "_crouch\030! \001(\010B\005\252\001\002\010\002\022!\n\006knocks\030\" \003(\0132\021.a"
+    "im.KovaaksKnock\022\033\n\014seeks_target\030# \001(\010B\005\252"
+    "\001\002\010\002\022\035\n\016aims_at_target\030$ \001(\010B\005\252\001\002\010\002\"\340\001\n\014"
+    "KovaaksKnock\022\014\n\004name\030\001 \001(\t\022\016\n\006radius\030\002 \001"
+    "(\002\022\034\n\024min_horizontal_speed\030\003 \001(\002\022\034\n\024max_"
+    "horizontal_speed\030\004 \001(\002\022\024\n\014min_up_speed\030\005"
+    " \001(\002\022\024\n\014max_up_speed\030\006 \001(\002\022\030\n\020interval_s"
+    "econds\030\007 \001(\002\022\016\n\006chance\030\010 \001(\002\022 \n\021see_thro"
+    "ugh_walls\030\t \001(\010B\005\252\001\002\010\002\"\312\001\n\016KovaaksJetpac"
+    "k\022\016\n\006thrust\030\001 \001(\002\022\024\n\014max_up_speed\030\002 \001(\002\022"
+    " \n\030activation_delay_seconds\030\003 \001(\002\022\031\n\021ful"
+    "l_fuel_seconds\030\004 \001(\002\022\035\n\025fuel_regen_per_s"
+    "econd\030\005 \001(\002\022!\n\022fuel_regens_in_air\030\006 \001(\010B"
+    "\005\252\001\002\010\002\022\023\n\013air_control\030\007 \001(\002\"\367\005\n\026KovaaksM"
+    "ovementAbility\022\014\n\004name\030\001 \001(\t\022\023\n\013max_char"
+    "ges\030\002 \001(\005\022\030\n\020charges_on_spawn\030\003 \001(\005\022\030\n\020r"
+    "echarge_seconds\030\004 \001(\002\022\037\n\027delay_after_use"
+    "_seconds\030\005 \001(\002\022\030\n\020ai_reuse_seconds\030\006 \001(\002"
+    "\022\034\n\ruse_on_ground\030\007 \001(\010B\005\252\001\002\010\002\022\031\n\nuse_in"
+    "_air\030\010 \001(\010B\005\252\001\002\010\002\022\033\n\023min_target_distance"
+    "\030\t \001(\002\022\033\n\023max_target_distance\030\n \001(\002\022 \n\030m"
+    "ax_target_angle_degrees\030\013 \001(\002\022\033\n\023min_hea"
+    "lth_fraction\030\014 \001(\002\022\033\n\023max_health_fractio"
+    "n\030\r \001(\002\022\030\n\020duration_seconds\030\016 \001(\002\022\r\n\005spe"
+    "ed\030\017 \001(\002\022\020\n\010up_speed\030\020 \001(\002\022\035\n\016along_move"
+    "ment\030\021 \001(\010B\005\252\001\002\010\002\022\036\n\017can_go_vertical\030\022 \001"
+    "(\010B\005\252\001\002\010\002\022\035\n\016lock_direction\030\023 \001(\010B\005\252\001\002\010\002"
+    "\022\035\n\016negate_gravity\030\024 \001(\010B\005\252\001\002\010\002\022\036\n\017block"
+    "s_movement\030\025 \001(\010B\005\252\001\002\010\002\022\033\n\023end_velocity_"
+    "factor\030\026 \001(\002\022\025\n\rhealth_change\030\027 \001(\002\022\030\n\ti"
+    "s_weapon\030\030 \001(\010B\005\252\001\002\010\002\022\034\n\024player_damage_c"
+    "enter\030\031 \001(\002\022\032\n\022player_damage_edge\030\032 \001(\002\022"
+    "\034\n\024player_damage_radius\030\033 \001(\002\"\240\001\n\021Kovaak"
+    "sBotProfile\022\014\n\004name\030\001 \001(\t\022(\n\tcharacter\030\002"
+    " \001(\0132\025.aim.KovaaksCharacter\022&\n\010movement\030"
+    "\003 \001(\0132\024.aim.KovaaksMovement\022+\n\013self_dama"
+    "ge\030\004 \001(\0132\026.aim.KovaaksSelfDamage\"T\n\021Kova"
+    "aksSelfDamage\022\016\n\006damage\030\001 \001(\002\022\025\n\rfirst_s"
+    "econds\030\002 \001(\002\022\030\n\020interval_seconds\030\003 \001(\002\"\315"
+    "\001\n\nKovaaksBot\022\014\n\004name\030\001 \001(\t\022\014\n\004team\030\002 \001("
+    "\005\022(\n\010profiles\030\003 \003(\0132\026.aim.KovaaksBotProf"
+    "ile\022\017\n\007weights\030\004 \003(\002\022\031\n\nrandomized\030\005 \001(\010"
+    "B\005\252\001\002\010\002\022#\n\024allow_repeat_entries\030\006 \001(\010B\005\252"
+    "\001\002\010\002\022\025\n\006helper\030\007 \001(\010B\005\252\001\002\010\002\022\021\n\tmax_lives"
+    "\030\010 \001(\005\"A\n\014KovaaksPlane\022\037\n\006normal\030\001 \001(\0132\017"
+    ".aim.StoredVec3\022\020\n\010distance\030\002 \001(\002\"M\n\014Kov"
+    "aaksSolid\022!\n\006planes\030\001 \003(\0132\021.aim.KovaaksP"
+    "lane\022\032\n\013see_through\030\002 \001(\010B\005\252\001\002\010\002\"\265\005\n\rKov"
+    "aaksWeapon\022\014\n\004name\030\001 \001(\t\022\030\n\tfull_auto\030\002 "
+    "\001(\010B\005\252\001\002\010\002\022\"\n\032time_between_shots_seconds"
+    "\030\003 \001(\002\022\027\n\017damage_per_shot\030\004 \001(\002\022\027\n\017shots"
+    "_per_click\030\005 \001(\005\022\025\n\rmagazine_size\030\006 \001(\005\022"
+    "\026\n\016reload_seconds\030\007 \001(\002\022\021\n\tmax_range\030\010 \001"
+    "(\002\022\026\n\007pierces\030\t \001(\010B\005\252\001\002\010\002\022\027\n\017head_multi"
+    "plier\030\n \001(\002\022\025\n\rfalloff_start\030\013 \001(\002\022\023\n\013fa"
+    "lloff_end\030\014 \001(\002\022\033\n\023damage_at_max_range\030\r"
+    " \001(\002\022(\n\014spread_still\030\016 \001(\0132\022.aim.Kovaaks"
+    "Spread\022)\n\rspread_moving\030\017 \001(\0132\022.aim.Kova"
+    "aksSpread\022\037\n\027spread_stationary_speed\030\020 \001"
+    "(\002\022\034\n\rsquare_spread\030\021 \001(\010B\005\252\001\002\010\002\022*\n\nproj"
+    "ectile\030\022 \001(\0132\026.aim.KovaaksProjectile\022\025\n\r"
+    "min_recoil_up\030\023 \001(\002\022\025\n\rmax_recoil_up\030\024 \001"
+    "(\002\022\035\n\025min_recoil_horizontal\030\025 \001(\002\022\035\n\025max"
+    "_recoil_horizontal\030\026 \001(\002\022 \n\021recoil_auto_"
+    "reset\030\027 \001(\010B\005\252\001\002\010\002\022\034\n\024recoil_reset_secon"
+    "ds\030\030 \001(\002\"q\n\rKovaaksSpread\022\023\n\013min_degrees"
+    "\030\001 \001(\002\022\023\n\013max_degrees\030\002 \001(\002\022\031\n\021increase_"
+    "per_shot\030\003 \001(\002\022\033\n\023recovery_per_second\030\004 "
+    "\001(\002\"\240\002\n\021KovaaksProjectile\022\r\n\005speed\030\001 \001(\002"
+    "\022\017\n\007gravity\030\002 \001(\002\022\022\n\nhit_radius\030\003 \001(\002\022\030\n"
+    "\020lifetime_seconds\030\004 \001(\002\022\030\n\020explosion_rad"
+    "ius\030\005 \001(\002\022\037\n\027explosion_damage_center\030\006 \001"
+    "(\002\022\035\n\025explosion_damage_edge\030\007 \001(\002\022\034\n\024kno"
+    "ckback_per_damage\030\010 \001(\002\022 \n\021explodes_on_w"
+    "orld\030\t \001(\010B\005\252\001\002\010\002\022#\n\024passes_through_worl"
+    "d\030\n \001(\010B\005\252\001\002\010\002\"\266\001\n\022KovaaksPlayerKnock\022\014\n"
+    "\004name\030\001 \001(\t\022 \n\005knock\030\002 \001(\0132\021.aim.Kovaaks"
+    "Knock\022\023\n\013max_charges\030\003 \001(\005\022\030\n\020recharge_s"
+    "econds\030\004 \001(\002\022 \n\030charges_refunded_on_kill"
+    "\030\005 \001(\005\022\037\n\027delay_after_use_seconds\030\006 \001(\002\""
+    "\335\003\n\016KovaaksScoring\022\020\n\010per_kill\030\001 \001(\002\022\017\n\007"
+    "per_hit\030\002 \001(\002\022\022\n\nper_damage\030\003 \001(\002\022\022\n\nper"
+    "_second\030\004 \001(\002\022\025\n\rloss_per_miss\030\005 \001(\002\022#\n\024"
+    "multiply_by_accuracy\030\006 \001(\010B\005\252\001\002\010\002\022\034\n\rsqr"
+    "t_accuracy\030\007 \001(\010B\005\252\001\002\010\002\022 \n\021count_over_da"
+    "mage\030\010 \001(\010B\005\252\001\002\010\002\022,\n\035multiply_by_damage_"
+    "efficiency\030\t \001(\010B\005\252\001\002\010\002\022\035\n\025loss_per_dama"
+    "ge_taken\030\n \001(\002\022-\n\010movement\030\013 \001(\0132\033.aim.K"
+    "ovaaksMovementScoring\022\024\n\014per_distance\030\014 "
+    "\001(\002\022\032\n\022max_distance_score\030\r \001(\002\022\032\n\022dista"
+    "nce_condition\030\016 \001(\005\022\037\n\027distance_accept_s"
+    "econds\030\017 \001(\002\022\031\n\021per_midair_direct\030\020 \001(\002\""
+    "\220\001\n\026KovaaksMovementScoring\022\024\n\014hold_secon"
+    "ds\030\001 \003(\002\022\016\n\006points\030\002 \003(\002\022\033\n\014forward_back"
+    "\030\003 \001(\010B\005\252\001\002\010\002\022 \n\021require_bot_alive\030\004 \001(\010"
+    "B\005\252\001\002\010\002\022\021\n\tmax_score\030\005 \001(\002\"\327\004\n\022KovaaksSc"
+    "enarioDef\022\023\n\013source_name\030\001 \001(\t\022\030\n\020durati"
+    "on_seconds\030\002 \001(\002\022(\n\017player_position\030\003 \001("
+    "\0132\017.aim.StoredVec3\022\032\n\022player_yaw_degrees"
+    "\030\004 \001(\002\022,\n\014spawn_points\030\005 \003(\0132\026.aim.Kovaa"
+    "ksSpawnPoint\022\035\n\004bots\030\006 \003(\0132\017.aim.Kovaaks"
+    "Bot\022\"\n\006weapon\030\007 \001(\0132\022.aim.KovaaksWeapon\022"
+    "$\n\007scoring\030\010 \001(\0132\023.aim.KovaaksScoring\022!\n"
+    "\006solids\030\t \003(\0132\021.aim.KovaaksSolid\022#\n\nboun"
+    "ds_min\030\n \001(\0132\017.aim.StoredVec3\022#\n\nbounds_"
+    "max\030\013 \001(\0132\017.aim.StoredVec3\022\036\n\017invincible"
+    "_bots\030\014 \001(\010B\005\252\001\002\010\002\022\021\n\ttimescale\030\r \001(\002\022\027\n"
+    "\017end_after_kills\030\016 \001(\005\022\030\n\020end_after_dama"
+    "ge\030\017 \001(\002\0223\n\017player_movement\030\020 \001(\0132\032.aim."
+    "KovaaksPlayerMovement\022-\n\014player_knock\030\021 "
+    "\001(\0132\027.aim.KovaaksPlayerKnock\"\204\001\n\025Kovaaks"
+    "PlayerMovement\022&\n\010movement\030\001 \001(\0132\024.aim.K"
+    "ovaaksMovement\022\016\n\006radius\030\002 \001(\002\022\016\n\006height"
+    "\030\003 \001(\002\022#\n\neye_offset\030\004 \001(\0132\017.aim.StoredV"
+    "ec3\"\344\001\n\024ReferenceScenarioDef\022\025\n\rscenario"
+    "_name\030\001 \001(\t\022 \n\tshot_type\030\002 \001(\0132\r.aim.Sho"
+    "tType\022\030\n\020duration_seconds\030\003 \001(\005\022\023\n\013num_t"
+    "argets\030\004 \001(\005\022\027\n\004room\030\005 \001(\0132\t.aim.Room\022\023\n"
+    "\013description\030\006 \001(\t\022\036\n\026explicit_target_ra"
+    "dius\030\007 \001(\002\022\026\n\016horizontal_fov\030\010 \001(\002\"T\n\021St"
+    "aticScenarioDef\022\?\n\031target_placement_stra"
+    "tegy\030\001 \001(\0132\034.aim.TargetPlacementStrategy"
+    "\"\375\001\n\021CircleScenarioDef\022!\n\006radius\030\001 \001(\0132\021"
+    ".aim.RegionLength\022\025\n\rstart_degrees\030\002 \001(\002"
+    "\022\037\n\020rotate_clockwise\030\003 \001(\010B\005\252\001\002\010\002\022 \n\005dep"
+    "th\030\004 \001(\0132\021.aim.RegionLength\022\034\n\024switch_af"
+    "ter_seconds\030\005 \001(\002\022\021\n\tstretch_y\030\006 \001(\002\022\021\n\t"
+    "stretch_x\030\007 \001(\002\022\'\n\014final_radius\030\010 \001(\0132\021."
+    "aim.RegionLength\"\212\001\n\024CenteringScenarioDe"
+    "f\022$\n\013wall_points\030\001 \003(\0132\017.aim.RegionVec2\022"
+    "\r\n\005angle\030\004 \001(\002\022\024\n\014angle_jitter\030\005 \001(\002\022\'\n\014"
+    "angle_length\030\006 \001(\0132\021.aim.RegionLength\"v\n"
+    "\023WaypointScenarioDef\022\?\n\031target_placement"
     "_strategy\030\001 \001(\0132\034.aim.TargetPlacementStr"
-    "ategy\022(\n\010profiles\030\002 \003(\0132\026.aim.WallWander"
-    "Profile\022+\n\rprofiles_info\030\003 \001(\0132\024.aim.Pro"
-    "fileListInfo\"\306\002\n\tTargetDef\022\023\n\013num_target"
-    "s\030\001 \001(\005\022$\n\010profiles\030\002 \003(\0132\022.aim.TargetPr"
-    "ofile\022+\n\rprofiles_info\030\003 \001(\0132\024.aim.Profi"
-    "leListInfo\022%\n\026newest_target_is_ghost\030\005 \001"
-    "(\010B\005\252\001\002\010\002\022 \n\030new_target_delay_seconds\030\006 "
-    "\001(\002\022#\n\033remove_target_after_seconds\030\007 \001(\002"
-    "\022\'\n\037stagger_initial_targets_seconds\030\010 \001("
-    "\002\022\034\n\024delayed_target_times\030\t \003(\002\022\034\n\024ghost"
-    "_border_percent\030\n \001(\002\"\037\n\rPillTargetDef\022\016"
-    "\n\006height\030\001 \001(\002\"\254\004\n\rTargetProfile\022\036\n\004info"
-    "\030\001 \001(\0132\020.aim.ProfileInfo\022\025\n\rtarget_radiu"
-    "s\030\002 \001(\002\022\034\n\024target_radius_jitter\030\003 \001(\002\022\r\n"
-    "\005speed\030\004 \001(\002\022\024\n\014speed_jitter\030\005 \001(\002\022\024\n\014ac"
-    "celeration\030\006 \001(\002\022\033\n\023acceleration_jitter\030"
-    "\007 \001(\002\022\035\n\025target_radius_at_kill\030\010 \001(\002\022)\n!"
-    "target_radius_growth_time_seconds\030\014 \001(\002\022"
-    "!\n\031target_radius_growth_size\030\r \001(\002\0224\n,ta"
-    "rget_radius_growth_final_size_time_secon"
-    "ds\030\016 \001(\002\0220\n(target_radius_growth_acceler"
-    "ation_factor\030\017 \001(\002\0222\n*target_radius_grow"
-    "th_initial_delay_seconds\030\020 \001(\002\0229\n1target"
-    "_radius_growth_initial_delay_seconds_jit"
-    "ter\030\021 \001(\002\022\"\n\004pill\030\n \001(\0132\022.aim.PillTarget"
-    "DefH\000B\006\n\004type*s\n\nMapSurface\022\031\n\025MAP_SURFA"
-    "CE_SIDE_WALL\020\000\022\032\n\026MAP_SURFACE_FRONT_WALL"
-    "\020\001\022\025\n\021MAP_SURFACE_FLOOR\020\002\022\027\n\023MAP_SURFACE"
-    "_CEILING\020\003*e\n\017AccuracyPenalty\022\034\n\030ACCURAC"
-    "Y_PENALTY_UNKNOWN\020\000\022\031\n\025ACCURACY_PENALTY_"
-    "SQRT\020\001\022\031\n\025ACCURACY_PENALTY_NONE\020\002*v\n\tDir"
-    "ection\022\024\n\020DIRECTION_RANDOM\020\000\022\026\n\022DIRECTIO"
-    "N_POSITIVE\020\001\022\026\n\022DIRECTION_NEGATIVE\020\002\022\020\n\014"
-    "DIRECTION_IN\020\003\022\021\n\rDIRECTION_OUT\020\004b\010editi"
-    "onsp\350\007"
+    "ategy\022\036\n\017start_in_center\030\002 \001(\010B\005\252\001\002\010\002\"v\n"
+    "\021BarrelScenarioDef\022\?\n\031target_placement_s"
+    "trategy\030\001 \001(\0132\034.aim.TargetPlacementStrat"
+    "egy\022 \n\030direction_radius_percent\030\002 \001(\002\"\342\001"
+    "\n\021LinearScenarioDef\022\r\n\005angle\030\001 \001(\002\022\024\n\014an"
+    "gle_jitter\030\002 \001(\002\022\?\n\031target_placement_str"
+    "ategy\030\005 \001(\0132\034.aim.TargetPlacementStrateg"
+    "y\0224\n\034left_right_initial_direction\030\006 \001(\0162"
+    "\016.aim.Direction\0221\n\031up_down_initial_direc"
+    "tion\030\007 \001(\0162\016.aim.Direction\"q\n\017SineScenar"
+    "ioDef\022!\n\006height\030\001 \001(\0132\021.aim.RegionLength"
+    "\022 \n\005width\030\002 \001(\0132\021.aim.RegionLength\022\031\n\ngo"
+    "ing_left\030\003 \001(\010B\005\252\001\002\010\002\"\247\001\n\013ProfileInfo\022\032\n"
+    "\013description\030\001 \001(\tB\005\252\001\002\010\002\022\016\n\006weight\030\002 \001("
+    "\002\022\024\n\014next_profile\030\003 \001(\005\022\031\n\021min_selection"
+    "_gap\030\004 \001(\005\022\034\n\024next_profile_percent\030\005 \001(\002"
+    "\022\035\n\025fallback_next_profile\030\006 \001(\005\">\n\017Profi"
+    "leListInfo\022\026\n\016explicit_order\030\001 \003(\005\022\023\n\013st"
+    "art_order\030\002 \003(\005\"\345\002\n\022AngleStrafeProfile\022\036"
+    "\n\004info\030\001 \001(\0132\020.aim.ProfileInfo\022#\n\010distan"
+    "ce\030\002 \001(\0132\021.aim.RegionLength\022*\n\017distance_"
+    "jitter\030\003 \001(\0132\021.aim.RegionLength\022\r\n\005angle"
+    "\030\007 \001(\002\022\024\n\014angle_jitter\030\010 \001(\002\022 \n\030directio"
+    "n_change_percent\030\t \001(\002\022\030\n\020speed_multipli"
+    "er\030\r \001(\002\022\037\n\027speed_multiplier_jitter\030\017 \001("
+    "\002\022\037\n\027acceleration_multiplier\030\016 \001(\002\022&\n\036ac"
+    "celeration_multiplier_jitter\030\020 \001(\002\022\023\n\013ce"
+    "nter_bias\030\021 \001(\002\"o\n\006Bounds\022 \n\005width\030\001 \001(\013"
+    "2\021.aim.RegionLength\022!\n\006height\030\002 \001(\0132\021.ai"
+    "m.RegionLength\022 \n\005depth\030\003 \001(\0132\021.aim.Regi"
+    "onLength\"\363\002\n\026AngleStrafeScenarioDef\022\033\n\006b"
+    "ounds\030\001 \001(\0132\013.aim.Bounds\022\?\n\031target_place"
+    "ment_strategy\030\002 \001(\0132\034.aim.TargetPlacemen"
+    "tStrategy\022)\n\010profiles\030\004 \003(\0132\027.aim.AngleS"
+    "trafeProfile\022+\n\rprofiles_info\030\005 \001(\0132\024.ai"
+    "m.ProfileListInfo\0221\n\025forward_back_profil"
+    "es\030\006 \003(\0132\022.aim.StrafeProfile\0228\n\032forward_"
+    "back_profiles_info\030\007 \001(\0132\024.aim.ProfileLi"
+    "stInfo\0226\n\036forward_back_initial_direction"
+    "\030\010 \001(\0162\016.aim.Direction\"\361\003\n\rStrafeProfile"
+    "\022\036\n\004info\030\001 \001(\0132\020.aim.ProfileInfo\022\014\n\004time"
+    "\030\002 \001(\002\022\023\n\013time_jitter\030\003 \001(\002\022\023\n\013center_bi"
+    "as\030\004 \001(\002\022#\n\010distance\030\005 \001(\0132\021.aim.RegionL"
+    "ength\022*\n\017distance_jitter\030\006 \001(\0132\021.aim.Reg"
+    "ionLength\022\030\n\020speed_multiplier\030\007 \001(\002\022\037\n\027s"
+    "peed_multiplier_jitter\030\010 \001(\002\022\037\n\027accelera"
+    "tion_multiplier\030\t \001(\002\022&\n\036acceleration_mu"
+    "ltiplier_jitter\030\n \001(\002\022\022\n\npause_time\030\013 \001("
+    "\002\022\031\n\021pause_time_jitter\030\014 \001(\002\022\034\n\024pause_ch"
+    "ance_percent\030\r \001(\002\022 \n\030target_radius_mult"
+    "iplier\030\016 \001(\002\022\'\n\037target_radius_multiplier"
+    "_jitter\030\017 \001(\002\022\033\n\023start_speed_percent\030\020 \001"
+    "(\002\"\361\004\n\021StrafeScenarioDef\022\033\n\006bounds\030\001 \001(\013"
+    "2\013.aim.Bounds\022$\n\017relative_bounds\030\002 \001(\0132\013"
+    ".aim.Bounds\022\?\n\031target_placement_strategy"
+    "\030\004 \001(\0132\034.aim.TargetPlacementStrategy\022/\n\023"
+    "left_right_profiles\030\005 \003(\0132\022.aim.StrafePr"
+    "ofile\0226\n\030left_right_profiles_info\030\006 \001(\0132"
+    "\024.aim.ProfileListInfo\0221\n\025forward_back_pr"
+    "ofiles\030\007 \003(\0132\022.aim.StrafeProfile\0228\n\032forw"
+    "ard_back_profiles_info\030\010 \001(\0132\024.aim.Profi"
+    "leListInfo\022,\n\020up_down_profiles\030\t \003(\0132\022.a"
+    "im.StrafeProfile\0223\n\025up_down_profiles_inf"
+    "o\030\n \001(\0132\024.aim.ProfileListInfo\0224\n\034left_ri"
+    "ght_initial_direction\030\r \001(\0162\016.aim.Direct"
+    "ion\0221\n\031up_down_initial_direction\030\016 \001(\0162\016"
+    ".aim.Direction\0226\n\036forward_back_initial_d"
+    "irection\030\017 \001(\0162\016.aim.Direction\"\240\004\n\rBounc"
+    "eProfile\022\036\n\004info\030\001 \001(\0132\020.aim.ProfileInfo"
+    "\022!\n\006height\030\002 \001(\0132\021.aim.RegionLength\022(\n\rh"
+    "eight_jitter\030\003 \001(\0132\021.aim.RegionLength\022\025\n"
+    "\rdelay_seconds\030\004 \001(\002\022\034\n\024delay_seconds_ji"
+    "tter\030\005 \001(\002\022\"\n\023only_delay_on_floor\030\006 \001(\010B"
+    "\005\252\001\002\010\002\022\030\n\020speed_multiplier\030\007 \001(\002\022\037\n\027spee"
+    "d_multiplier_jitter\030\010 \001(\002\022\037\n\027acceleratio"
+    "n_multiplier\030\t \001(\002\022&\n\036acceleration_multi"
+    "plier_jitter\030\n \001(\002\022\022\n\nfloat_time\030\013 \001(\002\022\031"
+    "\n\021float_time_jitter\030\014 \001(\002\022\035\n\025down_speed_"
+    "multiplier\030\r \001(\002\022$\n\034down_speed_multiplie"
+    "r_jitter\030\016 \001(\002\022$\n\034down_acceleration_mult"
+    "iplier\030\017 \001(\002\022+\n#down_acceleration_multip"
+    "lier_jitter\030\020 \001(\002\"\204\005\n\021BounceScenarioDef\022"
+    "\033\n\006bounds\030\001 \001(\0132\013.aim.Bounds\022$\n\017relative"
+    "_bounds\030\002 \001(\0132\013.aim.Bounds\022+\n\017bounce_pro"
+    "files\030\003 \003(\0132\022.aim.BounceProfile\0222\n\024bounc"
+    "e_profiles_info\030\004 \001(\0132\024.aim.ProfileListI"
+    "nfo\022/\n\023left_right_profiles\030\005 \003(\0132\022.aim.S"
+    "trafeProfile\0226\n\030left_right_profiles_info"
+    "\030\006 \001(\0132\024.aim.ProfileListInfo\0221\n\025forward_"
+    "back_profiles\030\007 \003(\0132\022.aim.StrafeProfile\022"
+    "8\n\032forward_back_profiles_info\030\010 \001(\0132\024.ai"
+    "m.ProfileListInfo\022\?\n\031target_placement_st"
+    "rategy\030\t \001(\0132\034.aim.TargetPlacementStrate"
+    "gy\0224\n\034left_right_initial_direction\030\013 \001(\016"
+    "2\016.aim.Direction\0226\n\036forward_back_initial"
+    "_direction\030\014 \001(\0162\016.aim.Direction\022\'\n\014floo"
+    "r_height\030\r \001(\0132\021.aim.RegionLength\022\035\n\016sta"
+    "rt_on_floor\030\016 \001(\010B\005\252\001\002\010\002\"\273\001\n\022WallArcScen"
+    "arioDef\022 \n\005width\030\001 \001(\0132\021.aim.RegionLengt"
+    "h\022!\n\006height\030\002 \001(\0132\021.aim.RegionLength\022(\n\r"
+    "height_jitter\030\003 \001(\0132\021.aim.RegionLength\022\036"
+    "\n\017start_on_ground\030\006 \001(\010B\005\252\001\002\010\002\022\026\n\007reflec"
+    "t\030\007 \001(\010B\005\252\001\002\010\002\"\215\001\n\021WallWanderProfile\022\036\n\004"
+    "info\030\001 \001(\0132\020.aim.ProfileInfo\022\021\n\tturn_tim"
+    "e\030\002 \001(\002\022\030\n\020turn_time_jitter\030\003 \001(\002\022\021\n\ttur"
+    "n_rate\030\004 \001(\002\022\030\n\020turn_rate_jitter\030\005 \001(\002\"\257"
+    "\001\n\025WallWanderScenarioDef\022\?\n\031target_place"
+    "ment_strategy\030\001 \001(\0132\034.aim.TargetPlacemen"
+    "tStrategy\022(\n\010profiles\030\002 \003(\0132\026.aim.WallWa"
+    "nderProfile\022+\n\rprofiles_info\030\003 \001(\0132\024.aim"
+    ".ProfileListInfo\"\306\002\n\tTargetDef\022\023\n\013num_ta"
+    "rgets\030\001 \001(\005\022$\n\010profiles\030\002 \003(\0132\022.aim.Targ"
+    "etProfile\022+\n\rprofiles_info\030\003 \001(\0132\024.aim.P"
+    "rofileListInfo\022%\n\026newest_target_is_ghost"
+    "\030\005 \001(\010B\005\252\001\002\010\002\022 \n\030new_target_delay_second"
+    "s\030\006 \001(\002\022#\n\033remove_target_after_seconds\030\007"
+    " \001(\002\022\'\n\037stagger_initial_targets_seconds\030"
+    "\010 \001(\002\022\034\n\024delayed_target_times\030\t \003(\002\022\034\n\024g"
+    "host_border_percent\030\n \001(\002\"\037\n\rPillTargetD"
+    "ef\022\016\n\006height\030\001 \001(\002\"\254\004\n\rTargetProfile\022\036\n\004"
+    "info\030\001 \001(\0132\020.aim.ProfileInfo\022\025\n\rtarget_r"
+    "adius\030\002 \001(\002\022\034\n\024target_radius_jitter\030\003 \001("
+    "\002\022\r\n\005speed\030\004 \001(\002\022\024\n\014speed_jitter\030\005 \001(\002\022\024"
+    "\n\014acceleration\030\006 \001(\002\022\033\n\023acceleration_jit"
+    "ter\030\007 \001(\002\022\035\n\025target_radius_at_kill\030\010 \001(\002"
+    "\022)\n!target_radius_growth_time_seconds\030\014 "
+    "\001(\002\022!\n\031target_radius_growth_size\030\r \001(\002\0224"
+    "\n,target_radius_growth_final_size_time_s"
+    "econds\030\016 \001(\002\0220\n(target_radius_growth_acc"
+    "eleration_factor\030\017 \001(\002\0222\n*target_radius_"
+    "growth_initial_delay_seconds\030\020 \001(\002\0229\n1ta"
+    "rget_radius_growth_initial_delay_seconds"
+    "_jitter\030\021 \001(\002\022\"\n\004pill\030\n \001(\0132\022.aim.PillTa"
+    "rgetDefH\000B\006\n\004type*s\n\nMapSurface\022\031\n\025MAP_S"
+    "URFACE_SIDE_WALL\020\000\022\032\n\026MAP_SURFACE_FRONT_"
+    "WALL\020\001\022\025\n\021MAP_SURFACE_FLOOR\020\002\022\027\n\023MAP_SUR"
+    "FACE_CEILING\020\003*e\n\017AccuracyPenalty\022\034\n\030ACC"
+    "URACY_PENALTY_UNKNOWN\020\000\022\031\n\025ACCURACY_PENA"
+    "LTY_SQRT\020\001\022\031\n\025ACCURACY_PENALTY_NONE\020\002*v\n"
+    "\tDirection\022\024\n\020DIRECTION_RANDOM\020\000\022\026\n\022DIRE"
+    "CTION_POSITIVE\020\001\022\026\n\022DIRECTION_NEGATIVE\020\002"
+    "\022\020\n\014DIRECTION_IN\020\003\022\021\n\rDIRECTION_OUT\020\004b\010e"
+    "ditionsp\350\007"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_scenario_2eproto_deps[1] = {
@@ -3868,13 +3913,13 @@ static ::absl::once_flag descriptor_table_scenario_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_scenario_2eproto = {
     false,
     false,
-    18526,
+    18610,
     descriptor_table_protodef_scenario_2eproto,
     "scenario.proto",
     &descriptor_table_scenario_2eproto_once,
     descriptor_table_scenario_2eproto_deps,
     1,
-    61,
+    62,
     schemas,
     file_default_instances,
     TableStruct_scenario_2eproto::offsets,
@@ -5442,6 +5487,332 @@ void MeshRoom::InternalSwap(MeshRoom* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) 
 }
 // ===================================================================
 
+class FovLock::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<FovLock>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(FovLock, _impl_._has_bits_);
+};
+
+FovLock::FovLock(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, FovLock_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:aim.FovLock)
+}
+PROTOBUF_NDEBUG_INLINE FovLock::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::aim::FovLock& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        scale_(arena, from.scale_) {}
+
+FovLock::FovLock(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const FovLock& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, FovLock_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  FovLock* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, min_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, min_),
+           offsetof(Impl_, max_) -
+               offsetof(Impl_, min_) +
+               sizeof(Impl_::max_));
+
+  // @@protoc_insertion_point(copy_constructor:aim.FovLock)
+}
+PROTOBUF_NDEBUG_INLINE FovLock::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        scale_(arena) {}
+
+inline void FovLock::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, min_),
+           0,
+           offsetof(Impl_, max_) -
+               offsetof(Impl_, min_) +
+               sizeof(Impl_::max_));
+}
+FovLock::~FovLock() {
+  // @@protoc_insertion_point(destructor:aim.FovLock)
+  SharedDtor(*this);
+}
+inline void FovLock::SharedDtor(MessageLite& self) {
+  FovLock& this_ = static_cast<FovLock&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.scale_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL FovLock::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) FovLock(arena);
+}
+constexpr auto FovLock::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(FovLock),
+                                            alignof(FovLock));
+}
+constexpr auto FovLock::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_FovLock_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &FovLock::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<FovLock>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &FovLock::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<FovLock>(), &FovLock::ByteSizeLong,
+              &FovLock::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(FovLock, _impl_._cached_size_),
+          false,
+      },
+      &FovLock::kDescriptorMethods,
+      &descriptor_table_scenario_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull FovLock_class_data_ =
+        FovLock::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+FovLock::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&FovLock_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(FovLock_class_data_.tc_table);
+  return FovLock_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 3, 0, 25, 2>
+FovLock::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(FovLock, _impl_._has_bits_),
+    0, // no _extensions_
+    3, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967288,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    3,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    FovLock_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::aim::FovLock>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // float min = 1;
+    {::_pbi::TcParser::FastF32S1,
+     {13, 1, 0,
+      PROTOBUF_FIELD_OFFSET(FovLock, _impl_.min_)}},
+    // float max = 2;
+    {::_pbi::TcParser::FastF32S1,
+     {21, 2, 0,
+      PROTOBUF_FIELD_OFFSET(FovLock, _impl_.max_)}},
+    // string scale = 3;
+    {::_pbi::TcParser::FastUS1,
+     {26, 0, 0,
+      PROTOBUF_FIELD_OFFSET(FovLock, _impl_.scale_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // float min = 1;
+    {PROTOBUF_FIELD_OFFSET(FovLock, _impl_.min_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // float max = 2;
+    {PROTOBUF_FIELD_OFFSET(FovLock, _impl_.max_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // string scale = 3;
+    {PROTOBUF_FIELD_OFFSET(FovLock, _impl_.scale_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+  }},
+  // no aux_entries
+  {{
+    "\13\0\0\5\0\0\0\0"
+    "aim.FovLock"
+    "scale"
+  }},
+};
+PROTOBUF_NOINLINE void FovLock::Clear() {
+// @@protoc_insertion_point(message_clear_start:aim.FovLock)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    _impl_.scale_.ClearNonDefaultToEmpty();
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000006U)) {
+    ::memset(&_impl_.min_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.max_) -
+        reinterpret_cast<char*>(&_impl_.min_)) + sizeof(_impl_.max_));
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL FovLock::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const FovLock& this_ = static_cast<const FovLock&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL FovLock::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const FovLock& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:aim.FovLock)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // float min = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        1, this_._internal_min(), target);
+  }
+
+  // float max = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(
+        2, this_._internal_max(), target);
+  }
+
+  // string scale = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    const ::std::string& _s = this_._internal_scale();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "aim.FovLock.scale");
+    target = stream->WriteStringMaybeAliased(3, _s, target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:aim.FovLock)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t FovLock::ByteSizeLong(const MessageLite& base) {
+  const FovLock& this_ = static_cast<const FovLock&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t FovLock::ByteSizeLong() const {
+  const FovLock& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:aim.FovLock)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  total_size += ::absl::popcount(0x00000006U & cached_has_bits) * 5;
+   {
+    // string scale = 3;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_scale());
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void FovLock::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<FovLock*>(&to_msg);
+  auto& from = static_cast<const FovLock&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:aim.FovLock)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_internal_set_scale(from._internal_scale());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.min_ = from._impl_.min_;
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _this->_impl_.max_ = from._impl_.max_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void FovLock::CopyFrom(const FovLock& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:aim.FovLock)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void FovLock::InternalSwap(FovLock* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.scale_, &other->_impl_.scale_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(FovLock, _impl_.max_)
+      + sizeof(FovLock::_impl_.max_)
+      - PROTOBUF_FIELD_OFFSET(FovLock, _impl_.min_)>(
+          reinterpret_cast<char*>(&_impl_.min_),
+          reinterpret_cast<char*>(&other->_impl_.min_));
+}
+
+::google::protobuf::Metadata FovLock::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
 class Room::_Internal {
  public:
   using HasBits =
@@ -5566,6 +5937,9 @@ Room::Room(
   _impl_.look_at_point_ = (CheckHasBit(cached_has_bits, 0x00000008U))
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.look_at_point_)
                 : nullptr;
+  _impl_.fov_lock_ = (CheckHasBit(cached_has_bits, 0x00000010U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.fov_lock_)
+                : nullptr;
   ::memcpy(reinterpret_cast<char*>(&_impl_) +
                offsetof(Impl_, start_pitch_),
            reinterpret_cast<const char*>(&from._impl_) +
@@ -5623,6 +5997,7 @@ inline void Room::SharedDtor(MessageLite& self) {
   delete this_._impl_.camera_up_;
   delete this_._impl_.camera_front_;
   delete this_._impl_.look_at_point_;
+  delete this_._impl_.fov_lock_;
   if (this_.has_type()) {
     this_.clear_type();
   }
@@ -5716,17 +6091,17 @@ Room::GetClassData() const {
   return Room_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<4, 14, 8, 0, 2>
+const ::_pbi::TcParseTable<4, 15, 9, 0, 2>
 Room::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(Room, _impl_._has_bits_),
     0, // no _extensions_
     24, 120,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4279237632,  // skipmap
+    4279236608,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    14,  // num_field_entries
-    8,  // num_aux_entries
+    15,  // num_field_entries
+    9,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     Room_class_data_.base(),
     nullptr,  // post_loop_handler
@@ -5750,33 +6125,36 @@ Room::_table_ = {
       PROTOBUF_FIELD_OFFSET(Room, _impl_.camera_front_)}},
     // float start_pitch = 4;
     {::_pbi::TcParser::FastF32S1,
-     {37, 4, 0,
+     {37, 5, 0,
       PROTOBUF_FIELD_OFFSET(Room, _impl_.start_pitch_)}},
     // float start_yaw = 5;
     {::_pbi::TcParser::FastF32S1,
-     {45, 5, 0,
+     {45, 6, 0,
       PROTOBUF_FIELD_OFFSET(Room, _impl_.start_yaw_)}},
     // float horizontal_fov = 6;
     {::_pbi::TcParser::FastF32S1,
-     {53, 6, 0,
+     {53, 7, 0,
       PROTOBUF_FIELD_OFFSET(Room, _impl_.horizontal_fov_)}},
     // .aim.RegionVec2 look_at_point = 7;
     {::_pbi::TcParser::FastMtS1,
      {58, 3, 3,
       PROTOBUF_FIELD_OFFSET(Room, _impl_.look_at_point_)}},
     // bool draw_floor_shadows = 8 [features = {
-    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(Room, _impl_.draw_floor_shadows_), 7>(),
-     {64, 7, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(Room, _impl_.draw_floor_shadows_), 8>(),
+     {64, 8, 0,
       PROTOBUF_FIELD_OFFSET(Room, _impl_.draw_floor_shadows_)}},
     // bool draw_roof_shadows = 9 [features = {
-    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(Room, _impl_.draw_roof_shadows_), 8>(),
-     {72, 8, 0,
+    {::_pbi::TcParser::SingularVarintNoZag1<bool, offsetof(Room, _impl_.draw_roof_shadows_), 9>(),
+     {72, 9, 0,
       PROTOBUF_FIELD_OFFSET(Room, _impl_.draw_roof_shadows_)}},
     // float view_distance = 10;
     {::_pbi::TcParser::FastF32S1,
-     {85, 9, 0,
+     {85, 10, 0,
       PROTOBUF_FIELD_OFFSET(Room, _impl_.view_distance_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // .aim.FovLock fov_lock = 11;
+    {::_pbi::TcParser::FastMtS1,
+     {90, 4, 4,
+      PROTOBUF_FIELD_OFFSET(Room, _impl_.fov_lock_)}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
     {::_pbi::TcParser::MiniParse, {}},
@@ -5791,33 +6169,36 @@ Room::_table_ = {
     // .aim.StoredVec3 camera_front = 3;
     {PROTOBUF_FIELD_OFFSET(Room, _impl_.camera_front_), _Internal::kHasBitsOffset + 2, 2, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // float start_pitch = 4;
-    {PROTOBUF_FIELD_OFFSET(Room, _impl_.start_pitch_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.start_pitch_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
     // float start_yaw = 5;
-    {PROTOBUF_FIELD_OFFSET(Room, _impl_.start_yaw_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.start_yaw_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
     // float horizontal_fov = 6;
-    {PROTOBUF_FIELD_OFFSET(Room, _impl_.horizontal_fov_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.horizontal_fov_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
     // .aim.RegionVec2 look_at_point = 7;
     {PROTOBUF_FIELD_OFFSET(Room, _impl_.look_at_point_), _Internal::kHasBitsOffset + 3, 3, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // bool draw_floor_shadows = 8 [features = {
-    {PROTOBUF_FIELD_OFFSET(Room, _impl_.draw_floor_shadows_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.draw_floor_shadows_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // bool draw_roof_shadows = 9 [features = {
-    {PROTOBUF_FIELD_OFFSET(Room, _impl_.draw_roof_shadows_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.draw_roof_shadows_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // float view_distance = 10;
-    {PROTOBUF_FIELD_OFFSET(Room, _impl_.view_distance_), _Internal::kHasBitsOffset + 9, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.view_distance_), _Internal::kHasBitsOffset + 10, 0, (0 | ::_fl::kFcOptional | ::_fl::kFloat)},
+    // .aim.FovLock fov_lock = 11;
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.fov_lock_), _Internal::kHasBitsOffset + 4, 4, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // .aim.SimpleRoom simple_room = 21;
-    {PROTOBUF_FIELD_OFFSET(Room, _impl_.type_.simple_room_), _Internal::kOneofCaseOffset + 0, 4, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.type_.simple_room_), _Internal::kOneofCaseOffset + 0, 5, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
     // .aim.CylinderRoom cylinder_room = 22;
-    {PROTOBUF_FIELD_OFFSET(Room, _impl_.type_.cylinder_room_), _Internal::kOneofCaseOffset + 0, 5, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.type_.cylinder_room_), _Internal::kOneofCaseOffset + 0, 6, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
     // .aim.BarrelRoom barrel_room = 23;
-    {PROTOBUF_FIELD_OFFSET(Room, _impl_.type_.barrel_room_), _Internal::kOneofCaseOffset + 0, 6, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.type_.barrel_room_), _Internal::kOneofCaseOffset + 0, 7, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
     // .aim.MeshRoom mesh_room = 24;
-    {PROTOBUF_FIELD_OFFSET(Room, _impl_.type_.mesh_room_), _Internal::kOneofCaseOffset + 0, 7, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
+    {PROTOBUF_FIELD_OFFSET(Room, _impl_.type_.mesh_room_), _Internal::kOneofCaseOffset + 0, 8, (0 | ::_fl::kFcOneof | ::_fl::kMessage | ::_fl::kTvTable)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
       {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
       {::_pbi::TcParser::GetTable<::aim::StoredVec3>()},
       {::_pbi::TcParser::GetTable<::aim::RegionVec2>()},
+      {::_pbi::TcParser::GetTable<::aim::FovLock>()},
       {::_pbi::TcParser::GetTable<::aim::SimpleRoom>()},
       {::_pbi::TcParser::GetTable<::aim::CylinderRoom>()},
       {::_pbi::TcParser::GetTable<::aim::BarrelRoom>()},
@@ -5834,7 +6215,7 @@ PROTOBUF_NOINLINE void Room::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       ABSL_DCHECK(_impl_.camera_position_ != nullptr);
       _impl_.camera_position_->Clear();
@@ -5851,16 +6232,20 @@ PROTOBUF_NOINLINE void Room::Clear() {
       ABSL_DCHECK(_impl_.look_at_point_ != nullptr);
       _impl_.look_at_point_->Clear();
     }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      ABSL_DCHECK(_impl_.fov_lock_ != nullptr);
+      _impl_.fov_lock_->Clear();
+    }
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x000000f0U)) {
+  if (BatchCheckHasBit(cached_has_bits, 0x000000e0U)) {
     ::memset(&_impl_.start_pitch_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.draw_floor_shadows_) -
-        reinterpret_cast<char*>(&_impl_.start_pitch_)) + sizeof(_impl_.draw_floor_shadows_));
+        reinterpret_cast<char*>(&_impl_.horizontal_fov_) -
+        reinterpret_cast<char*>(&_impl_.start_pitch_)) + sizeof(_impl_.horizontal_fov_));
   }
-  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
-    ::memset(&_impl_.draw_roof_shadows_, 0, static_cast<::size_t>(
+  if (BatchCheckHasBit(cached_has_bits, 0x00000700U)) {
+    ::memset(&_impl_.draw_floor_shadows_, 0, static_cast<::size_t>(
         reinterpret_cast<char*>(&_impl_.view_distance_) -
-        reinterpret_cast<char*>(&_impl_.draw_roof_shadows_)) + sizeof(_impl_.view_distance_));
+        reinterpret_cast<char*>(&_impl_.draw_floor_shadows_)) + sizeof(_impl_.view_distance_));
   }
   clear_type();
   _impl_._has_bits_.Clear();
@@ -5908,21 +6293,21 @@ PROTOBUF_NOINLINE void Room::Clear() {
   }
 
   // float start_pitch = 4;
-  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteFloatToArray(
         4, this_._internal_start_pitch(), target);
   }
 
   // float start_yaw = 5;
-  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteFloatToArray(
         5, this_._internal_start_yaw(), target);
   }
 
   // float horizontal_fov = 6;
-  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteFloatToArray(
         6, this_._internal_horizontal_fov(), target);
@@ -5936,7 +6321,7 @@ PROTOBUF_NOINLINE void Room::Clear() {
   }
 
   // bool draw_floor_shadows = 8 [features = {
-  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
     if (this_._internal_draw_floor_shadows() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteBoolToArray(
@@ -5945,7 +6330,7 @@ PROTOBUF_NOINLINE void Room::Clear() {
   }
 
   // bool draw_roof_shadows = 9 [features = {
-  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
     if (this_._internal_draw_roof_shadows() != 0) {
       target = stream->EnsureSpace(target);
       target = ::_pbi::WireFormatLite::WriteBoolToArray(
@@ -5954,10 +6339,17 @@ PROTOBUF_NOINLINE void Room::Clear() {
   }
 
   // float view_distance = 10;
-  if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+  if (CheckHasBit(cached_has_bits, 0x00000400U)) {
     target = stream->EnsureSpace(target);
     target = ::_pbi::WireFormatLite::WriteFloatToArray(
         10, this_._internal_view_distance(), target);
+  }
+
+  // .aim.FovLock fov_lock = 11;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        11, *this_._impl_.fov_lock_, this_._impl_.fov_lock_->GetCachedSize(), target,
+        stream);
   }
 
   switch (this_.type_case()) {
@@ -6013,8 +6405,8 @@ PROTOBUF_NOINLINE void Room::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  total_size += ::absl::popcount(0x00000270U & cached_has_bits) * 5;
-  if (BatchCheckHasBit(cached_has_bits, 0x0000008fU)) {
+  total_size += ::absl::popcount(0x000004e0U & cached_has_bits) * 5;
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
     // .aim.StoredVec3 camera_position = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       total_size += 1 +
@@ -6035,16 +6427,21 @@ PROTOBUF_NOINLINE void Room::Clear() {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.look_at_point_);
     }
+    // .aim.FovLock fov_lock = 11;
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.fov_lock_);
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
     // bool draw_floor_shadows = 8 [features = {
-    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (this_._internal_draw_floor_shadows() != 0) {
         total_size += 2;
       }
     }
-  }
-   {
     // bool draw_roof_shadows = 9 [features = {
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       if (this_._internal_draw_roof_shadows() != 0) {
         total_size += 2;
       }
@@ -6132,27 +6529,35 @@ void Room::MergeImpl(::google::protobuf::MessageLite& to_msg,
       }
     }
     if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      _this->_impl_.start_pitch_ = from._impl_.start_pitch_;
+      ABSL_DCHECK(from._impl_.fov_lock_ != nullptr);
+      if (_this->_impl_.fov_lock_ == nullptr) {
+        _this->_impl_.fov_lock_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.fov_lock_);
+      } else {
+        _this->_impl_.fov_lock_->MergeFrom(*from._impl_.fov_lock_);
+      }
     }
     if (CheckHasBit(cached_has_bits, 0x00000020U)) {
-      _this->_impl_.start_yaw_ = from._impl_.start_yaw_;
+      _this->_impl_.start_pitch_ = from._impl_.start_pitch_;
     }
     if (CheckHasBit(cached_has_bits, 0x00000040U)) {
-      _this->_impl_.horizontal_fov_ = from._impl_.horizontal_fov_;
+      _this->_impl_.start_yaw_ = from._impl_.start_yaw_;
     }
     if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      _this->_impl_.horizontal_fov_ = from._impl_.horizontal_fov_;
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x00000700U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
       if (from._internal_draw_floor_shadows() != 0) {
         _this->_impl_.draw_floor_shadows_ = from._impl_.draw_floor_shadows_;
       }
     }
-  }
-  if (BatchCheckHasBit(cached_has_bits, 0x00000300U)) {
-    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
       if (from._internal_draw_roof_shadows() != 0) {
         _this->_impl_.draw_roof_shadows_ = from._impl_.draw_roof_shadows_;
       }
     }
-    if (CheckHasBit(cached_has_bits, 0x00000200U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000400U)) {
       _this->_impl_.view_distance_ = from._impl_.view_distance_;
     }
   }

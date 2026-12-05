@@ -109,6 +109,10 @@ class EllipseTargetRegion;
 struct EllipseTargetRegionDefaultTypeInternal;
 extern EllipseTargetRegionDefaultTypeInternal _EllipseTargetRegion_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull EllipseTargetRegion_class_data_;
+class FovLock;
+struct FovLockDefaultTypeInternal;
+extern FovLockDefaultTypeInternal _FovLock_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull FovLock_class_data_;
 class KovaaksBot;
 struct KovaaksBotDefaultTypeInternal;
 extern KovaaksBotDefaultTypeInternal _KovaaksBot_default_instance_;
@@ -713,7 +717,7 @@ class ScoreTargets final : public ::google::protobuf::Message
     return *reinterpret_cast<const ScoreTargets*>(
         &_ScoreTargets_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 16;
+  static constexpr int kIndexInFileMessages = 17;
   friend void swap(ScoreTargets& a, ScoreTargets& b) { a.Swap(&b); }
   inline void Swap(ScoreTargets* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -904,7 +908,7 @@ class ScenarioOverrides final : public ::google::protobuf::Message
     return *reinterpret_cast<const ScenarioOverrides*>(
         &_ScenarioOverrides_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 13;
+  static constexpr int kIndexInFileMessages = 14;
   friend void swap(ScenarioOverrides& a, ScenarioOverrides& b) { a.Swap(&b); }
   inline void Swap(ScenarioOverrides* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1238,7 +1242,7 @@ class ReloadInfo final : public ::google::protobuf::Message
     return *reinterpret_cast<const ReloadInfo*>(
         &_ReloadInfo_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 14;
+  static constexpr int kIndexInFileMessages = 15;
   friend void swap(ReloadInfo& a, ReloadInfo& b) { a.Swap(&b); }
   inline void Swap(ReloadInfo* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1462,7 +1466,7 @@ class RegionLength final : public ::google::protobuf::Message
     kValue = 4,
     TYPE_NOT_SET = 0,
   };
-  static constexpr int kIndexInFileMessages = 6;
+  static constexpr int kIndexInFileMessages = 7;
   friend void swap(RegionLength& a, RegionLength& b) { a.Swap(&b); }
   inline void Swap(RegionLength* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1704,7 +1708,7 @@ class ProfileListInfo final : public ::google::protobuf::Message
     return *reinterpret_cast<const ProfileListInfo*>(
         &_ProfileListInfo_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 47;
+  static constexpr int kIndexInFileMessages = 48;
   friend void swap(ProfileListInfo& a, ProfileListInfo& b) { a.Swap(&b); }
   inline void Swap(ProfileListInfo* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -1924,7 +1928,7 @@ class ProfileInfo final : public ::google::protobuf::Message
     return *reinterpret_cast<const ProfileInfo*>(
         &_ProfileInfo_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 46;
+  static constexpr int kIndexInFileMessages = 47;
   friend void swap(ProfileInfo& a, ProfileInfo& b) { a.Swap(&b); }
   inline void Swap(ProfileInfo* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2184,7 +2188,7 @@ class PillTargetDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const PillTargetDef*>(
         &_PillTargetDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 59;
+  static constexpr int kIndexInFileMessages = 60;
   friend void swap(PillTargetDef& a, PillTargetDef& b) { a.Swap(&b); }
   inline void Swap(PillTargetDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2375,7 +2379,7 @@ class KovaaksSpread final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksSpread*>(
         &_KovaaksSpread_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 31;
+  static constexpr int kIndexInFileMessages = 32;
   friend void swap(KovaaksSpread& a, KovaaksSpread& b) { a.Swap(&b); }
   inline void Swap(KovaaksSpread* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2605,7 +2609,7 @@ class KovaaksSelfDamage final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksSelfDamage*>(
         &_KovaaksSelfDamage_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 26;
+  static constexpr int kIndexInFileMessages = 27;
   friend void swap(KovaaksSelfDamage& a, KovaaksSelfDamage& b) { a.Swap(&b); }
   inline void Swap(KovaaksSelfDamage* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -2822,7 +2826,7 @@ class KovaaksProjectile final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksProjectile*>(
         &_KovaaksProjectile_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 32;
+  static constexpr int kIndexInFileMessages = 33;
   friend void swap(KovaaksProjectile& a, KovaaksProjectile& b) { a.Swap(&b); }
   inline void Swap(KovaaksProjectile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -3128,7 +3132,7 @@ class KovaaksMovementScoring final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksMovementScoring*>(
         &_KovaaksMovementScoring_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 35;
+  static constexpr int kIndexInFileMessages = 36;
   friend void swap(KovaaksMovementScoring& a, KovaaksMovementScoring& b) { a.Swap(&b); }
   inline void Swap(KovaaksMovementScoring* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -3383,7 +3387,7 @@ class KovaaksMovementAbility final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksMovementAbility*>(
         &_KovaaksMovementAbility_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 24;
+  static constexpr int kIndexInFileMessages = 25;
   friend void swap(KovaaksMovementAbility& a, KovaaksMovementAbility& b) { a.Swap(&b); }
   inline void Swap(KovaaksMovementAbility* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -3909,7 +3913,7 @@ class KovaaksKnock final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksKnock*>(
         &_KovaaksKnock_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 22;
+  static constexpr int kIndexInFileMessages = 23;
   friend void swap(KovaaksKnock& a, KovaaksKnock& b) { a.Swap(&b); }
   inline void Swap(KovaaksKnock* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -4208,7 +4212,7 @@ class KovaaksJetpack final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksJetpack*>(
         &_KovaaksJetpack_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 23;
+  static constexpr int kIndexInFileMessages = 24;
   friend void swap(KovaaksJetpack& a, KovaaksJetpack& b) { a.Swap(&b); }
   inline void Swap(KovaaksJetpack* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -4476,7 +4480,7 @@ class KovaaksDodgeProfile final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksDodgeProfile*>(
         &_KovaaksDodgeProfile_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 20;
+  static constexpr int kIndexInFileMessages = 21;
   friend void swap(KovaaksDodgeProfile& a, KovaaksDodgeProfile& b) { a.Swap(&b); }
   inline void Swap(KovaaksDodgeProfile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -5167,6 +5171,228 @@ class KovaaksDodgeProfile final : public ::google::protobuf::Message
 extern const ::google::protobuf::internal::ClassDataFull KovaaksDodgeProfile_class_data_;
 // -------------------------------------------------------------------
 
+class FovLock final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:aim.FovLock) */ {
+ public:
+  inline FovLock() : FovLock(nullptr) {}
+  ~FovLock() PROTOBUF_FINAL;
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+  void operator delete(FovLock* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+    SharedDtor(*msg);
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(FovLock));
+  }
+#endif
+
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR FovLock(::google::protobuf::internal::ConstantInitialized);
+
+  inline FovLock(const FovLock& from) : FovLock(nullptr, from) {}
+  inline FovLock(FovLock&& from) noexcept
+      : FovLock(nullptr, ::std::move(from)) {}
+  inline FovLock& operator=(const FovLock& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline FovLock& operator=(FovLock&& from) noexcept {
+    if (this == &from) return *this;
+    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const FovLock& default_instance() {
+    return *reinterpret_cast<const FovLock*>(
+        &_FovLock_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 5;
+  friend void swap(FovLock& a, FovLock& b) { a.Swap(&b); }
+  inline void Swap(FovLock* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(FovLock* PROTOBUF_NONNULL other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  FovLock* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<FovLock>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const FovLock& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const FovLock& from) { FovLock::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
+                        const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
+      ::uint8_t* PROTOBUF_NONNULL target,
+      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static void SharedDtor(MessageLite& self);
+  void InternalSwap(FovLock* PROTOBUF_NONNULL other);
+ private:
+  template <typename T>
+  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
+  static ::absl::string_view FullMessageName() { return "aim.FovLock"; }
+
+  explicit FovLock(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  FovLock(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const FovLock& from);
+  FovLock(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, FovLock&& from) noexcept
+      : FovLock(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
+  static void* PROTOBUF_NONNULL PlacementNew_(
+      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  static constexpr auto InternalNewImpl_();
+
+ public:
+  static constexpr auto InternalGenerateClassData_();
+
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kScaleFieldNumber = 3,
+    kMinFieldNumber = 1,
+    kMaxFieldNumber = 2,
+  };
+  // string scale = 3;
+  bool has_scale() const;
+  void clear_scale() ;
+  const ::std::string& scale() const;
+  template <typename Arg_ = const ::std::string&, typename... Args_>
+  void set_scale(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_scale();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_scale();
+  void set_allocated_scale(::std::string* PROTOBUF_NULLABLE value);
+
+  private:
+  const ::std::string& _internal_scale() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_scale(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_scale();
+
+  public:
+  // float min = 1;
+  bool has_min() const;
+  void clear_min() ;
+  float min() const;
+  void set_min(float value);
+
+  private:
+  float _internal_min() const;
+  void _internal_set_min(float value);
+
+  public:
+  // float max = 2;
+  bool has_max() const;
+  void clear_max() ;
+  float max() const;
+  void set_max(float value);
+
+  private:
+  float _internal_max() const;
+  void _internal_set_max(float value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:aim.FovLock)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<2, 3,
+                                   0, 25,
+                                   2>
+      _table_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+    inline explicit Impl_(
+        ::google::protobuf::internal::InternalVisibility visibility,
+        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+        const FovLock& from_msg);
+    ::google::protobuf::internal::HasBits<1> _has_bits_;
+    ::google::protobuf::internal::CachedSize _cached_size_;
+    ::google::protobuf::internal::ArenaStringPtr scale_;
+    float min_;
+    float max_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_scenario_2eproto;
+};
+
+extern const ::google::protobuf::internal::ClassDataFull FovLock_class_data_;
+// -------------------------------------------------------------------
+
 class CylinderRoom final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:aim.CylinderRoom) */ {
  public:
@@ -5669,7 +5895,7 @@ class WallWanderProfile final : public ::google::protobuf::Message
     return *reinterpret_cast<const WallWanderProfile*>(
         &_WallWanderProfile_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 56;
+  static constexpr int kIndexInFileMessages = 57;
   friend void swap(WallWanderProfile& a, WallWanderProfile& b) { a.Swap(&b); }
   inline void Swap(WallWanderProfile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -5916,7 +6142,7 @@ class WallArcScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const WallArcScenarioDef*>(
         &_WallArcScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 55;
+  static constexpr int kIndexInFileMessages = 56;
   friend void swap(WallArcScenarioDef& a, WallArcScenarioDef& b) { a.Swap(&b); }
   inline void Swap(WallArcScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -6173,7 +6399,7 @@ class TargetProfile final : public ::google::protobuf::Message
     kPill = 10,
     TYPE_NOT_SET = 0,
   };
-  static constexpr int kIndexInFileMessages = 60;
+  static constexpr int kIndexInFileMessages = 61;
   friend void swap(TargetProfile& a, TargetProfile& b) { a.Swap(&b); }
   inline void Swap(TargetProfile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -6568,7 +6794,7 @@ class StrafeProfile final : public ::google::protobuf::Message
     return *reinterpret_cast<const StrafeProfile*>(
         &_StrafeProfile_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 51;
+  static constexpr int kIndexInFileMessages = 52;
   friend void swap(StrafeProfile& a, StrafeProfile& b) { a.Swap(&b); }
   inline void Swap(StrafeProfile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -6966,7 +7192,7 @@ class SineScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const SineScenarioDef*>(
         &_SineScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 45;
+  static constexpr int kIndexInFileMessages = 46;
   friend void swap(SineScenarioDef& a, SineScenarioDef& b) { a.Swap(&b); }
   inline void Swap(SineScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -7200,7 +7426,7 @@ class ShotType final : public ::google::protobuf::Message
     kPokeInstant = 7,
     TYPE_NOT_SET = 0,
   };
-  static constexpr int kIndexInFileMessages = 15;
+  static constexpr int kIndexInFileMessages = 16;
   friend void swap(ShotType& a, ShotType& b) { a.Swap(&b); }
   inline void Swap(ShotType* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -7642,7 +7868,7 @@ class RegionVec2 final : public ::google::protobuf::Message
     return *reinterpret_cast<const RegionVec2*>(
         &_RegionVec2_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 7;
+  static constexpr int kIndexInFileMessages = 8;
   friend void swap(RegionVec2& a, RegionVec2& b) { a.Swap(&b); }
   inline void Swap(RegionVec2* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -7854,7 +8080,7 @@ class RectangleTargetRegion final : public ::google::protobuf::Message
     return *reinterpret_cast<const RectangleTargetRegion*>(
         &_RectangleTargetRegion_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 9;
+  static constexpr int kIndexInFileMessages = 10;
   friend void swap(RectangleTargetRegion& a, RectangleTargetRegion& b) { a.Swap(&b); }
   inline void Swap(RectangleTargetRegion* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -8342,7 +8568,7 @@ class KovaaksWeapon final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksWeapon*>(
         &_KovaaksWeapon_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 30;
+  static constexpr int kIndexInFileMessages = 31;
   friend void swap(KovaaksWeapon& a, KovaaksWeapon& b) { a.Swap(&b); }
   inline void Swap(KovaaksWeapon* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -8845,7 +9071,7 @@ class KovaaksSpawnPoint final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksSpawnPoint*>(
         &_KovaaksSpawnPoint_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 18;
+  static constexpr int kIndexInFileMessages = 19;
   friend void swap(KovaaksSpawnPoint& a, KovaaksSpawnPoint& b) { a.Swap(&b); }
   inline void Swap(KovaaksSpawnPoint* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -9103,7 +9329,7 @@ class KovaaksScoring final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksScoring*>(
         &_KovaaksScoring_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 34;
+  static constexpr int kIndexInFileMessages = 35;
   friend void swap(KovaaksScoring& a, KovaaksScoring& b) { a.Swap(&b); }
   inline void Swap(KovaaksScoring* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -9489,7 +9715,7 @@ class KovaaksPlayerKnock final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksPlayerKnock*>(
         &_KovaaksPlayerKnock_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 33;
+  static constexpr int kIndexInFileMessages = 34;
   friend void swap(KovaaksPlayerKnock& a, KovaaksPlayerKnock& b) { a.Swap(&b); }
   inline void Swap(KovaaksPlayerKnock* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -9754,7 +9980,7 @@ class KovaaksPlane final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksPlane*>(
         &_KovaaksPlane_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 28;
+  static constexpr int kIndexInFileMessages = 29;
   friend void swap(KovaaksPlane& a, KovaaksPlane& b) { a.Swap(&b); }
   inline void Swap(KovaaksPlane* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -9962,7 +10188,7 @@ class KovaaksMovement final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksMovement*>(
         &_KovaaksMovement_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 21;
+  static constexpr int kIndexInFileMessages = 22;
   friend void swap(KovaaksMovement& a, KovaaksMovement& b) { a.Swap(&b); }
   inline void Swap(KovaaksMovement* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -10629,7 +10855,7 @@ class KovaaksCharacter final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksCharacter*>(
         &_KovaaksCharacter_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 19;
+  static constexpr int kIndexInFileMessages = 20;
   friend void swap(KovaaksCharacter& a, KovaaksCharacter& b) { a.Swap(&b); }
   inline void Swap(KovaaksCharacter* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -11038,7 +11264,7 @@ class EllipseTargetRegion final : public ::google::protobuf::Message
     return *reinterpret_cast<const EllipseTargetRegion*>(
         &_EllipseTargetRegion_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 10;
+  static constexpr int kIndexInFileMessages = 11;
   friend void swap(EllipseTargetRegion& a, EllipseTargetRegion& b) { a.Swap(&b); }
   inline void Swap(EllipseTargetRegion* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -11250,7 +11476,7 @@ class CircleTargetRegion final : public ::google::protobuf::Message
     return *reinterpret_cast<const CircleTargetRegion*>(
         &_CircleTargetRegion_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 11;
+  static constexpr int kIndexInFileMessages = 12;
   friend void swap(CircleTargetRegion& a, CircleTargetRegion& b) { a.Swap(&b); }
   inline void Swap(CircleTargetRegion* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -11462,7 +11688,7 @@ class CircleScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const CircleScenarioDef*>(
         &_CircleScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 40;
+  static constexpr int kIndexInFileMessages = 41;
   friend void swap(CircleScenarioDef& a, CircleScenarioDef& b) { a.Swap(&b); }
   inline void Swap(CircleScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -11755,7 +11981,7 @@ class Bounds final : public ::google::protobuf::Message
     return *reinterpret_cast<const Bounds*>(
         &_Bounds_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 49;
+  static constexpr int kIndexInFileMessages = 50;
   friend void swap(Bounds& a, Bounds& b) { a.Swap(&b); }
   inline void Swap(Bounds* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -11984,7 +12210,7 @@ class BounceProfile final : public ::google::protobuf::Message
     return *reinterpret_cast<const BounceProfile*>(
         &_BounceProfile_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 53;
+  static constexpr int kIndexInFileMessages = 54;
   friend void swap(BounceProfile& a, BounceProfile& b) { a.Swap(&b); }
   inline void Swap(BounceProfile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -12381,7 +12607,7 @@ class AngleStrafeProfile final : public ::google::protobuf::Message
     return *reinterpret_cast<const AngleStrafeProfile*>(
         &_AngleStrafeProfile_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 48;
+  static constexpr int kIndexInFileMessages = 49;
   friend void swap(AngleStrafeProfile& a, AngleStrafeProfile& b) { a.Swap(&b); }
   inline void Swap(AngleStrafeProfile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -12721,7 +12947,7 @@ class TargetRegion final : public ::google::protobuf::Message
     kPoint = 13,
     TYPE_NOT_SET = 0,
   };
-  static constexpr int kIndexInFileMessages = 8;
+  static constexpr int kIndexInFileMessages = 9;
   friend void swap(TargetRegion& a, TargetRegion& b) { a.Swap(&b); }
   inline void Swap(TargetRegion* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -13115,7 +13341,7 @@ class TargetDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const TargetDef*>(
         &_TargetDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 58;
+  static constexpr int kIndexInFileMessages = 59;
   friend void swap(TargetDef& a, TargetDef& b) { a.Swap(&b); }
   inline void Swap(TargetDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -13623,7 +13849,7 @@ class KovaaksSolid final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksSolid*>(
         &_KovaaksSolid_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 29;
+  static constexpr int kIndexInFileMessages = 30;
   friend void swap(KovaaksSolid& a, KovaaksSolid& b) { a.Swap(&b); }
   inline void Swap(KovaaksSolid* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -13832,7 +14058,7 @@ class KovaaksPlayerMovement final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksPlayerMovement*>(
         &_KovaaksPlayerMovement_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 37;
+  static constexpr int kIndexInFileMessages = 38;
   friend void swap(KovaaksPlayerMovement& a, KovaaksPlayerMovement& b) { a.Swap(&b); }
   inline void Swap(KovaaksPlayerMovement* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -14070,7 +14296,7 @@ class KovaaksBotProfile final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksBotProfile*>(
         &_KovaaksBotProfile_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 25;
+  static constexpr int kIndexInFileMessages = 26;
   friend void swap(KovaaksBotProfile& a, KovaaksBotProfile& b) { a.Swap(&b); }
   inline void Swap(KovaaksBotProfile* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -14317,7 +14543,7 @@ class CenteringScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const CenteringScenarioDef*>(
         &_CenteringScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 41;
+  static constexpr int kIndexInFileMessages = 42;
   friend void swap(CenteringScenarioDef& a, CenteringScenarioDef& b) { a.Swap(&b); }
   inline void Swap(CenteringScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -14557,7 +14783,7 @@ class TargetPlacementStrategy final : public ::google::protobuf::Message
     return *reinterpret_cast<const TargetPlacementStrategy*>(
         &_TargetPlacementStrategy_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 12;
+  static constexpr int kIndexInFileMessages = 13;
   friend void swap(TargetPlacementStrategy& a, TargetPlacementStrategy& b) { a.Swap(&b); }
   inline void Swap(TargetPlacementStrategy* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -14841,7 +15067,7 @@ class Room final : public ::google::protobuf::Message
     kMeshRoom = 24,
     TYPE_NOT_SET = 0,
   };
-  static constexpr int kIndexInFileMessages = 5;
+  static constexpr int kIndexInFileMessages = 6;
   friend void swap(Room& a, Room& b) { a.Swap(&b); }
   inline void Swap(Room* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -14932,6 +15158,7 @@ class Room final : public ::google::protobuf::Message
     kCameraUpFieldNumber = 2,
     kCameraFrontFieldNumber = 3,
     kLookAtPointFieldNumber = 7,
+    kFovLockFieldNumber = 11,
     kStartPitchFieldNumber = 4,
     kStartYawFieldNumber = 5,
     kHorizontalFovFieldNumber = 6,
@@ -15001,6 +15228,21 @@ class Room final : public ::google::protobuf::Message
   private:
   const ::aim::RegionVec2& _internal_look_at_point() const;
   ::aim::RegionVec2* PROTOBUF_NONNULL _internal_mutable_look_at_point();
+
+  public:
+  // .aim.FovLock fov_lock = 11;
+  bool has_fov_lock() const;
+  void clear_fov_lock() ;
+  const ::aim::FovLock& fov_lock() const;
+  [[nodiscard]] ::aim::FovLock* PROTOBUF_NULLABLE release_fov_lock();
+  ::aim::FovLock* PROTOBUF_NONNULL mutable_fov_lock();
+  void set_allocated_fov_lock(::aim::FovLock* PROTOBUF_NULLABLE value);
+  void unsafe_arena_set_allocated_fov_lock(::aim::FovLock* PROTOBUF_NULLABLE value);
+  ::aim::FovLock* PROTOBUF_NULLABLE unsafe_arena_release_fov_lock();
+
+  private:
+  const ::aim::FovLock& _internal_fov_lock() const;
+  ::aim::FovLock* PROTOBUF_NONNULL _internal_mutable_fov_lock();
 
   public:
   // float start_pitch = 4;
@@ -15155,8 +15397,8 @@ class Room final : public ::google::protobuf::Message
   inline bool has_type() const;
   inline void clear_has_type();
   friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<4, 14,
-                                   8, 0,
+  static const ::google::protobuf::internal::TcParseTable<4, 15,
+                                   9, 0,
                                    2>
       _table_;
 
@@ -15181,6 +15423,7 @@ class Room final : public ::google::protobuf::Message
     ::aim::StoredVec3* PROTOBUF_NULLABLE camera_up_;
     ::aim::StoredVec3* PROTOBUF_NULLABLE camera_front_;
     ::aim::RegionVec2* PROTOBUF_NULLABLE look_at_point_;
+    ::aim::FovLock* PROTOBUF_NULLABLE fov_lock_;
     float start_pitch_;
     float start_yaw_;
     float horizontal_fov_;
@@ -15260,7 +15503,7 @@ class KovaaksBot final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksBot*>(
         &_KovaaksBot_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 27;
+  static constexpr int kIndexInFileMessages = 28;
   friend void swap(KovaaksBot& a, KovaaksBot& b) { a.Swap(&b); }
   inline void Swap(KovaaksBot* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -15557,7 +15800,7 @@ class WaypointScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const WaypointScenarioDef*>(
         &_WaypointScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 42;
+  static constexpr int kIndexInFileMessages = 43;
   friend void swap(WaypointScenarioDef& a, WaypointScenarioDef& b) { a.Swap(&b); }
   inline void Swap(WaypointScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -15764,7 +16007,7 @@ class WallWanderScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const WallWanderScenarioDef*>(
         &_WallWanderScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 57;
+  static constexpr int kIndexInFileMessages = 58;
   friend void swap(WallWanderScenarioDef& a, WallWanderScenarioDef& b) { a.Swap(&b); }
   inline void Swap(WallWanderScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -15995,7 +16238,7 @@ class StrafeScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const StrafeScenarioDef*>(
         &_StrafeScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 52;
+  static constexpr int kIndexInFileMessages = 53;
   friend void swap(StrafeScenarioDef& a, StrafeScenarioDef& b) { a.Swap(&b); }
   inline void Swap(StrafeScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -16371,7 +16614,7 @@ class StaticScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const StaticScenarioDef*>(
         &_StaticScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 39;
+  static constexpr int kIndexInFileMessages = 40;
   friend void swap(StaticScenarioDef& a, StaticScenarioDef& b) { a.Swap(&b); }
   inline void Swap(StaticScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -16566,7 +16809,7 @@ class ReferenceScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const ReferenceScenarioDef*>(
         &_ReferenceScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 38;
+  static constexpr int kIndexInFileMessages = 39;
   friend void swap(ReferenceScenarioDef& a, ReferenceScenarioDef& b) { a.Swap(&b); }
   inline void Swap(ReferenceScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -16866,7 +17109,7 @@ class LinearScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const LinearScenarioDef*>(
         &_LinearScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 44;
+  static constexpr int kIndexInFileMessages = 45;
   friend void swap(LinearScenarioDef& a, LinearScenarioDef& b) { a.Swap(&b); }
   inline void Swap(LinearScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -17113,7 +17356,7 @@ class KovaaksScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const KovaaksScenarioDef*>(
         &_KovaaksScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 36;
+  static constexpr int kIndexInFileMessages = 37;
   friend void swap(KovaaksScenarioDef& a, KovaaksScenarioDef& b) { a.Swap(&b); }
   inline void Swap(KovaaksScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -17562,7 +17805,7 @@ class BounceScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const BounceScenarioDef*>(
         &_BounceScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 54;
+  static constexpr int kIndexInFileMessages = 55;
   friend void swap(BounceScenarioDef& a, BounceScenarioDef& b) { a.Swap(&b); }
   inline void Swap(BounceScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -17954,7 +18197,7 @@ class BarrelScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const BarrelScenarioDef*>(
         &_BarrelScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 43;
+  static constexpr int kIndexInFileMessages = 44;
   friend void swap(BarrelScenarioDef& a, BarrelScenarioDef& b) { a.Swap(&b); }
   inline void Swap(BarrelScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -18162,7 +18405,7 @@ class AngleStrafeScenarioDef final : public ::google::protobuf::Message
     return *reinterpret_cast<const AngleStrafeScenarioDef*>(
         &_AngleStrafeScenarioDef_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 50;
+  static constexpr int kIndexInFileMessages = 51;
   friend void swap(AngleStrafeScenarioDef& a, AngleStrafeScenarioDef& b) { a.Swap(&b); }
   inline void Swap(AngleStrafeScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -18476,7 +18719,7 @@ class ScenarioDef final : public ::google::protobuf::Message
     kKovaaksDef = 43,
     TYPE_NOT_SET = 0,
   };
-  static constexpr int kIndexInFileMessages = 17;
+  static constexpr int kIndexInFileMessages = 18;
   friend void swap(ScenarioDef& a, ScenarioDef& b) { a.Swap(&b); }
   inline void Swap(ScenarioDef* PROTOBUF_NONNULL other) {
     if (other == this) return;
@@ -19735,6 +19978,137 @@ MeshRoom::_internal_mutable_faces() {
 
 // -------------------------------------------------------------------
 
+// FovLock
+
+// float min = 1;
+inline bool FovLock::has_min() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
+  return value;
+}
+inline void FovLock::clear_min() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000002U);
+}
+inline float FovLock::min() const {
+  // @@protoc_insertion_point(field_get:aim.FovLock.min)
+  return _internal_min();
+}
+inline void FovLock::set_min(float value) {
+  _internal_set_min(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
+  // @@protoc_insertion_point(field_set:aim.FovLock.min)
+}
+inline float FovLock::_internal_min() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.min_;
+}
+inline void FovLock::_internal_set_min(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.min_ = value;
+}
+
+// float max = 2;
+inline bool FovLock::has_max() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000004U);
+  return value;
+}
+inline void FovLock::clear_max() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_ = 0;
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+inline float FovLock::max() const {
+  // @@protoc_insertion_point(field_get:aim.FovLock.max)
+  return _internal_max();
+}
+inline void FovLock::set_max(float value) {
+  _internal_set_max(value);
+  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
+  // @@protoc_insertion_point(field_set:aim.FovLock.max)
+}
+inline float FovLock::_internal_max() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.max_;
+}
+inline void FovLock::_internal_set_max(float value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.max_ = value;
+}
+
+// string scale = 3;
+inline bool FovLock::has_scale() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
+  return value;
+}
+inline void FovLock::clear_scale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.scale_.ClearToEmpty();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000001U);
+}
+inline const ::std::string& FovLock::scale() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.FovLock.scale)
+  return _internal_scale();
+}
+template <typename Arg_, typename... Args_>
+PROTOBUF_ALWAYS_INLINE void FovLock::set_scale(Arg_&& arg, Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  _impl_.scale_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:aim.FovLock.scale)
+}
+inline ::std::string* PROTOBUF_NONNULL FovLock::mutable_scale()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  ::std::string* _s = _internal_mutable_scale();
+  // @@protoc_insertion_point(field_mutable:aim.FovLock.scale)
+  return _s;
+}
+inline const ::std::string& FovLock::_internal_scale() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.scale_.Get();
+}
+inline void FovLock::_internal_set_scale(const ::std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.scale_.Set(value, GetArena());
+}
+inline ::std::string* PROTOBUF_NONNULL FovLock::_internal_mutable_scale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.scale_.Mutable( GetArena());
+}
+inline ::std::string* PROTOBUF_NULLABLE FovLock::release_scale() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.FovLock.scale)
+  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
+    return nullptr;
+  }
+  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  auto* released = _impl_.scale_.Release();
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
+    _impl_.scale_.Set("", GetArena());
+  }
+  return released;
+}
+inline void FovLock::set_allocated_scale(::std::string* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
+  }
+  _impl_.scale_.SetAllocated(value, GetArena());
+  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.scale_.IsDefault()) {
+    _impl_.scale_.Set("", GetArena());
+  }
+  // @@protoc_insertion_point(field_set_allocated:aim.FovLock.scale)
+}
+
+// -------------------------------------------------------------------
+
 // Room
 
 // .aim.StoredVec3 camera_position = 1;
@@ -20018,14 +20392,14 @@ inline void Room::set_allocated_camera_front(::aim::StoredVec3* PROTOBUF_NULLABL
 
 // float start_pitch = 4;
 inline bool Room::has_start_pitch() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
   return value;
 }
 inline void Room::clear_start_pitch() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.start_pitch_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000010U);
+                  0x00000020U);
 }
 inline float Room::start_pitch() const {
   // @@protoc_insertion_point(field_get:aim.Room.start_pitch)
@@ -20033,7 +20407,7 @@ inline float Room::start_pitch() const {
 }
 inline void Room::set_start_pitch(float value) {
   _internal_set_start_pitch(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
   // @@protoc_insertion_point(field_set:aim.Room.start_pitch)
 }
 inline float Room::_internal_start_pitch() const {
@@ -20047,14 +20421,14 @@ inline void Room::_internal_set_start_pitch(float value) {
 
 // float start_yaw = 5;
 inline bool Room::has_start_yaw() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000020U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
   return value;
 }
 inline void Room::clear_start_yaw() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.start_yaw_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000020U);
+                  0x00000040U);
 }
 inline float Room::start_yaw() const {
   // @@protoc_insertion_point(field_get:aim.Room.start_yaw)
@@ -20062,7 +20436,7 @@ inline float Room::start_yaw() const {
 }
 inline void Room::set_start_yaw(float value) {
   _internal_set_start_yaw(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000020U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
   // @@protoc_insertion_point(field_set:aim.Room.start_yaw)
 }
 inline float Room::_internal_start_yaw() const {
@@ -20175,14 +20549,14 @@ inline void Room::set_allocated_look_at_point(::aim::RegionVec2* PROTOBUF_NULLAB
 
 // float horizontal_fov = 6;
 inline bool Room::has_horizontal_fov() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000040U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000080U);
   return value;
 }
 inline void Room::clear_horizontal_fov() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.horizontal_fov_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000040U);
+                  0x00000080U);
 }
 inline float Room::horizontal_fov() const {
   // @@protoc_insertion_point(field_get:aim.Room.horizontal_fov)
@@ -20190,7 +20564,7 @@ inline float Room::horizontal_fov() const {
 }
 inline void Room::set_horizontal_fov(float value) {
   _internal_set_horizontal_fov(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000040U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
   // @@protoc_insertion_point(field_set:aim.Room.horizontal_fov)
 }
 inline float Room::_internal_horizontal_fov() const {
@@ -20207,7 +20581,7 @@ inline void Room::clear_draw_floor_shadows() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.draw_floor_shadows_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000080U);
+                  0x00000100U);
 }
 inline bool Room::draw_floor_shadows() const {
   // @@protoc_insertion_point(field_get:aim.Room.draw_floor_shadows)
@@ -20215,7 +20589,7 @@ inline bool Room::draw_floor_shadows() const {
 }
 inline void Room::set_draw_floor_shadows(bool value) {
   _internal_set_draw_floor_shadows(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000080U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
   // @@protoc_insertion_point(field_set:aim.Room.draw_floor_shadows)
 }
 inline bool Room::_internal_draw_floor_shadows() const {
@@ -20232,7 +20606,7 @@ inline void Room::clear_draw_roof_shadows() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.draw_roof_shadows_ = false;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000100U);
+                  0x00000200U);
 }
 inline bool Room::draw_roof_shadows() const {
   // @@protoc_insertion_point(field_get:aim.Room.draw_roof_shadows)
@@ -20240,7 +20614,7 @@ inline bool Room::draw_roof_shadows() const {
 }
 inline void Room::set_draw_roof_shadows(bool value) {
   _internal_set_draw_roof_shadows(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000100U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
   // @@protoc_insertion_point(field_set:aim.Room.draw_roof_shadows)
 }
 inline bool Room::_internal_draw_roof_shadows() const {
@@ -20254,14 +20628,14 @@ inline void Room::_internal_set_draw_roof_shadows(bool value) {
 
 // float view_distance = 10;
 inline bool Room::has_view_distance() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000200U);
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000400U);
   return value;
 }
 inline void Room::clear_view_distance() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.view_distance_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
-                  0x00000200U);
+                  0x00000400U);
 }
 inline float Room::view_distance() const {
   // @@protoc_insertion_point(field_get:aim.Room.view_distance)
@@ -20269,7 +20643,7 @@ inline float Room::view_distance() const {
 }
 inline void Room::set_view_distance(float value) {
   _internal_set_view_distance(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000200U);
+  SetHasBit(_impl_._has_bits_[0], 0x00000400U);
   // @@protoc_insertion_point(field_set:aim.Room.view_distance)
 }
 inline float Room::_internal_view_distance() const {
@@ -20279,6 +20653,105 @@ inline float Room::_internal_view_distance() const {
 inline void Room::_internal_set_view_distance(float value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.view_distance_ = value;
+}
+
+// .aim.FovLock fov_lock = 11;
+inline bool Room::has_fov_lock() const {
+  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000010U);
+  PROTOBUF_ASSUME(!value || _impl_.fov_lock_ != nullptr);
+  return value;
+}
+inline void Room::clear_fov_lock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.fov_lock_ != nullptr) _impl_.fov_lock_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+inline const ::aim::FovLock& Room::_internal_fov_lock() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  const ::aim::FovLock* p = _impl_.fov_lock_;
+  return p != nullptr ? *p : reinterpret_cast<const ::aim::FovLock&>(::aim::_FovLock_default_instance_);
+}
+inline const ::aim::FovLock& Room::fov_lock() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:aim.Room.fov_lock)
+  return _internal_fov_lock();
+}
+inline void Room::unsafe_arena_set_allocated_fov_lock(
+    ::aim::FovLock* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.fov_lock_);
+  }
+  _impl_.fov_lock_ = reinterpret_cast<::aim::FovLock*>(value);
+  if (value != nullptr) {
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:aim.Room.fov_lock)
+}
+inline ::aim::FovLock* PROTOBUF_NULLABLE Room::release_fov_lock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::aim::FovLock* released = _impl_.fov_lock_;
+  _impl_.fov_lock_ = nullptr;
+  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
+    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
+    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    if (GetArena() == nullptr) {
+      delete old;
+    }
+  } else {
+    if (GetArena() != nullptr) {
+      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
+    }
+  }
+  return released;
+}
+inline ::aim::FovLock* PROTOBUF_NULLABLE Room::unsafe_arena_release_fov_lock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:aim.Room.fov_lock)
+
+  ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::aim::FovLock* temp = _impl_.fov_lock_;
+  _impl_.fov_lock_ = nullptr;
+  return temp;
+}
+inline ::aim::FovLock* PROTOBUF_NONNULL Room::_internal_mutable_fov_lock() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.fov_lock_ == nullptr) {
+    auto* p = ::google::protobuf::Message::DefaultConstruct<::aim::FovLock>(GetArena());
+    _impl_.fov_lock_ = reinterpret_cast<::aim::FovLock*>(p);
+  }
+  return _impl_.fov_lock_;
+}
+inline ::aim::FovLock* PROTOBUF_NONNULL Room::mutable_fov_lock()
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  ::aim::FovLock* _msg = _internal_mutable_fov_lock();
+  // @@protoc_insertion_point(field_mutable:aim.Room.fov_lock)
+  return _msg;
+}
+inline void Room::set_allocated_fov_lock(::aim::FovLock* PROTOBUF_NULLABLE value) {
+  ::google::protobuf::Arena* message_arena = GetArena();
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (message_arena == nullptr) {
+    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.fov_lock_);
+  }
+
+  if (value != nullptr) {
+    ::google::protobuf::Arena* submessage_arena = value->GetArena();
+    if (message_arena != submessage_arena) {
+      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
+    }
+    SetHasBit(_impl_._has_bits_[0], 0x00000010U);
+  } else {
+    ClearHasBit(_impl_._has_bits_[0], 0x00000010U);
+  }
+
+  _impl_.fov_lock_ = reinterpret_cast<::aim::FovLock*>(value);
+  // @@protoc_insertion_point(field_set_allocated:aim.Room.fov_lock)
 }
 
 // .aim.SimpleRoom simple_room = 21;

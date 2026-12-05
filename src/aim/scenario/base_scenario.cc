@@ -213,6 +213,7 @@ void BaseScenario::HandleProximityTrackingHits(UpdateStateData* data) {
 void BaseScenario::HandleTrackingHits(UpdateStateData* data) {
   if (data->is_click_held) {
     auto maybe_hit_target_id = target_manager_.GetNearestHitTarget(camera_, look_at_.front);
+    AuditShot(look_at_.front, maybe_hit_target_id);
     if (!tracking_sound_ && !is_preview()) {
       tracking_sound_ = std::make_unique<TrackingSound>(settings_.sounds(),
                                                         settings_.tracking_shots_per_second(),
@@ -341,6 +342,7 @@ void BaseScenario::OnPause() {
 
 void BaseScenario::HandlePokeInstantHits(UpdateStateData* data) {
   auto maybe_hit_target_id = target_manager_.GetNearestHitTarget(camera_, look_at_.front);
+  AuditShot(look_at_.front, maybe_hit_target_id);
   if (maybe_hit_target_id.has_value()) {
     stats_.num_hits++;
     stats_.num_shots++;
@@ -361,6 +363,7 @@ void BaseScenario::HandlePokeInstantHits(UpdateStateData* data) {
 
 void BaseScenario::HandlePokeHits(UpdateStateData* data) {
   auto maybe_hit_target_id = target_manager_.GetNearestHitTarget(camera_, look_at_.front);
+  AuditShot(look_at_.front, maybe_hit_target_id);
   if (!maybe_hit_target_id.has_value()) {
     // No current target. Clear.
     current_poke_target_id_ = {};
@@ -439,11 +442,14 @@ void BaseScenario::HandleClickHits(UpdateStateData* data) {
 
   last_shot_time_micros_ = now_micros;
   stats_.num_shots++;
-  auto maybe_hit_target_id = target_manager_.GetNearestHitTarget(camera_, look_at_.front);
+  // Where the crosshair was at the moment of the click (see Scenario::OnEvents).
+  const glm::vec3 shot_front = data->click_front.value_or(look_at_.front);
+  auto maybe_hit_target_id = target_manager_.GetNearestHitTarget(camera_, shot_front);
+  AuditShot(shot_front, maybe_hit_target_id);
   if (replay_) {
     replay_->AddMouseClick(timer_.GetElapsedMicros(), maybe_hit_target_id.has_value());
   }
-  RecordShot(look_at_.front, maybe_hit_target_id);
+  RecordShot(shot_front, maybe_hit_target_id);
 
   bool is_hit = maybe_hit_target_id.has_value();
   if (!is_hit) {
@@ -452,14 +458,14 @@ void BaseScenario::HandleClickHits(UpdateStateData* data) {
     if (def_.shot_type().remove_closest_on_miss()) {
       // TODO(mjohns): Count partial kill for multi click?
       std::optional<u16> target_id_to_remove =
-          target_manager_.GetNearestTargetOnMiss(camera_, look_at_.front);
+          target_manager_.GetNearestTargetOnMiss(camera_, shot_front);
       if (target_id_to_remove.has_value()) {
         AddNewTarget(*target_id_to_remove);
       }
     }
     if (def_.shot_type().has_ghost_closest_on_miss()) {
       std::optional<u16> target_id_to_ghost =
-          target_manager_.GetNearestTargetOnMiss(camera_, look_at_.front);
+          target_manager_.GetNearestTargetOnMiss(camera_, shot_front);
       if (target_id_to_ghost.has_value()) {
         float time_to_wait = def_.shot_type().ghost_closest_on_miss();
         bool unghost = def_.shot_type().unghost_miss_on_expiration();

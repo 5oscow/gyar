@@ -992,6 +992,11 @@ class ScenarioEditorScreen : public UiScreen {
     ImGui::End();
   }
 
+  // While the room is being edited, it is the background.
+  bool WantsLiveBackground() override {
+    return !editing_room_;
+  }
+
   void Render() override {
     if (!editing_room_) {
       UiScreen::Render();

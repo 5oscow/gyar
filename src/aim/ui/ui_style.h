@@ -26,10 +26,10 @@ inline ImVec4 kSidebarBg = kChrome;
 inline ImVec4 kSurface = ImVec4(0.086f, 0.063f, 0.145f, 1.0f);      // #161025
 inline ImVec4 kSurfaceHigh = ImVec4(0.129f, 0.094f, 0.220f, 1.0f);  // #211838
 
-// Text.
-inline ImVec4 kText = ImVec4(0.949f, 0.941f, 0.969f, 1.0f);       // #F2F0F7
-inline ImVec4 kTextMuted = ImVec4(0.655f, 0.635f, 0.722f, 1.0f);  // #A7A2B8
-inline ImVec4 kTextFaint = ImVec4(0.447f, 0.424f, 0.525f, 1.0f);  // #726C86
+// Text. Brighter than on a flat background: it sits on frosted glass over a live scene.
+inline ImVec4 kText = ImVec4(0.965f, 0.953f, 0.984f, 1.0f);       // #F6F3FB
+inline ImVec4 kTextMuted = ImVec4(0.722f, 0.698f, 0.788f, 1.0f);  // #B8B2C9
+inline ImVec4 kTextFaint = ImVec4(0.537f, 0.510f, 0.627f, 1.0f);  // #8982A0
 
 // Accent: what you can act on, selection and charts.
 inline ImVec4 kAccent = ImVec4(0.776f, 1.0f, 0.0f, 1.0f);            // #C6FF00
@@ -246,8 +246,92 @@ void BigStat(const std::string& caption,
              const std::string& detail = "",
              const ImVec4& value_color = color::kText);
 
-// Fills a rect with the app backdrop (tone, and the dot grid / grid / glow pattern).
+// Fills a rect with the app backdrop: over the live background (see DrawLiveBackground) only the
+// pattern is added; without it, the tone and the pattern.
 void DrawBackdrop(ImDrawList* draw_list, const ImVec2& min, const ImVec2& max);
+
+// The live background of every menu: a scenario playing behind frosted glass (MenuBackdrop) and
+// the tint that keeps text readable on it. Call once per UI frame, after NewFrame. Returns false
+// when there is none (a plain background is drawn instead).
+bool DrawLiveBackground();
+// Whether this frame's menus are drawn over the live background.
+bool HasLiveBackground();
+
+// ---------------------------------------------------------------------------------------------
+// Shapes. gyar's surfaces have diagonally cut corners: buttons the top left and bottom right,
+// panels and tiles only the bottom right (so a picture along their top edge is never clipped).
+
+enum ChamferCorners : int {
+  kCutTopLeft = 1,
+  kCutTopRight = 2,
+  kCutBottomRight = 4,
+  kCutBottomLeft = 8,
+  kCutButton = kCutTopLeft | kCutBottomRight,
+  kCutPanel = kCutBottomRight,
+};
+// Size of a corner cut for something this tall (scaled by the rounding setting; 0 = square).
+float ChamferCut(float height);
+void ChamferRectFilled(ImDrawList* draw_list,
+                       const ImVec2& min,
+                       const ImVec2& max,
+                       ImU32 color,
+                       float cut,
+                       int corners = kCutPanel);
+void ChamferRect(ImDrawList* draw_list,
+                 const ImVec2& min,
+                 const ImVec2& max,
+                 ImU32 color,
+                 float cut,
+                 int corners = kCutPanel,
+                 float thickness = 1.0f);
+// A frosted glass panel: a translucent fill, a lit top edge and a hairline border.
+void GlassPanel(ImDrawList* draw_list,
+                const ImVec2& min,
+                const ImVec2& max,
+                float strength = 1.0f,
+                int corners = kCutPanel);
+
+// Navigation in the left rail: a big uppercase label with an accent bar and a wash when selected.
+// Collapsed, only the icon shows, centred.
+bool RailNavItem(const char* icon,
+                 const std::string& label,
+                 bool selected,
+                 bool collapsed = false,
+                 const std::string& tooltip = "");
+
+// A smaller rail row for actions under the pages (tools, settings, quit). tint colours the label.
+bool RailAction(const char* icon,
+                const std::string& label,
+                bool collapsed = false,
+                const std::string& tooltip = "",
+                const ImVec4* tint = nullptr);
+
+// The heading of a page, the same on every screen: the title in big uppercase, and under it the
+// logo's colours as a short bar with the subtitle beside it. Drawn at pos; returns its height.
+// The title is clipped to title_width and the subtitle shortened to subtitle_width (0 = no limit).
+float DrawPageHeading(ImDrawList* draw_list,
+                      const ImVec2& pos,
+                      const std::string& title,
+                      const std::string& subtitle,
+                      float title_width = 0,
+                      float subtitle_width = 0);
+
+// Dims the whole window a little more, behind the content of screens that are a single working
+// surface (editors, tools) instead of panels, so their text reads over the live background.
+void DrawFocusScrim();
+
+// The short logo gradient bar under page titles.
+void BrandTick(ImDrawList* draw_list, const ImVec2& pos, float width, float height = 3);
+
+// Uppercase text with letter spacing, at the cursor (or drawn at pos) in the display weight.
+float TrackedTextWidth(const std::string& text, float size, float tracking = 0.04f);
+void DrawTrackedText(ImDrawList* draw_list,
+                     const ImVec2& pos,
+                     const std::string& text,
+                     ImU32 color,
+                     float size,
+                     float tracking = 0.04f,
+                     ImFont* font = nullptr);
 
 // The big accent button used for Play. Shows the icon and label centered.
 bool PlayButton(const char* id, const std::string& label, const ImVec2& size);

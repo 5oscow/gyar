@@ -117,18 +117,24 @@ void DrawScenarioRightClickMenu(const char* popup_id,
   }
 
   bool is_readonly = app.bundle_manager().IsBundleReadonly(GetBundleName(scenario_name));
+  if (ImGui::Selectable(std::format("{} Play", icons::kPlayArrow))) {
+    app.scenario_manager().SetCurrentScenario(scenario_name);
+    app.state().scenario_run_option = ScenarioRunOption::START_CURRENT;
+    app.ReturnToHomeScreen();
+  }
+  ImGui::SpacedSeparator();
   if (!is_readonly && ImGui::Selectable(std::format("{} Edit", icons::kEdit))) {
     ScenarioEditorOptions opts;
     opts.scenario_name = scenario_name;
     app.PushNextScreen(CreateScenarioEditorScreen(opts));
   }
-  if (ImGui::Selectable(std::format("{} Copy", icons::kContentCopy))) {
+  if (ImGui::Selectable(std::format("{} Duplicate", icons::kContentCopy))) {
     ScenarioEditorOptions opts;
     opts.scenario_name = scenario_name;
     opts.is_new_copy = true;
     app.PushNextScreen(CreateScenarioEditorScreen(opts));
   }
-  if (ImGui::Selectable(std::format("{} Select variation", icons::kTune))) {
+  if (ImGui::Selectable(std::format("{} Choose a variation", icons::kTune))) {
     dialogs->select_variation_dialog.NotifyOpen(scenario_name);
   }
   if (ImGui::Selectable(std::format("{} Clear variation", icons::kClear))) {
@@ -138,10 +144,10 @@ void DrawScenarioRightClickMenu(const char* popup_id,
     app.scenario_manager().SetCurrentScenario(new_name);
     app.history_manager().UpdateRecentView(ObjectType::SCENARIO, new_name);
   }
-  if (ImGui::Selectable(std::format("{} Recents", icons::kClear))) {
+  if (ImGui::Selectable(std::format("{} Remove from recents", icons::kClear))) {
     app.history_manager().DeleteRecentView(ObjectType::SCENARIO, scenario_name);
   }
-  if (ImGui::BeginMenu("Add to playlist")) {
+  if (ImGui::BeginMenu(std::format("{} Add to playlist", icons::kPlaylistAdd).c_str())) {
     ImGui::LoopId playlist_loop_id;
     std::string selected_playlist;
     auto recent_playlists = app.history_manager().GetCachedRecentNames(ObjectType::PLAYLIST);
@@ -167,12 +173,12 @@ void DrawScenarioRightClickMenu(const char* popup_id,
     }
     ImGui::EndMenu();
   }
-  if (ImGui::BeginMenu("Advanced")) {
+  if (ImGui::BeginMenu(std::format("{} More", icons::kMoreHoriz).c_str())) {
     if (ImGui::Selectable("View stats")) {
       app.PushNextScreen(CreateStatsScreen(
           scenario_name, app.stats_manager().GetLatestRunId(scenario_name), false));
     }
-    if (ImGui::Selectable("Copy as reference")) {
+    if (ImGui::Selectable("Duplicate as a reference")) {
       ScenarioEditorOptions opts;
       opts.scenario_name = scenario_name;
       opts.is_new_copy = true;

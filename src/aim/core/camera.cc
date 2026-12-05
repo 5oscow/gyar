@@ -1,5 +1,8 @@
 ﻿#include "camera.h"
 
+#include <algorithm>
+#include <cmath>
+
 #include "aim/common/geometry.h"
 #include "aim/common/util.h"
 #include "aim/common/wall.h"
@@ -59,20 +62,38 @@ float ClampPitch(float pitch) {
 }  // namespace
 
 float CmPer360ToRadiansPerDot(float cm_per_360, float dpi) {
-  float dots_per_cm = dpi / 2.54f;  // 1 inch = 2.54 cm
-  float dots_per_360 = cm_per_360 * dots_per_cm;
-  // Convert to radians.
-  return glm::two_pi<float>() / dots_per_360;
+  double dots_per_cm = dpi / 2.54;  // 1 inch = 2.54 cm
+  double dots_per_360 = cm_per_360 * dots_per_cm;
+  return (float)(glm::two_pi<double>() / dots_per_360);
 }
 
 PitchYaw Camera::GetPitchYawLookingAt(const glm::vec3& point) const {
-  return GetPitchYawFromLookAt(glm::normalize(point - GetPosition()), up_, front_, right_);
+  glm::vec3 to_point = glm::normalize(point - GetPosition());
+  if (is_default_orientation_) {
+    return GetPitchYawFromLookAt(to_point, up_, front_, right_);
+  }
+  // A scenario's own camera front and up need not be at right angles (a front tilted down, say),
+  // so undo what GetLookAt does instead: it turns front_ about right_ by the pitch, toward up_, then
+  // about up_ by the yaw. The pitch sets the angle from up_, which the turn about up_ keeps; the yaw
+  // is then the turn about up_ from the pitched front to the point.
+  PitchYaw result;
+  float front_from_up = std::acos(glm::clamp(glm::dot(front_, up_), -1.0f, 1.0f));
+  float point_from_up = std::acos(glm::clamp(glm::dot(to_point, up_), -1.0f, 1.0f));
+  result.pitch = front_from_up - point_from_up;
+  glm::vec3 pitched = glm::rotate(front_, result.pitch, right_);
+  glm::vec3 from = pitched - up_ * glm::dot(pitched, up_);
+  glm::vec3 to = to_point - up_ * glm::dot(to_point, up_);
+  if (glm::length(from) < 1e-6f || glm::length(to) < 1e-6f) {
+    // Straight along up_: any yaw.
+    result.yaw = (float)yaw_;
+    return result;
+  }
+  result.yaw = -glm::orientedAngle(glm::normalize(from), glm::normalize(to), up_);
+  return result;
 }
 
 void Camera::SetPitchYawLookingAtPoint(const glm::vec3& look_at_pos) {
-  glm::vec3 initial_look_at = glm::normalize(look_at_pos - GetPosition());
-  auto pitch_yaw = GetPitchYawFromLookAt(initial_look_at, up_, front_, right_);
-  UpdatePitchYaw(pitch_yaw);
+  UpdatePitchYaw(GetPitchYawLookingAt(look_at_pos));
 }
 
 glm::mat4 GetPerspectiveTransformation(const ScreenInfo& screen,
@@ -92,6 +113,20 @@ glm::mat4 GetPerspectiveTransformation(const ScreenInfo& screen,
   return glm::perspective(vertical_fov, aspect_ratio, 0.1f, view_distance);
 }
 
+glm::mat4 GetPerspectiveTransformation(const FovView& view, float view_distance) {
+  if (view_distance <= 0) {
+    view_distance = kDefaultViewDistance;
+  }
+  double tan_half_h = std::tan(glm::radians(view.horizontal) / 2.0);
+  double tan_half_v = std::tan(glm::radians(view.vertical) / 2.0);
+  // glm's aspect argument only sets the horizontal scale, so this draws exactly the horizontal
+  // angle even when it does not match the screen's shape.
+  return glm::perspective((float)glm::radians(view.vertical),
+                          (float)(tan_half_h / tan_half_v),
+                          0.1f,
+                          view_distance);
+}
+
 glm::mat4 GetPerspectiveTransformation(const ScreenInfo& screen, const Room& room) {
   return GetPerspectiveTransformation(screen, room.horizontal_fov(), room.view_distance());
 }
@@ -100,24 +135,25 @@ LookAtInfo Camera::GetLookAt() {
   LookAtInfo info;
   if (is_default_orientation_) {
     // sin(0) = 0, cos(0) = 1, sin(90) = 1, cos(90) = 0
-    info.front.x = cos(pitch_) * sin(yaw_);
-    info.front.y = cos(pitch_) * cos(yaw_);
-    info.front.z = sin(pitch_);
+    info.front.x = (float)(std::cos(pitch_) * std::sin(yaw_));
+    info.front.y = (float)(std::cos(pitch_) * std::cos(yaw_));
+    info.front.z = (float)std::sin(pitch_);
   } else {
     info.front = front_;
-    info.front = glm::rotate(info.front, pitch_, right_);
-    info.front = glm::rotate(info.front, -1 * yaw_, up_);
+    info.front = glm::rotate(info.front, (float)pitch_, right_);
+    info.front = glm::rotate(info.front, (float)(-1 * yaw_), up_);
   }
 
   FillInLookAt(position_, up_, &info);
   return info;
 }
 
-void Camera::Update(int xrel, int yrel, float radians_per_dot) {
-  yaw_ += radians_per_dot * xrel;
-  pitch_ -= radians_per_dot * yrel;
-  pitch_ = ClampPitch(pitch_);
-  // TODO: clamp yaw?
+void Camera::Update(double xrel,
+                    double yrel,
+                    double x_radians_per_count,
+                    double y_radians_per_count) {
+  yaw_ += x_radians_per_count * xrel;
+  pitch_ = std::clamp(pitch_ - y_radians_per_count * yrel, (double)kMinPitch, (double)kMaxPitch);
 }
 
 void Camera::UpdatePosition(const glm::vec3& position) {

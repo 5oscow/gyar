@@ -97,10 +97,87 @@ void TargetManager::UpdateTargetPositions(float now_seconds) {
   }
 }
 
+namespace {
+
+// How far along a ray (from eye, along the unit vector dir) the target is drawn where the ray meets
+// it, as AddDrawTargets (draw_data.cc) draws it: most targets as flat discs turned to face the eye,
+// upright pills as a flat middle turned about their axis plus two such discs, and targets with
+// health or other shapes as real 3D shapes (hit_distance, where the ray meets the real shape).
+// Empty when the ray meets the hit shape just outside the drawn one (a sliver at its edge).
+std::optional<float> GetDrawnDistanceAlongRay(const Target& target,
+                                              const glm::vec3& eye,
+                                              const glm::vec3& dir,
+                                              float hit_distance) {
+  // A disc of radius r at center, facing the eye.
+  auto disc = [&](const glm::vec3& center, float r) -> std::optional<float> {
+    glm::vec3 to_center = center - eye;
+    float length = glm::length(to_center);
+    if (length < 1e-4f) {
+      return {};
+    }
+    glm::vec3 normal = to_center / length;
+    float along = glm::dot(dir, normal);
+    if (along <= 1e-6f) {
+      return {};
+    }
+    float distance = length / along;
+    if (glm::length(eye + dir * distance - center) > r) {
+      return {};
+    }
+    return distance;
+  };
+
+  bool upright_pill = target.is_pill && target.height >= 2 * target.radius &&
+                      (target.pill_up == glm::vec3(0, 0, 1) || target.pill_up == glm::vec3(0, 0, -1));
+  bool real_shape = target.HasHealth() || target.box_half_extents != glm::vec3(0) ||
+                    target.head_radius > 0 || target.vertical_scale != 1 ||
+                    (target.is_pill && target.height >= 2 * target.radius && !upright_pill);
+  if (real_shape) {
+    return hit_distance;
+  }
+  if (!upright_pill) {
+    return disc(target.position, target.radius);
+  }
+
+  float half_middle = 0.5f * (target.height - 2 * target.radius);
+  std::optional<float> nearest;
+  auto consider = [&](std::optional<float> distance) {
+    if (distance && (!nearest || *distance < *nearest)) {
+      nearest = distance;
+    }
+  };
+  consider(disc(target.position + glm::vec3(0, 0, half_middle), target.radius));
+  consider(disc(target.position - glm::vec3(0, 0, half_middle), target.radius));
+  // The middle: a quad through the axis, 2 radii wide, turned about the axis to face the eye.
+  glm::vec3 to_center = target.position - eye;
+  to_center.z = 0;
+  if (glm::length(to_center) >= 1e-3f) {
+    glm::vec3 normal = glm::normalize(to_center);
+    float along = glm::dot(dir, normal);
+    if (along > 1e-6f) {
+      float distance = glm::dot(target.position - eye, normal) / along;
+      glm::vec3 offset = eye + dir * distance - target.position;
+      glm::vec3 side = glm::cross(glm::vec3(0, 0, 1), normal);
+      if (std::abs(glm::dot(offset, side)) <= target.radius && std::abs(offset.z) <= half_middle) {
+        consider(distance);
+      }
+    }
+  }
+  return nearest;
+}
+
+}  // namespace
+
 std::optional<uint16_t> TargetManager::GetNearestHitTarget(const Camera& camera,
                                                            const glm::vec3& look_at) {
+  // Where targets overlap on screen, the shot hits the one drawn in front at the crosshair, the one
+  // the player sees there. That is not always the one whose 3D shape the ray meets first, since
+  // most targets are drawn flat. A target drawn where the ray passes comes before one the ray only
+  // grazes outside its drawn edge.
   std::optional<uint16_t> closest_hit_target_id;
   float closest_hit_distance = 0.0f;
+  bool closest_is_drawn = false;
+  const glm::vec3 dir = glm::length(look_at) > 0 ? glm::normalize(look_at) : look_at;
 
   for (auto& target : targets_) {
     if (!target.CanHit()) {
@@ -121,9 +198,15 @@ std::optional<uint16_t> TargetManager::GetNearestHitTarget(const Camera& camera,
           IntersectRaySphere(target.position, radius, camera.GetPosition(), look_at, &hit_distance);
     }
     if (is_hit) {
-      if (!closest_hit_target_id.has_value() || hit_distance < closest_hit_distance) {
-        closest_hit_distance = hit_distance;
+      std::optional<float> drawn_distance =
+          GetDrawnDistanceAlongRay(target, camera.GetPosition(), dir, hit_distance);
+      bool is_drawn = drawn_distance.has_value();
+      float distance = drawn_distance.value_or(hit_distance);
+      if (!closest_hit_target_id.has_value() || (is_drawn && !closest_is_drawn) ||
+          (is_drawn == closest_is_drawn && distance < closest_hit_distance)) {
+        closest_hit_distance = distance;
         closest_hit_target_id = target.id;
+        closest_is_drawn = is_drawn;
       }
     }
   }
