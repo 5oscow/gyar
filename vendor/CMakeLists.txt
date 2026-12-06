@@ -30,6 +30,13 @@ set(protobuf_WITH_ZLIB OFF)
 
 set(SDL_TESTS off)
 set(SDL_EXAMPLES off)
+if(APPLE)
+  # On macOS gyar draws only with SDL_GPU on Metal (the app ships only Metal shaders), so SDL's
+  # Vulkan, OpenGL and 2D renderer code is never used, nor are these subsystems gyar never calls.
+  foreach(_sdl_unused VULKAN OPENGL OPENGLES RENDER CAMERA HAPTIC POWER SENSOR DIALOG TRAY)
+    set(SDL_${_sdl_unused} OFF CACHE BOOL "" FORCE)
+  endforeach()
+endif()
 
 add_subdirectory(absl)
 add_subdirectory(imgui)

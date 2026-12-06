@@ -1723,7 +1723,12 @@ class ApplicationImpl : public Application {
 
     trace.Add("SDL_CreateGPUDevice");
     // SDL_SetHint(SDL_HINT_GPU_DRIVER, "vulkan");
+#ifdef __APPLE__
+    // Metal only: the Mac build has no Vulkan (see vendor/CMakeLists.txt).
+    bool prefer_vulkan = false;
+#else
     bool prefer_vulkan = true;
+#endif
     if (prefer_vulkan) {
       gpu_device_ = SDL_CreateGPUDevice(
           SDL_GPU_SHADERFORMAT_SPIRV | SDL_GPU_SHADERFORMAT_DXIL | SDL_GPU_SHADERFORMAT_MSL,
