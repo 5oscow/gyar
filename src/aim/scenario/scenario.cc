@@ -1041,8 +1041,16 @@ void Scenario::DrawStartCard() {
   ImFont* bold = app_.font_manager().semibold_font();
   ImFont* regular = ImGui::GetFont();
 
-  // Dim the room so the card reads, leaving the crosshair area visible.
-  dl->AddRectFilled(ImVec2(0, 0), ImVec2(sw, sh), IM_COL32(0, 0, 0, 90));
+  // Dim the room so the card reads, leaving the crosshair area visible. Over the whole viewport
+  // and a pixel past it, unclipped: clipped to the window (inside its border) and sized to the
+  // screen info, it left a bright line of undimmed pixels around the screen's edges.
+  const ImGuiViewport* viewport = ImGui::GetMainViewport();
+  dl->PushClipRectFullScreen();
+  dl->AddRectFilled(ImVec2(viewport->Pos.x - 1, viewport->Pos.y - 1),
+                    ImVec2(viewport->Pos.x + viewport->Size.x + 1,
+                           viewport->Pos.y + viewport->Size.y + 1),
+                    IM_COL32(0, 0, 0, 90));
+  dl->PopClipRect();
 
   float card_w = std::min(sw * 0.86f, 600 * u);
   float pad = std::round(30 * u);
