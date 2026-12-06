@@ -622,6 +622,23 @@ std::vector<double> RunCadence(double period, double vsync, int n, double lead, 
   return starts;
 }
 
+TEST(RefreshLockedCadenceTest, CentredSlotsKeepTheMiddleBetweenTwo) {
+  const double period = 1 / 60.0;
+  for (int n : {4, 5, 7, 8}) {
+    std::vector<double> starts = RunCadence(period, 0, n, 0, /*centered=*/true, 1.0);
+    ASSERT_GT(starts.size(), 10u);
+    // Where in the refresh each frame starts (lead 0: where it reaches the screen), in slots:
+    // the middle of the refresh, n / 2 slots in, is always halfway between two of them.
+    for (size_t i = 2; i < starts.size(); ++i) {
+      double phase = std::fmod(starts[i], period) / period * n;
+      double middle = 0.5 * n;
+      double from_middle = std::abs(phase - middle);
+      from_middle -= std::floor(from_middle);
+      EXPECT_NEAR(from_middle, 0.5, 0.01) << "n " << n << " frame " << i;
+    }
+  }
+}
+
 TEST(RefreshLockedCadenceTest, ExactlyNFramesPerRefreshAtFixedPhases) {
   const double period = 1 / 60.002;
   const double vsync = 0.0031;

@@ -465,7 +465,7 @@ bool RefreshLockedCadence::ShouldStart(double now,
   }
   const double slot_period = period / std::max(1, frames_per_refresh);
   // Slot starts: vsync + (k + offset) * slot_period - lead. The latest one at or before now:
-  const double offset = centered ? 0.5 : 0.0;
+  const double offset = centered && frames_per_refresh % 2 == 0 ? 0.5 : 0.0;
   const double k = std::floor((now + lead - vsync) / slot_period - offset);
   const double slot = vsync + (k + offset) * slot_period - lead;
   if (slot <= last_slot_ + 0.5 * slot_period) {

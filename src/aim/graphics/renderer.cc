@@ -845,8 +845,8 @@ class RendererImpl : public Renderer {
 
   void SetPacedPresentation(bool paced, bool synced) override {
     // With vsync, drawables report when they are shown, so the pacer knows how many are queued.
-    // (Unsynced, only for GYAR_PRESENT_TRACE: they are shown as soon as they are done.)
-    SetPresentTimingEnabled((synced || unpaced_trace_) && InstallPresentTimingHook());
+    // Unsynced, that tells how long frames take to reach the screen (see GetFrameGrid).
+    SetPresentTimingEnabled(InstallPresentTimingHook());
     synced_ = synced;
     if (paced) {
       if (!paced_) {
@@ -859,6 +859,7 @@ class RendererImpl : public Renderer {
     paced_ = paced;
     present_granted_ = false;
     drawable_rate_limit_.Reset();
+    flip_latency_count_ = 0;
   }
 
   bool IsPacedPresentation() const override {
@@ -898,7 +899,12 @@ class RendererImpl : public Renderer {
     if (!timing) {
       return std::nullopt;
     }
-    return FrameGrid{timing->vsync_seconds, timing->period_seconds, kUnpacedLead};
+    // Started this long before their slots, frames reach the screen in them: with tearing, the
+    // tear lines then sit still with the crosshair halfway between two (RefreshLockedCadence).
+    const double lead = !synced_ && flip_latency_count_ >= kFlipLatencySamples / 4
+                            ? std::min(flip_latency_median_, 0.9 * timing->period_seconds)
+                            : kUnpacedLead;
+    return FrameGrid{timing->vsync_seconds, timing->period_seconds, lead};
   }
 
   bool ShouldPresentFrame() override {
@@ -981,10 +987,11 @@ class RendererImpl : public Renderer {
       if (synced_) {
         // Plain vsync (the menu): the display times still give the pacer the refresh phase.
         TakePresentedTimes();
-      } else if (unpaced_trace_) {
+      } else {
         // Unsynced, drawables are shown as soon as they are done, off the refresh grid.
         presented_scratch_.clear();
         TakePresentedDrawables(&presented_scratch_);
+        NoteFlipLatencies();
       }
       RecordUnpacedPresents();
       return;
@@ -1026,10 +1033,10 @@ class RendererImpl : public Renderer {
     if (f == nullptr) {
       return;
     }
-    std::fprintf(f, "begin,acquired,latched,submit,presented,reported,queued\n");
+    std::fprintf(f, "begin,acquired,latched,submit,presented,reported,queued,vsync,period\n");
     for (const UnpacedFrame& r : unpaced_records_) {
-      std::fprintf(f, "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d\n", r.begin, r.acquired, r.latched,
-                   r.submit, r.presented, r.reported, r.queued);
+      std::fprintf(f, "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d,%.6f,%.7f\n", r.begin, r.acquired,
+                   r.latched, r.submit, r.presented, r.reported, r.queued, r.vsync, r.period);
     }
     std::fclose(f);
     unpaced_records_.clear();
@@ -1070,6 +1077,32 @@ class RendererImpl : public Renderer {
       pacer_.OnGpuDone(f.drawable, done);
       SDL_ReleaseGPUFence(device_, frame_fences_.front().fence);
       frame_fences_.pop_front();
+    }
+  }
+
+  // Unsynced: how long the frames just shown (in presented_scratch_) took from their start.
+  void NoteFlipLatencies() {
+    bool added = false;
+    for (const PresentedDrawable& p : presented_scratch_) {
+      if (p.presented_seconds <= 0) {
+        continue;
+      }
+      for (const UnpacedStart& start : unpaced_starts_) {
+        if (start.drawable == p.id) {
+          const double latency = p.presented_seconds - start.begin;
+          if (latency > 0 && latency < 0.05) {
+            flip_latencies_[flip_latency_count_++ % kFlipLatencySamples] = latency;
+            added = true;
+          }
+          break;
+        }
+      }
+    }
+    if (added) {
+      const int n = std::min(flip_latency_count_, kFlipLatencySamples);
+      std::array<double, kFlipLatencySamples> sorted = flip_latencies_;
+      std::nth_element(sorted.begin(), sorted.begin() + n / 2, sorted.begin() + n);
+      flip_latency_median_ = sorted[n / 2];
     }
   }
 
@@ -1194,9 +1227,14 @@ class RendererImpl : public Renderer {
       return;
     }
 
+    unpaced_begin_ = HostSeconds();
     if (unpaced_trace_ && !paced_) {
       unpaced_frame_ = {};
-      unpaced_frame_.begin = HostSeconds();
+      unpaced_frame_.begin = unpaced_begin_;
+      if (std::optional<DisplayTiming> timing = GetDisplayTiming()) {
+        unpaced_frame_.vsync = timing->vsync_seconds;
+        unpaced_frame_.period = timing->period_seconds;
+      }
       unpaced_frame_.queued = QueuedDrawables(kQueuedDrawableMaxAgeSeconds);
     }
     if (StartRender(ctx)) {
@@ -1262,6 +1300,8 @@ class RendererImpl : public Renderer {
         const double acquired = HostSeconds();
 #ifdef __APPLE__
         if (!synced_ && ctx->swapchain_texture != nullptr) {
+          unpaced_starts_[unpaced_start_next_++ % unpaced_starts_.size()] = {
+              LastAcquiredDrawableId(), unpaced_begin_};
           if (std::optional<DisplayTiming> timing = GetDisplayTiming()) {
             OnUnpacedDrawable(acquired, acquired - acquire_start, timing->period_seconds);
           }
@@ -2458,6 +2498,20 @@ class RendererImpl : public Renderer {
   bool synced_ = false;
   // Immediate and mailbox: how many frames per refresh the display takes without a queue.
   DrawableRateLimit drawable_rate_limit_;
+  // Unsynced: when recent frames started (RenderScenario) and with which drawable, and how long
+  // the last kFlipLatencySamples shown took from their start to the screen (their median is
+  // GetFrameGrid's lead).
+  struct UnpacedStart {
+    u64 drawable = 0;
+    double begin = 0;
+  };
+  double unpaced_begin_ = 0;
+  std::array<UnpacedStart, 16> unpaced_starts_{};
+  size_t unpaced_start_next_ = 0;
+  static constexpr int kFlipLatencySamples = 64;
+  std::array<double, kFlipLatencySamples> flip_latencies_{};
+  int flip_latency_count_ = 0;
+  double flip_latency_median_ = 0;
   // What it did, logged every 30 s of frames.
   static constexpr int kMaxLoggedLimit = 32;
   struct UnpacedLog {
@@ -2478,6 +2532,9 @@ class RendererImpl : public Renderer {
     double presented = 0;
     double reported = 0;
     int queued = 0;
+    // The display clock's refresh time and period when the frame began (0 if unknown).
+    double vsync = 0;
+    double period = 0;
   };
   const bool unpaced_trace_ = std::getenv("GYAR_PRESENT_TRACE") != nullptr;
   UnpacedFrame unpaced_frame_;

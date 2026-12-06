@@ -351,7 +351,8 @@ class FramePacer {
 
 // Spaces frames on a grid locked to the display's refreshes: exactly `frames_per_refresh` frames
 // per refresh, each started `lead` seconds before its slot. Slots are the refresh's even divisions
-// (k / n of the way through it), or with `centered` halfway between them ((k + 0.5) / n).
+// (k / n of the way through it), or with `centered` placed so that the middle of the refresh falls
+// halfway between two of them: (k + 0.5) / n for an even n, k / n for an odd one.
 //
 // Paced vsync uses it for the motion blur sub-frames between presents (lead = the pacer's lead,
 // so the presented frame is one of the slots); unpaced modes use it for every frame (centered).
@@ -361,7 +362,9 @@ class FramePacer {
 // so every few seconds the tear lines roll through the middle of the screen, or (composited) a
 // refresh gets a frame from a different moment than its neighbours. Locked to the refreshes, every
 // refresh gets frames from the same moments, and with tearing the tear lines sit still at
-// 1/8, 3/8, 5/8, 7/8 of the screen height (for 4 frames per refresh), never across the crosshair.
+// 1/8, 3/8, 5/8, 7/8 of the screen height (for 4 frames per refresh; 0, 1/5, 2/5, 3/5, 4/5 for 5),
+// with the crosshair halfway between two of them. That takes a lead of how long frames take from
+// their start to the screen, which unpaced presentation measures.
 //
 // Pure book keeping on times in seconds, so it can be unit tested.
 class RefreshLockedCadence {
