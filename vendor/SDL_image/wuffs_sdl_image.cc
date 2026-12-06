@@ -32,7 +32,7 @@
 // If using the wuffs_aux C++ API, without overriding the SelectPixfmt method,
 // the implicit destination pixel format is BGRA_PREMUL.
 #define WUFFS_CONFIG__DST_PIXEL_FORMAT__ENABLE_ALLOWLIST
-#define WUFFS_CONFIG__DST_PIXEL_FORMAT__ALLOW_BGRA_NONPREMUL
+#define WUFFS_CONFIG__DST_PIXEL_FORMAT__ALLOW_RGBA_NONPREMUL
 
 // If building this program in an environment that doesn't easily accommodate
 // relative includes, you can use the script/inline-c-relative-includes.go
@@ -65,9 +65,11 @@ class Wuffs_Load_RW_Callbacks : public wuffs_aux::DecodeImageCallbacks {
  private:
   wuffs_base__pixel_format  //
   SelectPixfmt(const wuffs_base__image_config& image_config) override {
-    // Regardless of endianness, SDL_PIXELFORMAT_BGRA32 (from a few lines
-    // below) is equivalent to WUFFS_BASE__PIXEL_FORMAT__BGRA_NONPREMUL.
-    return wuffs_base__make_pixel_format(WUFFS_BASE__PIXEL_FORMAT__BGRA_NONPREMUL);
+    // Regardless of endianness, SDL_PIXELFORMAT_RGBA32 (from a few lines
+    // below) is equivalent to WUFFS_BASE__PIXEL_FORMAT__RGBA_NONPREMUL.
+    // gyar: RGBA byte order is what its GPU textures use (R8G8B8A8), so images
+    // need no conversion after decoding.
+    return wuffs_base__make_pixel_format(WUFFS_BASE__PIXEL_FORMAT__RGBA_NONPREMUL);
   }
 
   AllocPixbufResult  //
@@ -83,16 +85,7 @@ class Wuffs_Load_RW_Callbacks : public wuffs_aux::DecodeImageCallbacks {
     if ((w > 0xFFFFFF) || (h > 0xFFFFFF)) {
       return AllocPixbufResult("Wuffs_Load_RW_Callbacks: image is too large");
     }
-    uint32_t sdl_pixelformat = SDL_PIXELFORMAT_BGRA32;
-
-    // (§) Uncomment this line of code to invert the BGRA/RGBA color order.
-    // This isn't a generally useful feature for an image viewer, but it should
-    // make it obvious, when pressing the TAB key, whether you're using the
-    // Wuffs (inverted) or SDL_image (correct) decoder.
-    //
-    // sdl_pixelformat = SDL_PIXELFORMAT_RGBA32;
-
-    m_surface = SDL_CreateSurface(static_cast<int>(w), static_cast<int>(h), SDL_PIXELFORMAT_BGRA32);
+    m_surface = SDL_CreateSurface(static_cast<int>(w), static_cast<int>(h), SDL_PIXELFORMAT_RGBA32);
     if (!m_surface) {
       return AllocPixbufResult("Wuffs_Load_RW_Callbacks: SDL_CreateRGBSurface failed");
     }

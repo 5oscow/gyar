@@ -76,8 +76,13 @@ add_subdirectory(SDL3)
 # app, used or not (the software renderer, blitters, YUV conversion, ...). gyar links SDL
 # statically and ships its own copy, so it turns that off (see SDL_dynapi.h) and the linker strips
 # what gyar never calls.
+#
+# SDL_LEAN_AND_MEAN leaves out SDL's optimized software blitters, RLE and YUV conversion, and
+# SDL_DISABLE_STB its stb_image based PNG/JPEG loading: gyar draws with SDL_GPU and decodes images
+# itself (vendor/SDL_image), straight into the RGBA layout its textures use. A surface conversion
+# SDL still does (a custom cursor, say) uses its generic blitter, which gives the same pixels.
 if(TARGET SDL3-static)
-  target_compile_definitions(SDL3-static PRIVATE GYAR_SDL_NO_DYNAMIC_API)
+  target_compile_definitions(SDL3-static PRIVATE GYAR_SDL_NO_DYNAMIC_API SDL_LEAN_AND_MEAN SDL_DISABLE_STB)
 endif()
 add_subdirectory(SDL_mixer)
 

@@ -14,10 +14,13 @@ Texture::Texture(const std::filesystem::path& path, SDL_GPUDevice* device) : gpu
     return;
   }
 
-  SDL_Surface* image_surface = SDL_ConvertSurface(image.surface(), SDL_PIXELFORMAT_ABGR8888);
-  if (image_surface == nullptr || image_surface->format != SDL_PIXELFORMAT_ABGR8888) {
-    SDL_DestroySurface(image_surface);
-    return;
+  // Images decode to RGBA bytes, the texture's format: only convert anything else.
+  SDL_Surface* image_surface = image.surface();
+  if (image_surface->format != SDL_PIXELFORMAT_RGBA32) {
+    image_surface = SDL_ConvertSurface(image_surface, SDL_PIXELFORMAT_RGBA32);
+    if (image_surface == nullptr) {
+      return;
+    }
   }
 
   SDL_GPUSamplerCreateInfo sampler_create_info{};
@@ -77,7 +80,9 @@ Texture::Texture(const std::filesystem::path& path, SDL_GPUDevice* device) : gpu
   SDL_SubmitGPUCommandBuffer(upload_cmd_buffer);
 
   SDL_ReleaseGPUTransferBuffer(device, transfer_buffer);
-  SDL_DestroySurface(image_surface);
+  if (image_surface != image.surface()) {
+    SDL_DestroySurface(image_surface);
+  }
 
   texture_sampler_binding_.texture = texture_;
   texture_sampler_binding_.sampler = sampler_;
