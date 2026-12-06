@@ -1,0 +1,160 @@
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+// A piece of the newest sub-frame, as motion_blur_accumulate takes it.
+struct Piece
+{
+    float4 Axial0;
+    float4 Axial1;
+    float4 Axial2;
+    float4 Tangential0;
+    float4 Tangential1;
+    float4 Tangential2;
+    float4 Params;
+    float4 Step;
+    float4 Size;
+    float4 Options;
+};
+
+struct type_UniformBlock
+{
+    float4 SlotWeights0;
+    float4 SlotWeights1;
+    float4 Size;
+    float4 Live;
+    Piece Pieces[2];
+};
+
+struct main0_out
+{
+    float4 out_var_SV_Target0 [[color(0)]];
+};
+
+static inline float3 SrgbToLinear(float3 c)
+{
+    float3 lo = c * (1.0 / 12.92);
+    float3 hi = pow((c + 0.055) * (1.0 / 1.055), float3(2.4));
+    return select(hi, lo, c <= float3(0.04045));
+}
+
+static inline float3 LinearToSrgb(float3 c)
+{
+    float3 lo = c * 12.92;
+    float3 hi = 1.055 * pow(c, float3(1.0 / 2.4)) - 0.055;
+    return select(hi, lo, c <= float3(0.0031308));
+}
+
+static inline float InterleavedGradientNoise(float2 pixel, float frame)
+{
+    pixel += frame * 5.588238;
+    return fract(52.9829189 * fract(dot(pixel, float2(0.06711056, 0.00583715))));
+}
+
+// What motion_blur_accumulate writes for this pixel (see there).
+static inline float4 SmearPiece(constant Piece& P, float2 pixel, texture2d<float> SceneTexture, sampler SceneSampler, texture2d<float> SceneLinear, sampler SceneLinearSampler)
+{
+    float2 uv = pixel * P.Size.xy;
+    float3 q = float3(uv, 1.0);
+    int taps = int(P.Params.y);
+
+    float3 sum = float3(0.0);
+    float count = 0.0;
+    if (P.Params.w > 0.0 || taps > 1)
+    {
+        float3 a = float3(dot(P.Axial0.xyz, q), dot(P.Axial1.xyz, q), dot(P.Axial2.xyz, q));
+        float3 r = q - a;
+        float3 t = float3(dot(P.Tangential0.xyz, q), dot(P.Tangential1.xyz, q), dot(P.Tangential2.xyz, q));
+        float x = P.Params.w * InterleavedGradientNoise(pixel, P.Params.z);
+        float x2 = x * x;
+        float cx = 1.0 - x2 * (0.5 - x2 * ((1.0 / 24.0) - x2 * (1.0 / 720.0)));
+        float sx = x * (1.0 - x2 * ((1.0 / 6.0) - x2 * ((1.0 / 120.0) - x2 * (1.0 / 5040.0))));
+        float c = P.Step.z * cx + P.Step.w * sx;
+        float s = P.Step.w * cx - P.Step.z * sx;
+        for (int i = 0; i < taps; ++i)
+        {
+            float3 h = a + c * r + s * t;
+            if (h.z > 1e-6)
+            {
+                float2 tap = h.xy / h.z;
+                if (all(tap >= float2(0.0)) && all(tap <= float2(1.0)))
+                {
+                    sum += SceneLinear.sample(SceneLinearSampler, tap, level(0.0)).rgb;
+                    count += 1.0;
+                }
+            }
+            float c_next = c * P.Step.x + s * P.Step.y;
+            s = s * P.Step.x - c * P.Step.y;
+            c = c_next;
+        }
+    }
+    float weight = P.Params.x;
+    if (P.Params.w > 0.0 && (count > 0.0 || P.Options.x == 0.0))
+    {
+        float share = weight / float(taps);
+        return float4(sum * share, count * share);
+    }
+    return float4(SrgbToLinear(SceneTexture.sample(SceneSampler, uv, level(0.0)).rgb) * weight, weight);
+}
+
+// The slot as the accumulate pass leaves it: the piece added by the RGBA16F target's blend,
+// which on Apple GPUs adds in float and stores rounding toward zero (bit exact on an M1).
+static inline float4 AddToSlot(float4 slot, float4 piece)
+{
+    float4 sum = slot + piece;
+    half4 rounded = half4(sum);
+    ushort4 bits = as_type<ushort4>(rounded);
+    bits -= ushort4(abs(float4(rounded)) > abs(sum));
+    return float4(as_type<half4>(bits));
+}
+
+// One slot's value with the live pieces that go into it, in their order.
+static inline float4 SlotValue(int index, texture2d<float> Slot, sampler SlotSampler, float2 uv, int live, int slot0, bool clear0, float4 piece0, int slot1, bool clear1, float4 piece1)
+{
+    float4 v = (live > 0 && slot0 == index && clear0) ? float4(0.0) : Slot.sample(SlotSampler, uv, level(0.0));
+    if (live > 0 && slot0 == index) v = AddToSlot(clear0 ? float4(0.0) : v, piece0);
+    if (live > 1 && slot1 == index) v = AddToSlot(clear1 ? float4(0.0) : v, piece1);
+    return v;
+}
+
+fragment main0_out main0(constant type_UniformBlock& UniformBlock [[buffer(0)]], texture2d<float> Slot0 [[texture(0)]], texture2d<float> Slot1 [[texture(1)]], texture2d<float> Slot2 [[texture(2)]], texture2d<float> Slot3 [[texture(3)]], texture2d<float> Slot4 [[texture(4)]], texture2d<float> Slot5 [[texture(5)]], texture2d<float> SceneTexture [[texture(6)]], texture2d<float> SceneLinear [[texture(7)]], sampler Sampler0 [[sampler(0)]], sampler Sampler1 [[sampler(1)]], sampler Sampler2 [[sampler(2)]], sampler Sampler3 [[sampler(3)]], sampler Sampler4 [[sampler(4)]], sampler Sampler5 [[sampler(5)]], sampler SceneSampler [[sampler(6)]], sampler SceneLinearSampler [[sampler(7)]], float4 gl_FragCoord [[position]])
+{
+    main0_out out = {};
+    float2 uv = gl_FragCoord.xy * UniformBlock.Size.xy;
+    float4 w0 = UniformBlock.SlotWeights0;
+    float4 w1 = UniformBlock.SlotWeights1;
+
+    int live = int(UniformBlock.Live.x);
+    float4 piece0 = float4(0.0);
+    float4 piece1 = float4(0.0);
+    int slot0 = -1;
+    int slot1 = -1;
+    bool clear0 = false;
+    bool clear1 = false;
+    if (live > 0)
+    {
+        piece0 = SmearPiece(UniformBlock.Pieces[0], gl_FragCoord.xy, SceneTexture, SceneSampler, SceneLinear, SceneLinearSampler);
+        slot0 = int(UniformBlock.Pieces[0].Options.y);
+        clear0 = UniformBlock.Pieces[0].Options.z > 0.0;
+    }
+    if (live > 1)
+    {
+        piece1 = SmearPiece(UniformBlock.Pieces[1], gl_FragCoord.xy, SceneTexture, SceneSampler, SceneLinear, SceneLinearSampler);
+        slot1 = int(UniformBlock.Pieces[1].Options.y);
+        clear1 = UniformBlock.Pieces[1].Options.z > 0.0;
+    }
+
+    float4 acc = float4(0.0);
+    if (w0.x > 0.0) acc += w0.x * SlotValue(0, Slot0, Sampler0, uv, live, slot0, clear0, piece0, slot1, clear1, piece1);
+    if (w0.y > 0.0) acc += w0.y * SlotValue(1, Slot1, Sampler1, uv, live, slot0, clear0, piece0, slot1, clear1, piece1);
+    if (w0.z > 0.0) acc += w0.z * SlotValue(2, Slot2, Sampler2, uv, live, slot0, clear0, piece0, slot1, clear1, piece1);
+    if (w0.w > 0.0) acc += w0.w * SlotValue(3, Slot3, Sampler3, uv, live, slot0, clear0, piece0, slot1, clear1, piece1);
+    if (w1.x > 0.0) acc += w1.x * SlotValue(4, Slot4, Sampler4, uv, live, slot0, clear0, piece0, slot1, clear1, piece1);
+    if (w1.y > 0.0) acc += w1.y * SlotValue(5, Slot5, Sampler5, uv, live, slot0, clear0, piece0, slot1, clear1, piece1);
+
+    float3 color = LinearToSrgb(saturate(acc.rgb / max(acc.a, 1e-8)));
+    color += (InterleavedGradientNoise(gl_FragCoord.xy, w1.z) - 0.5) * (0.8 / 255.0);
+    out.out_var_SV_Target0 = float4(color, 1.0);
+    return out;
+}
