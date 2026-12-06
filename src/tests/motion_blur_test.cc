@@ -34,6 +34,10 @@ class TimelineSimulator {
     timeline_.SetSliverCells(cells);
   }
 
+  void SetFrameCadence(int frames_per_refresh) {
+    timeline_.SetFrameCadence(frames_per_refresh);
+  }
+
   MotionBlurTimeline::FramePlan Add(double time, float rotation_degrees = 0) {
     auto plan = timeline_.AddFrame(time, shutter_, refresh_, rotation_degrees);
     const double previous = has_previous_ ? previous_ : time;
@@ -428,8 +432,9 @@ TEST(MotionBlurTimelineTest, SliverMergingKeepsTheWindowExactlyCovered) {
 
 TEST(MotionBlurTimelineTest, SliverMergingSavesPassesAtSteadyFrameRates) {
   // 240 fps (one frame per cell): once the grid locks onto the frames, timer jitter makes most
-  // frames poke a few microseconds into the next cell, a second full screen pass for nothing.
-  // 420 fps (7 frames per refresh, 4 cells): the grid cannot lock, and frames straddle cells.
+  // frames poke a few microseconds into the next cell, a second full screen pass for nothing:
+  // those slivers always merge while locked. 420 fps (7 frames per refresh, 4 cells): the grid
+  // cannot lock, and frames straddle cells; only tearing merges their slivers.
   for (double fps : {240.0, 420.0}) {
     for (double sliver : {0.0, 0.25}) {
       SCOPED_TRACE(testing::Message() << "fps " << fps << " sliver " << sliver);
@@ -447,10 +452,10 @@ TEST(MotionBlurTimelineTest, SliverMergingSavesPassesAtSteadyFrameRates) {
         }
       }
       const double per_frame = static_cast<double>(segments) / frames;
-      if (sliver == 0) {
-        EXPECT_GT(per_frame, 1.4);
-      } else if (fps == 240) {
+      if (fps == 240) {
         EXPECT_EQ(segments, frames);
+      } else if (sliver == 0) {
+        EXPECT_GT(per_frame, 1.4);
       } else {
         EXPECT_LT(per_frame, 1.2);
       }
@@ -481,6 +486,105 @@ TEST(MotionBlurTimelineTest, SliverMergingKeepsTheBoxShape) {
         EXPECT_EQ(sim.KernelAt(age), 0) << "age " << age;
       } else {
         EXPECT_LE(sim.KernelAt(age), full * (1 + 1e-3));
+      }
+    }
+  }
+}
+
+TEST(MotionBlurTimelineTest, KnownCadenceGivesOnePieceAFrameAndAnExactBox) {
+  // 2 and 3 frames per refresh (as at 165 Hz with motion blur), locked to the refreshes, with
+  // timer jitter. With the cadence known, cells are one frame long: once the grid locks onto the
+  // frames, every frame is a single piece (jitter slivers merge), and the window is exactly the
+  // last frames of the shutter.
+  for (double hz : {60.0, 165.0}) {
+    for (int k : {2, 3}) {
+      for (double sliver : {0.0, 0.25}) {
+        SCOPED_TRACE(testing::Message() << hz << " Hz, " << k << " per refresh, sliver " << sliver);
+        const double refresh = 1.0 / hz;
+        TimelineSimulator sim(refresh, refresh);
+        sim.SetSliverCells(sliver);
+        sim.SetFrameCadence(k);
+        EXPECT_NEAR(MotionBlurTimeline::CellSeconds(refresh, refresh, k), refresh / k, 1e-12);
+        // The same frames on the usual cells, for comparison.
+        TimelineSimulator usual(refresh, refresh);
+        usual.SetSliverCells(sliver);
+        std::mt19937 rng(5);
+        std::uniform_real_distribution<double> jitter(-0.00003, 0.00003);
+        int frames = 0;
+        int segments = 0;
+        int usual_segments = 0;
+        for (int i = 1; i <= 1000; ++i) {
+          const double t = 3.0013 + i * refresh / k + jitter(rng);
+          auto plan = sim.Add(t);
+          auto usual_plan = usual.Add(t);
+          if (i > 200) {
+            ++frames;
+            segments += plan.num_segments;
+            usual_segments += usual_plan.num_segments;
+          }
+        }
+        EXPECT_EQ(segments, frames);
+        EXPECT_LT(segments, 0.75 * usual_segments);
+        const double full = 1.0 / refresh;
+        for (double age = 0.0001; age < refresh - 0.0002; age += refresh / 53) {
+          EXPECT_NEAR(sim.KernelAt(age), full, full * 0.02) << "age " << age;
+        }
+        for (double age = refresh + 0.0002; age < 2 * refresh; age += refresh / 53) {
+          EXPECT_NEAR(sim.KernelAt(age), 0.0, full * 0.02) << "age " << age;
+        }
+      }
+    }
+  }
+}
+
+TEST(MotionBlurTimelineTest, KnownCadenceNeverAddsCells) {
+  // Many frames per refresh keep the usual cells; a short shutter keeps its own.
+  EXPECT_DOUBLE_EQ(MotionBlurTimeline::CellSeconds(kShutter, kRefresh, 8),
+                   MotionBlurTimeline::CellSeconds(kShutter, kRefresh));
+  EXPECT_DOUBLE_EQ(MotionBlurTimeline::CellSeconds(kShutter, kRefresh, 4),
+                   MotionBlurTimeline::CellSeconds(kShutter, kRefresh));
+  EXPECT_DOUBLE_EQ(MotionBlurTimeline::CellSeconds(0.5 * kShutter, kRefresh, 2), kRefresh / 2);
+  EXPECT_DOUBLE_EQ(MotionBlurTimeline::CellSeconds(kShutter, kRefresh, 1), kRefresh);
+}
+
+TEST(MotionBlurTimelineTest, LockedFramesShowTheSameKernelEveryRefresh) {
+  // Frames locked to the refreshes with timer jitter, the last one of each refresh displayed
+  // (vsync, mailbox). Slot boundaries move with the jitter (merged jitter slivers while locked),
+  // so the kernels of the displayed frames may differ by about the jitter, never by more.
+  for (double hz : {60.0, 165.0}) {
+    for (int k : {1, 2, 3, 4, 5, 8}) {
+      for (int cadence : {0, k}) {
+        SCOPED_TRACE(testing::Message() << hz << " Hz, " << k << " per refresh, cadence " << cadence);
+        const double refresh = 1.0 / hz;
+        TimelineSimulator sim(refresh, refresh);
+        sim.SetFrameCadence(cadence);
+        std::mt19937 rng(17);
+        std::uniform_real_distribution<double> jitter(-0.00003, 0.00003);
+        constexpr int kSamples = 3000;
+        const double step = 1.5 * refresh / kSamples;
+        std::vector<std::vector<double>> kernels;
+        for (int i = 1; i <= 120 * k; ++i) {
+          sim.Add(2.0007 + i * refresh / k + jitter(rng));
+          if (i % k == 0 && i > 60 * k) {
+            std::vector<double> kernel;
+            for (int j = 0; j < kSamples; ++j) {
+              kernel.push_back(sim.KernelAt((j + 0.5) * step));
+            }
+            kernels.push_back(kernel);
+          }
+        }
+        double worst = 0;
+        for (size_t d = 1; d < kernels.size(); ++d) {
+          double l1 = 0;
+          for (int j = 0; j < kSamples; ++j) {
+            l1 += std::abs(kernels[d][j] - kernels[0][j]) * step;
+          }
+          worst = std::max(worst, l1);
+        }
+        // Measured: at most 0.011 at 60 Hz and 0.028 at 165 Hz (0.020 even for one frame per
+        // refresh, where nothing is split). Merging quarter cell slivers (as with tearing) reaches
+        // 0.047.
+        EXPECT_LT(worst, 0.035);
       }
     }
   }
@@ -580,3 +684,4 @@ TEST(MotionBlurSmearTest, TapLimitSharesABudgetPerShutter) {
   EXPECT_EQ(SmearTapLimit(1e-4f, 64, 48), 2);
   EXPECT_EQ(SmearTapLimit(0.0f, 64, 48), 2);
 }
+

@@ -17,6 +17,11 @@ constexpr double kPhaseSmoothing = 1.0 / 32.0;
 constexpr double kPhaseLocked = 0.8;
 // Grid moves only for phase errors larger than this (in cells), so jitter never moves it.
 constexpr double kPhaseTolerance = 0.03;
+// While phase locked, frames sit on cell boundaries give or take timer jitter, and a frame that
+// ends just past one (or starts just before one) would cost a second full screen pass for a few
+// microseconds of exposure. Slivers up to this long (in cells) join the piece next to them: the
+// slot boundary moves by the jitter, onto the frame time.
+constexpr double kLockedSliverCells = 2 * kPhaseTolerance;
 
 }  // namespace
 
@@ -28,14 +33,22 @@ void MotionBlurTimeline::Reset() {
   last_frame_seconds_ = 0;
 }
 
-double MotionBlurTimeline::CellSeconds(double shutter_seconds, double refresh_seconds) {
+double MotionBlurTimeline::CellSeconds(double shutter_seconds,
+                                       double refresh_seconds,
+                                       int frames_per_refresh) {
   if (!(refresh_seconds > 0)) {
     return shutter_seconds / kNumBuckets;
   }
   // The largest cell (fewest slots to composite) that divides the refresh period into a whole
   // number of cells, with at most kNumBuckets cells per shutter.
-  const double cells_per_refresh =
+  double cells_per_refresh =
       std::clamp(std::floor(kNumBuckets * refresh_seconds / shutter_seconds + 1e-9), 1.0, 8.0);
+  if (frames_per_refresh > 0) {
+    // Frames locked to the refreshes: a cell shorter than a frame only splits every frame into
+    // more pieces (a full screen pass each). One frame per cell, its boundaries on frame times
+    // once the grid locks, makes the window exactly the last frames of the shutter.
+    cells_per_refresh = std::min(cells_per_refresh, static_cast<double>(frames_per_refresh));
+  }
   const double cell = refresh_seconds / cells_per_refresh;
   if (shutter_seconds > kNumBuckets * cell * (1 + 1e-9)) {
     // Shutters longer than kNumBuckets refreshes. Not locked to the display any more.
@@ -52,7 +65,8 @@ void MotionBlurTimeline::TrackFramePhase(double now_seconds) {
   const double phase = std::fmod(now_seconds, cell_seconds_) / cell_seconds_;
   phase_x_ += (std::cos(kTwoPi * phase) - phase_x_) * kPhaseSmoothing;
   phase_y_ += (std::sin(kTwoPi * phase) - phase_y_) * kPhaseSmoothing;
-  if (std::hypot(phase_x_, phase_y_) < kPhaseLocked) {
+  phase_locked_ = std::hypot(phase_x_, phase_y_) >= kPhaseLocked;
+  if (!phase_locked_) {
     return;
   }
   double mean_phase = std::atan2(phase_y_, phase_x_) / kTwoPi;
@@ -79,7 +93,7 @@ MotionBlurTimeline::FramePlan MotionBlurTimeline::AddFrame(double now_seconds,
     return plan;
   }
 
-  const double cell_seconds = CellSeconds(shutter_seconds, refresh_seconds);
+  const double cell_seconds = CellSeconds(shutter_seconds, refresh_seconds, frames_per_refresh_);
   if (cell_seconds != cell_seconds_) {
     // New grid. Slots only depend on the intervals they cover, so history carries over.
     cell_seconds_ = cell_seconds;
@@ -143,7 +157,8 @@ MotionBlurTimeline::FramePlan MotionBlurTimeline::AddFrame(double now_seconds,
     // One piece per cell, each a full screen pass. A boundary closer than the sliver length to
     // either end of the interval is not split at: the sliver joins the piece next to it, and the
     // slot boundary moves onto the frame time.
-    const double sliver_seconds = sliver_cells_ * cell_seconds_;
+    const double sliver_seconds =
+        std::max(sliver_cells_, phase_locked_ ? kLockedSliverCells : 0.0) * cell_seconds_;
     double start = exposure_start;
     for (long long cell = first_cell; cell <= last_cell && start < now_seconds; ++cell) {
       const double cell_end = grid_offset_seconds_ + static_cast<double>(cell + 1) * cell_seconds_;

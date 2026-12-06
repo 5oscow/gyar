@@ -161,6 +161,9 @@ class Renderer {
   virtual int MaxFramesPerRefresh() const {
     return 0;
   }
+  // How many frames per refresh the scenario starts, locked to the refreshes (see
+  // RefreshLockedCadence). 0: not locked to them.
+  virtual void SetFrameCadence(int frames_per_refresh) {}
   // Whether a frame should be rendered and presented now. Always true unless paced. Once it
   // returns true it keeps doing so until that frame is presented.
   virtual bool ShouldPresentFrame() {

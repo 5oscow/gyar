@@ -194,11 +194,15 @@ bool Scenario::ShouldRenderFrame(bool force) {
   // Frames are timed on the display's refreshes when they are known, so the frame rate is an
   // exact multiple of the refresh rate and never drifts against it (see RefreshLockedCadence).
   std::optional<Renderer::FrameGrid> grid = renderer.GetFrameGrid(HostSeconds());
+  if (!grid) {
+    renderer.SetFrameCadence(0);
+  }
   auto slot_due = [&](bool centered) {
     int frames_per_refresh = RefreshLockedCadence::FramesPerRefresh(render_fps_, grid->period);
     if (int limit = renderer.MaxFramesPerRefresh(); limit > 0) {
       frames_per_refresh = std::min(frames_per_refresh, limit);
     }
+    renderer.SetFrameCadence(frames_per_refresh);
     // Read now, not before asking the renderer: a present it just granted is at or after its slot.
     return cadence_.ShouldStart(
         HostSeconds(), grid->refresh, grid->period, frames_per_refresh, grid->lead, centered);

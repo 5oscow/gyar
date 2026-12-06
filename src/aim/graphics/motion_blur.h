@@ -95,7 +95,8 @@ class MotionBlurTimeline {
                      float rotation_degrees);
 
   // Boundaries closer than this many cells to either end of a sub-frame's interval are not split
-  // at (see AddFrame). 0 splits at every boundary. Merging saves the full screen pass a sliver
+  // at (see AddFrame). 0 splits at every boundary (but while frames are phase locked onto the
+  // grid, slivers of timer jitter always merge). Merging saves the full screen pass a sliver
   // would cost, and slot boundaries then follow frame times (within this many cells of the grid),
   // which on average brings the kernel closer to the box. But a frame shown at a fixed phase of
   // every refresh no longer gets exactly the same kernel each time.
@@ -103,9 +104,17 @@ class MotionBlurTimeline {
     sliver_cells_ = cells;
   }
 
+  // Frames come at exactly this many per refresh, locked to the refreshes (RefreshLockedCadence).
+  // 0: unknown.
+  void SetFrameCadence(int frames_per_refresh) {
+    frames_per_refresh_ = frames_per_refresh;
+  }
+
   // Period of the cell grid: refresh / m for the integer m that gives about kNumBuckets cells per
-  // shutter, and never more.
-  static double CellSeconds(double shutter_seconds, double refresh_seconds);
+  // shutter, and never more; and with a known frame cadence, never fewer frames than cells.
+  static double CellSeconds(double shutter_seconds,
+                            double refresh_seconds,
+                            int frames_per_refresh = 0);
 
  private:
   struct Slot {
@@ -128,7 +137,9 @@ class MotionBlurTimeline {
   // Running mean of the frame phase on the grid, as a unit vector (its length is the locking).
   double phase_x_ = 0;
   double phase_y_ = 0;
+  bool phase_locked_ = false;
   double sliver_cells_ = 0;
+  int frames_per_refresh_ = 0;
 };
 
 // Maps a homogeneous output texture coordinate (u, v, 1), as seen with the camera rotation

@@ -871,6 +871,10 @@ class RendererImpl : public Renderer {
     return paced_;
   }
 
+  void SetFrameCadence(int frames_per_refresh) override {
+    frame_cadence_ = frames_per_refresh;
+  }
+
   int MaxFramesPerRefresh() const override {
     return paced_ || synced_ ? 0 : drawable_rate_limit_.limit();
   }
@@ -1475,6 +1479,9 @@ class RendererImpl : public Renderer {
     // Torn frames all show at once, each in a band of the screen, so no one of them is "the"
     // displayed frame whose kernel must stay the same every refresh: merge short pieces.
     motion_blur_timeline_.SetSliverCells(tearing_ ? kMotionBlurTearingSliverCells : 0.0);
+    // Set for each frame by the scenario deciding to render it; nothing else keeps a cadence.
+    motion_blur_timeline_.SetFrameCadence(frame_cadence_);
+    frame_cadence_ = 0;
     const MotionBlurTimeline::FramePlan plan = motion_blur_timeline_.AddFrame(
         now_seconds, shutter_seconds, refresh_seconds, rotation_degrees);
     const glm::quat previous_rotation = has_previous_blur_rotation_ ? previous_blur_rotation_ : rotation;
@@ -2507,6 +2514,8 @@ class RendererImpl : public Renderer {
   bool synced_ = false;
   // Immediate: frames go on screen as soon as they are done, mid-scanout.
   bool tearing_ = false;
+  // Frames per refresh the scenario starts (SetFrameCadence), for the next frame only.
+  int frame_cadence_ = 0;
   // Immediate and mailbox: how many frames per refresh the display takes without a queue.
   DrawableRateLimit drawable_rate_limit_;
   // Unsynced: when recent frames started (RenderScenario) and with which drawable, and how long
