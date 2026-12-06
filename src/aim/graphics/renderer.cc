@@ -51,6 +51,8 @@ constexpr int kMotionBlurMaxTaps = 48;
 // calibration (fewer straight away if the display's part grows).
 constexpr int kPacedBlurInitialTaps = 2;
 constexpr int kPacedBlurProbeTaps = 17;
+// A drawable not reported shown after this long is taken as gone (see QueuedDrawables).
+constexpr double kQueuedDrawableMaxAgeSeconds = 0.1;
 // Every tap a frame takes is time added to the input lag (the lead covers it), so even with room
 // for more: 8 taps blur a smear of 10 pixels a frame without gaps, and wider smears (fast flicks)
 // with a fine grain that changes every frame.
@@ -841,10 +843,8 @@ class RendererImpl : public Renderer {
 
   void SetPacedPresentation(bool paced, bool synced) override {
     // With vsync, drawables report when they are shown, so the pacer knows how many are queued.
-    if (synced) {
-      InstallPresentTimingHook();
-    }
-    SetPresentTimingEnabled(synced);
+    // (Unsynced, only for GYAR_PRESENT_TRACE: they are shown as soon as they are done.)
+    SetPresentTimingEnabled((synced || unpaced_trace_) && InstallPresentTimingHook());
     synced_ = synced;
     if (paced) {
       if (!paced_) {
@@ -926,8 +926,8 @@ class RendererImpl : public Renderer {
     TakePresentedTimes();
     double now = HostSeconds();
     pacer_.SetRefreshRate(DisplayRefreshRate(static_cast<double>(SDL_GetTicksNS()) * 1e-9));
-    present_granted_ =
-        pacer_.TryBeginFrame(now, QueuedDrawables(std::max(0.1, 6 * pacer_.period())));
+    present_granted_ = pacer_.TryBeginFrame(
+        now, QueuedDrawables(std::max(kQueuedDrawableMaxAgeSeconds, 6 * pacer_.period())));
     return present_granted_;
   }
 
@@ -974,16 +974,58 @@ class RendererImpl : public Renderer {
       if (synced_) {
         // Plain vsync (the menu): the display times still give the pacer the refresh phase.
         TakePresentedTimes();
+      } else if (unpaced_trace_) {
+        // Unsynced, drawables are shown as soon as they are done, off the refresh grid.
+        presented_scratch_.clear();
+        TakePresentedDrawables(&presented_scratch_);
       }
+      RecordUnpacedPresents();
       return;
     }
     pacer_.OnPresent(HostSeconds(), LastAcquiredDrawableId());
     present_granted_ = false;
   }
 
-  // With GYAR_PACER_TRACE=<csv path>: every paced frame's timing, written at exit.
+  // With GYAR_PACER_TRACE=<csv path>: every paced frame's timing, written at exit. With
+  // GYAR_PRESENT_TRACE=<csv path>, every unpaced frame's.
   void DumpTraces() override {
     DumpPacerTrace();
+    DumpUnpacedTrace();
+  }
+
+  // GYAR_PRESENT_TRACE: when the display showed the unpaced frames (in presented_scratch_).
+  void RecordUnpacedPresents() {
+    if (!unpaced_trace_) {
+      return;
+    }
+    for (const PresentedDrawable& p : presented_scratch_) {
+      // Recent frames are at the back.
+      for (size_t i = unpaced_records_.size(); i-- > 0 && i + 64 > unpaced_records_.size();) {
+        if (unpaced_records_[i].drawable == p.id) {
+          unpaced_records_[i].presented = p.presented_seconds;
+          unpaced_records_[i].reported = p.reported_seconds;
+          break;
+        }
+      }
+    }
+  }
+
+  void DumpUnpacedTrace() {
+    const char* path = std::getenv("GYAR_PRESENT_TRACE");
+    if (path == nullptr || unpaced_records_.empty()) {
+      return;
+    }
+    FILE* f = std::fopen(path, "w");
+    if (f == nullptr) {
+      return;
+    }
+    std::fprintf(f, "begin,acquired,submit,presented,reported,queued\n");
+    for (const UnpacedFrame& r : unpaced_records_) {
+      std::fprintf(f, "%.6f,%.6f,%.6f,%.6f,%.6f,%d\n", r.begin, r.acquired, r.submit, r.presented,
+                   r.reported, r.queued);
+    }
+    std::fclose(f);
+    unpaced_records_.clear();
   }
 
   void DumpPacerTrace() {
@@ -1116,6 +1158,11 @@ class RendererImpl : public Renderer {
       return;
     }
 
+    if (unpaced_trace_ && !paced_) {
+      unpaced_frame_ = {};
+      unpaced_frame_.begin = HostSeconds();
+      unpaced_frame_.queued = QueuedDrawables(kQueuedDrawableMaxAgeSeconds);
+    }
     if (StartRender(ctx)) {
       const bool want_blur = motion_blur > 0.001f && IsMotionBlurAvailable();
       motion_blur_active_ = want_blur && EnsureMotionBlurTargets();
@@ -1165,6 +1212,9 @@ class RendererImpl : public Renderer {
           ctx->command_buffer, sdl_window_, &ctx->swapchain_texture, &width, &height);
       if (paced_) {
         pacer_.OnDrawableWait(HostSeconds() - acquire_start);
+      } else if (unpaced_trace_) {
+        unpaced_frame_.acquired = HostSeconds();
+        unpaced_frame_.drawable = LastAcquiredDrawableId();
       }
     }
     trace::Mark(trace::kAcquireSwapchain);
@@ -1267,6 +1317,11 @@ class RendererImpl : public Renderer {
     } else {
       SDL_SubmitGPUCommandBuffer(ctx->command_buffer);
       trace::Mark(trace::kSubmit);
+      if (unpaced_trace_ && unpaced_frame_.drawable != 0 && unpaced_records_.size() < (1u << 20)) {
+        unpaced_frame_.submit = HostSeconds();
+        unpaced_records_.push_back(unpaced_frame_);
+        unpaced_frame_ = {};
+      }
     }
     frame_blur_probe_ = 0;
     ReleasePendingTextures();
@@ -2345,6 +2400,19 @@ class RendererImpl : public Renderer {
   bool paced_ = false;
   // Any vsync: drawables report when they are shown (see SetPacedPresentation).
   bool synced_ = false;
+  // GYAR_PRESENT_TRACE: unpaced frames' times, from deciding to render one until it was shown.
+  struct UnpacedFrame {
+    u64 drawable = 0;
+    double begin = 0;
+    double acquired = 0;
+    double submit = 0;
+    double presented = 0;
+    double reported = 0;
+    int queued = 0;
+  };
+  const bool unpaced_trace_ = std::getenv("GYAR_PRESENT_TRACE") != nullptr;
+  UnpacedFrame unpaced_frame_;
+  std::vector<UnpacedFrame> unpaced_records_;
   bool present_granted_ = false;
   FramePacer pacer_;
   // Unpaced frames start this long before their slot (about the CPU and GPU time of a frame).
