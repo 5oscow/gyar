@@ -46,6 +46,32 @@ constexpr float kMotionBlurTapSpacingPixels = 1.25f;
 // over the warp's ~1.2 ms (about 200 degrees a second at 1920 pixels and a 103 degree field of
 // view) are warped only part of the way.
 constexpr float kLateWarpMaxPixels = 4.0f;
+
+// The last 64 values of something measured per frame, with order statistics.
+class RunningSamples {
+ public:
+  void Add(double value) {
+    values_[count_++ % values_.size()] = value;
+  }
+  int count() const {
+    return count_;
+  }
+  // The `fraction` quantile (0.5: the median) of the values kept.
+  double Quantile(double fraction) const {
+    const int n = std::min<int>(count_, values_.size());
+    if (n == 0) {
+      return 0;
+    }
+    std::array<double, 64> sorted = values_;
+    const int k = std::clamp(static_cast<int>(fraction * n), 0, n - 1);
+    std::nth_element(sorted.begin(), sorted.begin() + k, sorted.begin() + n);
+    return sorted[k];
+  }
+
+ private:
+  std::array<double, 64> values_{};
+  int count_ = 0;
+};
 // Smear taps per displayed frame, shared by all sub-frames of the shutter (see SmearTapLimit).
 constexpr int kMotionBlurTapsPerShutter = 64;
 constexpr int kMotionBlurMaxTaps = 48;
@@ -953,9 +979,17 @@ class RendererImpl : public Renderer {
     // Started this long before their slots, frames reach the screen in them: with tearing, the
     // tear lines then sit still with the crosshair halfway between two (RefreshLockedCadence).
     // (Composited, nothing tears, and when the compositor takes a frame says nothing about it.)
-    const double lead = tearing_ && flip_latency_count_ >= kFlipLatencySamples / 4
-                            ? std::min(flip_latency_median_, 0.9 * timing->period_seconds)
-                            : kUnpacedLead;
+    double lead = tearing_ && flip_latency_count_ >= kFlipLatencySamples / 4
+                      ? std::min(flip_latency_median_, 0.9 * timing->period_seconds)
+                      : kUnpacedLead;
+    if (late_warp_active_ && late_warp_scene_seconds_.count() >= 16 &&
+        late_warp_flip_seconds_.count() >= 16) {
+      // Late warped frames wait for their second camera read (RenderLateWarpedFrame), so their
+      // start to screen time is whatever lead they are given: time it from its parts instead.
+      lead = std::min(late_warp_scene_seconds_.Quantile(0.9) + late_warp_flip_seconds_.Quantile(0.5),
+                      0.9 * timing->period_seconds);
+    }
+    last_grid_lead_ = lead;
     return FrameGrid{timing->vsync_seconds, timing->period_seconds, lead};
   }
 
@@ -1142,6 +1176,12 @@ class RendererImpl : public Renderer {
       }
       for (const UnpacedStart& start : unpaced_starts_) {
         if (start.drawable == p.id) {
+          if (start.late > 0) {
+            const double late_latency = p.presented_seconds - start.late;
+            if (late_latency > 0 && late_latency < 0.05) {
+              late_warp_flip_seconds_.Add(late_latency);
+            }
+          }
           const double latency = p.presented_seconds - start.begin;
           if (latency > 0 && latency < 0.05) {
             flip_latencies_[flip_latency_count_++ % kFlipLatencySamples] = latency;
@@ -1303,13 +1343,17 @@ class RendererImpl : public Renderer {
       }
       const bool want_blur = motion_blur > 0.001f && IsMotionBlurAvailable();
       motion_blur_active_ = want_blur && EnsureMotionBlurTargets();
+      const bool late_warp = motion_blur_active_ && scanline_sync_ && !headless_ &&
+                             ctx->late_look_at && motion_blur_composite_warp_pipeline_ != nullptr;
+      if (!late_warp) {
+        late_warp_active_ = false;
+      }
       if (!motion_blur_active_) {
         ResetMotionBlurHistory();
         if (!want_blur && scene_texture_ != nullptr) {
           ReleaseMotionBlurTargets();
         }
-      } else if (scanline_sync_ && !headless_ && ctx->late_look_at &&
-                 motion_blur_composite_warp_pipeline_ != nullptr) {
+      } else if (late_warp) {
         RenderLateWarpedFrame(projection, room, shot_type, theme, health_bar, targets, *view, ctx,
                               motion_blur);
         return;
@@ -1362,10 +1406,33 @@ class RendererImpl : public Renderer {
       SDL_WaitForGPUFences(device_, /*wait_all=*/false, &fence, 1);
       SDL_ReleaseGPUFence(device_, fence);
     }
+    late_warp_active_ = true;
+    double now = HostSeconds();
+    late_warp_scene_seconds_.Add(now - unpaced_begin_);
+    // Read the camera again only as long before the refresh as the rest takes to reach the
+    // screen: later (newer) and, since only this short part's timing varies then, with the flip
+    // closer to the refresh (the tear closer to the screen's edge).
+    if (late_warp_flip_seconds_.count() >= 16) {
+      if (std::optional<DisplayTiming> timing = GetDisplayTiming()) {
+        const double period = timing->period_seconds;
+        const double refresh =
+            timing->vsync_seconds +
+            period * std::round((unpaced_begin_ + last_grid_lead_ - timing->vsync_seconds) / period);
+        const double read_at = refresh - late_warp_flip_seconds_.Quantile(0.5);
+        if (read_at > now && read_at - now < 0.5 * period) {
+          while (now < read_at) {
+            now = HostSeconds();
+          }
+        }
+      }
+    }
 
     const LookAtInfo late_view = ctx->late_look_at();
+    const double late_seconds = HostSeconds();
+    unpaced_starts_[(unpaced_start_next_ + unpaced_starts_.size() - 1) % unpaced_starts_.size()]
+        .late = late_seconds;
     if (unpaced_trace_) {
-      unpaced_frame_.latched = HostSeconds();
+      unpaced_frame_.latched = late_seconds;
     }
     const glm::mat3 warp = ComputeLimitedRotationWarp(
         projection,
@@ -2775,6 +2842,8 @@ class RendererImpl : public Renderer {
   struct UnpacedStart {
     u64 drawable = 0;
     double begin = 0;
+    // Late warped frames (RenderLateWarpedFrame): when the camera was read again, else 0.
+    double late = 0;
   };
   double unpaced_begin_ = 0;
   std::array<UnpacedStart, 16> unpaced_starts_{};
@@ -2783,6 +2852,15 @@ class RendererImpl : public Renderer {
   std::array<double, kFlipLatencySamples> flip_latencies_{};
   int flip_latency_count_ = 0;
   double flip_latency_median_ = 0;
+  // Late warped frames: how long their scene took from the frame's start until the GPU was done
+  // with it, and from the second camera read until the frame was on screen. Their sum (90th
+  // percentile of the first, median of the second) is GetFrameGrid's lead for them, and the
+  // second camera read waits for the second's median before the refresh.
+  RunningSamples late_warp_scene_seconds_;
+  RunningSamples late_warp_flip_seconds_;
+  bool late_warp_active_ = false;
+  // The lead GetFrameGrid last gave the scenario: frames start this long before their refresh.
+  double last_grid_lead_ = 0;
   // What it did, logged every 30 s of frames.
   static constexpr int kMaxLoggedLimit = 32;
   struct UnpacedLog {
