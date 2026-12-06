@@ -138,8 +138,8 @@ class Renderer {
   }
 
   // paced: paced vsync. synced: the display only swaps whole frames between refreshes (any vsync),
-  // so the frames it has not shown yet queue up.
-  virtual void SetPacedPresentation(bool paced, bool synced) {}
+  // so the frames it has not shown yet queue up. composited: unsynced, but never torn (mailbox).
+  virtual void SetPacedPresentation(bool paced, bool synced, bool composited) {}
   // Writes timing traces requested by the environment (GYAR_PACER_TRACE).
   virtual void DumpTraces() {}
 

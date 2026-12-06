@@ -403,12 +403,18 @@ class RefreshLockedCadence {
 //
 // So frames that had to wait for a drawable are the signal. When most frames waited for a second
 // (at first) or half a second (later), the limit drops to the rate the display managed; when many
-// did for half a second, to one frame per refresh fewer. After a clean spell it tries one more, and each try that fails doubles
-// the spell before the next. A limit that held before a drop is tried again after a short clean
-// spell (outside paced vsync, motion blur takes more samples while the camera turns fast, so a
-// flick can make frames slow for a moment). The display also stalls every so often, whatever the
-// rate: a frame that waited half a refresh or more counts for nothing, and so does a quarter
-// second in which far fewer frames started than the limit allows.
+// did for three quarters of a second, to one frame per refresh fewer. After a clean spell it tries
+// one more, kept unless clearly more frames wait at it than at the one before (in mailbox, 8 frames
+// per refresh at 60 Hz: 7% instead of 3%, and 0.6 ms more from the camera read until the
+// compositor takes the frame); each try that fails doubles the spell before the next. The first
+// limit measured, if it is not clean, is checked against one fewer the same way: fewer frames are
+// worth it only if fewer wait (while another app keeps the display busy, as many wait at any
+// rate). A limit that held before a drop is tried again after a short clean spell (outside paced
+// vsync, motion blur takes more samples while the camera turns fast, so a flick can make frames
+// slow for a moment), or as soon as it is clear that as many frames wait below it. The display
+// also stalls every so often, whatever the rate: a frame that waited half a refresh or more counts
+// for nothing, and so does a quarter second in which far fewer frames started than the limit
+// allows.
 //
 // Pure book keeping on times in seconds, so it can be unit tested.
 class DrawableRateLimit {
@@ -430,14 +436,18 @@ class DrawableRateLimit {
   // A frame waited if getting its drawable took longer than this.
   static constexpr double kWaitedSeconds = 0.0002;
   // Shares of a window's frames that waited: most (the display's queue stays full), many (the
-  // limit is a little too high), and few enough since the limit last changed to try one more (at
-  // a good limit 2-5% still wait, for the display's own hiccups).
+  // limit is a little too high), and few enough since the limit last changed for it to be a good
+  // one (at a good limit 2-5% still wait, for the display's own hiccups).
   static constexpr double kSaturatedShare = 0.5;
   static constexpr double kBusyShare = 0.12;
+  // Windows in a row with many waits before a step down (two can happen by chance, when 7% of
+  // frames wait at the limit).
+  static constexpr int kBusyWindows = 3;
   static constexpr double kCleanShare = 0.06;
   // A window whose frames started at under this share of the limit caught the display stalling.
   static constexpr double kStallShare = 0.5;
-  // Clean windows before going back to a limit that held until something slowed frames down.
+  // Ordinary windows (fewer than kBusyShare waited) before going back to a limit that held until
+  // something slowed frames down.
   static constexpr int kRecoverWindows = 8;
   // Windows in a row in which most frames waited, for the first limit.
   static constexpr int kFirstMeasureWindows = 4;
@@ -445,13 +455,22 @@ class DrawableRateLimit {
   // 7 to 6 or 6 to 5 frames per refresh at 60 Hz, not 2 to 1 at 165 Hz.
   static constexpr double kMaxStepCostSeconds = 0.0005;
   // Clean windows before the first try of one more frame per refresh, and at most (after tries
-  // that failed); a try that lasts kTrialWindows succeeded.
+  // that failed). Windows at a new limit (one more, or the first measured) before judging it by
+  // kCleanShare: a try that is clean by then succeeded, and a limit that is not is one too high.
   static constexpr int kFirstTryWindows = 16;
   static constexpr int kMaxTryWindows = 128;
-  static constexpr int kTrialWindows = 32;
+  static constexpr int kTrialWindows = 16;
+  // Judging a limit against the one next to it: what counts as clearly more frames waiting. (Over
+  // kTrialWindows, the share at a limit varies by about a point either way.)
+  static constexpr double kWorseMargin = 0.03;
 
  private:
   void EndWindow(double now, double period);
+  // Whether one frame per refresh fewer than `from` costs little enough in waiting for a mouse
+  // read (kMaxStepCostSeconds).
+  static bool StepIsCheap(int from, double period);
+  // The share of frames that waited at the limit, in its ordinary windows (1 if none).
+  double WaitedShare() const;
   void Drop(int limit);
   void SetLimit(int limit, bool trying);
 
@@ -466,14 +485,23 @@ class DrawableRateLimit {
   // Windows in a row with most, and with many, frames waiting.
   int saturated_windows_ = 0;
   int busy_windows_ = 0;
-  // Since the limit last changed.
+  // Since the limit last changed: windows, ordinary ones (fewer than kBusyShare waited), and the
+  // frames of those and how many of them waited.
   int windows_at_limit_ = 0;
+  int ordinary_windows_at_limit_ = 0;
   int frames_at_limit_ = 0;
   int waited_at_limit_ = 0;
   bool trying_ = false;
+  // The limit is new (tried, or the first measured, or none yet) and not yet judged; whether it is
+  // one below a first limit that was not clean; and the waited share at the limit it came from.
+  bool judging_ = true;
+  bool checking_lower_ = false;
+  double reference_share_ = 0;
   int try_after_windows_ = kFirstTryWindows;
   // A limit that held before the last drop, to try again soon; 0 for none.
   int recover_to_ = 0;
+  // The waited share at recover_to_ before the drop.
+  double recover_share_ = 0;
   // The most frames per refresh started in the current run of windows in which most waited.
   double first_measure_ = 0;
 };

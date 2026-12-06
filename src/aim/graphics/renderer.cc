@@ -843,7 +843,7 @@ class RendererImpl : public Renderer {
     }
   }
 
-  void SetPacedPresentation(bool paced, bool synced) override {
+  void SetPacedPresentation(bool paced, bool synced, bool composited) override {
     // With vsync, drawables report when they are shown, so the pacer knows how many are queued.
     // Unsynced, that tells how long frames take to reach the screen (see GetFrameGrid).
     SetPresentTimingEnabled(InstallPresentTimingHook());
@@ -857,6 +857,7 @@ class RendererImpl : public Renderer {
     pacer_.set_recording(std::getenv("GYAR_PACER_TRACE") != nullptr);
     pacer_.set_sweep_forever(std::getenv("GYAR_PACER_SWEEP") != nullptr);
     paced_ = paced;
+    tearing_ = !synced && !composited;
     present_granted_ = false;
     drawable_rate_limit_.Reset();
     flip_latency_count_ = 0;
@@ -901,7 +902,8 @@ class RendererImpl : public Renderer {
     }
     // Started this long before their slots, frames reach the screen in them: with tearing, the
     // tear lines then sit still with the crosshair halfway between two (RefreshLockedCadence).
-    const double lead = !synced_ && flip_latency_count_ >= kFlipLatencySamples / 4
+    // (Composited, nothing tears, and when the compositor takes a frame says nothing about it.)
+    const double lead = tearing_ && flip_latency_count_ >= kFlipLatencySamples / 4
                             ? std::min(flip_latency_median_, 0.9 * timing->period_seconds)
                             : kUnpacedLead;
     return FrameGrid{timing->vsync_seconds, timing->period_seconds, lead};
@@ -2496,6 +2498,8 @@ class RendererImpl : public Renderer {
   bool paced_ = false;
   // Any vsync: drawables report when they are shown (see SetPacedPresentation).
   bool synced_ = false;
+  // Immediate: frames go on screen as soon as they are done, mid-scanout.
+  bool tearing_ = false;
   // Immediate and mailbox: how many frames per refresh the display takes without a queue.
   DrawableRateLimit drawable_rate_limit_;
   // Unsynced: when recent frames started (RenderScenario) and with which drawable, and how long

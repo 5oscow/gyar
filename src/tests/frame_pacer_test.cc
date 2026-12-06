@@ -715,6 +715,10 @@ struct FakeDrawables {
   double stall_every = 0;
   double stall_seconds = 0;
   double stall_offset = 0;
+  // Within `crowded_margin` frames per refresh of the capacity (but not within 0.6), this share
+  // of frames waits: more than at a good limit, but not many.
+  double crowded_margin = 0;
+  double crowded_share = 0.08;
   std::mt19937 rng{7};
   double now = 0;
   // Frames run at each frames-per-refresh, and how often the limit went up.
@@ -745,6 +749,8 @@ struct FakeDrawables {
         wait_share = 0.9;
       } else if (capacity - k < 0.6) {
         wait_share = 0.15;
+      } else if (capacity - k < crowded_margin) {
+        wait_share = crowded_share;
       }
       now += period / rate;
       const double wait = u(rng) < wait_share ? wait_seconds : 0.00002;
@@ -795,8 +801,10 @@ TEST(DrawableRateLimitTest, StepsDownWhenManyFramesWait) {
   FakeDrawables display;
   // 7 per refresh (a 420 fps cap) on a display that takes 7.3: some frames wait at 7.
   display.capacity = 7.3;
-  display.Run(&limit, 7, 3);
-  EXPECT_EQ(limit.limit(), 6);
+  // Mostly 6, with tries of 7 now and then (less and less often, and none for longer than the
+  // judging takes).
+  display.Run(&limit, 7, 60);
+  EXPECT_GT(display.ShareAt(6), 0.7);
 }
 
 TEST(DrawableRateLimitTest, TriesMoreAfterACleanSpell) {
@@ -808,6 +816,38 @@ TEST(DrawableRateLimitTest, TriesMoreAfterACleanSpell) {
   display.capacity = 8.8;
   display.Run(&limit, 33, 30);
   EXPECT_EQ(limit.limit(), 8);
+}
+
+TEST(DrawableRateLimitTest, LeavesALimitWhereAFewMoreFramesWait) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  // The first measure is 8, where 8% of frames wait (not many, but more than at 7).
+  display.capacity = 8.7;
+  display.crowded_margin = 1.0;
+  display.Run(&limit, 33, 1.5);
+  EXPECT_EQ(limit.limit(), 8);
+  // Judged after a few seconds, and 7 after a few more (fewer wait there).
+  display.Run(&limit, 33, 9);
+  EXPECT_EQ(limit.limit(), 7);
+  // Tries of 8 come back to 7, and less and less often.
+  display.frames_at.assign(64, 0);
+  display.raises = 0;
+  display.Run(&limit, 33, 120);
+  EXPECT_GT(display.ShareAt(7), 0.75);
+  EXPECT_LE(display.raises, 4);
+}
+
+TEST(DrawableRateLimitTest, FewerFramesOnlyIfFewerWait) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  // 8% of frames wait at any limit the display keeps up with (another app keeps it busy): fewer
+  // frames would not help, so after a look at one fewer the limit stays at what the display takes.
+  display.capacity = 8.7;
+  display.crowded_margin = 100;
+  display.Run(&limit, 33, 60);
+  EXPECT_EQ(limit.limit(), 8);
+  EXPECT_GT(display.ShareAt(8), 0.85);
+  EXPECT_EQ(display.ShareAt(6), 0);
 }
 
 TEST(DrawableRateLimitTest, NoLimitWhileTheCapKeepsFramesFew) {
@@ -899,7 +939,7 @@ TEST(DrawableRateLimitTest, StepsDownOnlyWhileStepsAreSmall) {
   EXPECT_EQ(limit.limit(), 0);
   // But a display that can't keep up at all still sets the limit.
   display.capacity = 2.5;
-  display.Run(&limit, 3, 1);
+  display.Run(&limit, 3, 1.5);
   EXPECT_EQ(limit.limit(), 2);
 }
 

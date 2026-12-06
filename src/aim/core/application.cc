@@ -553,7 +553,7 @@ class ApplicationImpl : public Application {
   void EnableVsync() override {
     ApplyPresentMode(SDL_GPU_PRESENTMODE_VSYNC, false);
     if (renderer_) {
-      renderer_->SetPacedPresentation(false, /*synced=*/true);
+      renderer_->SetPacedPresentation(false, /*synced=*/true, /*composited=*/false);
     }
   }
 
@@ -589,7 +589,8 @@ class ApplicationImpl : public Application {
     ApplyPresentMode(gpu_present_mode, force_composited);
     if (renderer_) {
       renderer_->SetPacedPresentation(present_mode == PRESENT_MODE_PACED_VSYNC,
-                                      gpu_present_mode == SDL_GPU_PRESENTMODE_VSYNC);
+                                      gpu_present_mode == SDL_GPU_PRESENTMODE_VSYNC,
+                                      present_mode == PRESENT_MODE_MAILBOX);
     }
   }
 

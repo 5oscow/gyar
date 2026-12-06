@@ -528,8 +528,13 @@ void DrawableRateLimit::EndWindow(double now, double period) {
   }
   const double share = (double)waited / frames;
   ++windows_at_limit_;
-  frames_at_limit_ += frames;
-  waited_at_limit_ += waited;
+  if (share < kBusyShare) {
+    // How clean the limit is, from its ordinary windows: the rules below deal with the others (one
+    // now and then: a stall's edge, a hiccup).
+    ++ordinary_windows_at_limit_;
+    frames_at_limit_ += frames;
+    waited_at_limit_ += waited;
+  }
 
   if (share >= kSaturatedShare) {
     // Frames start as fast as drawables come back: that rate is what the display takes. Taken
@@ -539,6 +544,7 @@ void DrawableRateLimit::EndWindow(double now, double period) {
     first_measure_ = std::max(first_measure_, achieved);
     if (limit_ == 0 && saturated_windows_ >= kFirstMeasureWindows) {
       SetLimit(std::max(1, (int)std::floor(first_measure_)), /*trying=*/false);
+      judging_ = true;
     } else if (limit_ > 0 && saturated_windows_ >= 2) {
       Drop(std::max(1, std::min((int)std::floor(achieved), limit_ - 1)));
     }
@@ -546,36 +552,75 @@ void DrawableRateLimit::EndWindow(double now, double period) {
   }
   saturated_windows_ = 0;
   first_measure_ = 0;
+  const int from = limit_ > 0 ? limit_ : (int)std::lround(achieved);
   if (share >= kBusyShare) {
-    const int from = limit_ > 0 ? limit_ : (int)std::lround(achieved);
-    // One frame per refresh fewer means waiting longer for the next mouse read, on average half
-    // the longer gap; a fair trade only while the frames are many (and the gaps short).
-    const bool worth_it =
-        from > 1 && 0.5 * period * (1.0 / (from - 1) - 1.0 / from) <= kMaxStepCostSeconds;
-    if (++busy_windows_ >= 2 && worth_it) {
+    if (++busy_windows_ >= kBusyWindows && StepIsCheap(from, period)) {
       Drop(from - 1);
     }
     return;
   }
   busy_windows_ = 0;
-  if (trying_ && windows_at_limit_ >= kTrialWindows) {
-    trying_ = false;
-    try_after_windows_ = kFirstTryWindows;
-  }
   const bool clean = waited_at_limit_ < kCleanShare * frames_at_limit_;
-  if (recover_to_ > limit_ && windows_at_limit_ >= kRecoverWindows && clean) {
-    // A limit that held before something made frames slow for a moment (a flick, a hiccup):
-    // try it again soon, rather than one step at a time.
+  if (judging_ && windows_at_limit_ >= kTrialWindows) {
+    // A new limit, judged by how many frames waited at it, against the one it came from where
+    // there is one: fewer frames per refresh are worth it only if fewer wait (some always do, more
+    // while other apps keep the display busy).
+    judging_ = false;
+    const double here = WaitedShare();
+    if (checking_lower_) {
+      // One below a first limit too many frames waited at.
+      checking_lower_ = false;
+      if (here > reference_share_ - kWorseMargin) {
+        SetLimit(limit_ + 1, /*trying=*/false);  // Did not help: back up, and keep it.
+        return;
+      }
+    } else if (trying_) {
+      if (here > reference_share_ + kWorseMargin) {
+        recover_to_ = 0;
+        SetLimit(limit_ - 1, /*trying=*/false);  // One too many: back to the one that held.
+        return;
+      }
+      trying_ = false;
+      try_after_windows_ = kFirstTryWindows;
+    } else if (!clean && StepIsCheap(from, period)) {
+      // The first limit measured: see if one fewer is better.
+      try_after_windows_ = std::min(kMaxTryWindows, 2 * try_after_windows_);
+      SetLimit(from - 1, /*trying=*/false);
+      judging_ = true;
+      checking_lower_ = true;
+      reference_share_ = here;
+      return;
+    }
+  }
+  if (recover_to_ > limit_ && ordinary_windows_at_limit_ >= kRecoverWindows &&
+      (clean || std::abs(WaitedShare() - recover_share_) <= kWorseMargin)) {
+    // A limit that held before something made frames slow for a moment (a flick, a hiccup), or
+    // before a drop that did not help (as many frames wait here): try it again soon, rather than
+    // one step at a time.
     const int to = recover_to_;
+    const double reference = WaitedShare();
     recover_to_ = 0;
     SetLimit(to, /*trying=*/true);
+    reference_share_ = reference;
     return;
   }
   // Try one more only while frames start at the limit (not held back by the frame cap or the CPU).
   if (limit_ > 0 && windows_at_limit_ >= try_after_windows_ && clean &&
       achieved > limit_ - 0.5) {
+    const double reference = WaitedShare();
     SetLimit(limit_ + 1, /*trying=*/true);
+    reference_share_ = reference;
   }
+}
+
+double DrawableRateLimit::WaitedShare() const {
+  return frames_at_limit_ > 0 ? (double)waited_at_limit_ / frames_at_limit_ : 1.0;
+}
+
+bool DrawableRateLimit::StepIsCheap(int from, double period) {
+  // One frame per refresh fewer means waiting longer for the next mouse read, on average half the
+  // longer gap; a fair trade only while the frames are many (and the gaps short).
+  return from > 1 && 0.5 * period * (1.0 / (from - 1) - 1.0 / from) <= kMaxStepCostSeconds;
 }
 
 void DrawableRateLimit::Drop(int limit) {
@@ -583,6 +628,9 @@ void DrawableRateLimit::Drop(int limit) {
   // come back to it soon.
   const int held = trying_ ? limit_ - 1 : limit_;
   if (limit < held) {
+    if (held > recover_to_) {
+      recover_share_ = trying_ ? reference_share_ : WaitedShare();
+    }
     recover_to_ = std::max(recover_to_, held);
   }
   SetLimit(limit, /*trying=*/false);
@@ -594,11 +642,15 @@ void DrawableRateLimit::SetLimit(int limit, bool trying) {
     try_after_windows_ = std::min(kMaxTryWindows, 2 * try_after_windows_);
   }
   trying_ = trying;
+  judging_ = trying;
+  checking_lower_ = false;
+  reference_share_ = 0;
   limit_ = limit;
   saturated_windows_ = 0;
   first_measure_ = 0;
   busy_windows_ = 0;
   windows_at_limit_ = 0;
+  ordinary_windows_at_limit_ = 0;
   frames_at_limit_ = 0;
   waited_at_limit_ = 0;
 }
