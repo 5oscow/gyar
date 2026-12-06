@@ -41,6 +41,11 @@ constexpr SDL_GPUTextureFormat kMotionBlurSlotFormat = SDL_GPU_TEXTUREFORMAT_R16
 // Spacing of the smear taps along the camera rotation path. With bilinear filtering and the
 // per frame tap offsets this is visually continuous.
 constexpr float kMotionBlurTapSpacingPixels = 1.25f;
+// Scanline sync's late camera warp turns the finished frame by at most this many pixels anywhere
+// on screen: past what was drawn, the screen's edge repeats for that far. Turns faster than that
+// over the warp's ~1.2 ms (about 200 degrees a second at 1920 pixels and a 103 degree field of
+// view) are warped only part of the way.
+constexpr float kLateWarpMaxPixels = 4.0f;
 // Smear taps per displayed frame, shared by all sub-frames of the shutter (see SmearTapLimit).
 constexpr int kMotionBlurTapsPerShutter = 64;
 constexpr int kMotionBlurMaxTaps = 48;
@@ -246,6 +251,7 @@ class RendererImpl : public Renderer {
          {&motion_blur_accumulate_shader_,
           &motion_blur_composite_shader_,
           &motion_blur_composite_live_shader_,
+          &motion_blur_composite_warp_shader_,
           &gaussian_blur_shader_}) {
       if (*shader != nullptr) {
         SDL_ReleaseGPUShader(device_, *shader);
@@ -275,6 +281,12 @@ class RendererImpl : public Renderer {
                                                     SDL_GPU_SHADERSTAGE_FRAGMENT,
                                                     1,
                                                     MotionBlurTimeline::kNumSlots + 2);
+    motion_blur_composite_warp_shader_ = LoadShader(device_,
+                                                    shader_dir,
+                                                    "motion_blur_composite_warp.frag",
+                                                    SDL_GPU_SHADERSTAGE_FRAGMENT,
+                                                    1,
+                                                    MotionBlurTimeline::kNumSlots);
     position_and_tex_coord_vertex_shader_ = LoadShader(
         device_, shader_dir, "position_and_texture_coord.vert", SDL_GPU_SHADERSTAGE_VERTEX, 1);
     gaussian_blur_shader_ = LoadShader(
@@ -1296,6 +1308,11 @@ class RendererImpl : public Renderer {
         if (!want_blur && scene_texture_ != nullptr) {
           ReleaseMotionBlurTargets();
         }
+      } else if (scanline_sync_ && !headless_ && ctx->late_look_at &&
+                 motion_blur_composite_warp_pipeline_ != nullptr) {
+        RenderLateWarpedFrame(projection, room, shot_type, theme, health_bar, targets, *view, ctx,
+                              motion_blur);
+        return;
       } else {
         AccumulateDeferredBlurPieces(ctx);
       }
@@ -1308,6 +1325,58 @@ class RendererImpl : public Renderer {
       trace::Mark(trace::kMotionBlur);
       FinishRender(ctx);
     }
+  }
+
+  // Scanline sync with motion blur: the scene and its blur go to the GPU in a command buffer of
+  // their own, and only when it is done is the camera read again and the composite (with the UI,
+  // in the command buffer that presents) drawn turned onto that newer camera. The mouse movement
+  // of the ~1.2 ms the scene took on the GPU then shows in this frame instead of the next one.
+  // The turn is pure rotation (exact for a camera turning in place), limited to
+  // kLateWarpMaxPixels; targets keep the positions they had when the scene was drawn.
+  void RenderLateWarpedFrame(const glm::mat4& projection,
+                             const Room& room,
+                             ShotType::TypeCase shot_type,
+                             const Theme& theme,
+                             const HealthBarSettings& health_bar,
+                             const std::vector<Target>& targets,
+                             const LookAtInfo& view,
+                             RenderContext* ctx,
+                             float motion_blur) {
+    RenderContext scene_ctx = *ctx;
+    scene_ctx.command_buffer = SDL_AcquireGPUCommandBuffer(device_);
+    scene_ctx.render_pass = nullptr;
+    if (scene_ctx.command_buffer == nullptr) {
+      AccumulateDeferredBlurPieces(ctx);
+      DrawScenario(projection, room, shot_type, theme, health_bar, targets, view, ctx, true);
+      RenderMotionBlurPasses(ctx, motion_blur, projection, view);
+      FinishRender(ctx);
+      return;
+    }
+    AccumulateDeferredBlurPieces(&scene_ctx);
+    DrawScenario(projection, room, shot_type, theme, health_bar, targets, view, &scene_ctx);
+    trace::Mark(trace::kDrawScene);
+    RenderMotionBlurPasses(&scene_ctx, motion_blur, projection, view, /*composite=*/false);
+    SDL_GPUFence* fence = SDL_SubmitGPUCommandBufferAndAcquireFence(scene_ctx.command_buffer);
+    if (fence != nullptr) {
+      // Spins: waking from a blocking wait would add to the latency this is for.
+      SDL_WaitForGPUFences(device_, /*wait_all=*/false, &fence, 1);
+      SDL_ReleaseGPUFence(device_, fence);
+    }
+
+    const LookAtInfo late_view = ctx->late_look_at();
+    if (unpaced_trace_) {
+      unpaced_frame_.latched = HostSeconds();
+    }
+    const glm::mat3 warp = ComputeLimitedRotationWarp(
+        projection,
+        glm::normalize(glm::quat_cast(glm::mat3(view.transform))),
+        glm::normalize(glm::quat_cast(glm::mat3(late_view.transform))),
+        glm::vec2(static_cast<float>(render_target_width_),
+                  static_cast<float>(render_target_height_)),
+        kLateWarpMaxPixels);
+    EncodeBlurComposite(ctx, last_blur_weights_, /*live=*/false, &warp);
+    trace::Mark(trace::kMotionBlur);
+    FinishRender(ctx);
   }
 
   void PrepareForScenario(float motion_blur) override {
@@ -1543,16 +1612,6 @@ class RendererImpl : public Renderer {
     const glm::vec2 size(static_cast<float>(render_target_width_),
                          static_cast<float>(render_target_height_));
 
-    SDL_GPUBufferBinding vertex_binding{};
-    vertex_binding.buffer = packed_textured_vertex_buffer_;
-    vertex_binding.offset = 0;
-
-    // Full screen quad.
-    TexScaleAndTransform quad{};
-    quad.tex_scale = glm::vec4(1.0f, 1.0f, 0.0f, 0.0f);
-    quad.transform = glm::scale(glm::mat4(1.0f), glm::vec3(2.0f, 2.0f, 1.0f)) *
-                     glm::rotate(glm::mat4(1.0f), glm::radians(90.0f), glm::vec3(1, 0, 0));
-
     const glm::vec4 size_uniform(1.0f / size.x, 1.0f / size.y, size.x, size.y);
 
     // Paced vsync shows one sub-frame per refresh: it takes the same number of taps every frame.
@@ -1622,17 +1681,55 @@ class RendererImpl : public Renderer {
       }
     }
 
-    // Composite: it covers the whole frame, and leaves the pass open for the UI (FinishRender).
+    last_blur_weights_ = plan.slot_weights;
     if (composite) {
-      SDL_GPURenderPass* pass = BeginFramePass(ctx, SDL_GPU_LOADOP_DONT_CARE);
-      SDL_PushGPUDebugGroup(ctx->command_buffer, "Motion blur composite");
-      SDL_BindGPUGraphicsPipeline(
-          pass, live ? motion_blur_composite_live_pipeline_ : motion_blur_composite_pipeline_);
-      SDL_BindGPUVertexBuffers(pass, 0, &vertex_binding, 1);
-      SDL_PushGPUVertexUniformData(ctx->command_buffer, 0, &quad, sizeof(quad));
+      EncodeBlurComposite(ctx, plan.slot_weights, live, /*warp=*/nullptr);
+    }
+  }
 
-      static_assert(MotionBlurTimeline::kNumSlots == 6, "Composite shader expects 6 slots");
-      const auto& w = plan.slot_weights;
+  // Composite: it covers the whole frame, and leaves the pass open for the UI (FinishRender).
+  // `live`: with the deferred pieces (motion_blur_composite_live). `warp`: turned by this
+  // homography from output texture coordinates to the slots' (motion_blur_composite_warp).
+  void EncodeBlurComposite(RenderContext* ctx,
+                           const std::array<float, MotionBlurTimeline::kNumSlots>& w,
+                           bool live,
+                           const glm::mat3* warp) {
+    SDL_GPUBufferBinding vertex_binding{};
+    vertex_binding.buffer = packed_textured_vertex_buffer_;
+    vertex_binding.offset = 0;
+    TexScaleAndTransform quad{};
+    quad.tex_scale = glm::vec4(1.0f, 1.0f, 0.0f, 0.0f);
+    quad.transform = glm::scale(glm::mat4(1.0f), glm::vec3(2.0f, 2.0f, 1.0f)) *
+                     glm::rotate(glm::mat4(1.0f), glm::radians(90.0f), glm::vec3(1, 0, 0));
+    const glm::vec2 size(static_cast<float>(render_target_width_),
+                         static_cast<float>(render_target_height_));
+
+    SDL_GPURenderPass* pass = BeginFramePass(ctx, SDL_GPU_LOADOP_DONT_CARE);
+    SDL_PushGPUDebugGroup(ctx->command_buffer, "Motion blur composite");
+    SDL_BindGPUGraphicsPipeline(pass,
+                                warp != nullptr ? motion_blur_composite_warp_pipeline_
+                                : live          ? motion_blur_composite_live_pipeline_
+                                                : motion_blur_composite_pipeline_);
+    SDL_BindGPUVertexBuffers(pass, 0, &vertex_binding, 1);
+    SDL_PushGPUVertexUniformData(ctx->command_buffer, 0, &quad, sizeof(quad));
+
+    static_assert(MotionBlurTimeline::kNumSlots == 6, "Composite shader expects 6 slots");
+    const glm::vec4 slot_weights0(w[0], w[1], w[2], w[3]);
+    const glm::vec4 slot_weights1(w[4], w[5], static_cast<float>(blur_frame_index_), 0.0f);
+    const glm::vec4 size_uniform(1.0f / size.x, 1.0f / size.y, size.x, size.y);
+    if (warp != nullptr) {
+      struct {
+        glm::vec4 slot_weights0;
+        glm::vec4 slot_weights1;
+        glm::vec4 size;
+        glm::vec4 warp_rows[3];
+      } uniforms{slot_weights0, slot_weights1, size_uniform, {}};
+      for (int row = 0; row < 3; ++row) {
+        uniforms.warp_rows[row] =
+            glm::vec4((*warp)[0][row], (*warp)[1][row], (*warp)[2][row], 0.0f);
+      }
+      SDL_PushGPUFragmentUniformData(ctx->command_buffer, 0, &uniforms, sizeof(uniforms));
+    } else {
       struct {
         glm::vec4 slot_weights0;
         glm::vec4 slot_weights1;
@@ -1640,36 +1737,33 @@ class RendererImpl : public Renderer {
         // Only for the live composite.
         glm::vec4 live;
         std::array<BlurPieceUniforms, 2> pieces;
-      } uniforms{};
-      uniforms.slot_weights0 = glm::vec4(w[0], w[1], w[2], w[3]);
-      uniforms.slot_weights1 =
-          glm::vec4(w[4], w[5], static_cast<float>(blur_frame_index_), 0.0f);
-      uniforms.size = size_uniform;
-      uniforms.live = glm::vec4(static_cast<float>(num_deferred_blur_pieces_), 0.0f, 0.0f, 0.0f);
-      for (int i = 0; i < num_deferred_blur_pieces_; ++i) {
-        uniforms.pieces[i] = deferred_blur_pieces_[i].uniforms;
+      } uniforms{slot_weights0, slot_weights1, size_uniform, {}, {}};
+      if (live) {
+        uniforms.live =
+            glm::vec4(static_cast<float>(num_deferred_blur_pieces_), 0.0f, 0.0f, 0.0f);
+        for (int i = 0; i < num_deferred_blur_pieces_; ++i) {
+          uniforms.pieces[i] = deferred_blur_pieces_[i].uniforms;
+        }
       }
-      SDL_PushGPUFragmentUniformData(ctx->command_buffer,
-                                     0,
-                                     &uniforms,
-                                     live ? sizeof(uniforms) : 3 * sizeof(glm::vec4));
-
-      SDL_GPUTextureSamplerBinding bindings[MotionBlurTimeline::kNumSlots + 2]{};
-      for (int i = 0; i < MotionBlurTimeline::kNumSlots; ++i) {
-        bindings[i].texture = blur_slot_textures_[i];
-        bindings[i].sampler = blur_nearest_sampler_;
-      }
-      bindings[MotionBlurTimeline::kNumSlots].texture = scene_texture_;
-      bindings[MotionBlurTimeline::kNumSlots].sampler = blur_linear_sampler_;
-      bindings[MotionBlurTimeline::kNumSlots + 1].texture = scene_linear_view_;
-      bindings[MotionBlurTimeline::kNumSlots + 1].sampler = blur_linear_sampler_;
-      SDL_BindGPUFragmentSamplers(
-          pass, 0, bindings, MotionBlurTimeline::kNumSlots + (live ? 2 : 0));
-
-      SDL_DrawGPUPrimitives(pass, kQuadNumVertices, 1, textured_quad_vertices_offset_, 0);
-      SDL_PopGPUDebugGroup(ctx->command_buffer);
-      ctx->render_pass = pass;
+      SDL_PushGPUFragmentUniformData(
+          ctx->command_buffer, 0, &uniforms, live ? sizeof(uniforms) : 3 * sizeof(glm::vec4));
     }
+
+    SDL_GPUTextureSamplerBinding bindings[MotionBlurTimeline::kNumSlots + 2]{};
+    for (int i = 0; i < MotionBlurTimeline::kNumSlots; ++i) {
+      bindings[i].texture = blur_slot_textures_[i];
+      bindings[i].sampler = blur_nearest_sampler_;
+    }
+    bindings[MotionBlurTimeline::kNumSlots].texture = scene_texture_;
+    bindings[MotionBlurTimeline::kNumSlots].sampler = blur_linear_sampler_;
+    bindings[MotionBlurTimeline::kNumSlots + 1].texture = scene_linear_view_;
+    bindings[MotionBlurTimeline::kNumSlots + 1].sampler = blur_linear_sampler_;
+    SDL_BindGPUFragmentSamplers(
+        pass, 0, bindings, MotionBlurTimeline::kNumSlots + (live ? 2 : 0));
+
+    SDL_DrawGPUPrimitives(pass, kQuadNumVertices, 1, textured_quad_vertices_offset_, 0);
+    SDL_PopGPUDebugGroup(ctx->command_buffer);
+    ctx->render_pass = pass;
   }
 
   // Adds a piece of a sub-frame (rendered into scene_texture_) into a blur slot.
@@ -1904,6 +1998,14 @@ class RendererImpl : public Renderer {
       ReleaseMotionBlurPipelines();
       return true;
     }
+    // Optional: without it scanline sync shows frames as drawn.
+    if (motion_blur_composite_warp_shader_ != nullptr) {
+      motion_blur_composite_warp_pipeline_ =
+          create_pipeline(motion_blur_composite_warp_shader_,
+                          SDL_GetGPUSwapchainTextureFormat(device_, sdl_window_),
+                          msaa_sample_count_,
+                          false);
+    }
     // Optional: without it a shown frame accumulates before it composites, as every frame does.
     if (motion_blur_composite_live_shader_ != nullptr) {
       motion_blur_composite_live_pipeline_ =
@@ -1941,7 +2043,8 @@ class RendererImpl : public Renderer {
     for (SDL_GPUGraphicsPipeline** pipeline :
          {&motion_blur_accumulate_pipeline_,
           &motion_blur_composite_pipeline_,
-          &motion_blur_composite_live_pipeline_}) {
+          &motion_blur_composite_live_pipeline_,
+          &motion_blur_composite_warp_pipeline_}) {
       if (*pipeline != nullptr) {
         SDL_ReleaseGPUGraphicsPipeline(device_, *pipeline);
         *pipeline = nullptr;
@@ -2624,6 +2727,10 @@ class RendererImpl : public Renderer {
   SDL_GPUGraphicsPipeline* motion_blur_composite_pipeline_ = nullptr;
   SDL_GPUShader* motion_blur_composite_live_shader_ = nullptr;
   SDL_GPUGraphicsPipeline* motion_blur_composite_live_pipeline_ = nullptr;
+  SDL_GPUShader* motion_blur_composite_warp_shader_ = nullptr;
+  SDL_GPUGraphicsPipeline* motion_blur_composite_warp_pipeline_ = nullptr;
+  // The composite weights of the last sub-frame (RenderMotionBlurPasses).
+  std::array<float, MotionBlurTimeline::kNumSlots> last_blur_weights_{};
   // The pieces of the last shown frame that are not in their slots yet (RenderMotionBlurPasses).
   std::array<DeferredBlurPiece, 2> deferred_blur_pieces_{};
   int num_deferred_blur_pieces_ = 0;

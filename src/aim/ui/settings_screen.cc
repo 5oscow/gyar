@@ -38,7 +38,7 @@ PACED VSYNC:
   Shows one complete frame per monitor refresh, rendered just before the refresh so it carries the newest aim. Input, game logic and motion blur keep running at full speed in between. The screen never tears. On macOS, vsync adds about one refresh of delay before each frame reaches the screen.
 
 SCANLINE SYNC:
-  Shows one frame per refresh, sent straight to the display (no vsync wait) just as the refresh starts, so its tear line falls near the top or bottom edge of the screen instead of across the middle. Input, game logic and motion blur keep running in between. Works best fullscreen, with a frame cap well above your refresh rate.
+  Shows one frame per refresh, sent straight to the display (no vsync wait) just as the refresh starts, so its tear line falls near the top or bottom edge of the screen instead of across the middle. Input, game logic and motion blur keep running in between. With motion blur on, the finished frame is turned to the newest mouse movement just before it is sent (about 1 ms less latency; past a few pixels of turn, the screen's edge would show undrawn area, so fast flicks are turned only part of the way). Works best fullscreen, with a frame cap well above your refresh rate.
 
 IMMEDIATE:
   Shows every frame the moment it is done. The lowest possible latency, but the picture tears (visible during fast flicks).

@@ -159,6 +159,15 @@ glm::mat3 ComputeRotationReprojection(const glm::mat4& projection,
 // the camera.
 float MaxReprojectionDisplacementPixels(const glm::mat3& reprojection, glm::vec2 screen_size);
 
+// The homography turning a frame drawn with camera rotation `drawn` onto the newer rotation
+// `late` (see ComputeRotationReprojection), going only part of the way from `drawn` to `late` if
+// the whole turn would move any point of the screen by more than `max_pixels`.
+glm::mat3 ComputeLimitedRotationWarp(const glm::mat4& projection,
+                                     const glm::quat& drawn,
+                                     const glm::quat& late,
+                                     glm::vec2 screen_size,
+                                     float max_pixels);
+
 // Angle between two camera rotations, in degrees.
 float RotationDegrees(const glm::quat& a, const glm::quat& b);
 

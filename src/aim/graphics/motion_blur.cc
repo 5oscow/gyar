@@ -273,6 +273,28 @@ float MaxReprojectionDisplacementPixels(const glm::mat3& reprojection, glm::vec2
   return max_displacement;
 }
 
+glm::mat3 ComputeLimitedRotationWarp(const glm::mat4& projection,
+                                     const glm::quat& drawn,
+                                     const glm::quat& late,
+                                     glm::vec2 screen_size,
+                                     float max_pixels) {
+  const glm::mat3 from = glm::mat3_cast(drawn);
+  glm::mat3 warp = ComputeRotationReprojection(projection, from, glm::mat3_cast(late));
+  float moved = MaxReprojectionDisplacementPixels(warp, screen_size);
+  // Displacement grows about in proportion to small angles: scale the turn down until it fits.
+  float fraction = 1.0f;
+  for (int i = 0; i < 4 && moved > max_pixels; ++i) {
+    fraction *= 0.999f * max_pixels / moved;
+    warp = ComputeRotationReprojection(
+        projection, from, glm::mat3_cast(glm::slerp(drawn, late, fraction)));
+    moved = MaxReprojectionDisplacementPixels(warp, screen_size);
+  }
+  if (moved > max_pixels) {
+    return ComputeRotationReprojection(projection, from, from);
+  }
+  return warp;
+}
+
 float RotationDegrees(const glm::quat& a, const glm::quat& b) {
   float cos_half = std::min(1.0f, std::abs(glm::dot(a, b)));
   return glm::degrees(2.0f * std::acos(cos_half));

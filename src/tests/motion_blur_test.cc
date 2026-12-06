@@ -625,6 +625,43 @@ TEST(MotionBlurReprojectionTest, MatchesFullProjectionOfWorldDirections) {
   }
 }
 
+TEST(MotionBlurReprojectionTest, LimitedWarpKeepsSmallTurnsWhole) {
+  const glm::mat4 projection = glm::perspective(glm::radians(73.0f), 16.0f / 10.0f, 0.1f, 2000.0f);
+  const glm::vec2 screen(1920, 1200);
+  const glm::quat drawn = glm::angleAxis(0.4f, glm::vec3(0, 0, 1));
+  const glm::quat late = glm::angleAxis(glm::radians(0.05f), glm::vec3(0, 0, 1)) * drawn;
+  const glm::mat3 full = ComputeRotationReprojection(projection, glm::mat3_cast(drawn), glm::mat3_cast(late));
+  ASSERT_LT(MaxReprojectionDisplacementPixels(full, screen), 4.0f);
+  const glm::mat3 limited = ComputeLimitedRotationWarp(projection, drawn, late, screen, 4.0f);
+  for (int c = 0; c < 3; ++c) {
+    for (int k = 0; k < 3; ++k) {
+      EXPECT_FLOAT_EQ(limited[c][k], full[c][k]);
+    }
+  }
+}
+
+TEST(MotionBlurReprojectionTest, LimitedWarpTurnsFastTurnsPartway) {
+  const glm::mat4 projection = glm::perspective(glm::radians(73.0f), 16.0f / 10.0f, 0.1f, 2000.0f);
+  const glm::vec2 screen(1920, 1200);
+  const glm::quat drawn = glm::angleAxis(0.4f, glm::normalize(glm::vec3(0.1f, 0, 1)));
+  for (float degrees : {0.5f, 3.0f, 40.0f, 179.0f}) {
+    const glm::quat late =
+        glm::angleAxis(glm::radians(degrees), glm::normalize(glm::vec3(0.3f, 0.2f, 1))) * drawn;
+    const glm::mat3 limited = ComputeLimitedRotationWarp(projection, drawn, late, screen, 4.0f);
+    const float moved = MaxReprojectionDisplacementPixels(limited, screen);
+    EXPECT_LE(moved, 4.0f) << degrees;
+    if (degrees < 10) {
+      // Still turned (most of the way to) the limit, toward the late camera.
+      EXPECT_GT(moved, 3.0f) << degrees;
+      const glm::mat3 full =
+          ComputeRotationReprojection(projection, glm::mat3_cast(drawn), glm::mat3_cast(late));
+      const glm::vec3 a = limited * glm::vec3(0.5f, 0.5f, 1.0f);
+      const glm::vec3 b = full * glm::vec3(0.5f, 0.5f, 1.0f);
+      EXPECT_GT(glm::dot(glm::vec2(a) / a.z - 0.5f, glm::vec2(b) / b.z - 0.5f), 0.0f) << degrees;
+    }
+  }
+}
+
 TEST(MotionBlurSmearTest, PathFollowsTheExactCameraRotation) {
   // A large, oblique per frame rotation (yaw and pitch at once), as a slow frame of a flick has.
   const glm::mat4 projection = glm::perspective(glm::radians(73.0f), 16.0f / 9.0f, 0.1f, 2000.0f);
