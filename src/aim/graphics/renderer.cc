@@ -356,10 +356,11 @@ class RendererImpl : public Renderer {
     depth_stencil_target_info.cycle = true;
     depth_stencil_target_info.clear_depth = 1;
     depth_stencil_target_info.clear_stencil = 0;
+    // Depth is only needed within this pass: never written out to memory.
     depth_stencil_target_info.load_op = SDL_GPU_LOADOP_CLEAR;
-    depth_stencil_target_info.store_op = SDL_GPU_STOREOP_STORE;
-    depth_stencil_target_info.stencil_load_op = SDL_GPU_LOADOP_CLEAR;
-    depth_stencil_target_info.stencil_store_op = SDL_GPU_STOREOP_STORE;
+    depth_stencil_target_info.store_op = SDL_GPU_STOREOP_DONT_CARE;
+    depth_stencil_target_info.stencil_load_op = SDL_GPU_LOADOP_DONT_CARE;
+    depth_stencil_target_info.stencil_store_op = SDL_GPU_STOREOP_DONT_CARE;
 
     times->begin_render_pass = stopwatch.GetElapsedMicros();
     ctx->render_pass =
@@ -1175,33 +1176,21 @@ class RendererImpl : public Renderer {
 
   void FinishRender(RenderContext* ctx) {
     ctx->times->finish_render.start = ctx->stopwatch->GetElapsedMicros();
-    // Setup and start a render pass
-    SDL_GPUColorTargetInfo target_info = {};
-    target_info.load_op = SDL_GPU_LOADOP_LOAD;
-    if (msaa_sample_count_ == SDL_GPU_SAMPLECOUNT_1) {
-      target_info.texture = ctx->swapchain_texture;
-      target_info.store_op = SDL_GPU_STOREOP_STORE;
-    } else {
-      target_info.texture = msaa_render_texture_;
-      target_info.resolve_texture = ctx->swapchain_texture;
-      target_info.store_op = SDL_GPU_STOREOP_RESOLVE;
-    }
-    target_info.mip_level = 0;
-    target_info.layer_or_depth_plane = 0;
-    target_info.cycle = false;
-
-    SDL_PushGPUDebugGroup(ctx->command_buffer, "Render ImGui");
-
     ctx->times->imgui_begin_render_pass = ctx->stopwatch->GetElapsedMicros();
-    auto* imgui_render_pass = SDL_BeginGPURenderPass(ctx->command_buffer, &target_info, 1, nullptr);
+    // Over the scene drawn before, or in the pass the motion blur composite opened.
+    SDL_GPURenderPass* imgui_render_pass = ctx->render_pass != nullptr
+                                               ? ctx->render_pass
+                                               : BeginFramePass(ctx, SDL_GPU_LOADOP_LOAD);
+    ctx->render_pass = nullptr;
+    SDL_PushGPUDebugGroup(ctx->command_buffer, "Render ImGui");
 
     ctx->times->imgui_render_draw_data = ctx->stopwatch->GetElapsedMicros();
     ImDrawData* draw_data = ImGui::GetDrawData();
     ImGui_ImplSDLGPU3_RenderDrawData(draw_data, ctx->command_buffer, imgui_render_pass);
 
     ctx->times->imgui_end_render_pass = ctx->stopwatch->GetElapsedMicros();
-    SDL_EndGPURenderPass(imgui_render_pass);
     SDL_PopGPUDebugGroup(ctx->command_buffer);
+    SDL_EndGPURenderPass(imgui_render_pass);
 
     ctx->times->finish_render_submit_command_buffer = ctx->stopwatch->GetElapsedMicros();
     if (headless_) {
@@ -1240,6 +1229,25 @@ class RendererImpl : public Renderer {
     ctx->times->finish_render.end = ctx->stopwatch->GetElapsedMicros();
   }
 
+  // A pass into the frame: the MSAA target when MSAA is on (resolved into the swapchain when the
+  // pass ends, so the MSAA samples never go out to memory), otherwise the swapchain.
+  SDL_GPURenderPass* BeginFramePass(RenderContext* ctx, SDL_GPULoadOp load_op) {
+    SDL_GPUColorTargetInfo target_info = {};
+    target_info.load_op = load_op;
+    if (msaa_sample_count_ == SDL_GPU_SAMPLECOUNT_1) {
+      target_info.texture = ctx->swapchain_texture;
+      target_info.store_op = SDL_GPU_STOREOP_STORE;
+    } else {
+      target_info.texture = msaa_render_texture_;
+      target_info.resolve_texture = ctx->swapchain_texture;
+      target_info.store_op = SDL_GPU_STOREOP_RESOLVE;
+    }
+    target_info.mip_level = 0;
+    target_info.layer_or_depth_plane = 0;
+    target_info.cycle = false;
+    return SDL_BeginGPURenderPass(ctx->command_buffer, &target_info, 1, nullptr);
+  }
+
   // Shutter accurate motion blur. See motion_blur.h for the model.
   //
   // Per sub-frame:
@@ -1247,7 +1255,7 @@ class RendererImpl : public Renderer {
   //   2. Accumulate: the sub-frame, in linear light and smeared along the camera rotation of its
   //      own exposure interval, is added into the ring slot being filled.
   //   3. Composite: all slots overlapping the shutter window are averaged into the frame (the
-  //      MSAA target when MSAA is on, resolved into the swapchain with the UI pass).
+  //      MSAA target when MSAA is on), in the pass the UI is then drawn in.
   // The crosshair and UI are drawn afterwards, so they stay perfectly sharp.
   void RenderMotionBlurPasses(RenderContext* ctx,
                               float strength,
@@ -1362,17 +1370,10 @@ class RendererImpl : public Renderer {
       SDL_PopGPUDebugGroup(ctx->command_buffer);
     }
 
-    // Composite.
+    // Composite: it covers the whole frame, and leaves the pass open for the UI (FinishRender).
     if (composite) {
-      SDL_GPUColorTargetInfo target{};
-      target.texture = msaa_sample_count_ == SDL_GPU_SAMPLECOUNT_1 ? ctx->swapchain_texture
-                                                                   : msaa_render_texture_;
-      target.load_op = SDL_GPU_LOADOP_DONT_CARE;
-      target.store_op = SDL_GPU_STOREOP_STORE;
-      target.cycle = false;
-
+      SDL_GPURenderPass* pass = BeginFramePass(ctx, SDL_GPU_LOADOP_DONT_CARE);
       SDL_PushGPUDebugGroup(ctx->command_buffer, "Motion blur composite");
-      SDL_GPURenderPass* pass = SDL_BeginGPURenderPass(ctx->command_buffer, &target, 1, nullptr);
       SDL_BindGPUGraphicsPipeline(pass, motion_blur_composite_pipeline_);
       SDL_BindGPUVertexBuffers(pass, 0, &vertex_binding, 1);
       SDL_PushGPUVertexUniformData(ctx->command_buffer, 0, &quad, sizeof(quad));
@@ -1398,8 +1399,8 @@ class RendererImpl : public Renderer {
       SDL_BindGPUFragmentSamplers(pass, 0, slot_bindings, MotionBlurTimeline::kNumSlots);
 
       SDL_DrawGPUPrimitives(pass, kQuadNumVertices, 1, textured_quad_vertices_offset_, 0);
-      SDL_EndGPURenderPass(pass);
       SDL_PopGPUDebugGroup(ctx->command_buffer);
+      ctx->render_pass = pass;
     }
   }
 
