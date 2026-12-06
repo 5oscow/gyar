@@ -47,6 +47,12 @@ constexpr float kMotionBlurTapSpacingPixels = 1.25f;
 // view) are warped only part of the way.
 constexpr float kLateWarpMaxPixels = 4.0f;
 
+// Late warped frames aim their flips this share of a refresh period after the refresh timestamp:
+// into the vertical blank (82 of 1682 lines, ~0.8 ms, on the 60 Hz panel this was measured on),
+// where a flip tears nowhere. The display controller also holds more of the flips requested just
+// before the refresh until it, and the camera is read later (crosshair p50 -0.2 ms).
+constexpr double kLateWarpFlipAfterRefresh = 0.024;
+
 // The last 64 values of something measured per frame, with order statistics.
 class RunningSamples {
  public:
@@ -986,8 +992,11 @@ class RendererImpl : public Renderer {
         late_warp_flip_seconds_.count() >= 16) {
       // Late warped frames wait for their second camera read (RenderLateWarpedFrame), so their
       // start to screen time is whatever lead they are given: time it from its parts instead.
-      lead = std::min(late_warp_scene_seconds_.Quantile(0.9) + late_warp_flip_seconds_.Quantile(0.5),
-                      0.9 * timing->period_seconds);
+      lead = std::clamp(late_warp_scene_seconds_.Quantile(0.9) +
+                            late_warp_flip_seconds_.Quantile(0.5) -
+                            kLateWarpFlipAfterRefresh * timing->period_seconds,
+                        0.0,
+                        0.9 * timing->period_seconds);
     }
     last_grid_lead_ = lead;
     return FrameGrid{timing->vsync_seconds, timing->period_seconds, lead};
@@ -1409,16 +1418,17 @@ class RendererImpl : public Renderer {
     late_warp_active_ = true;
     double now = HostSeconds();
     late_warp_scene_seconds_.Add(now - unpaced_begin_);
-    // Read the camera again only as long before the refresh as the rest takes to reach the
-    // screen: later (newer) and, since only this short part's timing varies then, with the flip
-    // closer to the refresh (the tear closer to the screen's edge).
+    // Read the camera again only as long before the flip's aim (kLateWarpFlipAfterRefresh) as
+    // the rest takes to reach the screen: later (newer) and, since only this short part's timing
+    // varies then, with the flip closer to its aim.
     if (late_warp_flip_seconds_.count() >= 16) {
       if (std::optional<DisplayTiming> timing = GetDisplayTiming()) {
         const double period = timing->period_seconds;
         const double refresh =
             timing->vsync_seconds +
             period * std::round((unpaced_begin_ + last_grid_lead_ - timing->vsync_seconds) / period);
-        const double read_at = refresh - late_warp_flip_seconds_.Quantile(0.5);
+        const double read_at =
+            refresh + kLateWarpFlipAfterRefresh * period - late_warp_flip_seconds_.Quantile(0.5);
         if (read_at > now && read_at - now < 0.5 * period) {
           while (now < read_at) {
             now = HostSeconds();
