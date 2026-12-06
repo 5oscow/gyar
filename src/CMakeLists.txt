@@ -16,6 +16,11 @@ add_executable(
 if(APPLE)
     # Leaves out the code and data nothing references (much of the libraries).
     target_link_options(${NAME} PRIVATE -Wl,-dead_strip)
+    # The app loads no plugins, so nothing links against its symbols. Without this every inline
+    # function and template it instantiates is exported (a 250 KB export table) and dyld checks
+    # each against the system libraries at launch. None of them is defined by a library the app
+    # links, so which code runs does not change.
+    target_link_options(${NAME} PRIVATE -Wl,-no_exported_symbols)
 endif()
 
 if(WIN32)
