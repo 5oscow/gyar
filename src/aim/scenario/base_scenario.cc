@@ -546,12 +546,14 @@ void BaseScenario::DrawAdditionalUiElements() {
       ScreenInfo screen_info = app_.screen_info();
 
       float char_x = ImGui::GetDefaultCharSizeX();
-      float width = char_x * 20;
+      float width = char_x * 12;
 
       float left_width = width * (1 - time_remaining_percent);
 
-      float y_min = char_x * 2;
-      float y_max = y_min + char_x * 2;
+      // Just below the crosshair, where the player is looking. It used to sit near the top of
+      // the screen, behind the run HUD's timer, whose digits it hid when nearly full.
+      float y_min = std::round(screen_info.height * 0.5f + std::max(char_x * 4, screen_info.height * 0.06f));
+      float y_max = y_min + std::round(char_x * 0.8f);
 
       ImVec2 top_left(0, y_min);
       ImVec2 bottom_right(width, y_max);
