@@ -30,6 +30,10 @@ class TimelineSimulator {
   explicit TimelineSimulator(double shutter = kShutter, double refresh = kRefresh)
       : shutter_(shutter), refresh_(refresh) {}
 
+  void SetSliverCells(double cells) {
+    timeline_.SetSliverCells(cells);
+  }
+
   MotionBlurTimeline::FramePlan Add(double time, float rotation_degrees = 0) {
     auto plan = timeline_.AddFrame(time, shutter_, refresh_, rotation_degrees);
     const double previous = has_previous_ ? previous_ : time;
@@ -96,8 +100,10 @@ class TimelineSimulator {
 };
 
 void ExpectFullCoverageForFrameTimes(const std::vector<double>& frame_seconds,
-                                     double shutter = kShutter) {
+                                     double shutter = kShutter,
+                                     double sliver_cells = 0) {
   TimelineSimulator sim(shutter);
+  sim.SetSliverCells(sliver_cells);
   double t = 10.0;
   for (size_t i = 0; i < frame_seconds.size(); ++i) {
     t += frame_seconds[i];
@@ -390,6 +396,92 @@ TEST(MotionBlurTimelineTest, ShutterChangesKeepCoverage) {
     }
     if (i % 1000 > 100) {
       ASSERT_NEAR(covered, shutter, shutter * 1e-3) << i;
+    }
+  }
+}
+
+TEST(MotionBlurTimelineTest, SliverMergingKeepsTheWindowExactlyCovered) {
+  // Merged slivers move slot boundaries off the grid, but never leave a gap or an overlap.
+  constexpr double kSliver = 0.25;
+  for (double strength : {0.3, 1.0, 1.5, 3.0}) {
+    for (double fps : {30.0, 59.9, 60.0, 61.0, 120.0, 144.0, 239.0, 240.0, 420.0, 500.0, 2000.0}) {
+      SCOPED_TRACE(testing::Message() << "strength " << strength << " fps " << fps);
+      ExpectFullCoverageForFrameTimes(
+          std::vector<double>(3000, 1.0 / fps), strength * kRefresh, kSliver);
+    }
+  }
+  for (unsigned seed : {1234u, 7u, 99u}) {
+    SCOPED_TRACE(testing::Message() << "seed " << seed);
+    std::mt19937 rng(seed);
+    std::uniform_real_distribution<double> log_fps(std::log(20.0), std::log(5000.0));
+    std::uniform_real_distribution<double> wander(0.002, 0.045);
+    std::vector<double> jittery, wandering;
+    for (int i = 0; i < 20000; ++i) {
+      jittery.push_back(1.0 / std::exp(log_fps(rng)));
+      wandering.push_back(wander(rng));
+    }
+    ExpectFullCoverageForFrameTimes(jittery, kShutter, kSliver);
+    ExpectFullCoverageForFrameTimes(wandering, kShutter, kSliver);
+    ExpectFullCoverageForFrameTimes(wandering, 2.5 * kShutter, kSliver);
+  }
+}
+
+TEST(MotionBlurTimelineTest, SliverMergingSavesPassesAtSteadyFrameRates) {
+  // 240 fps (one frame per cell): once the grid locks onto the frames, timer jitter makes most
+  // frames poke a few microseconds into the next cell, a second full screen pass for nothing.
+  // 420 fps (7 frames per refresh, 4 cells): the grid cannot lock, and frames straddle cells.
+  for (double fps : {240.0, 420.0}) {
+    for (double sliver : {0.0, 0.25}) {
+      SCOPED_TRACE(testing::Message() << "fps " << fps << " sliver " << sliver);
+      TimelineSimulator sim;
+      sim.SetSliverCells(sliver);
+      std::mt19937 rng(5);
+      std::uniform_real_distribution<double> jitter(-0.00005, 0.00005);
+      int frames = 0;
+      int segments = 0;
+      for (int i = 1; i <= 2000; ++i) {
+        auto plan = sim.Add(3.0013 + i / fps + jitter(rng));
+        if (i > 200) {
+          ++frames;
+          segments += plan.num_segments;
+        }
+      }
+      const double per_frame = static_cast<double>(segments) / frames;
+      if (sliver == 0) {
+        EXPECT_GT(per_frame, 1.4);
+      } else if (fps == 240) {
+        EXPECT_EQ(segments, frames);
+      } else {
+        EXPECT_LT(per_frame, 1.2);
+      }
+    }
+  }
+}
+
+TEST(MotionBlurTimelineTest, SliverMergingKeepsTheBoxShape) {
+  // Slot boundaries stay within a sliver of the grid, so the trailing edge still fades out over
+  // at most one cell plus a sliver at each end.
+  constexpr double kSliver = 0.25;
+  for (double fps : {420.0, 1600.0}) {
+    SCOPED_TRACE(testing::Message() << "fps " << fps);
+    TimelineSimulator sim;
+    sim.SetSliverCells(kSliver);
+    double t = 5.0;
+    for (int i = 0; i < 1000; ++i) {
+      t += 1.0 / fps;
+      sim.Add(t);
+    }
+    const double cell = MotionBlurTimeline::CellSeconds(kShutter, kRefresh);
+    const double edge = (1 + 2 * kSliver) * cell;
+    const double full = 1.0 / kShutter;
+    for (double age = 0; age < 2 * kShutter; age += kShutter / 97) {
+      if (age < kShutter - edge) {
+        EXPECT_NEAR(sim.KernelAt(age), full, full * 1e-3) << "age " << age;
+      } else if (age > kShutter + edge) {
+        EXPECT_EQ(sim.KernelAt(age), 0) << "age " << age;
+      } else {
+        EXPECT_LE(sim.KernelAt(age), full * (1 + 1e-3));
+      }
     }
   }
 }

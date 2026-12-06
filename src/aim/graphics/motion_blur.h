@@ -56,7 +56,8 @@ class MotionBlurTimeline {
   // Larger single frame camera rotations than this are treated as a cut (respawn, teleport).
   static constexpr float kCutRotationDegrees = 60.0f;
 
-  // One piece of a sub-frame's interval, lying inside a single cell.
+  // One piece of a sub-frame's interval, lying inside a single cell (give or take merged slivers,
+  // see SetSliverCells).
   struct Segment {
     // Slot the piece is accumulated into.
     int slot = 0;
@@ -93,6 +94,15 @@ class MotionBlurTimeline {
                      double refresh_seconds,
                      float rotation_degrees);
 
+  // Boundaries closer than this many cells to either end of a sub-frame's interval are not split
+  // at (see AddFrame). 0 splits at every boundary. Merging saves the full screen pass a sliver
+  // would cost, and slot boundaries then follow frame times (within this many cells of the grid),
+  // which on average brings the kernel closer to the box. But a frame shown at a fixed phase of
+  // every refresh no longer gets exactly the same kernel each time.
+  void SetSliverCells(double cells) {
+    sliver_cells_ = cells;
+  }
+
   // Period of the cell grid: refresh / m for the integer m that gives about kNumBuckets cells per
   // shutter, and never more.
   static double CellSeconds(double shutter_seconds, double refresh_seconds);
@@ -118,6 +128,7 @@ class MotionBlurTimeline {
   // Running mean of the frame phase on the grid, as a unit vector (its length is the locking).
   double phase_x_ = 0;
   double phase_y_ = 0;
+  double sliver_cells_ = 0;
 };
 
 // Maps a homogeneous output texture coordinate (u, v, 1), as seen with the camera rotation

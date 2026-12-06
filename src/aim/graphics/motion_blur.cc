@@ -140,11 +140,24 @@ MotionBlurTimeline::FramePlan MotionBlurTimeline::AddFrame(double now_seconds,
       segment.end = 1.0f;
       first_cell = last_cell + 1;
     }
-    for (long long cell = first_cell; cell <= last_cell; ++cell) {
-      const double cell_start = grid_offset_seconds_ + static_cast<double>(cell) * cell_seconds_;
-      const double start = std::max(exposure_start, cell_start);
-      const double end = std::min(now_seconds, cell_start + cell_seconds_);
+    // One piece per cell, each a full screen pass. A boundary closer than the sliver length to
+    // either end of the interval is not split at: the sliver joins the piece next to it, and the
+    // slot boundary moves onto the frame time.
+    const double sliver_seconds = sliver_cells_ * cell_seconds_;
+    double start = exposure_start;
+    for (long long cell = first_cell; cell <= last_cell && start < now_seconds; ++cell) {
+      const double cell_end = grid_offset_seconds_ + static_cast<double>(cell + 1) * cell_seconds_;
+      double end = std::min(now_seconds, cell_end);
+      if (cell < last_cell) {
+        if (cell == first_cell && cell_end - start < sliver_seconds) {
+          continue;
+        }
+        if (now_seconds - cell_end < sliver_seconds) {
+          end = now_seconds;
+        }
+      }
       if (!(end - start > 1e-9 * cell_seconds_) || plan.num_segments == kMaxSegments) {
+        start = end;
         continue;
       }
       Slot* slot = &slots_[current_slot_];
@@ -169,6 +182,7 @@ MotionBlurTimeline::FramePlan MotionBlurTimeline::AddFrame(double now_seconds,
       segment.weight = static_cast<float>((end - start) / shutter_seconds);
       segment.begin = static_cast<float>((start - previous_frame_seconds) / frame_seconds);
       segment.end = static_cast<float>((end - previous_frame_seconds) / frame_seconds);
+      start = end;
     }
     // A degenerate (sub nanosecond) interval has no segments: nothing new to accumulate.
   }

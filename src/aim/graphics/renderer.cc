@@ -44,6 +44,10 @@ constexpr float kMotionBlurTapSpacingPixels = 1.25f;
 // Smear taps per displayed frame, shared by all sub-frames of the shutter (see SmearTapLimit).
 constexpr int kMotionBlurTapsPerShutter = 64;
 constexpr int kMotionBlurMaxTaps = 48;
+// With tearing, a sub-frame piece shorter than this many blur cells joins its neighbour instead
+// of costing a full screen pass of its own (see MotionBlurTimeline::SetSliverCells). Elsewhere
+// every piece keeps to its cell, so that each displayed frame gets the same temporal kernel.
+constexpr double kMotionBlurTearingSliverCells = 0.25;
 // Paced vsync: the blur takes the same number of taps every frame, moving or not. A tap is a
 // full screen texture read (about 0.15ms on an M1 at 1080p), so with taps following the camera's
 // speed a flick would suddenly make frames several milliseconds slower than the pacer planned
@@ -1468,6 +1472,9 @@ class RendererImpl : public Renderer {
     const glm::quat rotation = glm::normalize(glm::quat_cast(glm::mat3(look_at.transform)));
     const float rotation_degrees =
         has_previous_blur_rotation_ ? RotationDegrees(previous_blur_rotation_, rotation) : 0.0f;
+    // Torn frames all show at once, each in a band of the screen, so no one of them is "the"
+    // displayed frame whose kernel must stay the same every refresh: merge short pieces.
+    motion_blur_timeline_.SetSliverCells(tearing_ ? kMotionBlurTearingSliverCells : 0.0);
     const MotionBlurTimeline::FramePlan plan = motion_blur_timeline_.AddFrame(
         now_seconds, shutter_seconds, refresh_seconds, rotation_degrees);
     const glm::quat previous_rotation = has_previous_blur_rotation_ ? previous_blur_rotation_ : rotation;
