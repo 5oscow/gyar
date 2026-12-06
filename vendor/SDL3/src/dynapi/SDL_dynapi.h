@@ -67,6 +67,8 @@
 #define SDL_DYNAMIC_API 0
 #elif defined(DYNAPI_NEEDS_DLOPEN) && !defined(HAVE_DLOPEN)
 #define SDL_DYNAMIC_API 0 // we need dlopen(), but don't have it....
+#elif defined(GYAR_SDL_NO_DYNAMIC_API)
+#define SDL_DYNAMIC_API 0 // gyar: SDL is linked statically into the app and never swapped at run time.
 #endif
 
 // everyone else. This is where we turn on the API if nothing forced it off.

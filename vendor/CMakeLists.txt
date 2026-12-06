@@ -62,6 +62,14 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/protobuf/cmake/protobuf-generate.cmake)
 
 # version 3.4.14
 add_subdirectory(SDL3)
+# SDL's dynamic API (src/dynapi) lets an SDL3_DYNAMIC_API environment variable swap in another SDL
+# library at run time. Its jump table refers to every SDL function, which keeps all of SDL in the
+# app, used or not (the software renderer, blitters, YUV conversion, ...). gyar links SDL
+# statically and ships its own copy, so it turns that off (see SDL_dynapi.h) and the linker strips
+# what gyar never calls.
+if(TARGET SDL3-static)
+  target_compile_definitions(SDL3-static PRIVATE GYAR_SDL_NO_DYNAMIC_API)
+endif()
 add_subdirectory(SDL_mixer)
 
 add_subdirectory(SDL_image)
