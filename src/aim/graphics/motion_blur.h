@@ -33,6 +33,10 @@ namespace aim {
 // the cell rate) the grid is shifted onto the frame times, so cell boundaries coincide with frame
 // boundaries and the window of every frame is an exact box.
 //
+// A frame that comes slower than the display refreshes stays on screen for longer than a refresh.
+// It is exposed in the same proportion (the whole of its interval for a full shutter), so motion
+// stays continuous at any frame rate instead of leaving gaps between short streaks.
+//
 // This class is pure CPU book keeping so that it can be unit tested.
 class MotionBlurTimeline {
  public:

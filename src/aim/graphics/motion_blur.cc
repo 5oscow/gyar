@@ -94,6 +94,17 @@ MotionBlurTimeline::FramePlan MotionBlurTimeline::AddFrame(double now_seconds,
   const double previous_frame_seconds = last_frame_seconds_;
   has_last_frame_ = true;
   last_frame_seconds_ = now_seconds;
+  // The window of time this frame shows. A frame that stays on screen longer than a refresh
+  // (frames slower than the display, or a missed refresh) exposes the same share of its own
+  // interval as the shutter is of a refresh: all of it for a full shutter, so the motion between
+  // two frames never shows as a gap. Such a frame is always exposed as one piece (the share is at
+  // most 1), so the grid is untouched. Weights stay in units of the shutter, so pieces of
+  // different frames always mix in proportion to their length.
+  double window_seconds = shutter_seconds;
+  if (!is_cut && refresh_seconds > 0) {
+    const double share = std::min(1.0, shutter_seconds / refresh_seconds);
+    window_seconds = std::max(shutter_seconds, share * frame_seconds);
+  }
 
   if (is_cut) {
     slots_ = {};
@@ -106,10 +117,10 @@ MotionBlurTimeline::FramePlan MotionBlurTimeline::AddFrame(double now_seconds,
     plan.segments[0] = Segment{0, true, 1.0f, 1.0f, 1.0f};
   } else {
     // Only the part of the interval inside the window is exposed. Split it at cell boundaries.
-    const double exposure_start = std::max(previous_frame_seconds, now_seconds - shutter_seconds);
+    const double exposure_start = std::max(previous_frame_seconds, now_seconds - window_seconds);
     long long first_cell = CellAt(exposure_start);
     const long long last_cell = CellAt(now_seconds);
-    if (frame_seconds >= kWholeWindowFraction * shutter_seconds) {
+    if (frame_seconds >= kWholeWindowFraction * window_seconds) {
       // The frame alone covers (nearly) the whole window, as with one frame per refresh: the
       // windows of the next frames only reach back into it by timing jitter, so splitting it
       // into cells buys nothing. One piece, one slot: one full screen pass instead of one per
@@ -162,7 +173,9 @@ MotionBlurTimeline::FramePlan MotionBlurTimeline::AddFrame(double now_seconds,
     // A degenerate (sub nanosecond) interval has no segments: nothing new to accumulate.
   }
 
-  const double window_start = now_seconds - shutter_seconds;
+  const double window_start = now_seconds - window_seconds;
+  // Total composite weight 1 (it is normalized anyway, this keeps the numbers in range).
+  const double window_scale = shutter_seconds / window_seconds;
   for (int i = 0; i < kNumSlots; ++i) {
     Slot& slot = slots_[i];
     plan.slot_weights[i] = 0;
@@ -172,7 +185,7 @@ MotionBlurTimeline::FramePlan MotionBlurTimeline::AddFrame(double now_seconds,
     const double length = slot.end - slot.start;
     const double overlap = std::min(slot.end, now_seconds) - std::max(slot.start, window_start);
     if (length <= 0) {
-      plan.slot_weights[i] = i == current_slot_ ? 1.0f : 0.0f;
+      plan.slot_weights[i] = i == current_slot_ ? static_cast<float>(window_scale) : 0.0f;
       continue;
     }
     if (overlap <= 0) {
@@ -182,7 +195,7 @@ MotionBlurTimeline::FramePlan MotionBlurTimeline::AddFrame(double now_seconds,
       }
       continue;
     }
-    plan.slot_weights[i] = static_cast<float>(std::min(1.0, overlap / length));
+    plan.slot_weights[i] = static_cast<float>(std::min(1.0, overlap / length) * window_scale);
   }
   return plan;
 }

@@ -275,17 +275,71 @@ TEST(MotionBlurTimelineTest, SteadyFrameRatesLockTheGridForAnExactBox) {
   }
 }
 
-TEST(MotionBlurTimelineTest, SlowFramesOnlyExposeTheEndOfTheirInterval) {
-  TimelineSimulator sim;
+TEST(MotionBlurTimelineTest, FramesSlowerThanTheDisplayExposeTheirWholeInterval) {
+  // 30 fps on 60hz: every frame stays on screen for two refreshes. A full shutter shows all the
+  // motion since the previous frame (no gap between streaks), as one piece.
+  for (double shutter_refreshes : {1.0, 2.0, 3.0}) {
+    SCOPED_TRACE(testing::Message() << "shutter " << shutter_refreshes);
+    TimelineSimulator sim(shutter_refreshes * kRefresh);
+    double t = 3.0;
+    MotionBlurTimeline::FramePlan plan;
+    for (int i = 0; i < 100; ++i) {
+      t += shutter_refreshes < 2 ? 1.0 / 30.0 : 1.0 / 15.0;
+      plan = sim.Add(t);
+    }
+    ASSERT_EQ(plan.num_segments, 1);
+    EXPECT_NEAR(plan.segments[0].begin, 0.0f, 1e-4);
+    EXPECT_NEAR(plan.segments[0].end, 1.0f, 1e-6);
+    EXPECT_NEAR(sim.Coverage(), 1.0, 1e-5);
+  }
+}
+
+TEST(MotionBlurTimelineTest, ShortShuttersExposeTheSameShareOfSlowFrames) {
+  // Half a refresh is half of what a frame shows while it is on screen, at any frame rate.
+  TimelineSimulator sim(0.5 * kRefresh);
   double t = 3.0;
   MotionBlurTimeline::FramePlan plan;
   for (int i = 0; i < 100; ++i) {
     t += 1.0 / 30.0;
     plan = sim.Add(t);
   }
-  // Only the last half of a 33ms frame lies inside a 16.7ms shutter.
+  ASSERT_EQ(plan.num_segments, 1);
   EXPECT_NEAR(plan.segments[0].begin, 0.5f, 1e-4);
   EXPECT_NEAR(sim.Coverage(), 1.0, 1e-5);
+}
+
+TEST(MotionBlurTimelineTest, MissedRefreshIsExposedWhole) {
+  // Vsync at 60hz with one frame late by a refresh: the late frame carries the motion of both.
+  TimelineSimulator sim;
+  double t = 3.0;
+  for (int i = 0; i < 100; ++i) {
+    t += kRefresh;
+    sim.Add(t);
+  }
+  t += 2 * kRefresh;
+  auto plan = sim.Add(t);
+  ASSERT_EQ(plan.num_segments, 1);
+  EXPECT_NEAR(plan.segments[0].begin, 0.0f, 1e-4);
+  EXPECT_NEAR(sim.Coverage(), 1.0, 1e-5);
+  // And the next, on time again, is a normal one-refresh frame.
+  t += kRefresh;
+  plan = sim.Add(t);
+  ASSERT_EQ(plan.num_segments, 1);
+  EXPECT_NEAR(plan.segments[0].begin, 0.0f, 1e-4);
+  EXPECT_NEAR(sim.Coverage(), 1.0, 1e-5);
+}
+
+TEST(MotionBlurTimelineTest, WindowIsCoveredAcrossFrameRatesAroundTheRefresh) {
+  // Frame times wandering from well above to well below the refresh rate, with jitter.
+  std::mt19937 rng(11);
+  std::uniform_real_distribution<double> frame(0.002, 0.045);
+  std::vector<double> times;
+  for (int i = 0; i < 3000; ++i) {
+    times.push_back(frame(rng));
+  }
+  ExpectFullCoverageForFrameTimes(times);
+  ExpectFullCoverageForFrameTimes(times, 0.5 * kShutter);
+  ExpectFullCoverageForFrameTimes(times, 2.5 * kShutter);
 }
 
 TEST(MotionBlurTimelineTest, LongGapResetsHistory) {

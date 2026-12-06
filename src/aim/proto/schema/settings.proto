@@ -90,8 +90,9 @@ message Settings {
 
   // Motion blur shutter for the 3D scene, in display refreshes. 0 disables blur.
   // 1 is a full (360 degree) shutter: every displayed frame shows exactly the
-  // motion since the previous refresh, which makes motion continuous. UI and
-  // crosshair are never blurred.
+  // motion since the previous one was shown (the previous refresh, or the
+  // previous frame when frames come slower than the display refreshes), which
+  // makes motion continuous. UI and crosshair are never blurred.
   float motion_blur = 28;
 
   // How the menus look.
