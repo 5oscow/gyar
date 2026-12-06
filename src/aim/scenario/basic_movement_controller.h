@@ -18,7 +18,6 @@ std::unique_ptr<MovementController> CreateCompositeMovementController(
 
 class BasicWallMovementController : public MovementController {
  public:
-  BasicWallMovementController();
   BasicWallMovementController(float speed, const glm::vec2& direction);
   BasicWallMovementController(float speed);
 

@@ -31,8 +31,6 @@ class CompositeMovementController : public MovementController {
 
 }  // namespace
 
-BasicWallMovementController::BasicWallMovementController() {}
-
 BasicWallMovementController::BasicWallMovementController(float speed, const glm::vec2& direction)
     : speed_(speed), direction_(glm::normalize(direction)), original_speed_(speed) {}
 

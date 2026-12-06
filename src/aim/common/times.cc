@@ -5,7 +5,6 @@
 
 #include "absl/time/civil_time.h"
 #include "absl/time/time.h"
-#include "aim/common/log.h"
 #include "aim/common/util.h"
 
 namespace aim {
@@ -65,37 +64,6 @@ float Stopwatch::GetElapsedSeconds() const {
   return millis / 1000.0f;
 }
 
-TimedInvoker::TimedInvoker(TimedInvokerParams params, std::function<void()> fn)
-    : params_(params), fn_(std::move(fn)) {}
-
-bool TimedInvoker::MaybeInvoke(i64 now_micros) {
-  bool invoked = false;
-  if (!initialized_) {
-    if (params_.initial_delay_micros == 0) {
-      this->Invoke(now_micros);
-      invoked = true;
-    } else {
-      last_invoke_time_micros_ =
-          now_micros + params_.initial_delay_micros - params_.interval_micros;
-    }
-    initialized_ = true;
-    return invoked;
-  }
-
-  if (last_invoke_time_micros_ + params_.interval_micros <= now_micros) {
-    this->Invoke(now_micros);
-    invoked = true;
-  }
-  return invoked;
-}
-
-void TimedInvoker::Invoke(i64 now_micros) {
-  last_invoke_time_micros_ = now_micros;
-  if (fn_) {
-    fn_();
-  }
-}
-
 std::string GetHowLongAgoStringFromEpochSeconds(i64 start_epoch_seconds, i64 end_epoch_seconds) {
   return GetHowLongAgoStringFromEpochMicros(start_epoch_seconds * 1000000,
                                             end_epoch_seconds * 1000000);
@@ -139,19 +107,6 @@ std::string GetHowLongAgoStringFromEpochMicros(i64 start, i64 end) {
   return "Just now";
 }
 
-std::optional<i64> ParseTimestampStringAsMicros(const std::string& timestamp) {
-  if (timestamp.empty()) {
-    return {};
-  }
-  absl::Time out;
-  std::string err;
-  if (!absl::ParseTime(absl::RFC3339_full, timestamp, &out, &err)) {
-    Logger::get()->warn("Failed to parse time {}. err: {}", timestamp, err);
-    return {};
-  }
-  return absl::ToUnixMicros(out);
-}
-
 i64 GetNowEpochMicros() {
   auto now = std::chrono::system_clock::now();
   return std::chrono::duration_cast<std::chrono::microseconds>(now.time_since_epoch()).count();
@@ -168,10 +123,6 @@ i64 GetNowEpochSeconds() {
 
 i32 GetNowEpochMinutes() {
   return GetNowEpochSeconds() / 60;
-}
-
-std::string EpochMicrosToIsoDate(i64 micros, absl::TimeZone time_zone) {
-  return EpochSecondsToIsoDate(micros / 1000000, time_zone);
 }
 
 std::string EpochSecondsToIsoDate(i64 seconds, absl::TimeZone time_zone) {

@@ -109,32 +109,6 @@ std::vector<float> GenerateSphereVertices(int num_subdivisions) {
   return GenerateSphereVertices(std::move(vertices), num_subdivisions);
 }
 
-void PushFloats(std::vector<float>* list,
-                const glm::vec3& v1,
-                const glm::vec2& t1,
-                const glm::vec3& v2,
-                const glm::vec2& t2,
-                const glm::vec3& v3,
-                const glm::vec2& t3) {
-  list->push_back(v1.x);
-  list->push_back(v1.y);
-  list->push_back(v1.z);
-  list->push_back(t1.x);
-  list->push_back(t1.y);
-
-  list->push_back(v2.x);
-  list->push_back(v2.y);
-  list->push_back(v2.z);
-  list->push_back(t2.x);
-  list->push_back(t2.y);
-
-  list->push_back(v3.x);
-  list->push_back(v3.y);
-  list->push_back(v3.z);
-  list->push_back(t3.x);
-  list->push_back(t3.y);
-}
-
 std::vector<VertexAndTexCoord> GenerateCylinderWallVertices(int num_segments) {
   const float radians_per_segment = glm::two_pi<float>() / (float)num_segments;
   const float cos_theta = cos(radians_per_segment);

@@ -41,11 +41,6 @@ ImVec4 WithAlpha(const ImVec4& c, float alpha) {
   return ImVec4(c.x, c.y, c.z, alpha);
 }
 
-float SidebarWidth(bool collapsed) {
-  float font = ImGui::GetFontSize();
-  return collapsed ? font * 3.3f : font * 11.0f;
-}
-
 float PageGutter() {
   return std::round(ImGui::GetFontSize() * 1.1f);
 }
@@ -562,80 +557,6 @@ bool IconButton(const char* icon, const char* tooltip, bool active) {
     ImGui::SetTooltip("%s", tooltip);
   }
   return clicked;
-}
-
-bool NavItem(const char* icon,
-             const std::string& label,
-             bool selected,
-             bool collapsed,
-             const std::string& shortcut,
-             bool enabled,
-             const std::string& disabled_reason) {
-  const ImGuiStyle& style = ImGui::GetStyle();
-  float height = std::round(ImGui::GetFrameHeight() + ImGui::GetFontSize() * 0.3f);
-  float width = ImGui::GetContentRegionAvail().x;
-  ImVec2 pos = ImGui::GetCursorScreenPos();
-
-  ImGui::PushID(label.c_str());
-  ImGui::BeginDisabled(!enabled);
-  bool clicked = ImGui::InvisibleButton("##NavItem", ImVec2(width, height));
-  testing::LabelLastItem(label);
-  ImGui::EndDisabled();
-  bool hovered = ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled);
-  bool held = ImGui::IsItemActive();
-  ImGui::PopID();
-
-  ImDrawList* draw_list = ImGui::GetWindowDrawList();
-  ImVec2 max = Add(pos, ImVec2(width, height));
-  float rounding = style.FrameRounding + 1;
-  if (selected) {
-    draw_list->AddRectFilled(pos, max, ToU32(kAccent, 0.13f), rounding);
-    float bar_inset = height * 0.27f;
-    draw_list->AddRectFilled(ImVec2(pos.x, pos.y + bar_inset),
-                             ImVec2(pos.x + 3.0f, max.y - bar_inset),
-                             ToU32(kAccent),
-                             1.5f);
-  } else if (enabled && (hovered || held)) {
-    draw_list->AddRectFilled(pos, max, ToU32(kWhite, held ? 0.08f : 0.045f), rounding);
-  }
-
-  float alpha = enabled ? 1.0f : 0.45f;
-  ImU32 text_color = selected ? ToU32(kText) : hovered ? ToU32(kText, alpha) : ToU32(kTextMuted, alpha);
-  ImU32 icon_color = selected ? ToU32(kAccentSoft) : text_color;
-
-  float text_y = pos.y + (height - ImGui::GetFontSize()) * 0.5f;
-  ImVec2 icon_size = ImGui::CalcTextSize(icon);
-  float pad = std::round(ImGui::GetFontSize() * 0.6f);
-  float icon_x = collapsed ? pos.x + (width - icon_size.x) * 0.5f : pos.x + pad;
-  draw_list->AddText(ImVec2(icon_x, text_y), icon_color, icon);
-
-  if (!collapsed) {
-    float label_x = icon_x + icon_size.x + pad * 0.85f;
-    if (selected) {
-      auto font = Fonts().UseSemiBold();
-      draw_list->AddText(ImVec2(label_x, text_y), text_color, label.c_str());
-    } else {
-      draw_list->AddText(ImVec2(label_x, text_y), text_color, label.c_str());
-    }
-  }
-
-  if (hovered && ImGui::IsItemHovered(ImGuiHoveredFlags_DelayNormal |
-                                      ImGuiHoveredFlags_AllowWhenDisabled)) {
-    std::string tip;
-    if (collapsed) {
-      tip = label;
-    }
-    if (!shortcut.empty()) {
-      tip += tip.empty() ? shortcut : "   " + shortcut;
-    }
-    if (!enabled && !disabled_reason.empty()) {
-      tip += tip.empty() ? disabled_reason : "\n" + disabled_reason;
-    }
-    if (!tip.empty()) {
-      ImGui::SetTooltip("%s", tip.c_str());
-    }
-  }
-  return clicked && enabled;
 }
 
 void SectionLabel(const std::string& text) {
@@ -1173,57 +1094,6 @@ bool SectionHeader(const std::string& title, const std::string& action) {
   return clicked;
 }
 
-bool TopNavTab(const char* icon, const std::string& label, bool selected, float height) {
-  float font_size = ImGui::GetFontSize();
-  float pad = std::round(font_size * 0.75f);
-  ImVec2 label_size;
-  {
-    auto font = Fonts().UseSemiBold();
-    label_size = ImGui::CalcTextSize(label.c_str());
-  }
-  float icon_w = icon != nullptr ? ImGui::CalcTextSize(icon).x + 7 : 0;
-  float width = std::round(label_size.x + icon_w + pad * 2);
-  ImVec2 pos = ImGui::GetCursorScreenPos();
-  ImGui::PushID(label.c_str());
-  bool clicked = ImGui::InvisibleButton("##TopNavTab", ImVec2(width, height));
-  testing::LabelLastItem(label);
-  bool hovered = ImGui::IsItemHovered();
-  ImGuiID anim_id = ImGui::GetID("anim");
-  ImGui::PopID();
-  float t = Animate(anim_id, selected ? 1.0f : 0.0f, 16.0f);
-  float h = Animate(anim_id + 1, hovered ? 1.0f : 0.0f, 18.0f);
-
-  ImDrawList* dl = ImGui::GetWindowDrawList();
-  float pill_inset = std::round(height * 0.2f);
-  ImVec2 pill_min(pos.x + 2, pos.y + pill_inset);
-  ImVec2 pill_max(pos.x + width - 2, pos.y + height - pill_inset);
-  if (h > 0.01f && !selected) {
-    dl->AddRectFilled(pill_min, pill_max, ToU32(kWhite, 0.05f * h), FrameRounding());
-  }
-  if (t > 0.01f) {
-    dl->AddRectFilled(pill_min, pill_max, ToU32(kBrandPurple, 0.30f * t), FrameRounding());
-    dl->AddRect(pill_min, pill_max, ToU32(kBrandPurple, 0.55f * t), FrameRounding());
-    float line_w = (width - pad * 1.2f) * t;
-    float cx = pos.x + width * 0.5f;
-    dl->AddRectFilled(ImVec2(std::round(cx - line_w * 0.5f), pos.y + height - 3),
-                      ImVec2(std::round(cx + line_w * 0.5f), pos.y + height),
-                      ToU32(kAccent),
-                      1.5f);
-  }
-  ImVec4 text = Mix(Mix(kTextMuted, kText, h), kText, t);
-  float x = pos.x + pad;
-  float y = std::round(pos.y + (height - font_size) * 0.5f);
-  if (icon != nullptr) {
-    dl->AddText(ImVec2(x, y), ToU32(Mix(text, kAccentSoft, t)), icon);
-    x += icon_w;
-  }
-  {
-    auto font = Fonts().UseSemiBold();
-    dl->AddText(ImVec2(x, y), ToU32(text), label.c_str());
-  }
-  return clicked;
-}
-
 void DrawIconBadge(ImDrawList* draw_list,
                    const ImVec2& center,
                    const char* icon,
@@ -1238,16 +1108,6 @@ void DrawIconBadge(ImDrawList* draw_list,
   draw_list->AddText(ImVec2(std::round(center.x - size.x * 0.5f), std::round(center.y - size.y * 0.5f)),
                      ToU32(Lighten(tint, 0.25f)),
                      icon);
-}
-
-void IconBadge(const char* icon, float diameter, const ImVec4& tint) {
-  ImVec2 pos = ImGui::GetCursorScreenPos();
-  DrawIconBadge(ImGui::GetWindowDrawList(),
-                ImVec2(pos.x + diameter * 0.5f, pos.y + diameter * 0.5f),
-                icon,
-                diameter,
-                tint);
-  ImGui::Dummy(ImVec2(diameter, diameter));
 }
 
 TileState BeginTile(const char* id,

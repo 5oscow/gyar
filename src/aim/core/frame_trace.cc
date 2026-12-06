@@ -81,10 +81,6 @@ State& S() {
 
 }  // namespace
 
-bool Enabled() {
-  return S().enabled;
-}
-
 void BeginLoop() {
   State& s = S();
   if (!s.enabled) {

@@ -87,8 +87,6 @@ class ScenarioThumbnails {
               float rounding,
               bool draw_crosshair = true,
               ImDrawFlags flags = 0);
-  // Same, at the cursor.
-  void Draw(const std::string& scenario_name, const ImVec2& size, float rounding = -1);
 
   // Renders everything again (lazily), e.g. after the theme changed.
   void InvalidateAll();

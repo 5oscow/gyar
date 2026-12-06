@@ -9,7 +9,6 @@
 #include "aim/core/target.h"
 #include "glm/common.hpp"
 #include "glm/geometric.hpp"
-#include "glm/gtc/constants.hpp"
 #include "glm/gtc/matrix_transform.hpp"  // IWYU pragma: keep
 #include "glm/mat4x4.hpp"                // IWYU pragma: keep
 #include "glm/trigonometric.hpp"
@@ -60,12 +59,6 @@ float ClampPitch(float pitch) {
 }
 
 }  // namespace
-
-float CmPer360ToRadiansPerDot(float cm_per_360, float dpi) {
-  double dots_per_cm = dpi / 2.54;  // 1 inch = 2.54 cm
-  double dots_per_360 = cm_per_360 * dots_per_cm;
-  return (float)(glm::two_pi<double>() / dots_per_360);
-}
 
 PitchYaw Camera::GetPitchYawLookingAt(const glm::vec3& point) const {
   glm::vec3 to_point = glm::normalize(point - GetPosition());

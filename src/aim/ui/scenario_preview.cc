@@ -431,15 +431,6 @@ void ScenarioThumbnails::DrawAt(ImDrawList* draw_list,
   Evict();
 }
 
-void ScenarioThumbnails::Draw(const std::string& scenario_name, const ImVec2& size, float rounding) {
-  ImGui::Dummy(size);
-  DrawAt(ImGui::GetWindowDrawList(),
-         scenario_name,
-         ImGui::GetItemRectMin(),
-         ImGui::GetItemRectMax(),
-         rounding);
-}
-
 ScenarioThumbnails& GetScenarioThumbnails() {
   // Never destroyed: its textures go with the GPU device at exit.
   static ScenarioThumbnails* thumbnails = new ScenarioThumbnails(GetUiApp());

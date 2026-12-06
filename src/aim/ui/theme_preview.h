@@ -27,17 +27,6 @@ class ThemeThumbnails {
               ImDrawFlags flags = 0,
               bool targets = true);
 
-  // Same for a theme that isn't saved (e.g. one being edited), keyed by its contents.
-  void DrawThemeAt(ImDrawList* draw_list,
-                   const Theme& theme,
-                   const ImVec2& min,
-                   const ImVec2& max,
-                   float rounding,
-                   ImDrawFlags flags = 0);
-
-  // Renders everything again (lazily).
-  void InvalidateAll();
-
  private:
   struct Entry {
     SDL_GPUTexture* texture = nullptr;

@@ -69,8 +69,6 @@ std::optional<float> GetLevelFromWord(const std::string_view& word);
 
 std::vector<std::string> GetSortedLevelNames(const NameInfo& name,
                                              const std::vector<NameInfo>& candidates);
-std::vector<std::string> GetSortedCm360Names(const NameInfo& name,
-                                             const std::vector<NameInfo>& candidates);
 
 bool ParseFloatValueSuffix(std::string_view word, std::string_view* suffix, float* value);
 

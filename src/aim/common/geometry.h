@@ -21,8 +21,6 @@ glm::vec2 GetRandomPositionInRectangle(
 
 glm::vec2 GetRandomPositionInCircle(float min_radius, float max_radius, Random& rand);
 
-glm::vec2 GetRandomPositionOnWall(const Wall& wall, Random& rand);
-
 glm::vec2 GetRandomPositionOnCircle(float radius, Random& rand);
 
 bool IsPointInEllipse(const glm::vec2& point, float x_radius, float y_radius);
@@ -33,8 +31,6 @@ bool IsPointInRectangle(const glm::vec2& point, const glm::vec2& bottom_left, gl
 glm::vec2 RotateRadians(const glm::vec2& v, float radians);
 
 glm::vec2 RotateDegrees(const glm::vec2& v, float degrees);
-
-glm::vec3 PointBetween(const glm::vec3& start, const glm::vec3& end, float percent_across = 0.5);
 
 glm::vec2 MirrorVector(const glm::vec2& v, const glm::vec2& n);
 

@@ -16,11 +16,6 @@ void LocalStore::Put(const std::string& key, const std::string& value) {
   value_cache_[key] = value;
 }
 
-void LocalStore::Remove(const std::string& key) {
-  local_store_db_->RemoveKey(key);
-  value_cache_.erase(key);
-}
-
 std::string LocalStore::Get(const std::string& key) {
   auto it = value_cache_.find(key);
   if (it != value_cache_.end()) {

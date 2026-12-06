@@ -140,8 +140,6 @@ class TargetManager {
 
   void MarkAllAsNonGhost();
 
-  std::vector<u16> visible_target_ids() const;
-
   void Clear() {
     targets_.clear();
   }

@@ -36,14 +36,6 @@ Room ThumbnailRoom() {
 
 ThemeThumbnails::ThemeThumbnails(Application& app) : app_(app) {}
 
-void ThemeThumbnails::InvalidateAll() {
-  for (auto& [key, entry] : entries_) {
-    entry.theme_key.clear();
-    entry.failed = false;
-  }
-  theme_cache_.clear();
-}
-
 bool ThemeThumbnails::Render(const Theme& theme, bool with_targets, Entry* entry) {
   Room room = ThumbnailRoom();
   TargetManager targets(room);
@@ -125,15 +117,6 @@ void ThemeThumbnails::DrawAt(ImDrawList* draw_list,
   }
   DrawEntry(draw_list, (targets ? "name:" : "bare:") + theme_name, it->second.second, min, max,
             rounding, flags, targets);
-}
-
-void ThemeThumbnails::DrawThemeAt(ImDrawList* draw_list,
-                                  const Theme& theme,
-                                  const ImVec2& min,
-                                  const ImVec2& max,
-                                  float rounding,
-                                  ImDrawFlags flags) {
-  DrawEntry(draw_list, "live", theme, min, max, rounding, flags, true);
 }
 
 void ThemeThumbnails::DrawEntry(ImDrawList* draw_list,

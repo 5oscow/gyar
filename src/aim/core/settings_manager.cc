@@ -606,11 +606,6 @@ bool KeyNameMatchesEvent(const SDL_Event& event, const std::string& name) {
   return absl::AsciiStrToLower(name) == absl::AsciiStrToLower(GetKeyNameForEvent(event));
 }
 
-bool KeyMappingMatchesEvent(const SDL_Event& event, const KeyMapping& mapping) {
-  std::string event_name = absl::AsciiStrToLower(GetKeyNameForEvent(event));
-  return KeyMappingMatchesEvent(event_name, mapping);
-}
-
 bool KeyMappingMatchesEvent(const std::string& event_name, const KeyMapping& mapping) {
   if (event_name.size() == 0) {
     return false;

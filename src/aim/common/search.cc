@@ -114,22 +114,6 @@ bool StringMatchesSearch(const std::string& input,
   return true;
 }
 
-bool StringMatchesContainsSearch(const std::string& input,
-                                 const std::vector<std::string>& search_words,
-                                 bool empty_matches) {
-  if (search_words.size() == 0) {
-    return empty_matches;
-  }
-
-  auto lower_input = absl::AsciiStrToLower(input);
-  for (const std::string& search_word : search_words) {
-    if (search_word.size() > 0 && !lower_input.contains(search_word)) {
-      return false;
-    }
-  }
-  return true;
-}
-
 bool FuzzyMatch(const std::string& str, const std::string& pattern) {
   size_t p_idx = 0;
   size_t s_idx = 0;

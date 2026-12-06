@@ -61,7 +61,6 @@ inline constexpr ImVec4 kBrandInk = ImVec4(0.039f, 0.027f, 0.063f, 1.0f);   // #
 }  // namespace color
 
 // Shared metrics.
-float SidebarWidth(bool collapsed);
 float PageGutter();
 
 ImU32 ToU32(const ImVec4& color, float alpha = 1.0f);
@@ -106,15 +105,6 @@ void BrandStrip(ImDrawList* dl, const ImVec2& min, const ImVec2& max, float alph
 bool GhostButton(const std::string& label, const ImVec2& size = ImVec2(0, 0));
 // Square icon button with a hover background. Uses the current font.
 bool IconButton(const char* icon, const char* tooltip = nullptr, bool active = false);
-
-// Sidebar navigation row. Returns true when clicked.
-bool NavItem(const char* icon,
-             const std::string& label,
-             bool selected,
-             bool collapsed,
-             const std::string& shortcut = "",
-             bool enabled = true,
-             const std::string& disabled_reason = "");
 
 // Small muted heading above a group of items.
 void SectionLabel(const std::string& text);
@@ -200,11 +190,6 @@ void DrawCaption(ImDrawList* draw_list,
 // Returns true when the action is clicked.
 bool SectionHeader(const std::string& title, const std::string& action = "");
 
-// Tab in the top navigation bar: a label with an accent underline when selected.
-bool TopNavTab(const char* icon, const std::string& label, bool selected, float height);
-
-// Circular badge with an icon in the middle, drawn at the cursor.
-void IconBadge(const char* icon, float diameter, const ImVec4& tint);
 void DrawIconBadge(ImDrawList* draw_list,
                    const ImVec2& center,
                    const char* icon,

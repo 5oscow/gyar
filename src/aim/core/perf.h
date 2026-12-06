@@ -26,7 +26,6 @@ struct TimeTrace {
   }
 
   void Add(const std::string& label);
-  std::vector<std::string> GetTrace();
 
  private:
   std::optional<Stopwatch> stopwatch_;

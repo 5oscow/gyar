@@ -242,16 +242,6 @@ std::optional<uint16_t> TargetManager::GetNearestTargetOnMiss(const Camera& came
   return closest_target_id;
 }
 
-std::vector<u16> TargetManager::visible_target_ids() const {
-  std::vector<u16> ids;
-  for (auto& target : targets_) {
-    if (target.ShouldDraw()) {
-      ids.push_back(target.id);
-    }
-  }
-  return ids;
-}
-
 TargetProfile TargetManager::GetTargetProfile(const TargetDef& def, Random& rand) {
   selection_context_.counter = target_id_counter_;
   auto maybe_profile =

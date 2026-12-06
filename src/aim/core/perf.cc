@@ -75,31 +75,6 @@ void TimeTrace::Add(const std::string& label) {
   traces_.push_back({label, stopwatch_->GetElapsedMicros()});
 }
 
-std::vector<std::string> TimeTrace::GetTrace() {
-  std::vector<std::string> result;
-  result.reserve(traces_.size());
-
-  std::string prev;
-  i64 prev_time = -1;
-
-  for (const auto& trace : traces_) {
-    std::string label = std::format("{} -> {}", prev, trace.first);
-    prev = trace.first;
-
-    if (prev_time < 0) {
-      // Skip item for first entry.
-      prev_time = trace.second;
-      continue;
-    }
-    i64 duration_micros = trace.second - prev_time;
-    prev_time = trace.second;
-
-    result.push_back(std::format("{}: {:.2f}s", label, duration_micros / 1000000.0f));
-  }
-
-  return result;
-}
-
 void TimeHistogram::Increment(i64 value) {
   if (value <= 0) {
     return;

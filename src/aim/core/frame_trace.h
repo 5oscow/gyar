@@ -34,8 +34,6 @@ enum Phase : int {
   kNumPhases,
 };
 
-bool Enabled();
-
 void BeginLoop();
 void Mark(Phase phase);
 // The pass drew a frame.

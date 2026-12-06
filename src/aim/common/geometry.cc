@@ -13,11 +13,6 @@
 
 namespace aim {
 
-glm::vec2 GetRandomPositionOnWall(const Wall& wall, Random& rand) {
-  return glm::vec2(rand.GetInRange(-0.5, 0.5) * wall.width,
-                   rand.GetInRange(-0.5, 0.5) * wall.height);
-}
-
 glm::vec2 GetRandomPositionInEllipse(float radius_x, float radius_y, Random& rand) {
   float r = sqrt(rand.GetInRange(0, 1));
   float rotate_radians = glm::radians(rand.GetInRange(0, 360));
@@ -117,10 +112,6 @@ glm::vec2 RotateRadians(const glm::vec2& v, float radians) {
 
 glm::vec2 RotateDegrees(const glm::vec2& v, float degrees) {
   return RotateRadians(v, glm::radians<float>(degrees));
-}
-
-glm::vec3 PointBetween(const glm::vec3& start, const glm::vec3& end, float percent_across) {
-  return ((end - start) * percent_across) + start;
 }
 
 bool IntersectRayCylinder(const glm::vec3& mid_point,

@@ -126,52 +126,6 @@ bool ReadBinaryMessageFromFile(const std::filesystem::path& path,
   return true;
 }
 
-std::optional<std::filesystem::file_time_type> GetMostRecentUpdateTime(
-    const std::filesystem::path& base_dir) {
-  if (!std::filesystem::exists(base_dir)) {
-    return {};
-  }
-  std::optional<std::filesystem::file_time_type> most_recent_update_time;
-  for (const auto& entry : std::filesystem::recursive_directory_iterator(base_dir)) {
-    if (std::filesystem::is_regular_file(entry)) {
-      auto update_time = std::filesystem::last_write_time(entry.path());
-      if (!most_recent_update_time.has_value() || update_time > *most_recent_update_time) {
-        most_recent_update_time = update_time;
-      }
-    }
-  }
-  return most_recent_update_time;
-}
-
-std::optional<std::filesystem::file_time_type> GetMostRecentUpdateTime(
-    const std::vector<std::filesystem::path>& dirs) {
-  std::optional<std::filesystem::file_time_type> last_update_time;
-  for (const auto& dir : dirs) {
-    auto this_update_time = GetMostRecentUpdateTime(dir);
-    if (!this_update_time.has_value()) {
-      continue;
-    }
-    bool is_more_recent = !last_update_time.has_value() || *this_update_time > *last_update_time;
-    if (is_more_recent) {
-      last_update_time = this_update_time;
-    }
-  }
-  return last_update_time;
-}
-
-std::optional<std::filesystem::file_time_type> GetMostRecentUpdateTime(
-    const std::filesystem::path& dir1, const std::filesystem::path& dir2) {
-  std::vector<std::filesystem::path> dirs = {dir1, dir2};
-  return GetMostRecentUpdateTime(dirs);
-}
-
-void OpenFileInExplorer(const std::filesystem::path& path) {
-#ifdef _WIN32
-  std::wstring arguments = L"/select, \"" + path.wstring() + L"\"";
-  ShellExecuteW(NULL, L"open", L"explorer", arguments.c_str(), NULL, SW_SHOWNORMAL);
-#endif
-}
-
 void OpenFolderInExplorer(const std::filesystem::path& fs_path) {
 #ifdef _WIN32
   ShellExecuteW(NULL, L"open", fs_path.c_str(), NULL, NULL, SW_SHOWNORMAL);

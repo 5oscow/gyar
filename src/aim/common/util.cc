@@ -10,7 +10,6 @@
 #include "aim/common/simple_types.h"
 #include "aim/proto/common.pb.h"
 #include "glm/ext/scalar_common.hpp"  // IWYU pragma: keep
-#include "glm/vec2.hpp"               // IWYU pragma: keep
 #include "glm/vec3.hpp"               // IWYU pragma: keep
 #include "glm/vec4.hpp"               // IWYU pragma: keep
 #include "imgui.h"
@@ -32,10 +31,6 @@ unsigned int HexStrToInt(const std::string& val) {
 
 glm::vec3 ToVec3(const StoredVec3& v) {
   return glm::vec3(v.x(), v.y(), v.z());
-}
-
-glm::vec2 ToVec2(const StoredVec2& v) {
-  return glm::vec2(v.x(), v.y());
 }
 
 StoredVec3 ToStoredVec3(float x, float y, float z) {
@@ -60,15 +55,6 @@ Rgb HexToRgb(std::string hex) {
   v.g = HexStrToInt(hex.substr(2, 2));
   v.b = HexStrToInt(hex.substr(4, 2));
   return v;
-}
-
-ImColor HexToImColor(std::string hex) {
-  Rgb rgb = HexToRgb(hex);
-  return ImColor(rgb.r, rgb.g, rgb.b);
-}
-
-std::string ToHexString(const StoredColor& c) {
-  return ToHexString(ToStoredRgb(c));
 }
 
 std::string ToHexString(const StoredRgb& c) {
@@ -98,14 +84,6 @@ StoredRgb ToStoredRgb(const StoredColor& c) {
   result.set_r(glm::clamp((int)(r * mult), 0, kMaxRgbValue));
   result.set_g(glm::clamp((int)(g * mult), 0, kMaxRgbValue));
   result.set_b(glm::clamp((int)(b * mult), 0, kMaxRgbValue));
-  return result;
-}
-
-StoredRgb ToStoredRgb(i32 r, i32 g, i32 b) {
-  StoredRgb result;
-  result.set_r(r);
-  result.set_g(g);
-  result.set_b(b);
   return result;
 }
 

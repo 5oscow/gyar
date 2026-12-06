@@ -17,7 +17,6 @@ class LocalStore {
   AIM_NO_COPY(LocalStore);
 
   void Put(const std::string& key, const std::string& value);
-  void Remove(const std::string& key);
   std::string Get(const std::string& key);
 
   void PutInt(const std::string& key, i64 value);

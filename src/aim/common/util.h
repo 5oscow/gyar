@@ -13,17 +13,11 @@ namespace aim {
 glm::vec3 ToVec3(const StoredVec3& v);
 glm::vec3 ToVec3(const StoredColor& c);
 glm::vec3 ToVec3(const StoredRgb& c);
-glm::vec2 ToVec2(const StoredVec2& v);
 StoredVec3 ToStoredVec3(float x, float y, float z);
 
 template <typename T>
 static ImVec2 ToImVec2(const T& v) {
   return ImVec2(v.x, v.y);
-}
-
-template <typename T>
-static glm::vec2 ToVec2(const T& v) {
-  return glm::vec2(v.x, v.y);
 }
 
 template <typename T>
@@ -37,11 +31,8 @@ static StoredVec3 ToStoredVec3(const T& v) {
 
 i32 FloatColorTo255(float value);
 Rgb HexToRgb(std::string hex);
-ImColor HexToImColor(std::string hex);
-std::string ToHexString(const StoredColor& c);
 std::string ToHexString(const StoredRgb& c);
 StoredRgb ToStoredRgb(const StoredColor& c);
-StoredRgb ToStoredRgb(i32 r, i32 g, i32 b);
 StoredColor ToStoredColor(const std::string& hex);
 StoredColor ToStoredColor(i32 r, i32 g, i32 b);
 StoredColor FloatToStoredColor(float r, float g, float b);

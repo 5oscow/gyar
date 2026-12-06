@@ -19,7 +19,6 @@ struct RecordedItem {
 };
 
 void EnableItemRecording();
-bool IsItemRecordingEnabled();
 const std::vector<RecordedItem>& LastFrameItems();
 
 // Gives the last item a label tests can find it by (for widgets drawn without one, e.g. tiles).

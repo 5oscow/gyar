@@ -35,10 +35,6 @@ void EnableItemRecording() {
   ImGui::GetCurrentContext()->TestEngineHookItems = true;
 }
 
-bool IsItemRecordingEnabled() {
-  return R().enabled;
-}
-
 const std::vector<RecordedItem>& LastFrameItems() {
   return R().last;
 }
