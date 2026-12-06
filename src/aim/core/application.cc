@@ -553,7 +553,7 @@ class ApplicationImpl : public Application {
   void EnableVsync() override {
     ApplyPresentMode(SDL_GPU_PRESENTMODE_VSYNC, false);
     if (renderer_) {
-      renderer_->SetPacedPresentation(false);
+      renderer_->SetPacedPresentation(false, /*synced=*/true);
     }
   }
 
@@ -588,7 +588,8 @@ class ApplicationImpl : public Application {
     }
     ApplyPresentMode(gpu_present_mode, force_composited);
     if (renderer_) {
-      renderer_->SetPacedPresentation(present_mode == PRESENT_MODE_PACED_VSYNC);
+      renderer_->SetPacedPresentation(present_mode == PRESENT_MODE_PACED_VSYNC,
+                                      gpu_present_mode == SDL_GPU_PRESENTMODE_VSYNC);
     }
   }
 
@@ -1458,7 +1459,13 @@ class ApplicationImpl : public Application {
         WriteSweepTimeline(name, 0, /*start=*/true);
         return false;
       }
-      if (scenario && scenario->is_waiting_for_click_to_start()) {
+      // GYAR_SWEEP_CLICK_AFTER=SECONDS: wait that long at "click to start" first, as a player
+      // does (the paced vsync pacer measures the display meanwhile).
+      static const double click_after = [] {
+        const char* value = std::getenv("GYAR_SWEEP_CLICK_AFTER");
+        return value != nullptr ? std::strtod(value, nullptr) : 0.0;
+      }();
+      if (scenario && scenario->is_waiting_for_click_to_start() && elapsed >= click_after) {
         int w = 0, h = 0;
         SDL_GetWindowSize(sdl_window_, &w, &h);
         int f = sweep_frame_++ % 30;

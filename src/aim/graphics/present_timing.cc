@@ -1,7 +1,9 @@
 #include "present_timing.h"
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <deque>
 #include <mutex>
 
 #ifdef __APPLE__
@@ -27,16 +29,38 @@ std::vector<PresentedDrawable>& Pending() {
   return pending;
 }
 
+// Drawables handed out and not yet reported, oldest first, with when they were handed out.
+struct Outstanding {
+  u64 id;
+  double acquired_seconds;
+};
+// More than CAMetalLayer ever hands out at once.
+constexpr size_t kMaxOutstanding = 8;
+
+std::deque<Outstanding>& OutstandingDrawables() {
+  static std::deque<Outstanding> outstanding;
+  return outstanding;
+}
+
 std::atomic<u64> next_drawable_id{1};
 std::atomic<u64> last_drawable_id{0};
+std::atomic<bool> timing_enabled{false};
 
 void Record(u64 id, double presented_seconds) {
+  const double reported = HostSeconds();
   std::lock_guard<std::mutex> lock(PendingMutex());
   std::vector<PresentedDrawable>& pending = Pending();
   if (pending.size() >= kMaxPending) {
     pending.erase(pending.begin());
   }
-  pending.push_back({id, presented_seconds});
+  pending.push_back({id, presented_seconds, reported});
+  std::deque<Outstanding>& outstanding = OutstandingDrawables();
+  auto it = std::find_if(outstanding.begin(), outstanding.end(), [&](const Outstanding& o) {
+    return o.id == id;
+  });
+  if (it != outstanding.end()) {
+    outstanding.erase(it);
+  }
 }
 
 #ifdef __APPLE__
@@ -50,6 +74,17 @@ id HookedNextDrawable(id self, SEL cmd) {
   }
   u64 drawable_id = next_drawable_id.fetch_add(1);
   last_drawable_id.store(drawable_id);
+  if (!timing_enabled.load(std::memory_order_relaxed)) {
+    return drawable;
+  }
+  {
+    std::lock_guard<std::mutex> lock(PendingMutex());
+    std::deque<Outstanding>& outstanding = OutstandingDrawables();
+    if (outstanding.size() >= kMaxOutstanding) {
+      outstanding.pop_front();
+    }
+    outstanding.push_back({drawable_id, HostSeconds()});
+  }
   void (^handler)(id) = ^(id presented) {
     double seconds =
         reinterpret_cast<double (*)(id, SEL)>(objc_msgSend)(presented, sel_registerName("presentedTime"));
@@ -99,6 +134,26 @@ bool InstallPresentTimingHook() {
 #else
   return false;
 #endif
+}
+
+void SetPresentTimingEnabled(bool enabled) {
+  if (timing_enabled.exchange(enabled) == enabled) {
+    return;
+  }
+  // Drawables handed out while it was off never report; ones handed out before it went off still
+  // do, so they are forgotten either way.
+  std::lock_guard<std::mutex> lock(PendingMutex());
+  OutstandingDrawables().clear();
+}
+
+int QueuedDrawables(double max_age_seconds) {
+  const double oldest = HostSeconds() - max_age_seconds;
+  std::lock_guard<std::mutex> lock(PendingMutex());
+  std::deque<Outstanding>& outstanding = OutstandingDrawables();
+  while (!outstanding.empty() && outstanding.front().acquired_seconds < oldest) {
+    outstanding.pop_front();
+  }
+  return (int)outstanding.size();
 }
 
 u64 LastAcquiredDrawableId() {

@@ -839,9 +839,14 @@ class RendererImpl : public Renderer {
     }
   }
 
-  void SetPacedPresentation(bool paced) override {
-    if (paced) {
+  void SetPacedPresentation(bool paced, bool synced) override {
+    // With vsync, drawables report when they are shown, so the pacer knows how many are queued.
+    if (synced) {
       InstallPresentTimingHook();
+    }
+    SetPresentTimingEnabled(synced);
+    synced_ = synced;
+    if (paced) {
       if (!paced_) {
         // Paced again (a scenario starts): the display may have changed since it was measured.
         pacer_.Recalibrate();
@@ -921,7 +926,8 @@ class RendererImpl : public Renderer {
     TakePresentedTimes();
     double now = HostSeconds();
     pacer_.SetRefreshRate(DisplayRefreshRate(static_cast<double>(SDL_GetTicksNS()) * 1e-9));
-    present_granted_ = pacer_.TryBeginFrame(now);
+    present_granted_ =
+        pacer_.TryBeginFrame(now, QueuedDrawables(std::max(0.1, 6 * pacer_.period())));
     return present_granted_;
   }
 
@@ -965,6 +971,10 @@ class RendererImpl : public Renderer {
       return;
     }
     if (!paced_) {
+      if (synced_) {
+        // Plain vsync (the menu): the display times still give the pacer the refresh phase.
+        TakePresentedTimes();
+      }
       return;
     }
     pacer_.OnPresent(HostSeconds(), LastAcquiredDrawableId());
@@ -987,11 +997,11 @@ class RendererImpl : public Renderer {
     }
     std::fprintf(f,
                  "begin,target,submit,gpu_done,shown,drawable_wait,lead,display,cost,"
-                 "calibration,off_schedule\n");
+                 "calibration,off_schedule,reported,queued\n");
     for (const FramePacer::FrameRecord& r : pacer_.records()) {
-      std::fprintf(f, "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d,%d\n", r.begin, r.target,
-                   r.submit, r.gpu_done, r.shown, r.drawable_wait, r.lead, r.display, r.cost,
-                   r.calibration ? 1 : 0, r.off_schedule ? 1 : 0);
+      std::fprintf(f, "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d,%d,%.6f,%d\n", r.begin,
+                   r.target, r.submit, r.gpu_done, r.shown, r.drawable_wait, r.lead, r.display,
+                   r.cost, r.calibration ? 1 : 0, r.off_schedule ? 1 : 0, r.reported, r.queued);
     }
     std::fclose(f);
     pacer_.set_recording(false);
@@ -1019,7 +1029,7 @@ class RendererImpl : public Renderer {
     presented_scratch_.clear();
     TakePresentedDrawables(&presented_scratch_);
     for (const PresentedDrawable& p : presented_scratch_) {
-      pacer_.OnPresented(p.id, p.presented_seconds);
+      pacer_.OnPresented(p.id, p.presented_seconds, p.reported_seconds);
     }
     if (pacer_.calibrations() != logged_calibrations_) {
       logged_calibrations_ = pacer_.calibrations();
@@ -2333,6 +2343,8 @@ class RendererImpl : public Renderer {
 
   // Paced presentation.
   bool paced_ = false;
+  // Any vsync: drawables report when they are shown (see SetPacedPresentation).
+  bool synced_ = false;
   bool present_granted_ = false;
   FramePacer pacer_;
   // Unpaced frames start this long before their slot (about the CPU and GPU time of a frame).

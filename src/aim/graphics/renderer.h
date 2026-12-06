@@ -132,7 +132,9 @@ class Renderer {
     return std::nullopt;
   }
 
-  virtual void SetPacedPresentation(bool paced) {}
+  // paced: paced vsync. synced: the display only swaps whole frames between refreshes (any vsync),
+  // so the frames it has not shown yet queue up.
+  virtual void SetPacedPresentation(bool paced, bool synced) {}
   // Writes timing traces requested by the environment (GYAR_PACER_TRACE).
   virtual void DumpTraces() {}
 

@@ -21,6 +21,8 @@ FramePacer::FramePacer(const Options& options)
 void FramePacer::Recalibrate() {
   calibrating_ = true;
   calibration_gaps_.clear();
+  // The display may have changed: what was shown on time before says nothing now.
+  on_time_margins_.clear();
 }
 
 double FramePacer::MaxLead() const {
@@ -56,13 +58,68 @@ double FramePacer::NextRefresh(double t) const {
   return reference + n * period_;
 }
 
-bool FramePacer::TryBeginFrame(double now) {
+FramePacer::Queue FramePacer::QueueAt(double now, int queued_frames) const {
+  Queue queue{queued_frames, 0};
+  if (!refresh_reference_) {
+    return queue;
+  }
+  const double next = NextRefresh(now);
+  queue.free_refresh = next;
+  if (queued_frames == 0) {
+    return queue;
+  }
+  // When a known frame can be shown at the soonest: the first refresh the display's part after
+  // its GPU work is done (still running: no sooner than now).
+  auto soonest = [&](const Pending& p) {
+    const double ready = p.gpu_done ? *p.gpu_done : std::max(now, p.submit);
+    return NextRefresh(ready + display_ - options_.calibration_safety_seconds - 1e-6);
+  };
+  const double previous_refresh = next - period_;
+  if (last_presented_ && now - previous_refresh < options_.report_grace_seconds &&
+      *last_presented_ < previous_refresh - 0.5 * period_) {
+    // A refresh just passed and no frame has been reported for it yet. If a frame was due by it,
+    // it is likely on screen already: Metal reports a moment after the refresh.
+    for (const Pending& p : pending_) {
+      if (soonest(p) < previous_refresh + 0.25 * period_) {
+        queue.frames--;
+        break;
+      }
+    }
+  }
+  // The queued frames are shown one a refresh, in order, each at its soonest. The newest are the
+  // ones the pacer presented; any others came before it paced and go first.
+  const int known = std::min<int>(queue.frames, (int)pending_.size());
+  double slot = previous_refresh + (queue.frames - known) * period_;
+  for (size_t i = pending_.size() - known; i < pending_.size(); ++i) {
+    slot = std::max(slot + period_, soonest(pending_[i]));
+  }
+  queue.free_refresh = std::max(next, slot + period_);
+  return queue;
+}
+
+bool FramePacer::HoldForQueue(int queued_frames) {
+  if (queued_frames <= options_.max_queued_frames) {
+    holding_for_queue_ = false;
+    return false;
+  }
+  // A drawable for it would only come free when the display shows a queued frame: wait for that
+  // here, where the game keeps running, rather than blocked for up to a refresh.
+  if (!holding_for_queue_) {
+    holding_for_queue_ = true;
+    queue_holds_++;
+  }
+  return true;
+}
+
+bool FramePacer::TryBeginFrame(double now, int queued_frames) {
   if (begun_) {
     return true;
   }
+  const Queue queue = QueueAt(now, queued_frames);
+  queued_frames = queue.frames;
   if (!refresh_reference_) {
     // No display times yet: one frame per refresh period.
-    if (now - last_begin_time_ < period_ * 0.995) {
+    if (now - last_begin_time_ < period_ * 0.995 || HoldForQueue(queued_frames)) {
       return false;
     }
     last_begin_time_ = now;
@@ -72,12 +129,13 @@ bool FramePacer::TryBeginFrame(double now) {
     begun_drawable_wait_ = 0;
     begun_off_schedule_ = false;
     begun_calibration_ = false;
+    begun_queued_ = queued_frames;
     return true;
   }
   if (calibrating_ && calibration_allowed_) {
     // Sweep frames across the refresh, one a little over every refresh.
     const double spacing = period_ * (1.0 + 1.0 / std::max(1, options_.calibration_phases));
-    if (now - last_begin_time_ < spacing) {
+    if (now - last_begin_time_ < spacing || HoldForQueue(queued_frames)) {
       return false;
     }
     last_begin_time_ = now;
@@ -87,6 +145,7 @@ bool FramePacer::TryBeginFrame(double now) {
     begun_drawable_wait_ = 0;
     begun_off_schedule_ = true;
     begun_calibration_ = true;
+    begun_queued_ = queued_frames;
     return true;
   }
   // The latest refresh whose frame is due to start: target - lead <= now.
@@ -107,6 +166,17 @@ bool FramePacer::TryBeginFrame(double now) {
     // Already presented for this refresh.
     return false;
   }
+  if (HoldForQueue(queued_frames)) {
+    return false;
+  }
+  if (target < queue.free_refresh - 0.5 * period_) {
+    // The frames still queued will take this refresh: a frame for it would wait behind them, a
+    // refresh late, and so would every frame after it. Leave it out so the queue drains.
+    last_target_ = target;
+    drained_refreshes_++;
+    queue_drains_++;
+    return false;
+  }
   if (skip_count_ > 0) {
     // Leave this refresh without a new frame so frames queued behind a late one drain.
     skip_count_--;
@@ -123,6 +193,7 @@ bool FramePacer::TryBeginFrame(double now) {
   begun_drawable_wait_ = 0;
   begun_off_schedule_ = off_schedule;
   begun_calibration_ = false;
+  begun_queued_ = queued_frames;
   return true;
 }
 
@@ -138,6 +209,7 @@ void FramePacer::OnPresent(double now, u64 drawable) {
   bool late_start = begun_off_schedule_;
   const bool calibration = begun_ && begun_calibration_;
   const double drawable_wait = begun_ ? begun_drawable_wait_ : 0;
+  const int queued = begun_ ? begun_queued_ : 0;
   if (!begun_) {
     target = refresh_reference_ ? std::optional<double>(NextRefresh(now)) : std::nullopt;
     begin = now;
@@ -158,6 +230,7 @@ void FramePacer::OnPresent(double now, u64 drawable) {
   pending.drawable_wait = drawable_wait;
   pending.lead = lead();
   pending.calibration = calibration;
+  pending.queued = queued;
   drawable_waits_ += drawable_wait > 0.0005 ? 1 : 0;
   if (target) {
     late_start = late_start || *target - begin < lead() - options_.late_start_seconds;
@@ -210,7 +283,7 @@ void FramePacer::AddCostSample(double t, double cost, double begin) {
   }
 }
 
-void FramePacer::OnPresented(u64 drawable, double presented) {
+void FramePacer::OnPresented(u64 drawable, double presented, double reported) {
   auto it = std::find_if(
       pending_.begin(), pending_.end(), [&](const Pending& p) { return p.drawable == drawable; });
   std::optional<Pending> frame;
@@ -257,6 +330,8 @@ void FramePacer::OnPresented(u64 drawable, double presented) {
     r.cost = cost;
     r.calibration = frame->calibration;
     r.off_schedule = frame->late_start;
+    r.reported = reported;
+    r.queued = frame->queued;
     records_.push_back(r);
   }
   if (frame->calibration) {
@@ -314,7 +389,8 @@ void FramePacer::OnPresented(u64 drawable, double presented) {
     AddCostSample(presented, cost, frame->begin);
   }
   // Done later than its schedule left the display: its own work ran over.
-  const bool slow = target - done < frame->display - 0.0001;
+  const double margin = target - done;
+  const bool slow = margin < frame->display - 0.0001;
   const bool late = presented > target + 0.5 * period_;
   if (late) {
     missed_frames_++;
@@ -324,18 +400,24 @@ void FramePacer::OnPresented(u64 drawable, double presented) {
   if (frame->late_start || frame->begin < adapt_after_) {
     return;
   }
+  while (!on_time_margins_.empty() &&
+         on_time_margins_.front().first < presented - options_.on_time_window_seconds) {
+    on_time_margins_.pop_front();
+  }
   if (late) {
     on_time_run_ = 0;
     const int refreshes_late = std::max(1, (int)std::round((presented - target) / period_));
     late_run_min_refreshes_ =
         late_run_ == 0 ? refreshes_late : std::min(late_run_min_refreshes_, refreshes_late);
+    late_run_min_margin_ = late_run_ == 0 ? margin : std::min(late_run_min_margin_, margin);
     late_run_++;
     late_run_on_schedule_ += slow ? 0 : 1;
     if (late_run_ < options_.persistent_late_frames) {
       return;
     }
     // Still late after draining the queue, though done on schedule: the display needs more.
-    if (episode_drained_ && late_run_on_schedule_ == late_run_) {
+    // Unless frames with less margin were shown on time just before: then the display hiccuped.
+    if (episode_drained_ && late_run_on_schedule_ == late_run_ && !DisplayHiccup()) {
       display_ = std::min(MaxLead(), display_ + options_.raise_step_seconds);
     }
     episode_drained_ = true;
@@ -345,15 +427,23 @@ void FramePacer::OnPresented(u64 drawable, double presented) {
     late_run_on_schedule_ = 0;
     return;
   }
-  if (late_run_ == 1 && late_run_on_schedule_ == 1) {
+  if (late_run_ == 1 && late_run_on_schedule_ == 1 && !DisplayHiccup()) {
     // A lone frame, done on schedule, missed: the display's part is a little short.
     display_ = std::min(MaxLead(), display_ + options_.nudge_step_seconds);
   }
+  while (!on_time_margins_.empty() && on_time_margins_.back().second >= margin) {
+    on_time_margins_.pop_back();
+  }
+  on_time_margins_.emplace_back(presented, margin);
   late_run_ = 0;
   late_run_on_schedule_ = 0;
   if (++on_time_run_ >= options_.episode_end_frames) {
     episode_drained_ = false;
   }
+}
+
+bool FramePacer::DisplayHiccup() const {
+  return !on_time_margins_.empty() && late_run_min_margin_ >= on_time_margins_.front().second;
 }
 
 int RefreshLockedCadence::FramesPerRefresh(double max_fps, double period_seconds) {

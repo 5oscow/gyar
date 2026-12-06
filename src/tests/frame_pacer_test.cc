@@ -19,9 +19,17 @@ struct FakeDisplay {
   double period = 1.0 / 60;
   double phase = 0.004;
   double deadline = 0.001;
+  // Every hiccup_every seconds, for hiccup_length, the display needs a refresh more (macOS
+  // composites the screen for a moment).
+  double hiccup_every = 0;
+  double hiccup_length = 0;
 
   double ShownAt(double done, double previous_shown) const {
-    double n = std::ceil((done + deadline - phase) / period);
+    double need = deadline;
+    if (hiccup_every > 0 && std::fmod(done, hiccup_every) < hiccup_length) {
+      need += period;
+    }
+    double n = std::ceil((done + need - phase) / period);
     double shown = phase + n * period;
     while (shown < previous_shown + 0.5 * period) {
       shown += period;
@@ -59,6 +67,16 @@ struct LoopOptions {
   // Drawables, like a CAMetalLayer's (0 = unlimited): one is on screen, the rest are rendered or
   // waiting for their refresh. Without a free one, starting a frame waits for the next refresh.
   int drawables = 0;
+  // Frames already queued for the display when the loop starts (the menu's plain vsync), which
+  // the pacer never saw presented.
+  int queued_at_start = 0;
+  // Tell the pacer how many frames wait to be shown, as the renderer does.
+  bool pass_queue = true;
+  // Metal reports a shown frame this long after its refresh. Until then the renderer still counts
+  // it as queued.
+  double report_delay = 0;
+  // Counts the queue holds from the end of the first calibration on.
+  int* holds_after_calibration = nullptr;
 };
 
 // Runs a game loop that ticks every 0.1ms, rendering a frame whenever the pacer says so.
@@ -78,7 +96,15 @@ std::vector<Shown> RunLoop(FramePacer* pacer, const FakeDisplay& display, LoopOp
   std::mt19937 rng(1234);
   std::uniform_real_distribution<double> unit(0, 1);
   double next_stall = o.stall_every > 0 ? o.start + o.stall_every * (0.5 + unit(rng)) : 1e18;
+  for (int i = 0; i < o.queued_at_start; ++i) {
+    previous_shown = display.ShownAt(o.start, previous_shown);
+    in_flight.push_back({next_drawable++, o.start, o.start, o.start, previous_shown, true});
+  }
+  int holds_at_calibration = -1;
   for (double t = o.start; t < o.start + o.seconds; t += o.tick) {
+    if (holds_at_calibration < 0 && pacer->calibrations() > 0) {
+      holds_at_calibration = pacer->queue_holds();
+    }
     if (t >= next_stall) {
       t += o.stall_min + (o.stall_max - o.stall_min) * unit(rng);
       next_stall = t + o.stall_every * (0.5 + unit(rng));
@@ -94,20 +120,24 @@ std::vector<Shown> RunLoop(FramePacer* pacer, const FakeDisplay& display, LoopOp
         }
       }
     }
-    while (!in_flight.empty() && in_flight.front().shown <= t) {
+    while (!in_flight.empty() && in_flight.front().shown + o.report_delay <= t) {
       if (o.report) {
         pacer->OnPresented(in_flight.front().drawable, in_flight.front().shown);
       }
       shown.push_back({in_flight.front().begin, in_flight.front().present, in_flight.front().shown});
       in_flight.pop_front();
     }
-    if (!pacer->TryBeginFrame(t)) {
+    if (!pacer->TryBeginFrame(t, o.pass_queue ? (int)in_flight.size() : 0)) {
       continue;
     }
     const double begin = t;
-    if (o.drawables > 0 && (int)in_flight.size() >= o.drawables - 1) {
+    int waiting = 0;
+    for (const InFlight& f : in_flight) {
+      waiting += f.shown > t ? 1 : 0;
+    }
+    if (o.drawables > 0 && waiting >= o.drawables - 1) {
       // Wait for the frame on screen to be replaced.
-      const double free_at = in_flight.front().shown;
+      const double free_at = in_flight[in_flight.size() - waiting].shown;
       if (free_at > t) {
         pacer->OnDrawableWait(free_at - t);
         t = free_at;
@@ -124,6 +154,10 @@ std::vector<Shown> RunLoop(FramePacer* pacer, const FakeDisplay& display, LoopOp
     previous_shown = display.ShownAt(done, previous_shown);
     in_flight.push_back({next_drawable, begin, t, done, previous_shown, false});
     next_drawable++;
+  }
+  if (o.holds_after_calibration != nullptr) {
+    *o.holds_after_calibration =
+        holds_at_calibration < 0 ? -1 : pacer->queue_holds() - holds_at_calibration;
   }
   return shown;
 }
@@ -397,6 +431,100 @@ TEST(FramePacerTest, NoRunawayWhenDrawablesRunShort) {
 // The renderer makes frames slower on purpose (more motion blur taps) and says so: the lead
 // covers the new cost from the first slower frame on, instead of frames missing their refresh
 // until the cost estimate catches up.
+TEST(FramePacerTest, FramesQueuedBeforePacingDrain) {
+  // Plain vsync before pacing (the menu) can leave two frames queued, so a drawable only comes
+  // free at a refresh. A loop that blocks for it starts every frame late, and late starts can't
+  // steer the lead: frames would stay queued behind each other for good. Waiting for the queue
+  // instead gets every frame shown on its own refresh within a few refreshes.
+  FramePacer pacer;
+  pacer.SetRefreshRate(60);
+  pacer.set_calibration_allowed(false);
+  FakeDisplay display;
+  std::vector<Shown> shown = RunLoop(&pacer,
+                                     display,
+                                     {.seconds = 2,
+                                      .gpu_cost = 0.001,
+                                      .drawables = 3,
+                                      .queued_at_start = 2,
+                                      .pass_queue = true});
+  ASSERT_GT(shown.size(), 100u);
+  const size_t settled = 2 + 6;
+  for (size_t i = settled; i < shown.size(); ++i) {
+    // From starting the frame to the screen: the lead, not the lead plus queued refreshes.
+    EXPECT_LT(shown[i].shown - shown[i].begin, pacer.lead() + 0.001) << i;
+  }
+  ExpectEveryRefresh(shown, display.period, settled);
+  EXPECT_EQ(pacer.drawable_waits(), 0);
+}
+
+TEST(FramePacerTest, LateReportsLeaveNoRefreshOut) {
+  // Metal reports a shown frame a little after its refresh, so for a moment the renderer still
+  // counts it as queued. When the lead is a little under a whole number of refreshes, frames start
+  // in that moment: they must neither wait for the report nor leave a refresh out.
+  for (double hz : {60.0, 165.0, 240.0}) {
+    for (double delay : {0.0, 0.0005, 0.0015}) {
+      FramePacer pacer;
+      pacer.SetRefreshRate(hz);
+      FakeDisplay display;
+      int holds = -1;
+      display.period = 1.0 / hz;
+      // The lead (display part, its margin and the frame's cost) comes to a refresh less 0.5ms.
+      display.deadline = display.period - 0.0025;
+      std::vector<Shown> shown = RunLoop(&pacer,
+                                         display,
+                                         {.seconds = 3,
+                                          .gpu_cost = 0.001,
+                                          .drawables = 3,
+                                          .pass_queue = true,
+                                          .report_delay = delay,
+                                          .holds_after_calibration = &holds});
+      ASSERT_EQ(pacer.calibrations(), 1);
+      ASSERT_GT(shown.size(), 100u);
+      ASSERT_LT(pacer.lead(), display.period);
+      ASSERT_GT(pacer.lead(), display.period - 0.0015);
+      // After the calibration frames.
+      const size_t settled = shown.size() / 2;
+      ExpectEveryRefresh(shown, display.period, settled);
+      for (size_t i = settled; i < shown.size(); ++i) {
+        EXPECT_LT(shown[i].shown - shown[i].begin, pacer.lead() + 0.0002) << hz << " " << i;
+      }
+      EXPECT_EQ(pacer.queue_drains(), 0) << hz << "hz, report " << delay;
+      // Calibration frames, paced unevenly, may wait for the queue; paced frames never.
+      EXPECT_EQ(holds, 0) << hz << "hz, report " << delay;
+      EXPECT_EQ(pacer.drawable_waits(), 0) << hz << "hz, report " << delay;
+    }
+  }
+}
+
+TEST(FramePacerTest, DisplayHiccupsDontRaiseTheLead) {
+  // Now and then macOS composites the screen for a moment, and frames that had plenty of margin
+  // are shown a refresh late. That says nothing about the display's part: the lead stays.
+  for (double hz : {60.0, 165.0}) {
+    FramePacer pacer;
+    pacer.SetRefreshRate(hz);
+    FakeDisplay display;
+    display.period = 1.0 / hz;
+    display.deadline = display.period - 0.0005;
+    RunLoop(&pacer, display, {.seconds = 3, .gpu_cost = 0.001, .gpu_jitter = 0.0005, .drawables = 3});
+    ASSERT_EQ(pacer.calibrations(), 1);
+    const double settled = pacer.lead();
+    const int missed_before = pacer.missed_frames();
+    display.hiccup_every = 4.3;
+    display.hiccup_length = 0.1;
+    std::vector<Shown> shown = RunLoop(&pacer,
+                                       display,
+                                       {.seconds = 60,
+                                        .start = 3,
+                                        .gpu_cost = 0.001,
+                                        .gpu_jitter = 0.0005,
+                                        .drawables = 3});
+    EXPECT_GT(pacer.missed_frames() - missed_before, 10) << hz;
+    EXPECT_LT(pacer.lead(), settled + 0.0003) << hz;
+    std::printf("%.0fhz: lead %.2fms -> %.2fms, %d missed in hiccups\n", hz, settled * 1000,
+                pacer.lead() * 1000, pacer.missed_frames() - missed_before);
+  }
+}
+
 TEST(FramePacerTest, AnnouncedCostChangeMissesNothing) {
   for (bool announce : {false, true}) {
     FramePacer pacer;

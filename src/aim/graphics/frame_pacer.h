@@ -33,8 +33,19 @@ namespace aim {
 // The lead stays under two refreshes: one frame on screen, one waiting for its refresh and one
 // being rendered are all the drawables macOS has, and a longer lead would wait for them.
 //
+// The renderer tells it how many presented frames the display has not shown yet. A frame never
+// starts while more than one is waiting: getting a drawable for it would block until the display
+// shows one, and a loop blocked for a refresh starts every frame late, so lateness can't steer
+// the lead and frames stay queued behind each other for good (a refresh of latency per frame
+// queued). Nor is a frame started for a refresh the queued frames will take (they are shown one a
+// refresh, from the next one on): that refresh is left without a new frame instead, so the queue
+// drains. Frames left over from before pacing (the menu's plain vsync can queue two) drain the
+// same way.
+//
 // When frames still reach the screen late:
 //  - a frame whose own GPU work ran over (a slow frame) says nothing about the display;
+//  - nor does one done with as much margin as a frame shown on time shortly before: the display
+//    hiccuped (macOS takes the screen from the game for a refresh or a few now and then);
 //  - a late frame can leave the frames behind it queued, each shown a refresh late for good. When
 //    frames keep arriving late, the pacer first leaves as many refreshes without a new frame as
 //    they were late, so the queue drains; only when they are still late after that does it raise the display's part,
@@ -83,6 +94,15 @@ class FramePacer {
     int persistent_late_frames = 2;
     // Frames on time in a row that end a late episode.
     int episode_end_frames = 30;
+    // Late frames done with at least the margin a frame shown on time had in this window were
+    // late because the display hiccuped (macOS composites the screen for a moment now and then),
+    // not because its part is short: they only drain the queue.
+    double on_time_window_seconds = 2;
+    // A frame starts only while at most this many frames wait to be shown (see above).
+    int max_queued_frames = 1;
+    // How long after a refresh Metal may take to report the frame it showed: until then, one of
+    // the frames still counted as queued may be on screen.
+    double report_grace_seconds = 0.002;
   };
 
   FramePacer() : FramePacer(Options()) {}
@@ -100,8 +120,9 @@ class FramePacer {
   }
 
   // Whether to render and present a frame now. When it returns true, the frame is due and its
-  // target refresh is remembered for OnPresent.
-  bool TryBeginFrame(double now);
+  // target refresh is remembered for OnPresent. queued_frames: frames presented earlier that the
+  // display has neither shown nor dropped yet.
+  bool TryBeginFrame(double now, int queued_frames = 0);
 
   // A frame was presented (its commands submitted). drawable identifies it in OnGpuDone and
   // OnPresented (0 if unknown).
@@ -114,8 +135,9 @@ class FramePacer {
   // was presented.
   void OnGpuDone(u64 drawable, double done);
 
-  // Frame drawable reached the display at presented (0 when it was never shown).
-  void OnPresented(u64 drawable, double presented);
+  // Frame drawable reached the display at presented (0 when it was never shown); Metal reported
+  // it at reported (0 when unknown, only recorded).
+  void OnPresented(u64 drawable, double presented, double reported = 0);
 
   // The first refresh strictly after t. Only meaningful with has_phase().
   double NextRefresh(double t) const;
@@ -193,6 +215,8 @@ class FramePacer {
     double cost = 0;
     bool calibration = false;
     bool off_schedule = false;
+    double reported = 0;  // when Metal reported it shown, 0 when unknown
+    int queued = 0;       // frames queued for the display when it began
   };
   void set_recording(bool recording) {
     recording_ = recording;
@@ -209,6 +233,14 @@ class FramePacer {
   int drawable_waits() const {
     return drawable_waits_;
   }
+  // Times frames were held back until the display showed frames still queued for it.
+  int queue_holds() const {
+    return queue_holds_;
+  }
+  // Refreshes left without a new frame because frames queued before it would take them.
+  int queue_drains() const {
+    return queue_drains_;
+  }
   // Total seconds from starting a frame to the screen showing it, over latency_frames().
   double latency_seconds() const {
     return latency_seconds_;
@@ -218,6 +250,20 @@ class FramePacer {
   }
 
  private:
+  struct Queue {
+    // Frames queued for the display: those counted, less one likely shown at the refresh that
+    // just passed.
+    int frames;
+    // The first refresh a frame presented now could be shown at, behind them.
+    double free_refresh;
+  };
+  Queue QueueAt(double now, int queued_frames) const;
+  // Whether the late run's frames were all done with at least the margin of a frame shown on
+  // time within the window: the display hiccuped, its part is long enough.
+  bool DisplayHiccup() const;
+  // Whether a due frame waits because too many frames are queued for the display.
+  bool HoldForQueue(int queued_frames);
+
   struct Pending {
     u64 drawable = 0;
     std::optional<double> target;
@@ -231,6 +277,7 @@ class FramePacer {
     // Started late because the loop stalled, or early because it slept: says nothing of the lead.
     bool late_start = false;
     bool calibration = false;
+    int queued = 0;
   };
 
   double MaxLead() const;
@@ -252,6 +299,7 @@ class FramePacer {
   double begun_drawable_wait_ = 0;
   bool begun_off_schedule_ = false;
   bool begun_calibration_ = false;
+  int begun_queued_ = 0;
   bool calibrating_ = true;
   bool calibration_allowed_ = true;
   bool calibrated_ = false;
@@ -272,6 +320,11 @@ class FramePacer {
   // The fewest refreshes late in the current run: how many frames are queued.
   int late_run_min_refreshes_ = 0;
   int on_time_run_ = 0;
+  // The smallest margin (target refresh less GPU done) in the current late run.
+  double late_run_min_margin_ = 0;
+  // Margins of the frames shown on time in the last on_time_window_seconds, as (shown, margin),
+  // each smaller than every later one: the front is the window's smallest.
+  std::deque<std::pair<double, double>> on_time_margins_;
   // The queue was drained in this late episode.
   bool episode_drained_ = false;
   // (shown at, cost) of recent frames.
@@ -285,6 +338,9 @@ class FramePacer {
   int repeated_refreshes_ = 0;
   int drained_refreshes_ = 0;
   int drawable_waits_ = 0;
+  int queue_holds_ = 0;
+  int queue_drains_ = 0;
+  bool holding_for_queue_ = false;
   double latency_seconds_ = 0;
   int latency_frames_ = 0;
   std::deque<Pending> pending_;
