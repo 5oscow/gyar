@@ -3,6 +3,7 @@
 #include <SDL3/SDL.h>
 
 #include <filesystem>
+#include <functional>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -30,6 +31,10 @@ struct RenderContext {
   bool render_pass_has_depth = false;
   const Stopwatch* stopwatch = nullptr;
   FrameTimes* times = nullptr;
+  // Optional. Called once the frame has its drawable, right before the scene is drawn: returns
+  // the camera to draw from, with the mouse movement that arrived since the look_at passed to
+  // RenderScenario was taken. Waiting for the drawable then adds nothing to the input lag.
+  std::function<LookAtInfo()> late_look_at;
 
  private:
   Stopwatch default_stopwatch_;

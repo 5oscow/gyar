@@ -83,6 +83,10 @@ class Scenario : public Screen {
   }
 
   void OnEvents(std::span<SDL_Event> events) override;
+  // The camera for the frame being drawn, with the raw mouse movement that arrived since this
+  // tick's events (see RenderContext::late_look_at). That movement is applied to the run itself
+  // at the next tick, in order with the clicks that came with it.
+  LookAtInfo LateLookAt();
 
   void OnTick() override;
   void OnTickStart() override;
@@ -303,6 +307,8 @@ class Scenario : public Screen {
   UpdateStateData update_data_;
   // Mouse movement in the current frame, oldest first (reused to avoid allocating every frame).
   std::vector<MouseMotion> frame_motion_;
+  // Raw mouse movement a frame already showed (LateLookAt), not yet applied to the run.
+  std::vector<MouseMotion> latched_motion_;
   i64 loop_count_ = 0;
   bool from_scenario_editor_;
   bool play_time_flushed_ = false;

@@ -373,8 +373,14 @@ void Scenario::OnEvents(std::span<SDL_Event> events) {
   current_times_.events_count = events.size();
   bool aiming = is_running() || is_start_countdown();
   frame_motion_.clear();
+  // Movement the last frame already showed (LateLookAt) comes first, then what arrived since.
+  frame_motion_.swap(latched_motion_);
   // Raw mouse counts when available (macOS), otherwise SDL's motion events.
   bool use_raw = DrainRawMouseMotion(&frame_motion_);
+  if (!use_raw) {
+    // Raw input stopped: SDL's motion events cover that movement too.
+    frame_motion_.clear();
+  }
   for (const SDL_Event& event : events) {
     if (event.type == SDL_EVENT_MOUSE_MOTION && aiming && !use_raw) {
       frame_motion_.push_back({event.common.timestamp, event.motion.xrel, event.motion.yrel});
@@ -412,6 +418,25 @@ void Scenario::OnEvents(std::span<SDL_Event> events) {
   aim_probe_counts_y_ += yrel;
   aim_probe_reports_ += (long long)frame_motion_.size();
   UpdateAimProbe();
+}
+
+LookAtInfo Scenario::LateLookAt() {
+  // Only raw input arrives between ticks; without it, or with no new movement, the frame shows
+  // this tick's camera.
+  if (!is_running() || !DrainRawMouseMotion(&latched_motion_) || latched_motion_.empty()) {
+    return look_at_;
+  }
+  double xrel = 0;
+  double yrel = 0;
+  for (const MouseMotion& motion : latched_motion_) {
+    xrel += motion.dx;
+    yrel += motion.dy;
+  }
+  Camera camera = camera_;
+  // Where this tick's frame is (movement keys move camera_ after look_at_ is taken).
+  camera.UpdatePosition(look_at_.position);
+  camera.Update(xrel, yrel, turn_rates_.x, turn_rates_.y);
+  return camera.GetLookAt();
 }
 
 void Scenario::UpdateAimProbe() {
@@ -565,6 +590,9 @@ void Scenario::OnDetach() {
   if (is_running() && !is_preview() && !from_scenario_editor_) {
     ++app_.state().pause_count;
   }
+  // Raw movement is dropped while the mouse is free (SetRawMouseCapture); so is any a frame
+  // showed early (LateLookAt) but the run never got.
+  latched_motion_.clear();
   timer_.PauseRun();
   if (metronome_) {
     metronome_->Stop();
@@ -896,6 +924,7 @@ void Scenario::OnRunningTick() {
   RenderContext ctx;
   ctx.stopwatch = &timer_.run_stopwatch();
   ctx.times = &current_times_;
+  ctx.late_look_at = [this] { return LateLookAt(); };
   UpdateProjection();
   app_.renderer().RenderScenario(projection_,
                                  def_.room(),

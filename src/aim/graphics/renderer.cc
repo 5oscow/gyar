@@ -1019,10 +1019,10 @@ class RendererImpl : public Renderer {
     if (f == nullptr) {
       return;
     }
-    std::fprintf(f, "begin,acquired,submit,presented,reported,queued\n");
+    std::fprintf(f, "begin,acquired,latched,submit,presented,reported,queued\n");
     for (const UnpacedFrame& r : unpaced_records_) {
-      std::fprintf(f, "%.6f,%.6f,%.6f,%.6f,%.6f,%d\n", r.begin, r.acquired, r.submit, r.presented,
-                   r.reported, r.queued);
+      std::fprintf(f, "%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%d\n", r.begin, r.acquired, r.latched,
+                   r.submit, r.presented, r.reported, r.queued);
     }
     std::fclose(f);
     unpaced_records_.clear();
@@ -1164,6 +1164,16 @@ class RendererImpl : public Renderer {
       unpaced_frame_.queued = QueuedDrawables(kQueuedDrawableMaxAgeSeconds);
     }
     if (StartRender(ctx)) {
+      // The camera as late as it can be read (see RenderContext::late_look_at).
+      LookAtInfo late_look_at;
+      const LookAtInfo* view = &look_at;
+      if (ctx->late_look_at) {
+        late_look_at = ctx->late_look_at();
+        view = &late_look_at;
+        if (unpaced_trace_ && !paced_) {
+          unpaced_frame_.latched = HostSeconds();
+        }
+      }
       const bool want_blur = motion_blur > 0.001f && IsMotionBlurAvailable();
       motion_blur_active_ = want_blur && EnsureMotionBlurTargets();
       if (!motion_blur_active_) {
@@ -1172,11 +1182,11 @@ class RendererImpl : public Renderer {
           ReleaseMotionBlurTargets();
         }
       }
-      DrawScenario(projection, room, shot_type, theme, health_bar, targets, look_at, ctx,
+      DrawScenario(projection, room, shot_type, theme, health_bar, targets, *view, ctx,
                    /*leave_open_for_ui=*/true);
       trace::Mark(trace::kDrawScene);
       if (motion_blur_active_) {
-        RenderMotionBlurPasses(ctx, motion_blur, projection, look_at);
+        RenderMotionBlurPasses(ctx, motion_blur, projection, *view);
       }
       trace::Mark(trace::kMotionBlur);
       FinishRender(ctx);
@@ -2405,6 +2415,8 @@ class RendererImpl : public Renderer {
     u64 drawable = 0;
     double begin = 0;
     double acquired = 0;
+    // When the camera was read for the frame (0 if it was not read late).
+    double latched = 0;
     double submit = 0;
     double presented = 0;
     double reported = 0;
