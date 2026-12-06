@@ -734,7 +734,10 @@ class ApplicationImpl : public Application {
   }
 
   static bool IsCapturing() {
-    return !absl::GetFlag(FLAGS_gyar_capture_dir).empty();
+    // Asked several times a frame. Reading a string flag locks and copies it, and flags are
+    // parsed before the application starts.
+    static const bool capturing = !absl::GetFlag(FLAGS_gyar_capture_dir).empty();
+    return capturing;
   }
 
   // GYAR_CAPTURE_VISIBLE=1: a capture script runs in a real fullscreen window that presents to

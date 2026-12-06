@@ -993,10 +993,13 @@ void Scenario::DrawRunHudAndFeedback() {
   values.best_score = best_score_;
   values.accuracy = hud_accuracy_;
   values.kills = hud_kills_;
-  values.debug_line = std::format("{} fps  ·  {:.1f}k ups  ·  {:.0f} cm/360", fps_,
-                                  state_updates_per_second_, effective_cm_per_360_);
-  if (settings_.enable_metronome() && settings_.metronome_bpm() > 0) {
-    values.debug_line += std::format("  ·  {:.0f} bpm", settings_.metronome_bpm());
+  // Only shown with the debug stats on: formatting it costs every frame an allocation.
+  if (settings_.hud().show_debug_stats()) {
+    values.debug_line = std::format("{} fps  ·  {:.1f}k ups  ·  {:.0f} cm/360", fps_,
+                                    state_updates_per_second_, effective_cm_per_360_);
+    if (settings_.enable_metronome() && settings_.metronome_bpm() > 0) {
+      values.debug_line += std::format("  ·  {:.0f} bpm", settings_.metronome_bpm());
+    }
   }
   DrawRunHud(dl, min, max, settings_.hud(), values, app_.font_manager().display_font());
 }
