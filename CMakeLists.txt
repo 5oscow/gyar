@@ -11,6 +11,13 @@ if(APPLE)
   enable_language(OBJCXX)
 endif()
 
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+  # __FILE__ (in abseil's and protobuf's CHECK and LOG macros) names source files relative to the
+  # source folder, so the app does not carry the build machine's folder paths. Debug info keeps
+  # full paths.
+  add_compile_options("-fmacro-prefix-map=${CMAKE_SOURCE_DIR}/=")
+endif()
+
 option(ENABLE_ASAN "Enable AddressSanitizer" OFF)
 
 if(ENABLE_ASAN)
