@@ -13,6 +13,11 @@ add_executable(
     ${NAME}
     ${PROJECT_SOURCES})
 
+if(APPLE)
+    # Leaves out the code and data nothing references (much of the libraries).
+    target_link_options(${NAME} PRIVATE -Wl,-dead_strip)
+endif()
+
 if(WIN32)
     set_target_properties(${NAME}
     PROPERTIES

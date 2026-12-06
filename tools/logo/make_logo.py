@@ -2,16 +2,18 @@
 headshot starburst, a hitmarker sticker, tape, sparkles and a REC tag.
 
 Run on macOS: python3 tools/logo/make_logo.py
-It writes src/resources/images/logo.svg (the master, with Chakra Petch, gyar's font, embedded), renders it
-with Quick Look (qlmanage, headless) and from that writes src/resources/images/logo.png and
-logo_large.png, src/logo.ico (Windows) and packaging/macos/gyar.icns. Needs Pillow.
+It writes tools/logo/logo.svg (the master, with Chakra Petch from tools/logo/fonts embedded), renders it
+with Quick Look (qlmanage, headless) and from that writes tools/logo/logo_large.png (the README image),
+src/resources/images/logo.png (the app's), src/logo.ico (Windows) and packaging/macos/gyar.icns.
+Needs Pillow.
 """
 import base64, math, os, random, shutil, subprocess, sys, tempfile
 
 from PIL import Image, ImageDraw
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-FONTS = os.path.join(ROOT, 'src', 'resources', 'fonts')
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONTS = os.path.join(HERE, 'fonts')
 PINK, LIME, PURP, CYAN, YEL, INK = '#FF2E93', '#C6FF00', '#6B2BFF', '#00F0FF', '#FFE600', '#0A0710'
 TILT = -15  # degrees the main crosshair leans
 
@@ -117,11 +119,11 @@ def main():
     if not shutil.which('qlmanage'):
         sys.exit('This script renders with macOS Quick Look (qlmanage).')
     images = os.path.join(ROOT, 'src', 'resources', 'images')
-    svg_path = os.path.join(images, 'logo.svg')
+    svg_path = os.path.join(HERE, 'logo.svg')
     open(svg_path, 'w').write(svg())
     icon = render(svg_path)
     size = lambda n: icon.resize((n, n), Image.LANCZOS)
-    icon.save(os.path.join(images, 'logo_large.png'))
+    icon.save(os.path.join(HERE, 'logo_large.png'))
     size(128).save(os.path.join(images, 'logo.png'))
     size(256).save(os.path.join(ROOT, 'src', 'logo.ico'),
                    sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])

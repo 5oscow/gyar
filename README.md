@@ -1,4 +1,4 @@
-<img src="src/resources/images/logo_large.png" alt="gyar logo" width="160">
+<img src="tools/logo/logo_large.png" alt="gyar logo" width="160">
 
 # gyar — get your aim right
 

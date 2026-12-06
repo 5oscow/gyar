@@ -11,6 +11,8 @@ VERSION="$(sed -n 's/.*kGyarVersion = "v\{0,1\}\([^"]*\)".*/\1/p' "$ROOT/src/aim
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/shaders"
 cp "$BUILD/bin/gyar" "$APP/Contents/MacOS/gyar"
+# Local symbol names are only for debugging: $BUILD/bin/gyar keeps them (same UUID, for atos).
+strip -x "$APP/Contents/MacOS/gyar"
 cp -R "$BUILD/bin/resources" "$APP/Contents/Resources/resources"
 cp -R "$BUILD/bin/shaders/compiled" "$APP/Contents/Resources/shaders/compiled"
 cp "$ROOT/packaging/macos/gyar.icns" "$APP/Contents/Resources/gyar.icns"
