@@ -7,6 +7,13 @@
 
 namespace aim {
 
+// Opens (creating it if needed) a database in serialized threading mode, whatever the SQLite
+// library's own default is: macOS's SQLite defaults to multi-thread mode.
+static int OpenSqliteDb(const std::string& path, sqlite3** db) {
+  return sqlite3_open_v2(
+      path.c_str(), db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX, nullptr);
+}
+
 static bool ExecuteSqliteQuery(sqlite3* db,
                                const char* sql,
                                std::string* error_message_out = nullptr) {

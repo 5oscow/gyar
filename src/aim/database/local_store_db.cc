@@ -39,7 +39,7 @@ SELECT Value FROM KeyValues WHERE Key = ?;
 LocalStoreDb::LocalStoreDb(const std::filesystem::path& db_path) {
   char* err_msg = 0;
   std::string db_path_str = db_path.string();
-  int rc = sqlite3_open(db_path_str.c_str(), &db_);
+  int rc = OpenSqliteDb(db_path_str, &db_);
 
   if (rc != SQLITE_OK) {
     Logger::get()->warn("Cannot open local store db: {}", sqlite3_errmsg(db_));

@@ -40,7 +40,16 @@ endif()
 
 add_subdirectory(absl)
 add_subdirectory(imgui)
-add_subdirectory(sqlite3)
+if(APPLE)
+  # macOS ships SQLite (newer than the copy in vendor/sqlite3): link it instead of building 700 KB
+  # of SQLite into the app. The databases open in serialized mode (SQLITE_OPEN_FULLMUTEX), as
+  # with the vendored build's default.
+  find_library(GYAR_SYSTEM_SQLITE3 sqlite3 REQUIRED)
+  add_library(sqlite3 INTERFACE)
+  target_link_libraries(sqlite3 INTERFACE "${GYAR_SYSTEM_SQLITE3}")
+else()
+  add_subdirectory(sqlite3)
+endif()
 add_subdirectory(glm)
 add_subdirectory(implot)
 add_subdirectory(spdlog)
