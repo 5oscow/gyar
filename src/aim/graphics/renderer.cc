@@ -74,6 +74,18 @@ constexpr double kPacedBlurCpuSeconds = 0.00015;
 // and the spread in it).
 constexpr double kPacedBlurLiveMarginSeconds = 0.0004;
 
+// The sRGB variant of an 8 bit format, or SDL_GPU_TEXTUREFORMAT_INVALID.
+SDL_GPUTextureFormat SrgbVariant(SDL_GPUTextureFormat format) {
+  switch (format) {
+    case SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM:
+      return SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM_SRGB;
+    case SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM:
+      return SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM_SRGB;
+    default:
+      return SDL_GPU_TEXTUREFORMAT_INVALID;
+  }
+}
+
 SDL_GPUShader* LoadShader(SDL_GPUDevice* device,
                           const std::filesystem::path& shader_dir,
                           const std::string& shader_name,
@@ -247,7 +259,7 @@ class RendererImpl : public Renderer {
     texture_fragment_shader_ =
         LoadShader(device_, shader_dir, "texture.frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 1, 1);
     motion_blur_accumulate_shader_ = LoadShader(
-        device_, shader_dir, "motion_blur_accumulate.frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 1, 1);
+        device_, shader_dir, "motion_blur_accumulate.frag", SDL_GPU_SHADERSTAGE_FRAGMENT, 1, 2);
     motion_blur_composite_shader_ = LoadShader(device_,
                                                shader_dir,
                                                "motion_blur_composite.frag",
@@ -1584,10 +1596,12 @@ class RendererImpl : public Renderer {
       uniforms.options = glm::vec4(segment.end >= 1.0f ? 1.0f : 0.0f, 0.0f, 0.0f, 0.0f);
       SDL_PushGPUFragmentUniformData(ctx->command_buffer, 0, &uniforms, sizeof(uniforms));
 
-      SDL_GPUTextureSamplerBinding scene_binding{};
-      scene_binding.texture = scene_texture_;
-      scene_binding.sampler = blur_linear_sampler_;
-      SDL_BindGPUFragmentSamplers(pass, 0, &scene_binding, 1);
+      SDL_GPUTextureSamplerBinding scene_bindings[2]{};
+      scene_bindings[0].texture = scene_texture_;
+      scene_bindings[0].sampler = blur_linear_sampler_;
+      scene_bindings[1].texture = scene_linear_view_;
+      scene_bindings[1].sampler = blur_linear_sampler_;
+      SDL_BindGPUFragmentSamplers(pass, 0, scene_bindings, 2);
 
       SDL_DrawGPUPrimitives(pass, kQuadNumVertices, 1, textured_quad_vertices_offset_, 0);
       SDL_EndGPURenderPass(pass);
@@ -1852,6 +1866,10 @@ class RendererImpl : public Renderer {
   }
 
   void ReleaseMotionBlurTargets() {
+    if (scene_linear_view_ != nullptr) {
+      SDL_ReleaseGPUTexture(device_, scene_linear_view_);
+      scene_linear_view_ = nullptr;
+    }
     if (scene_texture_ != nullptr) {
       SDL_ReleaseGPUTexture(device_, scene_texture_);
       scene_texture_ = nullptr;
@@ -1890,6 +1908,22 @@ class RendererImpl : public Renderer {
     info.format = SDL_GetGPUSwapchainTextureFormat(device_, sdl_window_);
     scene_texture_ = SDL_CreateGPUTexture(device_, &info);
     bool ok = scene_texture_ != nullptr;
+    if (ok) {
+      // The smear taps read the scene through a view in the sRGB variant of its format: the
+      // texture unit decodes to linear light, for free, before it filters. Decoding in the shader
+      // took a fifth of the accumulate pass's time (measured on an M1).
+      SDL_GPUTextureCreateInfo view_info = info;
+      view_info.usage = SDL_GPU_TEXTUREUSAGE_SAMPLER;
+      view_info.format = SrgbVariant(info.format);
+      view_info.props = SDL_CreateProperties();
+      SDL_SetPointerProperty(
+          view_info.props, SDL_PROP_GPU_TEXTURE_CREATE_GYAR_VIEW_OF_POINTER, scene_texture_);
+      scene_linear_view_ = view_info.format != SDL_GPU_TEXTUREFORMAT_INVALID
+                               ? SDL_CreateGPUTexture(device_, &view_info)
+                               : nullptr;
+      SDL_DestroyProperties(view_info.props);
+      ok = scene_linear_view_ != nullptr;
+    }
     info.format = kMotionBlurSlotFormat;
     for (SDL_GPUTexture*& slot : blur_slot_textures_) {
       slot = ok ? SDL_CreateGPUTexture(device_, &info) : nullptr;
@@ -2500,6 +2534,8 @@ class RendererImpl : public Renderer {
   SDL_GPUSampler* blur_linear_sampler_ = nullptr;
   SDL_GPUSampler* blur_nearest_sampler_ = nullptr;
   SDL_GPUTexture* scene_texture_ = nullptr;
+  // scene_texture_ read as sRGB (see EnsureMotionBlurTargets).
+  SDL_GPUTexture* scene_linear_view_ = nullptr;
   std::array<SDL_GPUTexture*, MotionBlurTimeline::kNumSlots> blur_slot_textures_{};
   Uint32 blur_target_width_ = 0;
   Uint32 blur_target_height_ = 0;

@@ -2850,6 +2850,10 @@ extern SDL_DECLSPEC SDL_GPUTexture * SDLCALL SDL_CreateGPUTexture(
 #define SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_DEPTH_FLOAT     "SDL.gpu.texture.create.d3d12.clear.depth"
 #define SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_STENCIL_NUMBER  "SDL.gpu.texture.create.d3d12.clear.stencil"
 #define SDL_PROP_GPU_TEXTURE_CREATE_NAME_STRING                 "SDL.gpu.texture.create.name"
+/* gyar (Metal only): the texture is no new memory but a view of this other texture in the
+   requested format (its sRGB variant, say), following it as it cycles. For sampling only, and
+   released before the other texture. */
+#define SDL_PROP_GPU_TEXTURE_CREATE_GYAR_VIEW_OF_POINTER        "SDL.gpu.texture.create.gyar.view_of"
 
 /**
  * Creates a buffer object to be used in graphics or compute workflows.

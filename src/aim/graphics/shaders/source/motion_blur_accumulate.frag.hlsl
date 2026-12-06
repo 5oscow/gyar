@@ -30,7 +30,12 @@ cbuffer UniformBlock : register(b0, space3) {
 };
 
 Texture2D<float4> SceneTexture : register(t0, space2);
+// The same texture read through a view in the sRGB variant of its format: the texture unit
+// decodes to linear light before it filters, for free (decoding each tap here took a fifth of
+// the pass).
+Texture2D<float4> SceneLinear : register(t1, space2);
 SamplerState SceneSampler : register(s0, space2);
+SamplerState SceneLinearSampler : register(s1, space2);
 
 float3 SrgbToLinear(float3 c) {
   float3 lo = c * (1.0 / 12.92);
@@ -72,7 +77,7 @@ float4 main(float4 Position : SV_Position) : SV_Target0 {
       if (h.z > 1e-6) {
         float2 tap = h.xy / h.z;
         if (all(tap >= 0.0) && all(tap <= 1.0)) {
-          sum += SrgbToLinear(SceneTexture.SampleLevel(SceneSampler, tap, 0).rgb);
+          sum += SceneLinear.SampleLevel(SceneLinearSampler, tap, 0).rgb;
           count += 1.0;
         }
       }
@@ -83,12 +88,14 @@ float4 main(float4 Position : SV_Position) : SV_Target0 {
     }
   }
   float weight = Params.x;
-  if ((Params.w > 0.0 || taps > 1) && (count > 0 || Options.x == 0.0)) {
+  if (Params.w > 0.0 && (count > 0 || Options.x == 0.0)) {
     // Every tap carries an equal share of the piece. Directions the sub-frame never saw carry
     // nothing; the composite normalizes by the alpha that was actually seen.
     float share = weight / taps;
     return float4(sum * share, count * share);
   }
-  // No rotation, or nothing of the newest piece was seen: the sub-frame as rendered.
+  // No rotation (whatever the taps), or nothing of the newest piece was seen: the sub-frame as
+  // rendered, decoded exactly (the texture unit's decode is within 1.2e-4, not exact), so a
+  // still image stays bit exact.
   return float4(SrgbToLinear(SceneTexture.SampleLevel(SceneSampler, uv, 0).rgb) * weight, weight);
 }

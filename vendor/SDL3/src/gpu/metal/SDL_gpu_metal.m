@@ -430,6 +430,8 @@ typedef struct MetalTexture
 {
     id<MTLTexture> handle;
     SDL_AtomicInt referenceCount;
+    // gyar: a view of handle for a view texture (SDL_PROP_GPU_TEXTURE_CREATE_GYAR_VIEW_OF_POINTER), made when first sampled.
+    id<MTLTexture> gyarView;
 } MetalTexture;
 
 typedef struct MetalTextureContainer
@@ -444,6 +446,9 @@ typedef struct MetalTextureContainer
     MetalTexture **textures;
 
     char *debugName;
+
+    // gyar: set for a view texture: what it is a view of (it owns no textures of its own).
+    struct MetalTextureContainer *gyarViewOf;
 } MetalTextureContainer;
 
 typedef struct MetalFence
@@ -913,6 +918,7 @@ static void METAL_INTERNAL_DestroyTextureContainer(
     MetalTextureContainer *container)
 {
     for (Uint32 i = 0; i < container->textureCount; i += 1) {
+        container->textures[i]->gyarView = nil;
         container->textures[i]->handle = nil;
         SDL_free(container->textures[i]);
     }
@@ -1508,6 +1514,19 @@ static SDL_GPUTexture *METAL_CreateTexture(
         MetalRenderer *renderer = (MetalRenderer *)driverData;
         MetalTextureContainer *container;
         MetalTexture *texture;
+
+        MetalTextureContainer *viewOf = (MetalTextureContainer *)SDL_GetPointerProperty(
+            createinfo->props, SDL_PROP_GPU_TEXTURE_CREATE_GYAR_VIEW_OF_POINTER, NULL);
+        if (viewOf != NULL) {
+            // gyar: no texture of its own; METAL_BindFragmentSamplers binds a view of viewOf's.
+            container = SDL_calloc(1, sizeof(MetalTextureContainer));
+            container->header.info = *createinfo;
+            container->header.info.props = SDL_CreateProperties();
+            container->activeTexture = viewOf->activeTexture;
+            container->canBeCycled = 0;
+            container->gyarViewOf = viewOf;
+            return (SDL_GPUTexture *)container;
+        }
 
         texture = METAL_INTERNAL_CreateTexture(
             renderer,
@@ -2599,13 +2618,24 @@ static void METAL_BindFragmentSamplers(
             metalCommandBuffer->needFragmentSamplerBind  = true;
         }
 
-        if (metalCommandBuffer->fragmentTextures[firstSlot + i] != textureContainer->activeTexture->handle) {
+        MetalTexture *bound = textureContainer->activeTexture;
+        id<MTLTexture> handle = bound->handle;
+        if (textureContainer->gyarViewOf != NULL) {
+            // gyar: a view of whichever texture the other container holds now.
+            bound = textureContainer->gyarViewOf->activeTexture;
+            MTLPixelFormat format = SDLToMetal_TextureFormat(textureContainer->header.info.format);
+            if (bound->gyarView == nil || bound->gyarView.pixelFormat != format) {
+                bound->gyarView = [bound->handle newTextureViewWithPixelFormat:format];
+            }
+            handle = bound->gyarView;
+        }
+
+        if (metalCommandBuffer->fragmentTextures[firstSlot + i] != handle) {
             METAL_INTERNAL_TrackTexture(
                 metalCommandBuffer,
-                textureContainer->activeTexture);
+                bound);
 
-            metalCommandBuffer->fragmentTextures[firstSlot + i] =
-                textureContainer->activeTexture->handle;
+            metalCommandBuffer->fragmentTextures[firstSlot + i] = handle;
 
             metalCommandBuffer->needFragmentSamplerBind  = true;
         }
