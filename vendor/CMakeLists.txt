@@ -52,8 +52,17 @@ else()
 endif()
 add_subdirectory(glm)
 add_subdirectory(implot)
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  target_compile_options(implot PRIVATE "$<$<CONFIG:MinSizeRel>:-Oz>")
+endif()
 add_subdirectory(spdlog)
 add_subdirectory(protobuf)
+# Protobuf's runtime only runs when loading and saving (settings, bundles, stats), and ImPlot only
+# draws the stats screens' plots: neither runs while a scenario plays, so both are built for size
+# (see src/aim/CMakeLists.txt).
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  target_compile_options(libprotobuf PRIVATE "$<$<CONFIG:MinSizeRel>:-Oz>")
+endif()
 add_subdirectory(googletest)
 add_subdirectory(protobuf-matchers)
 add_subdirectory(miniz)

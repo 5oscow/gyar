@@ -307,6 +307,19 @@ endif()
 
 add_library(${NAME} ${SRCS})
 
+# Code that never runs while a scenario plays is compiled for size (clang's -Oz, about 15% smaller
+# than -Os, but slower: on the gameplay path it cost 3% of the CPU time per frame). That is the
+# screens other than the run HUD (menus, editors, stats), importers, bundle and playlist management,
+# and the generated protobuf code (only settings is read every frame). The gameplay path keeps
+# MinSizeRel's -Os.
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  set(GYAR_COLD_SRCS ${SRCS})
+  list(FILTER GYAR_COLD_SRCS INCLUDE REGEX
+       "^(ui/.*|kovaaks/(sce_converter|kovaaks_importer|sce_file|voltaic_benchmarks)|core/(bundle_manager|bundle_pack_update_manager|guide_manager|playlist_manager)|proto/.*)\\.cc$")
+  list(FILTER GYAR_COLD_SRCS EXCLUDE REGEX "^(ui/(run_hud|ui_style|test_hooks)|proto/settings\\.pb)\\.cc$")
+  set_source_files_properties(${GYAR_COLD_SRCS} PROPERTIES COMPILE_OPTIONS "$<$<CONFIG:MinSizeRel>:-Oz>")
+endif()
+
 target_link_libraries(
     ${NAME}
     PUBLIC
