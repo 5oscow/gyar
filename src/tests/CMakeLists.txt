@@ -34,6 +34,7 @@ set(TEST_SOURCES
   "collections_test.cc"
   "http_test.cc"
   "sensitivity_test.cc"
+  "icon_font_test.cc"
 )
 
 # Add the test executable
@@ -50,6 +51,7 @@ target_link_libraries(
 
 target_compile_definitions(${NAME} PRIVATE
     TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/testdata"
+    GYAR_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/.."
 )
 
 include(../aim/warnings.cmake)
