@@ -155,6 +155,12 @@ class Renderer {
   virtual bool IsPacedPresentation() const {
     return false;
   }
+  // Immediate and mailbox: the most frames per refresh worth starting, since frames started
+  // faster than the display hands drawables back only queue up (see DrawableRateLimit). 0: no
+  // limit.
+  virtual int MaxFramesPerRefresh() const {
+    return 0;
+  }
   // Whether a frame should be rendered and presented now. Always true unless paced. Once it
   // returns true it keeps doing so until that frame is presented.
   virtual bool ShouldPresentFrame() {

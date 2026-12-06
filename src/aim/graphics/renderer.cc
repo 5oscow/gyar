@@ -7,6 +7,8 @@
 #include <cassert>
 #include <cmath>
 #include <deque>
+#include <format>
+#include <string>
 
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/quaternion.hpp>
@@ -856,10 +858,15 @@ class RendererImpl : public Renderer {
     pacer_.set_sweep_forever(std::getenv("GYAR_PACER_SWEEP") != nullptr);
     paced_ = paced;
     present_granted_ = false;
+    drawable_rate_limit_.Reset();
   }
 
   bool IsPacedPresentation() const override {
     return paced_;
+  }
+
+  int MaxFramesPerRefresh() const override {
+    return paced_ || synced_ ? 0 : drawable_rate_limit_.limit();
   }
 
   void SetPacerCalibrationAllowed(bool allowed) override {
@@ -1066,6 +1073,35 @@ class RendererImpl : public Renderer {
     }
   }
 
+  // Immediate and mailbox: a frame got its drawable after waiting `wait` seconds.
+  void OnUnpacedDrawable(double now, double wait, double period) {
+    drawable_rate_limit_.OnFrame(now, wait, period);
+    UnpacedLog& log = unpaced_log_;
+    if (log.frames == 0) {
+      log.since = now;
+    }
+    ++log.frames;
+    log.waited += wait > DrawableRateLimit::kWaitedSeconds ? 1 : 0;
+    ++log.frames_at_limit[std::clamp(drawable_rate_limit_.limit(), 0, kMaxLoggedLimit)];
+    if (now - log.since < 30) {
+      return;
+    }
+    std::string limits;
+    for (int k = kMaxLoggedLimit; k >= 0; --k) {
+      if (log.frames_at_limit[k] > 0) {
+        limits += std::format("{}{} {:.0f}%", limits.empty() ? "" : ", ",
+                              k == 0 ? "none" : std::to_string(k),
+                              100.0 * log.frames_at_limit[k] / log.frames);
+      }
+    }
+    Logger::get()->info(
+        "Unpaced frames: {} started, {:.1f}% waited for a drawable; frames per refresh at most "
+        "{} (share of frames: {}); refresh {:.3f}ms",
+        log.frames, 100.0 * log.waited / log.frames, drawable_rate_limit_.limit(), limits,
+        period * 1000);
+    log = UnpacedLog{};
+  }
+
   void TakePresentedTimes() {
     PollFrameFences();
     presented_scratch_.clear();
@@ -1222,9 +1258,19 @@ class RendererImpl : public Renderer {
           ctx->command_buffer, sdl_window_, &ctx->swapchain_texture, &width, &height);
       if (paced_) {
         pacer_.OnDrawableWait(HostSeconds() - acquire_start);
-      } else if (unpaced_trace_) {
-        unpaced_frame_.acquired = HostSeconds();
-        unpaced_frame_.drawable = LastAcquiredDrawableId();
+      } else {
+        const double acquired = HostSeconds();
+#ifdef __APPLE__
+        if (!synced_ && ctx->swapchain_texture != nullptr) {
+          if (std::optional<DisplayTiming> timing = GetDisplayTiming()) {
+            OnUnpacedDrawable(acquired, acquired - acquire_start, timing->period_seconds);
+          }
+        }
+#endif
+        if (unpaced_trace_) {
+          unpaced_frame_.acquired = acquired;
+          unpaced_frame_.drawable = LastAcquiredDrawableId();
+        }
       }
     }
     trace::Mark(trace::kAcquireSwapchain);
@@ -2410,6 +2456,17 @@ class RendererImpl : public Renderer {
   bool paced_ = false;
   // Any vsync: drawables report when they are shown (see SetPacedPresentation).
   bool synced_ = false;
+  // Immediate and mailbox: how many frames per refresh the display takes without a queue.
+  DrawableRateLimit drawable_rate_limit_;
+  // What it did, logged every 30 s of frames.
+  static constexpr int kMaxLoggedLimit = 32;
+  struct UnpacedLog {
+    double since = 0;
+    int frames = 0;
+    int waited = 0;
+    std::array<int, kMaxLoggedLimit + 1> frames_at_limit{};
+  };
+  UnpacedLog unpaced_log_;
   // GYAR_PRESENT_TRACE: unpaced frames' times, from deciding to render one until it was shown.
   struct UnpacedFrame {
     u64 drawable = 0;

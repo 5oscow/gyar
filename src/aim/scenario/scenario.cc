@@ -196,6 +196,9 @@ bool Scenario::ShouldRenderFrame(bool force) {
   std::optional<Renderer::FrameGrid> grid = renderer.GetFrameGrid(HostSeconds());
   auto slot_due = [&](bool centered) {
     int frames_per_refresh = RefreshLockedCadence::FramesPerRefresh(render_fps_, grid->period);
+    if (int limit = renderer.MaxFramesPerRefresh(); limit > 0) {
+      frames_per_refresh = std::min(frames_per_refresh, limit);
+    }
     // Read now, not before asking the renderer: a present it just granted is at or after its slot.
     return cadence_.ShouldStart(
         HostSeconds(), grid->refresh, grid->period, frames_per_refresh, grid->lead, centered);

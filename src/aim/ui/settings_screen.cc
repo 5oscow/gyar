@@ -735,7 +735,8 @@ class SettingsScreen : public UiScreen {
     ImGui::SameLine();
     ImGui::HelpMarker(
         "State updates and event polling are not tied to fps. A good target can be 2x monitor "
-        "refresh rate to reduce tearing.");
+        "refresh rate to reduce tearing. On macOS, Immediate and Mailbox make frames at most as "
+        "fast as the display takes them: more would only wait in a queue and add input lag.");
 
     ImGui::FormLabel("Present mode");
     PresentMode present_mode = updater_.settings.present_mode();

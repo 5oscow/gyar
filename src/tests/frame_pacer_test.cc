@@ -684,5 +684,218 @@ TEST(RefreshLockedCadenceTest, LateLoopTakesTheLatestSlotOnce) {
   EXPECT_TRUE(cadence.ShouldStart(0.0141, 0.016, period, 4, 0, true));
 }
 
+// A display that takes `capacity` frames per refresh from a layer: started faster, frames start
+// only as drawables come back and nearly all of them wait; started a little under it, some wait;
+// well under it, almost none.
+struct FakeDrawables {
+  double period = 1 / 60.0;
+  double capacity = 6.4;
+  // Every `pause_every` seconds the display pauses for `pause_seconds`, a refresh per frame.
+  double pause_every = 0;
+  double pause_seconds = 0;
+  // Every `stall_every` seconds it stalls for `stall_seconds`: frames start at 2.3 per refresh
+  // whatever the limit, and nearly all of them wait (less than half a refresh each).
+  double stall_every = 0;
+  double stall_seconds = 0;
+  double stall_offset = 0;
+  std::mt19937 rng{7};
+  double now = 0;
+  // Frames run at each frames-per-refresh, and how often the limit went up.
+  std::vector<int> frames_at = std::vector<int>(64, 0);
+  int raises = 0;
+
+  void Run(DrawableRateLimit* limit, int cap_per_refresh, double seconds) {
+    std::uniform_real_distribution<double> u(0, 1);
+    const double end = now + seconds;
+    while (now < end) {
+      if (pause_every > 0 && std::fmod(now, pause_every) < pause_seconds) {
+        now += period;
+        limit->OnFrame(now, period, period);
+        continue;
+      }
+      const int before = limit->limit();
+      const int k = before > 0 ? std::min(cap_per_refresh, before) : cap_per_refresh;
+      frames_at[std::min(k, 63)]++;
+      double rate = k;
+      double wait_share = 0.01;
+      double wait_seconds = 0.0015;
+      if (stall_every > 0 && std::fmod(now + stall_offset, stall_every) < stall_seconds) {
+        rate = std::min<double>(k, 2.3);
+        wait_share = 0.9;
+        wait_seconds = 0.4 * period;
+      } else if (k > capacity) {
+        rate = capacity;
+        wait_share = 0.9;
+      } else if (capacity - k < 0.6) {
+        wait_share = 0.15;
+      }
+      now += period / rate;
+      const double wait = u(rng) < wait_share ? wait_seconds : 0.00002;
+      limit->OnFrame(now, wait, period);
+      if (limit->limit() > before && before > 0) {
+        raises++;
+      }
+    }
+  }
+
+  double ShareAt(int k) const {
+    int total = 0;
+    for (int n : frames_at) {
+      total += n;
+    }
+    return total > 0 ? (double)frames_at[k] / total : 0;
+  }
+};
+
+TEST(DrawableRateLimitTest, StartsUnlimited) {
+  DrawableRateLimit limit;
+  EXPECT_EQ(limit.limit(), 0);
+}
+
+TEST(DrawableRateLimitTest, DropsAtOnceToTheRateTheDisplayTakes) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  // A 2000 fps cap: 33 frames per refresh. A second of it is enough.
+  display.Run(&limit, 33, 1.1);
+  EXPECT_EQ(limit.limit(), 6);
+}
+
+TEST(DrawableRateLimitTest, StaysJustUnderTheDisplayAndRarelyTriesMore) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  display.capacity = 6.7;
+  display.Run(&limit, 33, 120);
+  EXPECT_GE(limit.limit(), 6);
+  EXPECT_LE(limit.limit(), 7);
+  // Tries of 7 fail and come further apart each time: 4 s, then 8, 16, 32 (and 32 after that).
+  EXPECT_GE(display.raises, 3);
+  EXPECT_LE(display.raises, 7);
+  EXPECT_GT(display.ShareAt(6), 0.9);
+}
+
+TEST(DrawableRateLimitTest, StepsDownWhenManyFramesWait) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  // 7 per refresh (a 420 fps cap) on a display that takes 7.3: some frames wait at 7.
+  display.capacity = 7.3;
+  display.Run(&limit, 7, 3);
+  EXPECT_EQ(limit.limit(), 6);
+}
+
+TEST(DrawableRateLimitTest, TriesMoreAfterACleanSpell) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  display.Run(&limit, 33, 1.5);
+  ASSERT_EQ(limit.limit(), 6);
+  // The display got faster (the first measurement caught it slow).
+  display.capacity = 8.8;
+  display.Run(&limit, 33, 30);
+  EXPECT_EQ(limit.limit(), 8);
+}
+
+TEST(DrawableRateLimitTest, NoLimitWhileTheCapKeepsFramesFew) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  // 4 per refresh (a 240 fps cap): nothing waits, nothing to limit.
+  display.Run(&limit, 4, 30);
+  EXPECT_EQ(limit.limit(), 0);
+}
+
+TEST(DrawableRateLimitTest, DisplayPausesCountForNothing) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  display.capacity = 6.7;
+  display.Run(&limit, 33, 1.5);
+  ASSERT_EQ(limit.limit(), 6);
+  // Half a second of a frame per refresh, every 2 seconds.
+  display.pause_every = 2;
+  display.pause_seconds = 0.5;
+  display.Run(&limit, 33, 60);
+  EXPECT_GE(limit.limit(), 6);
+  EXPECT_GT(display.ShareAt(6), 0.9);
+}
+
+TEST(DrawableRateLimitTest, ComesBackAfterAFlick) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  display.capacity = 6.7;
+  display.Run(&limit, 33, 5);
+  ASSERT_EQ(limit.limit(), 6);
+  // A flick: the blur's extra samples make frames slower for a second.
+  display.capacity = 4.6;
+  display.Run(&limit, 33, 1);
+  EXPECT_LE(limit.limit(), 4);
+  // Back to 6 within a few clean seconds, not one step per try.
+  display.capacity = 6.7;
+  display.Run(&limit, 33, 3);
+  EXPECT_EQ(limit.limit(), 6);
+  display.Run(&limit, 33, 20);
+  EXPECT_EQ(limit.limit(), 6);
+}
+
+TEST(DrawableRateLimitTest, StallsDontLowerTheLimit) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  display.capacity = 6.7;
+  display.Run(&limit, 33, 5);
+  ASSERT_EQ(limit.limit(), 6);
+  // Three quarters of a second of stall every 3 seconds.
+  display.stall_every = 3;
+  display.stall_seconds = 0.75;
+  display.stall_offset = 1.3;
+  display.Run(&limit, 33, 60);
+  EXPECT_EQ(limit.limit(), 6);
+  EXPECT_GT(display.ShareAt(6), 0.85);
+}
+
+TEST(DrawableRateLimitTest, AStallCantSetTheFirstMeasure) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  // The first quarter second is a stall.
+  display.stall_every = 1000;
+  display.stall_seconds = 0.3;
+  display.Run(&limit, 33, 1.5);
+  EXPECT_EQ(limit.limit(), 6);
+}
+
+TEST(DrawableRateLimitTest, AnotherDisplayStartsOver) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  display.Run(&limit, 33, 1.5);
+  ASSERT_EQ(limit.limit(), 6);
+  // A 165 Hz display that takes 2.4 frames per refresh.
+  display.period = 1 / 165.0;
+  display.capacity = 2.4;
+  display.Run(&limit, 33, 1.5);
+  EXPECT_EQ(limit.limit(), 2);
+  // Some frames wait at 2 there, but 1 per refresh would cost more than it saves.
+  display.Run(&limit, 33, 30);
+  EXPECT_EQ(limit.limit(), 2);
+}
+
+TEST(DrawableRateLimitTest, StepsDownOnlyWhileStepsAreSmall) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  // Too few frames per refresh to give one up for a few waits: stays at 3.
+  display.capacity = 3.3;
+  display.Run(&limit, 3, 10);
+  EXPECT_EQ(limit.limit(), 0);
+  // But a display that can't keep up at all still sets the limit.
+  display.capacity = 2.5;
+  display.Run(&limit, 3, 1);
+  EXPECT_EQ(limit.limit(), 2);
+}
+
+TEST(DrawableRateLimitTest, ABreakIsNotAWindow) {
+  DrawableRateLimit limit;
+  FakeDrawables display;
+  display.Run(&limit, 33, 1.5);
+  ASSERT_EQ(limit.limit(), 6);
+  // A menu for 5 seconds: no frames. The next frame alone says nothing.
+  display.now += 5;
+  limit.OnFrame(display.now, 0.0015, display.period);
+  EXPECT_EQ(limit.limit(), 6);
+}
+
 }  // namespace
 }  // namespace aim

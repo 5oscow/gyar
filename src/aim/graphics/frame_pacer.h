@@ -388,4 +388,91 @@ class RefreshLockedCadence {
   double last_slot_ = -1e18;
 };
 
+// Immediate and mailbox presentation (macOS): the most frames per refresh worth starting.
+//
+// macOS hands a layer's drawables back only so fast: on an M1 at 60 Hz, 300-400 a second whatever
+// the GPU load (a bare Metal app that only clears the screen does no better). Frames started
+// whenever a drawable comes free keep the display's queue full, so each waits for the one before
+// it to reach the screen. Measured at a 2000 fps cap: 3.9-4.3 ms from the camera read to the
+// screen, and over a quarter of the frames never shown. Started at a steady 6 frames per refresh,
+// a little under that rate, each frame finds a free drawable and nothing queues: 2.7 ms, with more
+// frames reaching the screen. The tear lines then also stay where RefreshLockedCadence puts them.
+//
+// So frames that had to wait for a drawable are the signal. When most frames waited for a second
+// (at first) or half a second (later), the limit drops to the rate the display managed; when many
+// did for half a second, to one frame per refresh fewer. After a clean spell it tries one more, and each try that fails doubles
+// the spell before the next. A limit that held before a drop is tried again after a short clean
+// spell (outside paced vsync, motion blur takes more samples while the camera turns fast, so a
+// flick can make frames slow for a moment). The display also stalls every so often, whatever the
+// rate: a frame that waited half a refresh or more counts for nothing, and so does a quarter
+// second in which far fewer frames started than the limit allows.
+//
+// Pure book keeping on times in seconds, so it can be unit tested.
+class DrawableRateLimit {
+ public:
+  // A frame got its drawable at `now` after waiting `wait` seconds; `period`: the refresh period.
+  void OnFrame(double now, double wait, double period);
+
+  // The most frames per refresh to start, or 0 for no limit (nothing learned yet).
+  int limit() const {
+    return limit_;
+  }
+
+  // Starts over (another presentation mode, or another display).
+  void Reset() {
+    *this = DrawableRateLimit();
+  }
+
+  static constexpr double kWindowSeconds = 0.25;
+  // A frame waited if getting its drawable took longer than this.
+  static constexpr double kWaitedSeconds = 0.0002;
+  // Shares of a window's frames that waited: most (the display's queue stays full), many (the
+  // limit is a little too high), and few enough since the limit last changed to try one more (at
+  // a good limit 2-5% still wait, for the display's own hiccups).
+  static constexpr double kSaturatedShare = 0.5;
+  static constexpr double kBusyShare = 0.12;
+  static constexpr double kCleanShare = 0.06;
+  // A window whose frames started at under this share of the limit caught the display stalling.
+  static constexpr double kStallShare = 0.5;
+  // Clean windows before going back to a limit that held until something slowed frames down.
+  static constexpr int kRecoverWindows = 8;
+  // Windows in a row in which most frames waited, for the first limit.
+  static constexpr int kFirstMeasureWindows = 4;
+  // A step down for many waits only if it adds at most this to the mean wait for a mouse read:
+  // 7 to 6 or 6 to 5 frames per refresh at 60 Hz, not 2 to 1 at 165 Hz.
+  static constexpr double kMaxStepCostSeconds = 0.0005;
+  // Clean windows before the first try of one more frame per refresh, and at most (after tries
+  // that failed); a try that lasts kTrialWindows succeeded.
+  static constexpr int kFirstTryWindows = 16;
+  static constexpr int kMaxTryWindows = 128;
+  static constexpr int kTrialWindows = 32;
+
+ private:
+  void EndWindow(double now, double period);
+  void Drop(int limit);
+  void SetLimit(int limit, bool trying);
+
+  int limit_ = 0;
+  double period_ = 0;
+  // The window being counted: its start, the seconds of it spent in display pauses, its frames
+  // and how many of them waited.
+  double window_start_ = -1;
+  double paused_ = 0;
+  int frames_ = 0;
+  int waited_ = 0;
+  // Windows in a row with most, and with many, frames waiting.
+  int saturated_windows_ = 0;
+  int busy_windows_ = 0;
+  // Since the limit last changed.
+  int windows_at_limit_ = 0;
+  int frames_at_limit_ = 0;
+  int waited_at_limit_ = 0;
+  bool trying_ = false;
+  int try_after_windows_ = kFirstTryWindows;
+  // A limit that held before the last drop, to try again soon; 0 for none.
+  int recover_to_ = 0;
+  // The most frames per refresh started in the current run of windows in which most waited.
+  double first_measure_ = 0;
+};
+
 }  // namespace aim

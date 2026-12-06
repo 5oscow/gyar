@@ -476,4 +476,131 @@ bool RefreshLockedCadence::ShouldStart(double now,
   return true;
 }
 
+void DrawableRateLimit::OnFrame(double now, double wait, double period) {
+  if (!(period > 0)) {
+    return;
+  }
+  if (period_ > 0 && std::abs(period - period_) > 0.05 * period_) {
+    Reset();  // Another display: its rate says nothing about this one.
+  }
+  period_ = period;
+  if (window_start_ < 0 || now - window_start_ > 4 * kWindowSeconds) {
+    // First frame, or the first after a break (a menu): nothing to compare it with.
+    window_start_ = now;
+    paused_ = 0;
+    frames_ = 0;
+    waited_ = 0;
+  }
+  if (wait >= 0.5 * period) {
+    paused_ += wait;
+  } else {
+    ++frames_;
+    if (wait > kWaitedSeconds) {
+      ++waited_;
+    }
+  }
+  if (now - window_start_ >= kWindowSeconds) {
+    EndWindow(now, period);
+  }
+}
+
+void DrawableRateLimit::EndWindow(double now, double period) {
+  const double active = now - window_start_ - paused_;
+  const int frames = frames_;
+  const int waited = waited_;
+  window_start_ = now;
+  paused_ = 0;
+  frames_ = 0;
+  waited_ = 0;
+  if (frames < 4 || !(active > 0)) {
+    return;
+  }
+  // Frames started per refresh, outside display pauses.
+  const double achieved = frames * period / active;
+  if (limit_ > 0 && achieved < kStallShare * std::max(limit_, recover_to_)) {
+    // Far fewer frames than the limit (or the one that held before it) allows: the display
+    // stalled for a while (it does, every so often, at any rate: each frame then waits about a
+    // refresh behind the one before), not this rate. Nothing to learn; the windows around it
+    // count as no longer in a row.
+    saturated_windows_ = 0;
+    busy_windows_ = 0;
+    return;
+  }
+  const double share = (double)waited / frames;
+  ++windows_at_limit_;
+  frames_at_limit_ += frames;
+  waited_at_limit_ += waited;
+
+  if (share >= kSaturatedShare) {
+    // Frames start as fast as drawables come back: that rate is what the display takes. Taken
+    // from several windows in a row (the best of them, the first time), so the edge of a stall
+    // can't set it.
+    ++saturated_windows_;
+    first_measure_ = std::max(first_measure_, achieved);
+    if (limit_ == 0 && saturated_windows_ >= kFirstMeasureWindows) {
+      SetLimit(std::max(1, (int)std::floor(first_measure_)), /*trying=*/false);
+    } else if (limit_ > 0 && saturated_windows_ >= 2) {
+      Drop(std::max(1, std::min((int)std::floor(achieved), limit_ - 1)));
+    }
+    return;
+  }
+  saturated_windows_ = 0;
+  first_measure_ = 0;
+  if (share >= kBusyShare) {
+    const int from = limit_ > 0 ? limit_ : (int)std::lround(achieved);
+    // One frame per refresh fewer means waiting longer for the next mouse read, on average half
+    // the longer gap; a fair trade only while the frames are many (and the gaps short).
+    const bool worth_it =
+        from > 1 && 0.5 * period * (1.0 / (from - 1) - 1.0 / from) <= kMaxStepCostSeconds;
+    if (++busy_windows_ >= 2 && worth_it) {
+      Drop(from - 1);
+    }
+    return;
+  }
+  busy_windows_ = 0;
+  if (trying_ && windows_at_limit_ >= kTrialWindows) {
+    trying_ = false;
+    try_after_windows_ = kFirstTryWindows;
+  }
+  const bool clean = waited_at_limit_ < kCleanShare * frames_at_limit_;
+  if (recover_to_ > limit_ && windows_at_limit_ >= kRecoverWindows && clean) {
+    // A limit that held before something made frames slow for a moment (a flick, a hiccup):
+    // try it again soon, rather than one step at a time.
+    const int to = recover_to_;
+    recover_to_ = 0;
+    SetLimit(to, /*trying=*/true);
+    return;
+  }
+  // Try one more only while frames start at the limit (not held back by the frame cap or the CPU).
+  if (limit_ > 0 && windows_at_limit_ >= try_after_windows_ && clean &&
+      achieved > limit_ - 0.5) {
+    SetLimit(limit_ + 1, /*trying=*/true);
+  }
+}
+
+void DrawableRateLimit::Drop(int limit) {
+  // The limit that held: this one, or (while trying one more) the one below. Dropping below it,
+  // come back to it soon.
+  const int held = trying_ ? limit_ - 1 : limit_;
+  if (limit < held) {
+    recover_to_ = std::max(recover_to_, held);
+  }
+  SetLimit(limit, /*trying=*/false);
+}
+
+void DrawableRateLimit::SetLimit(int limit, bool trying) {
+  if (trying_ && !trying) {
+    // The last try failed: wait longer before the next.
+    try_after_windows_ = std::min(kMaxTryWindows, 2 * try_after_windows_);
+  }
+  trying_ = trying;
+  limit_ = limit;
+  saturated_windows_ = 0;
+  first_measure_ = 0;
+  busy_windows_ = 0;
+  windows_at_limit_ = 0;
+  frames_at_limit_ = 0;
+  waited_at_limit_ = 0;
+}
+
 }  // namespace aim
