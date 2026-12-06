@@ -686,7 +686,7 @@ class ApplicationImpl : public Application {
       UpdateWindowSize();
       trace::Mark(trace::kWindowSize);
       if (settings_manager_) {
-        ui::ApplyInterfaceSettings(settings_manager_->GetCurrentSettings().appearance());
+        ui::ApplyInterfaceSettings(settings_manager_->GetCurrentSettingsRef().appearance());
       }
       trace::Mark(trace::kInterface);
 

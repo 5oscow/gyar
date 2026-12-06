@@ -415,6 +415,10 @@ class SettingsManagerImpl : public SettingsManager {
     return settings_;
   }
 
+  const Settings& GetCurrentSettingsRef() override {
+    return settings_;
+  }
+
   Settings* GetMutableCurrentSettings() override {
     return &settings_;
   }

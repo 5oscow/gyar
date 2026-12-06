@@ -64,6 +64,8 @@ class SettingsManager {
 
   virtual float GetDpi() = 0;
   virtual Settings GetCurrentSettings() = 0;
+  // The current settings without copying them, for code that runs every frame. Changes with them.
+  virtual const Settings& GetCurrentSettingsRef() = 0;
   // Makes the scenario's saved settings (crosshair, theme, sensitivity, ...) the current ones and
   // returns them. Only for actually switching to the scenario (starting it, its settings screen).
   virtual Settings GetCurrentSettingsForScenario(const std::string& scenario_name) = 0;
