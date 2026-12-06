@@ -26,6 +26,8 @@ struct RenderContext {
   SDL_GPUCommandBuffer* command_buffer = nullptr;
   SDL_GPUTexture* swapchain_texture = nullptr;
   SDL_GPURenderPass* render_pass = nullptr;
+  // The open render_pass has the depth target (the scene's pass, left open for the UI).
+  bool render_pass_has_depth = false;
   const Stopwatch* stopwatch = nullptr;
   FrameTimes* times = nullptr;
 

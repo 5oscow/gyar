@@ -164,6 +164,10 @@ class RendererImpl : public Renderer {
       SDL_ReleaseGPUGraphicsPipeline(device_, texture_quad_pipeline_);
       texture_quad_pipeline_ = nullptr;
     }
+    if (imgui_depth_pipeline_ != nullptr) {
+      SDL_ReleaseGPUGraphicsPipeline(device_, imgui_depth_pipeline_);
+      imgui_depth_pipeline_ = nullptr;
+    }
     if (packed_vertex_buffer_ != nullptr) {
       SDL_ReleaseGPUBuffer(device_, packed_vertex_buffer_);
       packed_vertex_buffer_ = nullptr;
@@ -301,7 +305,8 @@ class RendererImpl : public Renderer {
                     const HealthBarSettings& health_bar,
                     const std::vector<Target>& targets,
                     const LookAtInfo& look_at,
-                    RenderContext* ctx) {
+                    RenderContext* ctx,
+                    bool leave_open_for_ui = false) {
     const Stopwatch& stopwatch = *ctx->stopwatch;
     FrameTimes* times = ctx->times;
     const glm::mat4 view_projection = projection * look_at.transform;
@@ -347,6 +352,14 @@ class RendererImpl : public Renderer {
       }
       depth_texture = offscreen_->depth;
     }
+    // Without blur the UI is drawn in this same pass (FinishRender), so the frame is resolved
+    // into the swapchain when it ends and the MSAA samples never go out to memory and back.
+    const bool open_for_ui = leave_open_for_ui && !motion_blur_active_ && offscreen_ == nullptr &&
+                             ImGuiDepthPipeline() != nullptr;
+    if (open_for_ui && msaa_sample_count_ != SDL_GPU_SAMPLECOUNT_1) {
+      target_info.resolve_texture = ctx->swapchain_texture;
+      target_info.store_op = SDL_GPU_STOREOP_RESOLVE;
+    }
     target_info.mip_level = 0;
     target_info.layer_or_depth_plane = 0;
     target_info.cycle = true;
@@ -371,8 +384,26 @@ class RendererImpl : public Renderer {
     times->render_draw_data.end = stopwatch.GetElapsedMicros();
 
     times->end_render_pass = stopwatch.GetElapsedMicros();
+    if (open_for_ui) {
+      ctx->render_pass_has_depth = true;
+      return;
+    }
     SDL_EndGPURenderPass(ctx->render_pass);
     ctx->render_pass = nullptr;
+  }
+
+  // The UI pipeline for the scene's pass (which has the depth target), made on first use.
+  SDL_GPUGraphicsPipeline* ImGuiDepthPipeline() {
+    if (imgui_depth_pipeline_ == nullptr && !imgui_depth_pipeline_failed_) {
+      imgui_depth_pipeline_ =
+          ImGui_ImplSDLGPU3_CreatePipelineForDepthTarget(SDL_GPU_TEXTUREFORMAT_D32_FLOAT);
+      if (imgui_depth_pipeline_ == nullptr) {
+        imgui_depth_pipeline_failed_ = true;
+        Logger::get()->warn("No UI pipeline for the scene pass, drawing the UI in its own: {}",
+                            SDL_GetError());
+      }
+    }
+    return imgui_depth_pipeline_;
   }
 
   void RenderImGui(std::optional<ImVec4> explicit_clear_color) override {
@@ -1084,7 +1115,8 @@ class RendererImpl : public Renderer {
           ReleaseMotionBlurTargets();
         }
       }
-      DrawScenario(projection, room, shot_type, theme, health_bar, targets, look_at, ctx);
+      DrawScenario(projection, room, shot_type, theme, health_bar, targets, look_at, ctx,
+                   /*leave_open_for_ui=*/true);
       trace::Mark(trace::kDrawScene);
       if (motion_blur_active_) {
         RenderMotionBlurPasses(ctx, motion_blur, projection, look_at);
@@ -1177,16 +1209,20 @@ class RendererImpl : public Renderer {
   void FinishRender(RenderContext* ctx) {
     ctx->times->finish_render.start = ctx->stopwatch->GetElapsedMicros();
     ctx->times->imgui_begin_render_pass = ctx->stopwatch->GetElapsedMicros();
-    // Over the scene drawn before, or in the pass the motion blur composite opened.
+    // In the pass the scene (no blur) or the motion blur composite left open, else in its own.
     SDL_GPURenderPass* imgui_render_pass = ctx->render_pass != nullptr
                                                ? ctx->render_pass
                                                : BeginFramePass(ctx, SDL_GPU_LOADOP_LOAD);
+    SDL_GPUGraphicsPipeline* imgui_pipeline =
+        ctx->render_pass != nullptr && ctx->render_pass_has_depth ? imgui_depth_pipeline_ : nullptr;
     ctx->render_pass = nullptr;
+    ctx->render_pass_has_depth = false;
     SDL_PushGPUDebugGroup(ctx->command_buffer, "Render ImGui");
 
     ctx->times->imgui_render_draw_data = ctx->stopwatch->GetElapsedMicros();
     ImDrawData* draw_data = ImGui::GetDrawData();
-    ImGui_ImplSDLGPU3_RenderDrawData(draw_data, ctx->command_buffer, imgui_render_pass);
+    ImGui_ImplSDLGPU3_RenderDrawData(
+        draw_data, ctx->command_buffer, imgui_render_pass, imgui_pipeline);
 
     ctx->times->imgui_end_render_pass = ctx->stopwatch->GetElapsedMicros();
     SDL_PopGPUDebugGroup(ctx->command_buffer);
@@ -2238,6 +2274,8 @@ class RendererImpl : public Renderer {
 
   SDL_GPUTexture* depth_texture_ = nullptr;
   SDL_GPUTexture* msaa_render_texture_ = nullptr;
+  SDL_GPUGraphicsPipeline* imgui_depth_pipeline_ = nullptr;
+  bool imgui_depth_pipeline_failed_ = false;
 
   SDL_GPUSampleCount msaa_sample_count_;
 

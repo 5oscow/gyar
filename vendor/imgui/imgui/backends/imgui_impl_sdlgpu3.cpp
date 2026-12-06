@@ -499,11 +499,13 @@ static void ImGui_ImplSDLGPU3_CreateShaders()
     IM_ASSERT(bd->FragmentShader != nullptr && "Failed to create fragment shader, call SDL_GetError() for more information");
 }
 
-static void ImGui_ImplSDLGPU3_CreateGraphicsPipeline()
+// gyar patch: the pipeline is built for a render pass with or without a depth target (depth test
+// and writes are off either way), so the UI can be drawn in the pass the 3D scene was drawn in.
+// Everything else is the backend's own pipeline.
+static SDL_GPUGraphicsPipeline* ImGui_ImplSDLGPU3_BuildPipeline(SDL_GPUTextureFormat depth_stencil_format)
 {
     ImGui_ImplSDLGPU3_Data* bd = ImGui_ImplSDLGPU3_GetBackendData();
     ImGui_ImplSDLGPU3_InitInfo* v = &bd->InitInfo;
-    ImGui_ImplSDLGPU3_CreateShaders();
 
     SDL_GPUVertexBufferDescription vertex_buffer_desc[1];
     vertex_buffer_desc[0].slot = 0;
@@ -566,7 +568,8 @@ static void ImGui_ImplSDLGPU3_CreateGraphicsPipeline()
     SDL_GPUGraphicsPipelineTargetInfo target_info = {};
     target_info.num_color_targets = 1;
     target_info.color_target_descriptions = color_target_desc;
-    target_info.has_depth_stencil_target = false;
+    target_info.has_depth_stencil_target = depth_stencil_format != SDL_GPU_TEXTUREFORMAT_INVALID;
+    target_info.depth_stencil_format = depth_stencil_format;
 
     SDL_GPUGraphicsPipelineCreateInfo pipeline_info = {};
     pipeline_info.vertex_shader = bd->VertexShader;
@@ -578,8 +581,24 @@ static void ImGui_ImplSDLGPU3_CreateGraphicsPipeline()
     pipeline_info.depth_stencil_state = depth_stencil_state;
     pipeline_info.target_info = target_info;
 
-    bd->Pipeline = SDL_CreateGPUGraphicsPipeline(v->Device, &pipeline_info);
+    return SDL_CreateGPUGraphicsPipeline(v->Device, &pipeline_info);
+}
+
+static void ImGui_ImplSDLGPU3_CreateGraphicsPipeline()
+{
+    ImGui_ImplSDLGPU3_Data* bd = ImGui_ImplSDLGPU3_GetBackendData();
+    ImGui_ImplSDLGPU3_CreateShaders();
+    bd->Pipeline = ImGui_ImplSDLGPU3_BuildPipeline(SDL_GPU_TEXTUREFORMAT_INVALID);
     IM_ASSERT(bd->Pipeline != nullptr && "Failed to create graphics pipeline, call SDL_GetError() for more information");
+}
+
+// gyar patch (see ImGui_ImplSDLGPU3_BuildPipeline).
+SDL_GPUGraphicsPipeline* ImGui_ImplSDLGPU3_CreatePipelineForDepthTarget(SDL_GPUTextureFormat depth_stencil_format)
+{
+    ImGui_ImplSDLGPU3_Data* bd = ImGui_ImplSDLGPU3_GetBackendData();
+    if (bd == nullptr || bd->VertexShader == nullptr || bd->FragmentShader == nullptr)
+        return nullptr;
+    return ImGui_ImplSDLGPU3_BuildPipeline(depth_stencil_format);
 }
 
 void ImGui_ImplSDLGPU3_CreateDeviceObjects()

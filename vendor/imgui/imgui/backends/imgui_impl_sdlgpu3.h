@@ -44,6 +44,11 @@ IMGUI_IMPL_API void     ImGui_ImplSDLGPU3_NewFrame();
 IMGUI_IMPL_API void     ImGui_ImplSDLGPU3_PrepareDrawData(ImDrawData* draw_data, SDL_GPUCommandBuffer* command_buffer);
 IMGUI_IMPL_API void     ImGui_ImplSDLGPU3_RenderDrawData(ImDrawData* draw_data, SDL_GPUCommandBuffer* command_buffer, SDL_GPURenderPass* render_pass, SDL_GPUGraphicsPipeline* pipeline = nullptr);
 
+// gyar patch: the backend's pipeline for a render pass that also has a depth target of this format
+// (depth test and writes off), to pass to ImGui_ImplSDLGPU3_RenderDrawData. Call after Init; the
+// caller releases it. Null on failure.
+IMGUI_IMPL_API SDL_GPUGraphicsPipeline* ImGui_ImplSDLGPU3_CreatePipelineForDepthTarget(SDL_GPUTextureFormat depth_stencil_format);
+
 // Use if you want to reset your rendering device without losing Dear ImGui state.
 IMGUI_IMPL_API void     ImGui_ImplSDLGPU3_CreateDeviceObjects();
 IMGUI_IMPL_API void     ImGui_ImplSDLGPU3_DestroyDeviceObjects();
