@@ -14,6 +14,7 @@ SamplerState FrameSampler : register(s0, space2);
 float4 main(float4 Position : SV_Position) : SV_Target0 {
   float3 q = float3(Position.xy * Size.xy, 1.0);
   float3 h = float3(dot(Warp0.xyz, q), dot(Warp1.xyz, q), dot(Warp2.xyz, q));
-  // Past the edge of what was drawn the clamped sampler repeats the edge (a few pixels at most).
+  // The scene is drawn past each edge of the screen by more than the turn's limit
+  // (kLateWarpGuardPixels): every tap lands on drawn scene.
   return float4(Frame.SampleLevel(FrameSampler, h.xy / h.z, 0).rgb, 1.0);
 }

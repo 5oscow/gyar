@@ -31,7 +31,7 @@ static inline float InterleavedGradientNoise(float2 pixel, float frame)
 fragment main0_out main0(constant type_UniformBlock& UniformBlock [[buffer(0)]], texture2d<float> Slot0 [[texture(0)]], texture2d<float> Slot1 [[texture(1)]], texture2d<float> Slot2 [[texture(2)]], texture2d<float> Slot3 [[texture(3)]], texture2d<float> Slot4 [[texture(4)]], texture2d<float> Slot5 [[texture(5)]], sampler Sampler0 [[sampler(0)]], sampler Sampler1 [[sampler(1)]], sampler Sampler2 [[sampler(2)]], sampler Sampler3 [[sampler(3)]], sampler Sampler4 [[sampler(4)]], sampler Sampler5 [[sampler(5)]], float4 gl_FragCoord [[position]])
 {
     main0_out out = {};
-    float2 uv = gl_FragCoord.xy * UniformBlock.Size.xy;
+    float2 uv = (gl_FragCoord.xy + UniformBlock.Size.zw) * UniformBlock.Size.xy;
     float4 w0 = UniformBlock.SlotWeights0;
     float4 w1 = UniformBlock.SlotWeights1;
 

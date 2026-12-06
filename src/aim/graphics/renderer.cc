@@ -46,6 +46,10 @@ constexpr float kMotionBlurTapSpacingPixels = 1.25f;
 // over the warp's ~1.2 ms (about 200 degrees a second at 1920 pixels and a 103 degree field of
 // view) are warped only part of the way.
 constexpr float kLateWarpMaxPixels = 4.0f;
+// While the late warp may run, the scene (and its blur) is drawn this many pixels past each edge
+// of the screen, more than the warp's limit: its turn then always lands on drawn scene, where it
+// would otherwise repeat the screen's edge pixels.
+constexpr Uint32 kLateWarpGuardPixels = 6;
 
 // Late warped frames aim their flips this share of a refresh period after the refresh timestamp:
 // into the vertical blank (82 of 1682 lines, ~0.8 ms, on the 60 Hz panel this was measured on),
@@ -378,7 +382,10 @@ class RendererImpl : public Renderer {
                     bool leave_open_for_ui = false) {
     const Stopwatch& stopwatch = *ctx->stopwatch;
     FrameTimes* times = ctx->times;
-    const glm::mat4 view_projection = projection * look_at.transform;
+    // Into the blur's scene targets: those have the guard band around the screen.
+    const bool to_scene_targets = motion_blur_active_ && offscreen_ == nullptr;
+    const glm::mat4 view_projection =
+        (to_scene_targets ? SceneProjection(projection) : projection) * look_at.transform;
 
     times->build_draw_data.start = stopwatch.GetElapsedMicros();
     draw_data_.Clear();
@@ -409,6 +416,12 @@ class RendererImpl : public Renderer {
       target_info.store_op = SDL_GPU_STOREOP_RESOLVE;
     }
     SDL_GPUTexture* depth_texture = depth_texture_;
+    if (to_scene_targets && scene_guard_ > 0) {
+      if (msaa_sample_count_ != SDL_GPU_SAMPLECOUNT_1) {
+        target_info.texture = scene_msaa_texture_;
+      }
+      depth_texture = scene_depth_texture_;
+    }
     if (offscreen_ != nullptr) {
       if (offscreen_->msaa != nullptr) {
         target_info.texture = offscreen_->msaa;
@@ -1451,7 +1464,13 @@ class RendererImpl : public Renderer {
         glm::vec2(static_cast<float>(render_target_width_),
                   static_cast<float>(render_target_height_)),
         kLateWarpMaxPixels);
-    EncodeLateWarp(ctx, warp);
+    // From the screen's texture coordinates to the scene texture's, guard band included.
+    glm::mat3 screen_to_scene(1.0f);
+    screen_to_scene[0][0] = static_cast<float>(render_target_width_) / SceneWidth();
+    screen_to_scene[1][1] = static_cast<float>(render_target_height_) / SceneHeight();
+    screen_to_scene[2][0] = static_cast<float>(scene_guard_) / SceneWidth();
+    screen_to_scene[2][1] = static_cast<float>(scene_guard_) / SceneHeight();
+    EncodeLateWarp(ctx, screen_to_scene * warp);
     trace::Mark(trace::kMotionBlur);
     FinishRender(ctx);
   }
@@ -1686,8 +1705,8 @@ class RendererImpl : public Renderer {
     previous_blur_rotation_ = rotation;
     has_previous_blur_rotation_ = true;
 
-    const glm::vec2 size(static_cast<float>(render_target_width_),
-                         static_cast<float>(render_target_height_));
+    const glm::vec2 size(static_cast<float>(SceneWidth()), static_cast<float>(SceneHeight()));
+    const glm::mat4 scene_projection = SceneProjection(projection);
 
     const glm::vec4 size_uniform(1.0f / size.x, 1.0f / size.y, size.x, size.y);
 
@@ -1708,7 +1727,7 @@ class RendererImpl : public Renderer {
       const MotionBlurTimeline::Segment& segment = plan.segments[segment_index];
       SubFrameSmear smear =
           plan.reset ? SubFrameSmear{}
-                     : PlanSubFrameSmear(projection,
+                     : PlanSubFrameSmear(scene_projection,
                                          previous_rotation,
                                          rotation,
                                          segment.begin,
@@ -1778,8 +1797,9 @@ class RendererImpl : public Renderer {
     quad.tex_scale = glm::vec4(1.0f, 1.0f, 0.0f, 0.0f);
     quad.transform = glm::scale(glm::mat4(1.0f), glm::vec3(2.0f, 2.0f, 1.0f)) *
                      glm::rotate(glm::mat4(1.0f), glm::radians(90.0f), glm::vec3(1, 0, 0));
-    const glm::vec2 size(static_cast<float>(render_target_width_),
-                         static_cast<float>(render_target_height_));
+    const glm::vec2 size(static_cast<float>(SceneWidth()), static_cast<float>(SceneHeight()));
+    // Into the frame, the screen: its pixel (0, 0) is the guard band's width into the slots.
+    const float offset = target != nullptr ? 0.0f : static_cast<float>(scene_guard_);
 
     SDL_GPURenderPass* pass = nullptr;
     if (target != nullptr) {
@@ -1802,7 +1822,7 @@ class RendererImpl : public Renderer {
     static_assert(MotionBlurTimeline::kNumSlots == 6, "Composite shader expects 6 slots");
     const glm::vec4 slot_weights0(w[0], w[1], w[2], w[3]);
     const glm::vec4 slot_weights1(w[4], w[5], static_cast<float>(blur_frame_index_), 0.0f);
-    const glm::vec4 size_uniform(1.0f / size.x, 1.0f / size.y, size.x, size.y);
+    const glm::vec4 size_uniform(1.0f / size.x, 1.0f / size.y, offset, offset);
     struct {
       glm::vec4 slot_weights0;
       glm::vec4 slot_weights1;
@@ -1843,8 +1863,8 @@ class RendererImpl : public Renderer {
   }
 
   // Scanline sync's late camera warp: the frame resolved into scene_texture_, turned by the
-  // homography `warp` from output texture coordinates to its, into the frame pass, which it
-  // leaves open for the UI.
+  // homography `warp` from output (screen) texture coordinates to scene_texture_'s, into the
+  // frame pass, which it leaves open for the UI.
   void EncodeLateWarp(RenderContext* ctx, const glm::mat3& warp) {
     SDL_GPUBufferBinding vertex_binding{};
     vertex_binding.buffer = packed_textured_vertex_buffer_;
@@ -2176,6 +2196,12 @@ class RendererImpl : public Renderer {
 
   void ReleaseMotionBlurTargets() {
     num_deferred_blur_pieces_ = 0;
+    for (SDL_GPUTexture** texture : {&scene_msaa_texture_, &scene_depth_texture_}) {
+      if (*texture != nullptr) {
+        SDL_ReleaseGPUTexture(device_, *texture);
+        *texture = nullptr;
+      }
+    }
     if (scene_linear_view_ != nullptr) {
       SDL_ReleaseGPUTexture(device_, scene_linear_view_);
       scene_linear_view_ = nullptr;
@@ -2194,10 +2220,34 @@ class RendererImpl : public Renderer {
     blur_target_height_ = 0;
   }
 
-  // Blur targets are only allocated while blur is in use (about 100mb at 1080p).
+  Uint32 SceneWidth() const {
+    return render_target_width_ + 2 * scene_guard_;
+  }
+  Uint32 SceneHeight() const {
+    return render_target_height_ + 2 * scene_guard_;
+  }
+
+  // The scene targets' projection: the screen's widened by the guard band, so that the screen's
+  // pixels are the same pixels, scene_guard_ in from each edge.
+  glm::mat4 SceneProjection(const glm::mat4& projection) const {
+    if (scene_guard_ == 0) {
+      return projection;
+    }
+    glm::mat4 widen(1.0f);
+    widen[0][0] = static_cast<float>(render_target_width_) / SceneWidth();
+    widen[1][1] = static_cast<float>(render_target_height_) / SceneHeight();
+    return widen * projection;
+  }
+
+  // Blur targets are only allocated while blur is in use (about 100mb at 1080p). With scanline
+  // sync, which may warp the frame late, they get the guard band.
   bool EnsureMotionBlurTargets() {
-    if (blur_target_width_ == render_target_width_ &&
-        blur_target_height_ == render_target_height_ && scene_texture_ != nullptr) {
+    scene_guard_ = scanline_sync_ && !headless_ && late_warp_pipeline_ != nullptr &&
+                           motion_blur_resolve_pipeline_ != nullptr
+                       ? kLateWarpGuardPixels
+                       : 0;
+    if (blur_target_width_ == SceneWidth() && blur_target_height_ == SceneHeight() &&
+        scene_texture_ != nullptr && (scene_guard_ > 0) == (scene_depth_texture_ != nullptr)) {
       return true;
     }
     ReleaseMotionBlurTargets();
@@ -2208,8 +2258,8 @@ class RendererImpl : public Renderer {
 
     SDL_GPUTextureCreateInfo info{};
     info.type = SDL_GPU_TEXTURETYPE_2D;
-    info.width = render_target_width_;
-    info.height = render_target_height_;
+    info.width = SceneWidth();
+    info.height = SceneHeight();
     info.layer_count_or_depth = 1;
     info.num_levels = 1;
     info.sample_count = SDL_GPU_SAMPLECOUNT_1;
@@ -2234,6 +2284,20 @@ class RendererImpl : public Renderer {
       SDL_DestroyProperties(view_info.props);
       ok = scene_linear_view_ != nullptr;
     }
+    if (ok && scene_guard_ > 0) {
+      SDL_GPUTextureCreateInfo scene_info = info;
+      scene_info.usage = SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET;
+      scene_info.format = SDL_GPU_TEXTUREFORMAT_D32_FLOAT;
+      scene_info.sample_count = msaa_sample_count_;
+      scene_depth_texture_ = SDL_CreateGPUTexture(device_, &scene_info);
+      ok = scene_depth_texture_ != nullptr;
+      if (ok && msaa_sample_count_ != SDL_GPU_SAMPLECOUNT_1) {
+        scene_info.usage = SDL_GPU_TEXTUREUSAGE_COLOR_TARGET;
+        scene_info.format = info.format;
+        scene_msaa_texture_ = SDL_CreateGPUTexture(device_, &scene_info);
+        ok = scene_msaa_texture_ != nullptr;
+      }
+    }
     info.format = kMotionBlurSlotFormat;
     for (SDL_GPUTexture*& slot : blur_slot_textures_) {
       slot = ok ? SDL_CreateGPUTexture(device_, &info) : nullptr;
@@ -2244,8 +2308,8 @@ class RendererImpl : public Renderer {
       ReleaseMotionBlurTargets();
       return false;
     }
-    blur_target_width_ = render_target_width_;
-    blur_target_height_ = render_target_height_;
+    blur_target_width_ = SceneWidth();
+    blur_target_height_ = SceneHeight();
     return true;
   }
 
@@ -2857,6 +2921,12 @@ class RendererImpl : public Renderer {
   SDL_GPUTexture* scene_texture_ = nullptr;
   // scene_texture_ read as sRGB (see EnsureMotionBlurTargets).
   SDL_GPUTexture* scene_linear_view_ = nullptr;
+  // With a guard band the scene targets are larger than the screen, so the scene can't use the
+  // frame's MSAA and depth targets: it draws into these (EnsureMotionBlurTargets).
+  SDL_GPUTexture* scene_msaa_texture_ = nullptr;
+  SDL_GPUTexture* scene_depth_texture_ = nullptr;
+  // Pixels of scene drawn past each edge of the screen (see kLateWarpGuardPixels).
+  Uint32 scene_guard_ = 0;
   std::array<SDL_GPUTexture*, MotionBlurTimeline::kNumSlots> blur_slot_textures_{};
   Uint32 blur_target_width_ = 0;
   Uint32 blur_target_height_ = 0;

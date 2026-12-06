@@ -47,6 +47,21 @@ file(COPY resources/images DESTINATION "${OUTPUT_DIR}")
 file(COPY resources/sounds DESTINATION "${OUTPUT_DIR}")
 file(COPY resources/crosshairs DESTINATION "${OUTPUT_DIR}")
 
-file(COPY aim/graphics/shaders/compiled DESTINATION "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/shaders")
+# Copied when building, not when configuring (file(COPY) runs only then): an edited shader goes
+# into the next build without a fresh cmake run.
+file(GLOB SHADER_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/aim/graphics/shaders/compiled/*")
+set(SHADER_OUTPUTS "")
+foreach(SHADER_FILE ${SHADER_FILES})
+  get_filename_component(SHADER_NAME "${SHADER_FILE}" NAME)
+  set(SHADER_OUTPUT "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/shaders/compiled/${SHADER_NAME}")
+  add_custom_command(
+    OUTPUT "${SHADER_OUTPUT}"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different "${SHADER_FILE}" "${SHADER_OUTPUT}"
+    DEPENDS "${SHADER_FILE}"
+    VERBATIM)
+  list(APPEND SHADER_OUTPUTS "${SHADER_OUTPUT}")
+endforeach()
+add_custom_target(gyar_shaders DEPENDS ${SHADER_OUTPUTS})
+add_dependencies(${NAME} gyar_shaders)
 
 add_subdirectory(tests)

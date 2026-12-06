@@ -8,7 +8,8 @@ cbuffer UniformBlock : register(b0, space3) {
   float4 SlotWeights0 : packoffset(c0);
   // x, y: shutter weight of slots 4 and 5, z: frame index (noise seed), w: unused.
   float4 SlotWeights1 : packoffset(c1);
-  // xy: 1 / target size, zw: target size.
+  // xy: 1 / slot size, zw: where the output's pixel (0, 0) is in the slots (the guard band
+  // around the screen; 0 when the output is the size of the slots).
   float4 Size : packoffset(c2);
 };
 
@@ -37,7 +38,7 @@ float InterleavedGradientNoise(float2 pixel, float frame) {
 }
 
 float4 main(float4 Position : SV_Position) : SV_Target0 {
-  float2 uv = Position.xy * Size.xy;
+  float2 uv = (Position.xy + Size.zw) * Size.xy;
   // Weights are uniform, so these branches are coherent and skip slots outside the window.
   float4 acc = 0;
   if (SlotWeights0.x > 0) acc += SlotWeights0.x * Slot0.SampleLevel(Sampler0, uv, 0);

@@ -121,7 +121,9 @@ static inline float4 SlotValue(int index, texture2d<float> Slot, sampler SlotSam
 fragment main0_out main0(constant type_UniformBlock& UniformBlock [[buffer(0)]], texture2d<float> Slot0 [[texture(0)]], texture2d<float> Slot1 [[texture(1)]], texture2d<float> Slot2 [[texture(2)]], texture2d<float> Slot3 [[texture(3)]], texture2d<float> Slot4 [[texture(4)]], texture2d<float> Slot5 [[texture(5)]], texture2d<float> SceneTexture [[texture(6)]], texture2d<float> SceneLinear [[texture(7)]], sampler Sampler0 [[sampler(0)]], sampler Sampler1 [[sampler(1)]], sampler Sampler2 [[sampler(2)]], sampler Sampler3 [[sampler(3)]], sampler Sampler4 [[sampler(4)]], sampler Sampler5 [[sampler(5)]], sampler SceneSampler [[sampler(6)]], sampler SceneLinearSampler [[sampler(7)]], float4 gl_FragCoord [[position]])
 {
     main0_out out = {};
-    float2 uv = gl_FragCoord.xy * UniformBlock.Size.xy;
+    // The pixel in the slots (see motion_blur_composite's Size).
+    float2 pixel = gl_FragCoord.xy + UniformBlock.Size.zw;
+    float2 uv = pixel * UniformBlock.Size.xy;
     float4 w0 = UniformBlock.SlotWeights0;
     float4 w1 = UniformBlock.SlotWeights1;
 
@@ -134,13 +136,13 @@ fragment main0_out main0(constant type_UniformBlock& UniformBlock [[buffer(0)]],
     bool clear1 = false;
     if (live > 0)
     {
-        piece0 = SmearPiece(UniformBlock.Pieces[0], gl_FragCoord.xy, SceneTexture, SceneSampler, SceneLinear, SceneLinearSampler);
+        piece0 = SmearPiece(UniformBlock.Pieces[0], pixel, SceneTexture, SceneSampler, SceneLinear, SceneLinearSampler);
         slot0 = int(UniformBlock.Pieces[0].Options.y);
         clear0 = UniformBlock.Pieces[0].Options.z > 0.0;
     }
     if (live > 1)
     {
-        piece1 = SmearPiece(UniformBlock.Pieces[1], gl_FragCoord.xy, SceneTexture, SceneSampler, SceneLinear, SceneLinearSampler);
+        piece1 = SmearPiece(UniformBlock.Pieces[1], pixel, SceneTexture, SceneSampler, SceneLinear, SceneLinearSampler);
         slot1 = int(UniformBlock.Pieces[1].Options.y);
         clear1 = UniformBlock.Pieces[1].Options.z > 0.0;
     }

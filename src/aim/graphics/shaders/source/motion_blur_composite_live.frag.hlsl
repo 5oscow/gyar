@@ -125,7 +125,9 @@ float4 SlotValue(int index, Texture2D<float4> Slot, SamplerState SlotSampler, fl
 }
 
 float4 main(float4 Position : SV_Position) : SV_Target0 {
-  float2 uv = Position.xy * Size.xy;
+  // The pixel in the slots (see motion_blur_composite's Size).
+  float2 pixel = Position.xy + Size.zw;
+  float2 uv = pixel * Size.xy;
   int live = (int)Live.x;
   float4 piece0 = 0;
   float4 piece1 = 0;
@@ -134,12 +136,12 @@ float4 main(float4 Position : SV_Position) : SV_Target0 {
   bool clear0 = false;
   bool clear1 = false;
   if (live > 0) {
-    piece0 = SmearPiece(Pieces[0], Position.xy);
+    piece0 = SmearPiece(Pieces[0], pixel);
     slot0 = (int)Pieces[0].Options.y;
     clear0 = Pieces[0].Options.z > 0.0;
   }
   if (live > 1) {
-    piece1 = SmearPiece(Pieces[1], Position.xy);
+    piece1 = SmearPiece(Pieces[1], pixel);
     slot1 = (int)Pieces[1].Options.y;
     clear1 = Pieces[1].Options.z > 0.0;
   }
