@@ -454,6 +454,19 @@ int RefreshLockedCadence::FramesPerRefresh(double max_fps, double period_seconds
   return std::max(1, (int)std::floor(max_fps * period_seconds * 1.02));
 }
 
+int RefreshLockedCadence::ScanlineSyncFramesPerRefresh(double max_fps, double period_seconds) {
+  constexpr double kScanlineSyncSlotSeconds = 0.0025;
+  const int most = std::max(1, (int)std::floor(period_seconds / kScanlineSyncSlotSeconds));
+  return std::min(FramesPerRefresh(max_fps, period_seconds), most);
+}
+
+bool RefreshLockedCadence::IsRefreshSlot(double phase, int frames_per_refresh) {
+  if (frames_per_refresh <= 1) {
+    return true;
+  }
+  return std::abs(phase - std::round(phase)) < 0.25 / frames_per_refresh;
+}
+
 bool RefreshLockedCadence::ShouldStart(double now,
                                        double vsync,
                                        double period,

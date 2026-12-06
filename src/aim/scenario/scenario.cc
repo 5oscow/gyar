@@ -197,17 +197,40 @@ bool Scenario::ShouldRenderFrame(bool force) {
   if (!grid) {
     renderer.SetFrameCadence(0);
   }
-  auto slot_due = [&](bool centered) {
-    int frames_per_refresh = RefreshLockedCadence::FramesPerRefresh(render_fps_, grid->period);
+  auto frames_per_refresh = [&]() {
+    int frames = renderer.IsScanlineSync()
+                     ? RefreshLockedCadence::ScanlineSyncFramesPerRefresh(render_fps_, grid->period)
+                     : RefreshLockedCadence::FramesPerRefresh(render_fps_, grid->period);
     if (int limit = renderer.MaxFramesPerRefresh(); limit > 0) {
-      frames_per_refresh = std::min(frames_per_refresh, limit);
+      frames = std::min(frames, limit);
     }
-    renderer.SetFrameCadence(frames_per_refresh);
+    return frames;
+  };
+  auto slot_due = [&](bool centered) {
+    const int frames = frames_per_refresh();
+    renderer.SetFrameCadence(frames);
     // Read now, not before asking the renderer: a present it just granted is at or after its slot.
     return cadence_.ShouldStart(
-        HostSeconds(), grid->refresh, grid->period, frames_per_refresh, grid->lead, centered);
+        HostSeconds(), grid->refresh, grid->period, frames, grid->lead, centered);
   };
   if (!renderer.IsPacedPresentation()) {
+    if (grid && renderer.IsScanlineSync()) {
+      // Only the frame whose slot is on a refresh is shown: started `lead` before the refresh, it
+      // flips as the refresh starts, so its tear line sits at the screen's edge. A forced frame
+      // (a kill) waits for it too, since shown now it would tear mid-screen. The frames between
+      // feed the motion blur.
+      if (!slot_due(/*centered=*/false)) {
+        return false;
+      }
+      const double phase = (cadence_.last_slot() + grid->lead - grid->refresh) / grid->period;
+      if (RefreshLockedCadence::IsRefreshSlot(phase, frames_per_refresh())) {
+        return true;
+      }
+      if (settings_.motion_blur() > 0.001f) {
+        AccumulateBlurFrame(GetNowEpochMicros());
+      }
+      return false;
+    }
     if (grid) {
       return slot_due(/*centered=*/true) || force;
     }
@@ -238,19 +261,23 @@ bool Scenario::ShouldRenderFrame(bool force) {
     accumulate = now_micros - last_accumulate_micros_ > max_render_age_micros_;
   }
   if (accumulate) {
-    trace::SetAccumulated();
-    last_accumulate_micros_ = now_micros;
-    UpdateProjection();
-    renderer.AccumulateScenario(projection_,
-                                def_.room(),
-                                def_.shot_type().type_case(),
-                                theme_,
-                                settings_.health_bar(),
-                                target_manager_.GetTargets(),
-                                look_at_,
-                                settings_.motion_blur());
+    AccumulateBlurFrame(now_micros);
   }
   return false;
+}
+
+void Scenario::AccumulateBlurFrame(i64 now_micros) {
+  trace::SetAccumulated();
+  last_accumulate_micros_ = now_micros;
+  UpdateProjection();
+  app_.renderer().AccumulateScenario(projection_,
+                                     def_.room(),
+                                     def_.shot_type().type_case(),
+                                     theme_,
+                                     settings_.health_bar(),
+                                     target_manager_.GetTargets(),
+                                     look_at_,
+                                     settings_.motion_blur());
 }
 
 void Scenario::UpdateProjection() {

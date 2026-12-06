@@ -373,6 +373,17 @@ class RefreshLockedCadence {
   // rates a little above nominal), at least 1.
   static int FramesPerRefresh(double max_fps, double period_seconds);
 
+  // Scanline sync: frames per refresh for a frame cap. Only the frame on each refresh is shown;
+  // the ones between feed the motion blur and keep the GPU's clock up. With one frame per refresh
+  // the M1's GPU slows right down (measured at 60 Hz: 2.6-7.4 ms p10-p90 for a frame it renders
+  // in 1.6-2.4 ms at ten per refresh), and the shown frame's flip time scatters with it. At most
+  // one per kScanlineSyncSlotSeconds, so they don't pile up on the GPU in front of the shown one.
+  static int ScanlineSyncFramesPerRefresh(double max_fps, double period_seconds);
+
+  // Whether a slot's frame is the one shown on a refresh. `phase`: when the frame reaches the
+  // screen, in refreshes since a refresh time ((slot start + lead - refresh) / period).
+  static bool IsRefreshSlot(double phase, int frames_per_refresh);
+
   // Whether a frame should start now, given a refresh time `vsync` (past or future) and the
   // refresh period.
   bool ShouldStart(double now,

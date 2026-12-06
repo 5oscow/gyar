@@ -607,6 +607,49 @@ TEST(RefreshLockedCadenceTest, FramesPerRefresh) {
   EXPECT_EQ(RefreshLockedCadence::FramesPerRefresh(0, 1 / 60.0), 1);
 }
 
+TEST(RefreshLockedCadenceTest, ScanlineSyncFramesPerRefresh) {
+  // One frame per 2.5 ms at most, and never above the cap.
+  EXPECT_EQ(RefreshLockedCadence::ScanlineSyncFramesPerRefresh(2000, 1 / 60.0), 6);
+  EXPECT_EQ(RefreshLockedCadence::ScanlineSyncFramesPerRefresh(2000, 1 / 165.0), 2);
+  EXPECT_EQ(RefreshLockedCadence::ScanlineSyncFramesPerRefresh(2000, 1 / 360.0), 1);
+  EXPECT_EQ(RefreshLockedCadence::ScanlineSyncFramesPerRefresh(240, 1 / 60.0), 4);
+  EXPECT_EQ(RefreshLockedCadence::ScanlineSyncFramesPerRefresh(60, 1 / 60.0), 1);
+  EXPECT_EQ(RefreshLockedCadence::ScanlineSyncFramesPerRefresh(0, 1 / 60.0), 1);
+}
+
+TEST(RefreshLockedCadenceTest, IsRefreshSlot) {
+  // Six slots per refresh: only the one on the refresh (allowing for scheduling jitter).
+  EXPECT_TRUE(RefreshLockedCadence::IsRefreshSlot(0.0, 6));
+  EXPECT_TRUE(RefreshLockedCadence::IsRefreshSlot(3.01, 6));
+  EXPECT_TRUE(RefreshLockedCadence::IsRefreshSlot(-0.99, 6));
+  EXPECT_FALSE(RefreshLockedCadence::IsRefreshSlot(1.0 / 6, 6));
+  EXPECT_FALSE(RefreshLockedCadence::IsRefreshSlot(2.0 + 5.0 / 6, 6));
+  EXPECT_FALSE(RefreshLockedCadence::IsRefreshSlot(0.5, 2));
+  // One per refresh: every slot is a refresh's.
+  EXPECT_TRUE(RefreshLockedCadence::IsRefreshSlot(0.4, 1));
+}
+
+// Uncentered slots at six per refresh: exactly one of each refresh's six is a refresh slot.
+TEST(RefreshLockedCadenceTest, ScanlineSyncShowsOneFramePerRefresh) {
+  const double period = 1 / 60.0, vsync = 0.25, lead = 0.0026;
+  const int n = RefreshLockedCadence::ScanlineSyncFramesPerRefresh(2000, period);
+  RefreshLockedCadence cadence;
+  int shown = 0, started = 0;
+  for (double now = 1.0; now < 2.0; now += 10e-6) {
+    if (cadence.ShouldStart(now, vsync, period, n, lead, /*centered=*/false)) {
+      ++started;
+      const double phase = (cadence.last_slot() + lead - vsync) / period;
+      if (RefreshLockedCadence::IsRefreshSlot(phase, n)) {
+        ++shown;
+        // Shown frames start `lead` before a refresh, so they reach the screen on it.
+        EXPECT_NEAR(phase, std::round(phase), 1e-6);
+      }
+    }
+  }
+  EXPECT_NEAR(shown, 60, 1);
+  EXPECT_NEAR(started, 360, 1);
+}
+
 // Polls like the main loop (every 10us) for many refreshes and returns the start times.
 std::vector<double> RunCadence(double period, double vsync, int n, double lead, bool centered,
                                double seconds, double poll = 10e-6) {

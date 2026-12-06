@@ -155,6 +155,12 @@ class Renderer {
   virtual bool IsPacedPresentation() const {
     return false;
   }
+  // Scanline sync: immediate presentation, but only the frame on each refresh is shown, flipped
+  // as the refresh starts (see PRESENT_MODE_SCANLINE_SYNC). Set after SetPacedPresentation.
+  virtual void SetScanlineSync(bool enabled) {}
+  virtual bool IsScanlineSync() const {
+    return false;
+  }
   // Immediate and mailbox: the most frames per refresh worth starting, since frames started
   // faster than the display hands drawables back only queue up (see DrawableRateLimit). 0: no
   // limit.

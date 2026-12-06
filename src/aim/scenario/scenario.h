@@ -264,6 +264,8 @@ class Scenario : public Screen {
   // Whether to render a frame this tick. With paced presentation the display's refresh decides,
   // and motion blur sub-frames are accumulated in between.
   bool ShouldRenderFrame(bool force);
+  // Renders a frame that only feeds the motion blur (never shown).
+  void AccumulateBlurFrame(i64 now_micros);
 
   i64 num_state_updates_ = 0;
   float state_updates_per_second_ = 0;

@@ -32,10 +32,13 @@ namespace aim {
 namespace {
 
 constexpr const char* kPresentModeHelpText = R"AIMS(
-PACED VSYNC is the best choice for most players: no tearing at all, with latency close to IMMEDIATE.
+PACED VSYNC never tears. SCANLINE SYNC keeps its tear line near the top or bottom edge of the screen, with much less latency. IMMEDIATE has the least latency, but tears all over the picture.
 
 PACED VSYNC:
-  Shows one complete frame per monitor refresh, rendered just before the refresh so it carries the newest aim. Input, game logic and motion blur keep running at full speed in between. The screen never tears.
+  Shows one complete frame per monitor refresh, rendered just before the refresh so it carries the newest aim. Input, game logic and motion blur keep running at full speed in between. The screen never tears. On macOS, vsync adds about one refresh of delay before each frame reaches the screen.
+
+SCANLINE SYNC:
+  Shows one frame per refresh, sent straight to the display (no vsync wait) just as the refresh starts, so its tear line falls near the top or bottom edge of the screen instead of across the middle. Input, game logic and motion blur keep running in between. Works best fullscreen, with a frame cap well above your refresh rate.
 
 IMMEDIATE:
   Shows every frame the moment it is done. The lowest possible latency, but the picture tears (visible during fast flicks).
@@ -126,6 +129,7 @@ struct KeybindItem {
 
 const std::vector<std::pair<PresentMode, std::string>> kPresentModes{
     {PresentMode::PRESENT_MODE_PACED_VSYNC, "Paced vsync (no tearing)"},
+    {PresentMode::PRESENT_MODE_SCANLINE_SYNC, "Scanline sync (tear at the edge)"},
     {PresentMode::PRESENT_MODE_IMMEDIATE, "Immediate"},
     {PresentMode::PRESENT_MODE_VSYNC, "Vsync"},
     {PresentMode::PRESENT_MODE_MAILBOX, "Mailbox"},

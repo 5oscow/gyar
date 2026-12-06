@@ -554,6 +554,7 @@ class ApplicationImpl : public Application {
     ApplyPresentMode(SDL_GPU_PRESENTMODE_VSYNC, false);
     if (renderer_) {
       renderer_->SetPacedPresentation(false, /*synced=*/true, /*composited=*/false);
+      renderer_->SetScanlineSync(false);
     }
   }
 
@@ -562,6 +563,8 @@ class ApplicationImpl : public Application {
     bool force_composited = false;
     switch (present_mode) {
       case PRESENT_MODE_IMMEDIATE:
+      case PRESENT_MODE_SCANLINE_SYNC:
+        // Scanline sync flips frames straight to the display too, only timed (see the renderer).
         gpu_present_mode = SDL_GPU_PRESENTMODE_IMMEDIATE;
         break;
       case PRESENT_MODE_MAILBOX:
@@ -591,6 +594,7 @@ class ApplicationImpl : public Application {
       renderer_->SetPacedPresentation(present_mode == PRESENT_MODE_PACED_VSYNC,
                                       gpu_present_mode == SDL_GPU_PRESENTMODE_VSYNC,
                                       present_mode == PRESENT_MODE_MAILBOX);
+      renderer_->SetScanlineSync(present_mode == PRESENT_MODE_SCANLINE_SYNC);
     }
   }
 

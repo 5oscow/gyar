@@ -34,4 +34,7 @@ enum PresentMode {
   PRESENT_MODE_VSYNC = 2;
   // Vsync with one frame per refresh rendered just before it: no tearing, low latency.
   PRESENT_MODE_PACED_VSYNC = 3;
+  // Immediate presentation, one frame shown per refresh and flipped as the refresh starts, so the
+  // tear line sits at the screen's edge. Frames between refreshes only feed the motion blur.
+  PRESENT_MODE_SCANLINE_SYNC = 4;
 }
